@@ -1,0 +1,167 @@
+<?php
+
+namespace WPAdminify\Inc\Modules\ActivityLogs;
+
+use WPAdminify\Inc\Modules\ActivityLogs\Inc\DB_Table;
+use WPAdminify\Inc\Modules\ActivityLogs\Inc\Api;
+use WPAdminify\Inc\Modules\ActivityLogs\Inc\Hooks;
+use WPAdminify\Inc\Modules\ActivityLogs\Inc\Adminify_Activity_Log_List_Table;
+
+// no direct access allowed
+if (!defined('ABSPATH'))  exit;
+
+/**
+ * WPAdminify
+ * @package Activity Logs
+ *
+ * @author Jewel Theme <support@jeweltheme.com>
+ */
+
+class ActivityLogs
+{
+    public $url;
+
+    // Adminify List Table
+    protected $_list_table = null;
+    protected $_screens = array();
+
+    public function __construct()
+    {
+        global $wpdb;
+        $this->url = WP_ADMINIFY_URL . 'inc/Modules/ActivityLogs';
+        if (is_admin()) {
+            add_action('admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);
+            add_action('network_admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);
+            add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_enqueue_scripts']);
+
+            new DB_Table();
+
+            $this->api = new Api();
+            $this->hooks = new Hooks();
+
+            $wpdb->adminify_activity_logs = $wpdb->prefix . 'adminify_activity_logs';
+        }
+    }
+
+    public function jltwp_adminify_activity_logs_submenu()
+    {
+        $this->_screens['adminify_log'] = add_submenu_page(
+            'wp-adminify-settings',
+            esc_html__('Activity Logs by WP Adminify', WP_ADMINIFY_TD),
+            esc_html__('Activity Logs', WP_ADMINIFY_TD),
+            apply_filters('jltwp_adminify_capability', 'manage_options'),
+            'adminify-activity-logs', // Page slug, will be displayed in URL
+            [$this, 'jltwp_adminify_activity_logs_contents']
+        );
+
+        // Making sure that we've created Instance
+        add_action('load-' . $this->_screens['adminify_log'], [$this, 'jltwp_adminify_get_list_table']);
+    }
+
+    /**
+     * Scripst / Styles
+     */
+    public function jltwp_adminify_enqueue_scripts()
+    {
+        $screen = get_current_screen();
+
+        // Load Scripts/Styles only Activity Logs Page
+        if ('wp-adminify_page_adminify-activity-logs' != $screen->id) {
+            return;
+        }
+
+        if ($screen->id == 'wp-adminify_page_adminify-activity-logs') {
+            $this->admin_head_css();
+        }
+    }
+
+    /**
+     * Admin head CSS
+     *
+     * @return void
+     */
+    public function admin_head_css()
+    { ?><style>
+            .wp-adminify_page_adminify-activity-logs .label {
+                font-size: inherit !important;
+            }
+
+            #record-actions-submit {
+                margin-top: 10px;
+            }
+
+            .wp-adminify-pt {
+                color: #ffffff;
+                padding: 1px 4px;
+                margin: 0 5px;
+                font-size: 1em;
+                border-radius: 3px;
+                background: #808080;
+                font-family: inherit;
+            }
+
+            .wp-adminify_page_adminify-activity-logs .manage-column {
+                width: auto;
+            }
+
+            .wp-adminify_page_adminify-activity-logs .column-description {
+                width: 20%;
+            }
+
+            #adminmenu #wp-adminify_page_adminify-activity-logs div.wp-menu-image:before {
+                content: "\f321";
+            }
+
+            @media (max-width: 767px) {
+                .wp-adminify_page_adminify-activity-logs .manage-column {
+                    width: auto;
+                }
+
+                .wp-adminify_page_adminify-activity-logs .column-date,
+                .wp-adminify_page_adminify-activity-logs .column-author {
+                    display: table-cell;
+                    width: auto;
+                }
+
+                .wp-adminify_page_adminify-activity-logs .column-ip,
+                .wp-adminify_page_adminify-activity-logs .column-description,
+                .wp-adminify_page_adminify-activity-logs .column-label {
+                    display: none;
+                }
+
+                .wp-adminify_page_adminify-activity-logs .column-author .avatar {
+                    display: none;
+                }
+            }
+        </style>
+    <?php }
+
+    /**
+     * Get List Table
+     */
+    public function jltwp_adminify_get_list_table()
+    {
+        if (is_null($this->_list_table)) {
+            $this->_list_table = new Adminify_Activity_Log_List_Table(array('screen' => $this->_screens['adminify_log']));
+            do_action('wp_adminify_activity_page', $this->_list_table);
+        }
+
+        return $this->_list_table;
+    }
+
+    public function jltwp_adminify_activity_logs_contents()
+    {
+        $this->jltwp_adminify_get_list_table()->prepare_items();
+    ?>
+        <div class="wrap">
+            <h1 class="wp-adminify-page-title"><?php _ex('Activity Log', 'Page and Menu Title', WP_ADMINIFY_TD); ?></h1>
+
+            <form id="activity-filter" method="get">
+                <input type="hidden" name="page" value="<?php echo esc_attr($_REQUEST['page']); ?>" />
+                <?php $this->jltwp_adminify_get_list_table()->display(); ?>
+            </form>
+        </div>
+
+<?php
+    }
+}
