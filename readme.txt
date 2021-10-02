@@ -1,5 +1,5 @@
 === WP Adminify - Powerhouse Toolkit for WordPress Dashboard ===
-Contributors: jwthemeltd, litonice13, masteraddons
+Contributors: jwthemeltd, litonice13, masteraddons, freemius
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
 Tested up to: 5.8.1
