@@ -5,6 +5,7 @@ namespace WPAdminify\Inc\Modules\AdminColumns;
 use WPAdminify\Inc\Modules\AdminColumns\Lib\Adminify_Columns_Manager;
 use WPAdminify\Inc\Modules\AdminColumns\Lib\Inc\Carbon_Admin_Columns_Manager;
 use WPAdminify\Inc\Modules\AdminColumns\Lib\Inc\Carbon_Admin_Column;
+use WPAdminify\Inc\Utils;
 
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
@@ -167,6 +168,7 @@ class AdminColumns
         $data = adminify__get_taxonomies_columns();
         wp_send_json_success($data);
     }
+    
     public function handle_get_post_type_data($data)
     {
         $data = adminify__get_post_types_columns();
@@ -218,20 +220,22 @@ class AdminColumns
     {
         global $pagenow;
 
-        if (('admin.php' === $pagenow) && ('adminify-admin-columns' === $_GET['page'])) {
-            wp_enqueue_style('wp-adminify-themify-icons');
-            wp_enqueue_style('wp-adminify-admin-columns', WP_ADMINIFY_URL . '/assets/admin/css/wp-adminify--admin-columns.css', [], WP_ADMINIFY_VER);
+        if ( 'admin.php' === $pagenow && 'adminify-admin-columns' === $_GET['page'] ) {
 
-            wp_enqueue_script('jquery');
-            wp_enqueue_script('jquery-ui-core');
-            wp_enqueue_script('jquery-ui-slider');
+            wp_enqueue_style( 'wp-adminify-admin-columns' );
+
+            // wp_enqueue_script('jquery');
+            // wp_enqueue_script('jquery-ui-core');
+            // wp_enqueue_script('jquery-ui-slider');
 
             $adminify_columns_data = [
                 "ajax_nonce"    => wp_create_nonce('adminify-admin-columns-secirity'),
                 "ajax_action"   => 'adminify_admin_columns',
                 "ajaxurl"       => admin_url('admin-ajax.php'),
                 "adminurl"      => admin_url(),
-                "siteurl"       => home_url()
+                "siteurl"       => home_url(),
+                "is_pro"        => wp_validate_boolean( jltwp_adminify()->can_use_premium_code__premium_only() ),
+                'pro_notice'    => Utils::adminify_upgrade_pro()
             ];
 
             wp_localize_script('wp-adminify-admin-columns', 'adminify_columns_data', $adminify_columns_data);
@@ -243,7 +247,7 @@ class AdminColumns
     public function jltwp_adminify_admin_columns_contents()
     {
 
-?>
+        ?>
 
         <div class="wrap">
             <div class="wp-adminify--admin-columns--editor--container">
@@ -253,6 +257,6 @@ class AdminColumns
             </div>
         </div>
 
-<?php
+        <?php
     }
 }

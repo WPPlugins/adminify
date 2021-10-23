@@ -261,13 +261,19 @@ function adminify__get_post_types_columns() {
 
 	foreach ( $post_types as $post_type => $post_type_title ) {
 
-		$post_types_columns[] = [
+		$column_data = [
 			'name' => $post_type,
 			'title' => $post_type_title,
 			'columns' => adminify__get_post_type_all_columns( $post_type ),
 			'display_columns' 	=> adminify_prepare_post_type_column_meta( $post_type ),
-			'fields'    => adminify_get_post_type_fields( $post_type )
+			'fields'    => adminify_get_post_type_fields( $post_type ),
 		];
+
+		if ( ! in_array($post_type, ['post', 'page']) ) {
+			$column_data['is_pro'] = true;
+		}
+
+		$post_types_columns[] = $column_data;
 
 	}
 	
@@ -286,13 +292,19 @@ function adminify__get_taxonomies_columns() {
 
 	foreach ( $taxonomies as $taxonomy => $taxonomy_title ) {
 
-		$taxonomies_columns[] = [
+		$column_data = [
 			'name' => $taxonomy,
 			'title' => $taxonomy_title,
 			'columns' => adminify__get_taxonomy_all_columns( 'edit-' . $taxonomy ),
 			'display_columns' 	=> adminify_prepare_taxonomy_column_meta( $taxonomy ),
 			'fields'    => adminify_get_taxonomy_fields( $taxonomy )
 		];
+
+		if ( ! in_array($taxonomy, ['category', 'post_tag']) ) {
+			$column_data['is_pro'] = true;
+		}
+
+		$taxonomies_columns[] = $column_data;
 
 	}
 	

@@ -171,6 +171,12 @@ class Assets extends AdminSettingsModel
             true
         );
         // Adminify Admin Columns
+        wp_enqueue_style(
+            'wp-adminify-admin-columns',
+            WP_ADMINIFY_ASSETS . 'admin/css/wp-adminify--admin-columns.css',
+            [ 'wp-adminify-themify-icons' ],
+            WP_ADMINIFY_VER
+        );
         wp_register_script(
             'wp-adminify-admin-columns',
             WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify--admin-columns.js',
