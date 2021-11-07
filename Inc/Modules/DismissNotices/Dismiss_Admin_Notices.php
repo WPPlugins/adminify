@@ -51,8 +51,7 @@ if (!class_exists('Dismiss_Admin_Notices')) {
                 add_action('admin_notices', [$this, 'jltwp_adminify_notices_loading'], 0);
                 add_action('network_admin_notices', [$this, 'jltwp_adminify_notices_loading'], 0);
                 add_action('admin_footer', [$this, 'show_count'], 0);
-
-                $this->remove_notices_user_roles();
+                add_action('init', [$this, 'remove_notices_user_roles']);
             }
         }
 

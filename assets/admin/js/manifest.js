@@ -1,1 +1,235 @@
-(()=>{"use strict";var r,e={},t={};function n(r){var o=t[r];if(void 0!==o)return o.exports;var i=t[r]={id:r,exports:{}};return e[r](i,i.exports,n),i.exports}n.m=e,r=[],n.O=(e,t,o,i)=>{if(!t){var a=1/0;for(s=0;s<r.length;s++){for(var[t,o,i]=r[s],f=!0,u=0;u<t.length;u++)(!1&i||a>=i)&&Object.keys(n.O).every((r=>n.O[r](t[u])))?t.splice(u--,1):(f=!1,i<a&&(a=i));if(f){r.splice(s--,1);var l=o();void 0!==l&&(e=l)}}return e}i=i||0;for(var s=r.length;s>0&&r[s-1][2]>i;s--)r[s]=r[s-1];r[s]=[t,o,i]},n.n=r=>{var e=r&&r.__esModule?()=>r.default:()=>r;return n.d(e,{a:e}),e},n.d=(r,e)=>{for(var t in e)n.o(e,t)&&!n.o(r,t)&&Object.defineProperty(r,t,{enumerable:!0,get:e[t]})},n.g=function(){if("object"==typeof globalThis)return globalThis;try{return this||new Function("return this")()}catch(r){if("object"==typeof window)return window}}(),n.o=(r,e)=>Object.prototype.hasOwnProperty.call(r,e),(()=>{var r={7445:0,8584:0,5150:0,7534:0,4850:0,5008:0,3802:0,8645:0,2232:0,2818:0,7761:0,9340:0,8170:0,390:0,605:0,7385:0,8411:0,411:0,5476:0,5140:0,6912:0,8905:0,4336:0,6360:0,5196:0,5116:0,4350:0,4331:0,7002:0,9536:0,3150:0,9385:0,3325:0,1430:0,3655:0,1898:0,5650:0,6497:0,5065:0,3940:0,1083:0,4957:0,8784:0,4071:0,2719:0,8327:0,3033:0,9641:0,4194:0,1840:0,1776:0,1740:0,5881:0,725:0,519:0,3283:0,866:0,8925:0,960:0,8156:0,8571:0,7737:0};n.O.j=e=>0===r[e];var e=(e,t)=>{var o,i,[a,f,u]=t,l=0;if(a.some((e=>0!==r[e]))){for(o in f)n.o(f,o)&&(n.m[o]=f[o]);if(u)var s=u(n)}for(e&&e(t);l<a.length;l++)i=a[l],n.o(r,i)&&r[i]&&r[i][0](),r[a[l]]=0;return n.O(s)},t=self.webpackChunkwp_adminify=self.webpackChunkwp_adminify||[];t.forEach(e.bind(null,0)),t.push=e.bind(null,t.push.bind(t))})()})();
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			id: moduleId,
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	(() => {
+/******/ 		var deferred = [];
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
+/******/ 			if(chunkIds) {
+/******/ 				priority = priority || 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
+/******/ 				return;
+/******/ 			}
+/******/ 			var notFulfilled = Infinity;
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				var [chunkIds, fn, priority] = deferred[i];
+/******/ 				var fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					var r = fn();
+/******/ 					if (r !== undefined) result = r;
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	(() => {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = (module) => {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				() => (module['default']) :
+/******/ 				() => (module);
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/global */
+/******/ 	(() => {
+/******/ 		__webpack_require__.g = (function() {
+/******/ 			if (typeof globalThis === 'object') return globalThis;
+/******/ 			try {
+/******/ 				return this || new Function('return this')();
+/******/ 			} catch (e) {
+/******/ 				if (typeof window === 'object') return window;
+/******/ 			}
+/******/ 		})();
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/jsonp chunk loading */
+/******/ 	(() => {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded and loading chunks
+/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
+/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
+/******/ 		var installedChunks = {
+/******/ 			"/assets/admin/js/manifest": 0,
+/******/ 			"assets/css/wp-adminify": 0,
+/******/ 			"assets/admin/css/wp-adminify--admin-columns": 0,
+/******/ 			"assets/admin/css/wp-adminify--page-speed": 0,
+/******/ 			"assets/admin/css/wp-adminify--folder": 0,
+/******/ 			"assets/css/plugins/antispam-bee": 0,
+/******/ 			"assets/css/plugins/notificationx": 0,
+/******/ 			"assets/css/plugins/custom-post-type-ui": 0,
+/******/ 			"assets/css/plugins/insert-header-footer": 0,
+/******/ 			"assets/css/plugins/loco-translate": 0,
+/******/ 			"assets/css/plugins/cookie-notice": 0,
+/******/ 			"assets/css/plugins/post-types-order": 0,
+/******/ 			"assets/css/plugins/fakerpress": 0,
+/******/ 			"assets/css/plugins/font-awesome": 0,
+/******/ 			"assets/css/plugins/mc4wp-mailchimp": 0,
+/******/ 			"assets/css/plugins/backup": 0,
+/******/ 			"assets/css/plugins/duplicate-wp-migration": 0,
+/******/ 			"assets/css/plugins/all-in-one-wp-migration": 0,
+/******/ 			"assets/css/plugins/updrafts-backup": 0,
+/******/ 			"assets/css/plugins/monster-insights-for-google-analytics": 0,
+/******/ 			"assets/css/plugins/duplicate-page": 0,
+/******/ 			"assets/css/plugins/xml-sitemap": 0,
+/******/ 			"assets/css/plugins/all-in-one-seo-pack": 0,
+/******/ 			"assets/css/plugins/redirection": 0,
+/******/ 			"assets/css/plugins/yoast-duplicate": 0,
+/******/ 			"assets/css/plugins/wordpress-seo": 0,
+/******/ 			"assets/css/plugins/seo-by-rank-math": 0,
+/******/ 			"assets/css/plugins/aio-contact-lite": 0,
+/******/ 			"assets/css/plugins/wpforms": 0,
+/******/ 			"assets/css/plugins/forminator-contact-form": 0,
+/******/ 			"assets/css/plugins/contact-form-7": 0,
+/******/ 			"assets/css/plugins/instagram-feed": 0,
+/******/ 			"assets/css/plugins/buddy-press": 0,
+/******/ 			"assets/css/plugins/bbpress": 0,
+/******/ 			"assets/css/plugins/wp-rocket": 0,
+/******/ 			"assets/css/plugins/better-wp-security": 0,
+/******/ 			"assets/css/plugins/better-search-replace": 0,
+/******/ 			"assets/css/plugins/disable-comments": 0,
+/******/ 			"assets/css/plugins/autoptimize": 0,
+/******/ 			"assets/css/plugins/limit-login-attempts": 0,
+/******/ 			"assets/css/plugins/wp-super-cache": 0,
+/******/ 			"assets/css/plugins/w3-total-cache": 0,
+/******/ 			"assets/css/plugins/wordfence": 0,
+/******/ 			"pro/assets/css/plugins/woocommerce": 0,
+/******/ 			"assets/css/plugins/loginpress": 0,
+/******/ 			"assets/css/plugins/master-addons": 0,
+/******/ 			"assets/css/plugins/advanced-custom-fields": 0,
+/******/ 			"assets/css/plugins/admin-menu-editor": 0,
+/******/ 			"assets/css/plugins/codepress-admin-columns": 0,
+/******/ 			"assets/css/plugins/breeze": 0,
+/******/ 			"assets/css/plugins/google-site-kit": 0,
+/******/ 			"assets/css/plugins/siteorigin-page-builder": 0,
+/******/ 			"assets/css/plugins/elementor": 0,
+/******/ 			"assets/css/plugins/gutenberg": 0,
+/******/ 			"assets/css/plugins/akismet": 0,
+/******/ 			"assets/css/plugins/jetpack": 0,
+/******/ 			"assets/css/adminify-responsive": 0,
+/******/ 			"assets/css/adminify-rtl": 0,
+/******/ 			"assets/css/dark-mode": 0,
+/******/ 			"assets/css/adminify-menu-editor": 0,
+/******/ 			"assets/css/admin-bar": 0,
+/******/ 			"Pro/assets/css/wp-adminify-pro": 0
+/******/ 		};
+/******/ 		
+/******/ 		// no chunk on demand loading
+/******/ 		
+/******/ 		// no prefetching
+/******/ 		
+/******/ 		// no preloaded
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 		
+/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
+/******/ 		
+/******/ 		// install a JSONP callback for chunk loading
+/******/ 		var webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
+/******/ 			var [chunkIds, moreModules, runtime] = data;
+/******/ 			// add "moreModules" to the modules object,
+/******/ 			// then flag all "chunkIds" as loaded and fire callback
+/******/ 			var moduleId, chunkId, i = 0;
+/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
+/******/ 				for(moduleId in moreModules) {
+/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 					}
+/******/ 				}
+/******/ 				if(runtime) var result = runtime(__webpack_require__);
+/******/ 			}
+/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
+/******/ 			for(;i < chunkIds.length; i++) {
+/******/ 				chunkId = chunkIds[i];
+/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
+/******/ 					installedChunks[chunkId][0]();
+/******/ 				}
+/******/ 				installedChunks[chunkIds[i]] = 0;
+/******/ 			}
+/******/ 			return __webpack_require__.O(result);
+/******/ 		}
+/******/ 		
+/******/ 		var chunkLoadingGlobal = self["webpackChunkwp_adminify"] = self["webpackChunkwp_adminify"] || [];
+/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
+/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	
+/******/ })()
+;

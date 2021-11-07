@@ -337,10 +337,17 @@ Paste on your Local Computer
 
 
 == Changelog ==
-= 1.0.4 (29-08-2021)=
-* Fixed: Admin Columns issue fixed 
-* Fixed: Fixed Editor button background issue 
-* Fixed: Fixed Google Pagespeed input button border issue 
+= 1.0.4 (23-10-2021)=
+* Fixed: Option Settings Color picker color not changing issue fixed
+* Fixed: Horizontal Menu not working issue fixed on Adminify Pro
+* Fixed: Dashboard Widgets not removing issue fixed
+* Updated: updated codebase according to request [akcl](https://wordpress.org/support/users/akcl/). Support URL: https://wordpress.org/support/topic/suspicious-injections-in-the-recent-code-updates/
+
+
+= 1.0.4 (29-09-2021)=
+* Fixed: Admin Columns issue fixed
+* Fixed: Fixed Editor button background issue
+* Fixed: Fixed Google Pagespeed input button border issue
 
 = 1.0.3 (29-08-2021)=
 * Updated: Fixed typo on plugin name
@@ -349,7 +356,6 @@ Paste on your Local Computer
 
 = 1.0.1 (29-08-2021)=
 * Updated: Version bump and WordPress 5.8.3 compatiblity
-
 
 = 1.0.0 (18-02-2021)=
 * Initial Release

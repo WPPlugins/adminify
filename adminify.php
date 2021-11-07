@@ -2,11 +2,11 @@
 
 /**
  * Plugin Name: WP Adminify
- * Description: Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Professional & Clean UI, White Label, Analytics, Charts, Menu UI, WP Dark Theme, User Roles management, Multisite Support and many more to get amazed.
+ * Description: Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Completely WordPress White Label, Professional & Clean UI, Analytics, Charts, Menu UI, Light & Dark Mode, Menu Editor, Google Pagespeed Insights, Multisite Support and many more to get amazed.
  * Plugin URI: https://wpadminify.com
  * Author: Jewel Theme
- * Version: 1.0.5
- * Author URI: https://jeweltheme.com/wpadminify
+ * Version: 1.0.6
+ * Author URI: https://wpadminify.com
  * License:     GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: wp-adminify
@@ -62,7 +62,6 @@ if ( function_exists( 'jltwp_adminify' ) ) {
                     'premium_slug'    => 'adminify-pro',
                     'type'            => 'plugin',
                     'public_key'      => 'pk_a0ea61beae7126eb845f7e58a03e5',
-                    'is_premium'      => false,
                     'premium_suffix'  => '(Pro)',
                     'has_affiliation' => 'all',
                     'has_addons'      => false,
@@ -76,6 +75,7 @@ if ( function_exists( 'jltwp_adminify' ) ) {
                     'network'    => true,
                 ),
                     'is_live'         => true,
+                    'is_premium'      => false,
                 ) );
             }
             

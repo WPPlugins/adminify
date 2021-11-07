@@ -53,14 +53,12 @@ class AdminifyPromo
             return;
         }
         $jltwp_adminify_changelog_message = sprintf(
-            __( '%1$s %2$s %3$s %4$s %5$s %6$s %7$s <br> <strong>Check Changelogs for </strong> <a href="%8$s" target="__blank">%9$s</a>', WP_ADMINIFY_TD ),
+            __( '%1$s %2$s %3$s %4$s %5$s <br> <strong>Check Changelogs for </strong> <a href="%6$s" target="__blank">%7$s</a>', WP_ADMINIFY_TD ),
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has updates..', WP_ADMINIFY_TD ) . '</span></h3><br>',
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list">Fully Optimized Scripts and Styles for Editor & Frontend !!</span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"><b>Wrapper Link</b> extension added for all widgets</span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"><b>Animated Headlines</b> updated with animation controls</span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list">Gradient color option added for Reveal</span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"><b>Updated:</b> Animated Headlines, Creative Buttons, Team Members, Infobox, Progressbar etc</span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list">Latest WordPress v5.6 Elementor Compatibility & better UX</span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WP Adminify Settings Color picker color not changing issue fixed </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Horizontal Menu not working issue fixed on Adminify Pro </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Dashboard Widgets not removing issue fixed </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Columns preloader and data saving issue fixed </span><br>', WP_ADMINIFY_TD ),
             esc_url_raw( 'https://wpadminify.com/changelogs/' ),
             __( 'More Details', WP_ADMINIFY_TD )
         );
