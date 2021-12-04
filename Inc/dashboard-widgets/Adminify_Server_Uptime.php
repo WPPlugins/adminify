@@ -3,7 +3,6 @@
 namespace WPAdminify\Inc\DashboardWidgets;
 
 use \WPAdminify\Inc\Classes\ServerInfo;
-use \WPAdminify\Inc\Classes\AdminFooterText;
 
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
@@ -29,11 +28,13 @@ class Adminify_Server_Uptime
         $this->url     = WP_ADMINIFY_URL . 'inc/classes/dashboard-widgets/';
         $this->server_info = new ServerInfo();
 
-        if ($this->server_info->is_shell_enable()) {
-            add_action('wp_dashboard_setup', [$this, 'jltwp_adminify_server_uptime']);
-            add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_server_uptime_scripts']);
-            add_action('wp_ajax_adminify_live_server_stats', [$this, 'adminify_live_server_stats']);
+        if (!$this->server_info->is_shell_enable()) {
+            return;
         }
+
+        add_action('wp_dashboard_setup', [$this, 'jltwp_adminify_server_uptime']);
+        add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_server_uptime_scripts']);
+        add_action('wp_ajax_adminify_live_server_stats', [$this, 'adminify_live_server_stats']);
     }
 
 
@@ -126,15 +127,15 @@ class Adminify_Server_Uptime
                 $server_uptime_date  = date('M j, Y H:i:s', $datetime_diff);
 
                 $output_json = array(
-                    'cpu_load'           => $cpu_load,
-                    'memory_usage_MB'    => $memory_usage_MB,
+                    'cpu_load'           => round($cpu_load, 0, PHP_ROUND_HALF_UP),
+                    'memory_usage_MB'    => round($memory_usage_MB, 0, PHP_ROUND_HALF_UP),
                     'memory_usage_pos'   => $memory_usage_pos,
                     'total_ram'          => $total_ram_server,
                     'free_ram'           => $free_ram_server,
-                    'used_ram'           => $used_ram_server,
+                    'used_ram'           => round($used_ram_server, 0, PHP_ROUND_HALF_UP),
                     'ram_usage_pos'      => $server_ram_details['MemUsagePercentage'],
                     'uptime'             => $server_uptime_date,
-                    'wp_memory_usage'    => $wp_memory_usage_percentage,
+                    'wp_memory_usage'    => round($wp_memory_usage_percentage, 0, PHP_ROUND_HALF_UP),
                     'refresh_interval'   => 200
                 );
 

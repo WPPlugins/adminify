@@ -23,7 +23,7 @@ if (!class_exists('Notification_Customize')) {
         {
             // this should be first so the default values get stored
             $this->notification_bar_options();
-            parent::__construct((array) get_site_option($this->prefix));
+            parent::__construct((array) get_option($this->prefix));
         }
 
 

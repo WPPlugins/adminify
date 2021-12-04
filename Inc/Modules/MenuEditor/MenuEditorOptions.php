@@ -9,6 +9,6 @@ class MenuEditorOptions extends MenuEditorModel
     public function __construct()
     {
         // this should be first so the default values get stored
-        parent::__construct((array) get_site_option($this->prefix));
+        parent::__construct((array) get_option($this->prefix));
     }
 }

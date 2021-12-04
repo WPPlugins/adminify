@@ -49,7 +49,7 @@ class Sidebar_Widgets extends AdminSettingsModel
      */
     public static function render_sidebar_checkboxes()
     {
-        return get_site_option( 'sidebar_widgets', [] );
+        return get_option( 'sidebar_widgets', [] );
     }
 
     /**
@@ -70,7 +70,7 @@ class Sidebar_Widgets extends AdminSettingsModel
         
         $_widgets = Sidebar_Remove::jltma_get_default_widgets();
 
-        update_site_option( 'sidebar_widgets', $_widgets );
+        update_option( 'sidebar_widgets', $_widgets );
 
         if ( !empty($widgets) ) {
             foreach ( $widgets as $widget_class ) {

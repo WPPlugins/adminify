@@ -46,13 +46,11 @@ class AdminFooterText extends AdminSettingsModel
 
     public function adminify_footer_text_init()
     {
-        /** Admin Footer Text **/
-        if (!empty($this->options['footer_text'])) {
-            add_filter('admin_footer_text', [$this, 'jltwp_adminify_change_admin_footer_text']);
-        } else {
-            add_filter('update_footer', [$this, 'jltwp_adminify_change_admin_footer'], 10, 3);
-            add_filter('admin_footer_text', [$this, 'jltwp_adminify_change_admin_footer_text']);
-        }
+        /** Admin Footer Credits Text **/
+        add_filter('update_footer', [$this, 'jltwp_adminify_change_admin_footer'], 10, 3);
+
+        // Footer Right Info
+        add_filter('admin_footer_text', [$this, 'jltwp_adminify_change_admin_footer_text']);
     }
 
     /** Footer Credits */
@@ -76,9 +74,10 @@ class AdminFooterText extends AdminSettingsModel
 
     public function jltwp_adminify_change_admin_footer_text()
     {
-
+        $this->options = (array) AdminSettings::get_instance()->get();
         if (!empty($this->options['footer_text'])) {
-            return $this->options['footer_text'];
+            echo $this->options['footer_text'];
+            return;
         }
         // Change the content of the left admin footer text.
         apply_filters('jltwp_adminify_footer_credits', $this->jltwp_adminify_footer_credits());

@@ -653,9 +653,6 @@ if (!class_exists('MenuEditor')) {
                         $this->render_top_level_menu_item($this->menu, $menu_item, $this->submenu);
                     }
                 }
-
-
-
 ?>
                 <script>
                     jQuery(function($) {

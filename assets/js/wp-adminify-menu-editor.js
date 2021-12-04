@@ -183,14 +183,7 @@ jQuery(function( $ ) {
                     menu_object[setting_name] = value;
                 });
 
-            /* <fs_premium_only> */
-            // Top Level Live Text Changes
-            var menu_id = $(element).attr("id");
-            $("#" + menu_id +' input[name="name"]').on("keyup", function(){
-                var data_menu_id = $(this).data("top-menu-id");
-                $("#adminify-main-topmenu-" + data_menu_id).text($(this).val());
-            });
-            /* </fs_premium_only> */
+            
 
 
 
@@ -214,14 +207,7 @@ jQuery(function( $ ) {
                     });
 
 
-                    /* <fs_premium_only> */
-                    // Sub Menu Level Live Text Changes
-                    var sub_menu_id = $(element).attr("id");
-                    $("#" + sub_menu_id +' input[name="name"]').on("keyup", function(){
-                        var data_sub_menu_id = $(this).data("sub-menu-id");
-                        $("#adminify-main-submenu-" + data_sub_menu_id).text($(this).val());
-                    });
-                    /* </fs_premium_only> */
+                    
             }
 
 
@@ -276,9 +262,13 @@ jQuery(function( $ ) {
     });
 
     // Menu Item Sort
-    $(".wp-adminify--menu--editor--settings").sortable();
+    $(".wp-adminify--menu--editor--settings").sortable({
+        handle: ".menu-editor-title svg"
+    });
 
     // Menu Item Submenu Sort
-    $(".wp-adminify--menu--editor--settings > .adminify_menu_item > .accordion-body > .tab-content > .tab-pane--submenu").sortable();
+    $(".wp-adminify--menu--editor--settings > .adminify_menu_item > .accordion-body > .tab-content > .tab-pane--submenu").sortable({
+        handle: ".menu-editor-title svg"
+    });
 
 });

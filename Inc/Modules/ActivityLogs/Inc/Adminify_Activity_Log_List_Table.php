@@ -109,7 +109,8 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
             'type'        => __('Type', WP_ADMINIFY_TD),
             'label'       => __('Label', WP_ADMINIFY_TD),
             'action'      => __('Action', WP_ADMINIFY_TD),
-            'description' => __('Description', WP_ADMINIFY_TD)
+            'description' => __('Description', WP_ADMINIFY_TD),
+            'delete'      => __('Delete', WP_ADMINIFY_TD),
         ];
 
         return $columns;
@@ -220,7 +221,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
         if (!empty($item->user_id) && 0 !== (int) $item->user_id) {
             $user = get_user_by('id', $item->user_id);
-            if ($user instanceof WP_User && 0 !== $user->ID) {
+            if ($user instanceof \WP_User && 0 !== $user->ID) {
                 return sprintf(
                     '<a href="%s">%s <span class="wp-adminify-author-name">%s</span></a><br /><small>%s</small>',
                     get_edit_user_link($user->ID),
@@ -298,12 +299,27 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
         return $return;
     }
 
+    public function column_delete($item)
+    {
+
+        $url = admin_url(wp_nonce_url("admin.php?page=adminify-activity-logs&action=delete&log_id=$item->log_id", 'delete-log_' . $item->log_id));
+        return sprintf('<a href="%s" class="button button-small">%s</button>', $url, __('Delete', WP_ADMINIFY_TD));
+    }
+
     public function display_tablenav($which)
     {
         if ('top' == $which) {
             $this->search_box(__('Search', WP_ADMINIFY_TD), 'wp-adminify-search');
         }
 ?>
+        <p>
+            <?php
+            echo sprintf(
+                __('<h3>You can set how many days to store Activity Logs Data <strong><em><small>Default: 30 days</small></em></strong></h3><p>Settings: <a href="%1$s">%1$s</a></p>', WP_ADMINIFY_TD),
+                admin_url('admin.php?page=wp-adminify-settings#tab=module-settings/activity-logs')
+            );
+            ?>
+        </p>
         <div class="tablenav <?php echo esc_attr($which); ?>">
             <?php
             $this->extra_tablenav($which);

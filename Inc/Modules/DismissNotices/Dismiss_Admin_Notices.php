@@ -26,7 +26,7 @@ if (!class_exists('Dismiss_Admin_Notices')) {
 
         public function __construct()
         {
-            $this->saved_notices = get_site_option($this->saved_notices);
+            $this->saved_notices = get_option($this->saved_notices);
             $this->options = (array) AdminSettings::get_instance()->get();
 
             $restrict_for = !empty($this->options['admin_notice_user_roles']) ? $this->options['admin_notice_user_roles'] : '';
@@ -393,11 +393,7 @@ if (!class_exists('Dismiss_Admin_Notices')) {
 
         public function save($aNotices)
         {
-            if (is_network_admin()) {
-                update_site_option('_wpadminify_admin_saved_notices', $aNotices);
-            } else {
-                update_option('_wpadminify_admin_saved_notices', $aNotices, false);
-            }
+            update_option('_wpadminify_admin_saved_notices', $aNotices);
         }
 
         public function get_data()

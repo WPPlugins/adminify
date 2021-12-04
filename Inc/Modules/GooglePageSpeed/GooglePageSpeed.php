@@ -38,8 +38,6 @@ if (!class_exists('GooglePageSpeed')) {
 
             add_action('admin_menu', [$this, 'GooglePageSpeed'], 47);
 
-            // add_action('network_admin_menu', [$this, 'GooglePageSpeed'], 47);
-
             add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts']);
 
             add_action('wp_ajax_adminify_page_speed', [$this, 'handle_adminify_page_speed']);

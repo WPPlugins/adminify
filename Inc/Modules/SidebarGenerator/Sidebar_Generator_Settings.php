@@ -19,7 +19,7 @@ class Sidebar_Generator_Settings extends Sidebar_Generator_Model
     {
         // this should be first so the default values get stored
         $this->sidebar_generator_settings();
-        parent::__construct((array) get_site_option($this->prefix));
+        parent::__construct((array) get_option($this->prefix));
     }
 
 
@@ -102,7 +102,7 @@ class Sidebar_Generator_Settings extends Sidebar_Generator_Model
 
 
             // database model
-            'database'       => 'network',   // options, transient, theme_mod, network(multisite support)
+            'database'       => 'options',   // options, transient, theme_mod, network(multisite support)
             'transient_time' => 0,
 
 

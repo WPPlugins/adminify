@@ -167,7 +167,7 @@ class RollbackVersion
             // menu extras
             'show_bar_menu'      => false,
             'show_sub_menu'      => false,
-            'show_in_network'    => false,
+            'show_in_network'    => true,
             'show_in_customizer' => false,
 
             'show_search'        => false,

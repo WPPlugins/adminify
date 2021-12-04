@@ -18,7 +18,7 @@ if (!class_exists('Tweaks')) {
         public function __construct()
         {
             $this->tweak_settings();
-            parent::__construct((array) get_site_option($this->prefix));
+            parent::__construct((array) get_option($this->prefix));
         }
 
         protected function get_defaults()

@@ -117,8 +117,8 @@
         }
 
         // Adminbar Loader
-        $(".wp-adminify-topbar-loader").delay(300).fadeOut("slow");
-        setTimeout(function () { $('.wp-adminify.adminify-top_bar').show(); }, 500);
+        $(".wp-adminify-topbar-loader").delay(100).fadeOut("fast");
+        setTimeout(function () { $('.wp-adminify.adminify-top_bar').show(); }, 200);
 
         // Menu Editor Preloader
         setTimeout(function ()

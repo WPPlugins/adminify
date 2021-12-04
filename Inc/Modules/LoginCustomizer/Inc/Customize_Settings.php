@@ -34,7 +34,7 @@ if (!class_exists('Customize_Settings')) {
             // this should be first so the default values get stored
             $this->login_customizer_options();
 
-            parent::__construct((array) get_site_option($this->prefix));
+            parent::__construct((array) get_option($this->prefix));
         }
 
         protected function get_defaults()

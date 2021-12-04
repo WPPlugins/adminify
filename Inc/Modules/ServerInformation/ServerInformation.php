@@ -122,7 +122,7 @@ class ServerInformation
             // menu extras
             'show_bar_menu'           => false,
             'show_sub_menu'           => false,
-            'show_in_network'         => false,
+            'show_in_network'         => true,
             'show_in_customizer'      => false,
 
             'show_search'             => false,
@@ -362,7 +362,9 @@ class ServerInformation
 
             // Use DOMDocument to parse phpinfo()
             $html = new \DOMDocument('1.0', 'UTF-8');
+            $internal_errors = libxml_use_internal_errors(true);
             $html->loadHTML($phpinfo);
+            libxml_use_internal_errors($internal_errors);
 
             // Style process
             $tables = $html->getElementsByTagName('table');

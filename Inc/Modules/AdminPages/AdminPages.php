@@ -26,21 +26,17 @@ class AdminPages extends AdminPages_MetaBoxes
         $this->module_url = WP_ADMINIFY_URL . 'Inc/Modules/AdminPages';
         $this->options = (new AdminPages_MetaBoxes())->get();
 
-        if (is_admin()) {
-            add_action('admin_menu', [$this, 'admin_pages_submenu'], 53);
-            add_action('network_admin_menu', [$this, 'admin_pages_submenu'], 53);
-            new Icons_Library();
-            new AdminPages_PostType();
-            new AdminPages_Output();
+        add_action('admin_menu', [$this, 'admin_pages_submenu'], 53);
 
+        new Icons_Library();
+        new AdminPages_PostType();
+        new AdminPages_Output();
 
-            // TO DO: Major Page builder supports.
-            // add_action('elementor/init', [$this, 'elementor_support']);
-            // add_action( 'init', [$this, 'jltwp_adminify_beaver_support' ] );
-            // add_action( 'init', [$this, 'jltwp_adminify_brizy_support' ] );
-            // add_action( 'init', [$this, 'jltwp_adminify_divi_support' ] );
-
-        }
+        // TO DO: Major Page builder supports.
+        // add_action('elementor/init', [$this, 'jltwp_adminify_elementor_support']);
+        // add_action('init', [$this, 'jltwp_adminify_beaver_support']);
+        // add_action('init', [$this, 'jltwp_adminify_brizy_support']);
+        // add_action('init', [$this, 'jltwp_adminify_divi_support']);
     }
 
     /**
@@ -65,10 +61,11 @@ class AdminPages extends AdminPages_MetaBoxes
      *
      * @return void
      */
-    public function elementor_support()
+    public function jltwp_adminify_elementor_support()
     {
-
-        $post_types = $this->options['elementor_cpt_support'];
+        // $post_types = (array)get_option('elementor_cpt_support');
+        $post_types = get_option('elementor_cpt_support') ? get_option('elementor_cpt_support') : array();
+        $post_types = array_merge($post_types, array('post', 'page', 'adminify_admin_page'));
 
         if (!in_array('adminify_admin_page', $post_types, true)) {
             array_push($post_types, 'adminify_admin_page');

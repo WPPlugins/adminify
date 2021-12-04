@@ -31,7 +31,6 @@ class ActivityLogs
         $this->url = WP_ADMINIFY_URL . 'Inc/Modules/ActivityLogs';
         if (is_admin()) {
             add_action('admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);
-            add_action('network_admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);
             add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_enqueue_scripts']);
 
             new DB_Table();
@@ -41,6 +40,8 @@ class ActivityLogs
 
             $wpdb->adminify_activity_logs = $wpdb->prefix . 'adminify_activity_logs';
         }
+
+        add_action('admin_init', [$this, 'init_actions']);
     }
 
     public function jltwp_adminify_activity_logs_submenu()
@@ -56,6 +57,27 @@ class ActivityLogs
 
         // Making sure that we've created Instance
         add_action('load-' . $this->_screens['adminify_log'], [$this, 'jltwp_adminify_get_list_table']);
+    }
+
+    public function init_actions()
+    {
+        if (empty($_GET['page']) || $_GET['page'] !== 'adminify-activity-logs') return;
+        if (empty($_GET['action']) || $_GET['action'] == -1) return;
+        if (empty($_GET['log_id'])) return;
+
+        $action = $_GET['action'];
+        $log_id = (int) $_GET['log_id'];
+
+        $sendback = admin_url('admin.php?page=adminify-activity-logs');
+
+        if ($action == 'delete') {
+            check_admin_referer('delete-log_' . $log_id);
+            $adminify_activity_logs = new \WPAdminify\Inc\Modules\ActivityLogs\ActivityLogs();
+            $adminify_activity_logs->api->delete($log_id);
+        }
+
+        wp_redirect($sendback);
+        exit;
     }
 
     /**

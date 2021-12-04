@@ -39,6 +39,7 @@ class Modules extends AdminSettingsModel
     public function __construct()
     {
         $this->modules_init();
+        add_action( 'admin_notices', [ $this, 'module_conflict_notice' ], -1 );
     }
 
     /**
@@ -126,4 +127,77 @@ class Modules extends AdminSettingsModel
             new RollbackVersion();
         }
     }
+
+    public function maybe_conflicted_plugins_active( $plugins, $module_name )
+    {
+
+        $options = (array) AdminSettings::get_instance()->get();
+
+        if ( ! Utils::check_modules($options[$module_name]) ) return false;
+
+        $active_plugins = get_option( 'active_plugins', [] );
+
+        $is_found = false;
+
+        $_plugin = null;
+
+        foreach ( $active_plugins as $plugin ) {
+            if ( in_array( $plugin, $plugins ) ) {
+                $is_found = true;
+                $_plugin = $plugin;
+            }
+        }
+
+        if ( ! $is_found ) return false;
+
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        $all_plugins = get_plugins();
+
+        return $all_plugins[ $_plugin ];
+
+    }
+
+    public function module_conflict_notice() {
+
+        $this->maybe_show_folder_module_notice();
+
+    }
+
+    public function maybe_show_folder_module_notice() {
+    
+        $plugins = [
+            'folders/folders.php',
+            'filebird/filebird.php',
+            'real-media-library-lite/index.php',
+            'wicked-folders/wicked-folders.php',
+            'real-category-library-lite/index.php',
+            'wp-media-folders/wp-media-folders.php',
+            'media-library-plus/maxgalleria-media-library.php'
+        ];
+
+        $result = $this->maybe_conflicted_plugins_active( $plugins, 'folders' );
+
+        if ( ! $result ) return;
+
+        ?>
+
+        <div class="notice notice-warning is-dismissible">
+            <p class="notice-brand-identifier"><img width="100" src="<?php echo WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-light.svg'; ?>" alt=""></p>
+            <br/>
+            <p>You are using <strong><?php echo $result['Name'] ?></strong> plugin, which serve the same purpose as our folder module.</p>
+            <p>We have Disabled our <strong>Folder</strong> module, to avoid conflicts.</p>
+        </div>
+
+        <?php
+
+        $adminSettings = AdminSettings::get_instance();
+        
+        $options = get_option( $adminSettings->prefix );
+        $options['folders'] = false; // force disable
+
+        update_option( $adminSettings->prefix, $options );
+
+    }
+
 }

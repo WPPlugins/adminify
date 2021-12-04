@@ -54,28 +54,7 @@
 	});
 	//$("#the-list").disableSelection();
 
-	/* <fs_premium_only> */
-	// sites
-	var site_table_tr = $('table.sites #the-list tr');
-	site_table_tr.each(function (){
-		var ret = null;
-		var url = $(this).find('td.blogname a').attr('href');
-		parameters = url.split('?');
-		if (parameters.length > 1)
-		{
-			var params = parameters[1].split('&');
-			var paramsArray = [];
-			for (var i = 0; i < params.length; i++)
-			{
-				var neet = params[i].split('=');
-				paramsArray.push(neet[0]);
-				paramsArray[neet[0]] = neet[1];
-			}
-			ret = paramsArray['id'];
-		}
-		$(this).attr('id', 'site-' + ret);
-	});
-	/* </fs_premium_only> */
+	
 
 	$('table.sites #the-list').sortable({
 		'items': 'tr',

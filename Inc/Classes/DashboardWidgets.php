@@ -77,7 +77,7 @@ class DashboardWidgets extends AdminSettingsModel
     public static function render_dashboard_checkboxes()
     {
         (new self)->get_default_dashboard_widgets();
-        return get_site_option('dashboard_widgets', []);
+        return get_option('dashboard_widgets', []);
     }
 
     /**
@@ -133,7 +133,7 @@ class DashboardWidgets extends AdminSettingsModel
 
         $_widgets = self::get_dashboard_widgets_checkbox();
 
-        update_site_option('dashboard_widgets', $_widgets);
+        update_option('dashboard_widgets', $_widgets);
 
         if (!$widgets) {
             return;

@@ -21,7 +21,7 @@ class AdminPages_MetaBoxes extends AdminPagesModel
     {
         // this should be first so the default values get stored
         $this->admin_pages_metaboxes();
-        parent::__construct((array) get_site_option($this->prefix));
+        parent::__construct((array) get_option($this->prefix));
 
         add_filter('submenu_file', [$this, 'set_submenu'], 10, 2);
 

@@ -36,6 +36,7 @@ class Module_Settings extends AdminSettingsModel
         $this->defaults = array_merge($this->defaults, (new Module_Disable_Comments())->get_defaults());
         $this->defaults = array_merge($this->defaults, (new Module_Google_PagesSpeed())->get_defaults());
         $this->defaults = array_merge($this->defaults, (new Module_Duplicate_Post())->get_defaults());
+        $this->defaults = array_merge($this->defaults, (new Module_Activity_Logs())->get_defaults());
     }
 
     protected function get_defaults()

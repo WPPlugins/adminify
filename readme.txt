@@ -2,11 +2,11 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 5.8.1
+Tested up to: 5.8.2
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPLv2
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Best WordPress Dashbaord Customization & White Label Dashboard plugin to beautify the interface and helps you to being productive. Packed each required module to customize WordPress Admin panel.
 
@@ -16,9 +16,11 @@ WordPress Dashboard customization is easier than before with [WP Adminify](https
 
 
 >[Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
+>
+> 50% Discount for Black Friday and Cyber Monday, Coupon Code: BFCM50  [Purchase Now](https://wpadminify.com/pricing/)
 
 
-***Some modules to customize WordPress Dashboard by WP Adminify***
+***A great tool for Customize WordPress Dashboard by WP Adminify***
 
 
 ## WP Adminify - Powerhouse Toolkit for WordPress Dashboard ##
@@ -267,10 +269,10 @@ This plugin gives you access to the following feature:
 ## Why Use WP Adminify? ##
 
 = Easy To Implement =
-At Master Addons, we believe that building interactive pages should be easy for Elementor users. So, we have made adding any elements just a matter of a click. You just need to toggle the element you want to add, and you’re all set for adding it wherever you want in your page.
+At WP Adminify, we believe that building interactive pages should be easy for Elementor users. So, we have made adding any elements just a matter of a click. You just need to toggle the element you want to add, and you’re all set for adding it wherever you want in your page.
 
 = Built For Speed =
-We have created Master Addons with performance in mind. With Master Addons, you can load the exact elements you need on the page and not the entire script so the page load faster. We have taken extreme care to ensure there are no bloating of unnecessary codes which can slow down your website. And we’re continuously working on the development to ensure you get an awesome experience using our addon for Elementor.
+We have created WP Adminify with performance in mind. With WP Adminify, you can load the exact elements you need on the page and not the entire script so the page load faster. We have taken extreme care to ensure there are no bloating of unnecessary codes which can slow down your website. And we’re continuously working on the development to ensure you get an awesome experience using our addon for Elementor.
 
 = COMPLETELY CUSTOMIZABLE =
 The plugin is customizable by providing every element with lots of option to control every possible thing. You have the power to customize the blocks as per your choice.
@@ -283,7 +285,7 @@ We have an excellent and friendly support team for your assistance. Put your que
 
 
 
-### Liked Master Addons Plugins?
+### Liked WP Adminify Plugins?
 Rate us on [WordPress Forum](https://wordpress.org/support/plugin/adminify/reviews/#new-post) 🙂
 
 
@@ -337,6 +339,42 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 1.0.8 (24-11-2021)=
+* Fixed: Duplicate "Notices" sub menu under Dashboard Menu issue fixed
+* Fixed: Admin Notices not showing on "Notices" Menu
+* Updated: Third Party Media Folders Plugin conflict notice given for - Folders, Filebird, Real Media Library Lite, Wicked Folders, Real Category Library Lite, WP Media Folders, Media Library Plus etc
+* Fixed: Add plugins "Search keyword" dropdown icon arrow space issue fixed
+* Updated: Conflicting with Wicked Folders issue resolved
+* Fixed: Menu editor User Role Select not working issue fixed
+* Compatibility: New Plugins Compatability given for - 1) Brizy Page Builder, 2) WordPress Page Builder – Beaver Builder, 3) Hide My WP Ghost – Security Plugin, 4) FileBird – WordPress Media Library Folders & File Manager, 5) Folders – Unlimited Folders to Organize Media Library Folder, Pages, Posts, File Manager, 5) WordPress Media Library Folders 6) WP Media folders 7) Wicked Folders 8) WordPress Real Media Library: Media Library Folder & File Manager 9) WordPress Real Category Management: Content Management in Category Folders 10) WooFunnels Aero Checkout
+* Fixed: Broken Folder Module issue fixed
+* Updated: Folder Module Updated - If any existing Folder plugins installed then it will be automatically disabled. If you want to use WP Adminify Folders Module then you've to Deactivate or Uninstall
+existing Activated Folder Plugin
+* Fixed: Fixed Gutenberg Editor stretched and Typography issue fixed
+* Updated: Horizontal Menu settings option name updated from "Menu Type" to "Menu Item Style"
+* Fixed: "PHP Warning: DOMDocument::loadHTML(): Tag path invalid in Entity" warning issue fixed
+* Fixed: Dark/Light Logo not changing depending on modes
+* Warning: Deprecated: Required parameter $youtube follows optional parameter $module_name issue solved
+* Warning: Deprecated: Required parameter $value follows optional parameter $content issue solved
+* Fixed: If custom "Admin Footer Text" placed then whole footer informations hidden issue fixed
+* Fixed: Admin Pages 404 error with Elementor and not working issue fixed
+* Supports: Admin Pages support given for - Elementor Page Builder, Brizy Builder, Divi Theme, Beaver Builder etc
+* Updated: WordPress Body Google fonts not working properly issue fixed
+* Updated: Body Background Color not working properly issue fixed
+* Updated: Background Color not working properly issue fixed
+* Updated: Admin Bar pre-loader timing reduce for better UX
+* Fixed: Dark Mode "New" Button Text color issue fixed
+* Added: "Delete" Activity Logs button added
+* Fixed: "Author Name" not not showing on Activity Logs issue fixed
+* Added: Added message and links on "Activity Logs Page" like How long to store data for "Activity Logs". Also Options Settings added on "WP Adminify>Module Settings>Activity Logs"
+* Fixed: Welcome Widgets Specific Pages not showing, it was only showing if Elementor Page Builder is Activated. This issue has been resolved
+* Fixed: Only "Schedule Dark Mode" Heading was showing, not showing "Enable Schedule Dark Mode" by default. It's needed to switch on "Dark Mode" to see the options. Fixed this bug also
+* Fixed: WooCommerce "Order, Customer, Products" items with columns not showing issue fixed.
+* Updated: By Default some Menu Icons which consists with svg icons or images aren't showing properly, this issue has been fixed
+* Fixed: Menu Editor 'Hidden for Rules' dropdown selection not working properly.
+* Fixed: Dashboard Widget "Real-time Server Details" uptime counter and progressbar not working issue fixed
+
+
 = 1.0.7 (07-11-2021)=
 * Fixed: Thanks to @laficomedia. Found some bugs and we've fixed those. Support URL: https://wordpress.org/support/topic/problem-with-drag-and-drop-admin-columns/
 * Updated: Menu Editor not sorting problem fixed

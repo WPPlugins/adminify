@@ -2,7 +2,7 @@
 
 namespace WPAdminify\Inc\Modules\ActivityLogs\Inc;
 
-use WPAdminify\Inc\Modules\ActivityLogs\ActivityLogs;
+use WPAdminify\Inc\Admin\AdminSettings;
 
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
@@ -16,15 +16,12 @@ if (!defined('ABSPATH'))  exit;
 
 class Api
 {
-    public function __construct()
-    {
-    }
-
     protected function old_data_remove()
     {
         global $wpdb;
 
-        $logs_lifespan = 30;    // Remove data after 30 days
+        // Remove data after 30 days
+        $logs_lifespan = AdminSettings::get_instance()->get('activity_logs_history_data');
 
         if (empty($logs_lifespan))
             return;
@@ -148,5 +145,11 @@ class Api
         // Remove old items.
         $this->old_data_remove();
         do_action('adminify_activity_logs', $args);
+    }
+
+    public function delete($id)
+    {
+        global $wpdb;
+        return $wpdb->delete($wpdb->adminify_activity_logs, ['log_id' => $id], ['%d']);
     }
 }

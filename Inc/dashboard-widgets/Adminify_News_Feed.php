@@ -43,7 +43,6 @@ class Adminify_News_Feed
     {
         $screen = get_current_screen();
         if ($screen->id == 'dashboard') {
-
         }
     }
 
@@ -90,7 +89,7 @@ class Adminify_News_Feed
         echo '<div class="wp-adminify-news-feed-posts">';
         wp_widget_rss_output(array(
             'url'          => 'https://jeweltheme.com/feed',
-            'title'        => esc_html__('Master Addons News & Updates', WP_ADMINIFY_TD),
+            'title'        => esc_html__('Jewel Theme News & Updates', WP_ADMINIFY_TD),
             'items'        => 5,
             'show_summary' => 0,
             'show_author'  => 0,

@@ -1,5 +1,8 @@
 // WP Adminify Realtime Server Details widget
-(function ($) {
+(function ($)
+{
+    'use strict';
+
     var set_default = false;
 
     var Adminify_Realtime_Server={
@@ -43,11 +46,11 @@
                     }
 
                     localStorage.setItem('adminify_server_uptime', adminifyUptime);
-
                 //seconds
             }, 10);
 
-            setInterval(updateClock, 1000);
+            // setInterval(adminifyUptime, 1000);
+        },
 
 
         ProgressBar: function(){
@@ -89,7 +92,6 @@
                     }
 
 
-
                     // PHP Memory Usage
                     var $memory_load_mb = response.memory_usage_MB;
                     $('#adminify-php-memory-usage').attr('data-percent', $memory_load_mb);
@@ -101,8 +103,6 @@
                     } else if ($memory_load_mb > 90) {
                         $('#adminify-php-memory-usage .adminify-progress-bar circle:not(.adminify-bar)').css({ 'stroke': '#f14668' });
                     }
-
-
 
 
                     // RAM Usage
@@ -143,14 +143,13 @@
 
                 },
             });
-
-
-
         }
-    };
+    },
+
 
     // Documents Loaded
-    $( document ).ready(function() {
+    jQuery(document).ready(function (){
         setInterval(Adminify_Realtime_Server.Ajax_Server_Data, 5000);
     });
+
 })(jQuery);

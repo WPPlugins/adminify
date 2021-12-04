@@ -35,7 +35,6 @@ class AdminColumnsRaw
 
         if (is_admin()) {
             add_action('admin_menu', [$this, 'jltwp_adminify_admin_columns_menu'], 51);
-            add_action('network_admin_menu', [$this, 'jltwp_adminify_admin_columns_menu'], 51);
             add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_admin_columns_enqueue_scripts']);
         }
         // $this->jltwp_adminify_admin_columns_settings();
