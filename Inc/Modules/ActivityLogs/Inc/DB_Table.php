@@ -16,27 +16,27 @@ class DB_Table
     // Activation/Deactivation Hook
     public function init()
     {
-        add_action('wpmu_new_blog', ['DB_Table', 'adminify_new_mu_site_installer'], 10, 6);
-        add_action('delete_blog', ['DB_Table', 'mu_delete_blog'], 10, 2);
+        add_action('wp_initialize_site', ['WPAdminify\Inc\Modules\ActivityLogs\Inc\DB_Table', 'adminify_new_mu_site_installer'], 30);
+        add_filter('wpmu_drop_tables', ['WPAdminify\Inc\Modules\ActivityLogs\Inc\DB_Table', 'adminify_mu_drop_tables'], 30);
     }
 
-    public static function adminify_mu_delete_blog($blog_id, $drop)
+    public static function adminify_mu_drop_tables( $tables )
     {
         global $wpdb;
 
-        $old_blog_id = $wpdb->blogid;
-        switch_to_blog($blog_id);
-        self::_remove_tables();
-        switch_to_blog($old_blog_id);
+        $tables['adminify_activity_logs'] = $wpdb->prefix . 'adminify_activity_logs';
+        $tables['adminify_page_speed'] = $wpdb->prefix . 'adminify_page_speed';
+
+        return $tables;
     }
 
-    public static function adminify_new_mu_site_installer($blog_id, $user_id, $domain, $path, $site_id, $meta)
+    public static function adminify_new_mu_site_installer( $site )
     {
         global $wpdb;
 
-        if (is_plugin_active_for_network(WP_ADMINIFY_BASE)) {
+        if ( is_plugin_active_for_network(WP_ADMINIFY_BASE) ) {
             $old_blog_id = $wpdb->blogid;
-            switch_to_blog($blog_id);
+            switch_to_blog( $site->blog_id );
             self::adminify_logs_create_table();
             switch_to_blog($old_blog_id);
         }
@@ -99,24 +99,24 @@ class DB_Table
         global $wpdb;
 
         $sql_query = "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}adminify_activity_logs` (
-					  `log_id` int(11) NOT NULL AUTO_INCREMENT,
-					  `user_caps` varchar(70) NOT NULL DEFAULT 'guest',
-					  `action` varchar(255) NOT NULL,
-					  `object_type` varchar(255) NOT NULL,
-					  `object_subtype` varchar(255) NOT NULL DEFAULT '',
-					  `object_name` varchar(255) NOT NULL,
-					  `object_id` int(11) NOT NULL DEFAULT '0',
-					  `user_id` int(11) NOT NULL DEFAULT '0',
-					  `log_ip` varchar(55) NOT NULL DEFAULT '127.0.0.1',
-					  `log_time` int(11) NOT NULL DEFAULT '0',
-					  PRIMARY KEY (`log_id`)
-				) ENGINE=InnoDB  DEFAULT CHARSET=utf8;";
+            `log_id` int(11) NOT NULL AUTO_INCREMENT,
+            `user_caps` varchar(70) NOT NULL DEFAULT 'guest',
+            `action` varchar(255) NOT NULL,
+            `object_type` varchar(255) NOT NULL,
+            `object_subtype` varchar(255) NOT NULL DEFAULT '',
+            `object_name` varchar(255) NOT NULL,
+            `object_id` int(11) NOT NULL DEFAULT '0',
+            `user_id` int(11) NOT NULL DEFAULT '0',
+            `log_ip` varchar(55) NOT NULL DEFAULT '127.0.0.1',
+            `log_time` int(11) NOT NULL DEFAULT '0',
+            PRIMARY KEY (`log_id`)
+        ) ENGINE=InnoDB  DEFAULT CHARSET=utf8;";
 
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
         dbDelta($sql_query);
 
         $admin_role = get_role('administrator');
-        if ($admin_role instanceof WP_Role && !$admin_role->has_cap('view_all_adminify_activity_logs'))
+        if ($admin_role instanceof \WP_Role && !$admin_role->has_cap('view_all_adminify_activity_logs'))
             $admin_role->add_cap('view_all_adminify_activity_logs');
 
         update_option('adminify_activity_logs_version', WP_ADMINIFY_VER);

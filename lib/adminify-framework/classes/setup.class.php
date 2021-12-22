@@ -551,6 +551,10 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
         self::$enqueue = true;
       }
 
+      if ( $wpscreen->is_network && strpos($wpscreen->id, 'wp-adminify_page_adminify') !== false ) {
+        self::$enqueue = true;
+      }
+
       if ( ! apply_filters( 'adminify_enqueue_assets', self::$enqueue ) ) {
         return;
       }

@@ -14,12 +14,13 @@ class RollbackVersion
     private $prefix;
     public function __construct()
     {
+
+        if ( is_multisite() && ! is_network_admin() ) return; // only display to network admin if multisite is enbaled
+
         $this->prefix = '_adminify_rollback';
         $this->jltwp_adminify_rollback_options();
 
-        if (is_admin()) {
-            add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_rollback_enqueue_scripts']);
-        }
+        add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_rollback_enqueue_scripts']);
     }
 
     public function get_defaults()

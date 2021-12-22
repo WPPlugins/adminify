@@ -15,10 +15,8 @@ class Icons_Library
 {
     public function __construct()
     {
-        // if (is_admin()) {
         add_filter('adminify_field_icon_add_icons', [$this, 'add_dashicons']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_custom_fonts_scripts'], 100);
-        // }
     }
 
     /**

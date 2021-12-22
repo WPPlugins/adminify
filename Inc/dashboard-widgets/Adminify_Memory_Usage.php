@@ -2,8 +2,6 @@
 
 namespace WPAdminify\Inc\DashboardWidgets;
 
-use \RecursiveIteratorIterator;
-
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
 
@@ -100,10 +98,10 @@ class Adminify_Memory_Usage
 		// Check if WP_CONTENT_DIR outside of base path (ABSPATH)
 		if (strpos(WP_CONTENT_DIR, ABSPATH) !== false) {
 			// WP_CONTENT_DIR in ABSPATH
-			$topitems['Entire Site'] = size_format($this->jltwp_adminify_memory_usage_dir_size(ABSPATH), 2);
+			$topitems['Entire Site'] = $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size(ABSPATH)]);
 		} else {
 			// WP_CONTENT_DIR outside ABSPATH
-			$topitems['Entire Site'] = size_format($this->jltwp_adminify_memory_usage_dir_size(ABSPATH) + $this->jltwp_adminify_memory_usage_dir_size(WP_CONTENT_DIR), 2);
+			$topitems['Entire Site'] = $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size(ABSPATH), $this->jltwp_adminify_memory_usage_dir_size(WP_CONTENT_DIR)]);
 		}
 
 		foreach ($topitems as $name => $value) {
@@ -127,7 +125,7 @@ class Adminify_Memory_Usage
 
 			$name = __($name, WP_ADMINIFY_TD); // Make translatable
 			if (false === (get_transient($value)))
-				echo '<span class="spacedark">' . $name . '</span>: ' . size_format($this->jltwp_adminify_memory_usage_dir_size($value), 2) . '<br />';
+				echo '<span class="spacedark">' . $name . '</span>: ' . $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size($value)]) . '<br />';
 			else
 				echo '<span class="spacedark">' . $name . '</span>: ' . size_format(get_transient($value), 2) . '<br />';
 		}
@@ -147,19 +145,40 @@ class Adminify_Memory_Usage
 			"wp-includes" => $wpincludes
 		);
 
-
-
 		foreach ($folders as $name => $value) {
 
 			$name = __($name, WP_ADMINIFY_TD); // Make translatable
 
 			if (false === (get_transient($value)))
-				echo '<span class="spacedark">' . $name . '</span>: ' . size_format($this->jltwp_adminify_memory_usage_dir_size($value), 2) . '<br />';
+				echo '<span class="spacedark">' . $name . '</span>: ' . $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size($value)]) . '<br />';
 			else
 				echo '<span class="spacedark">' . $name . '</span>: ' . size_format(get_transient($value), 2) . '<br />';
 		}
 
 		echo '</div>';
+	}
+
+	public function jltwp_adminify_memory_usage_dir_size_display($sizes = [])
+	{
+		$found_error = '';
+		$total_size = 0;
+
+		foreach ($sizes as $size) {
+			if (is_numeric($size)) {
+				$total_size += $size;
+			} else {
+				$found_error = $size;
+				break;
+			}
+		}
+
+		if (!empty($found_error)) {
+			if ($found_error == 'error_not_readable') {
+				return __('Failed to read', WP_ADMINIFY_TD);
+			}
+		}
+
+		return size_format($total_size, 2);
 	}
 
 	public function jltwp_adminify_memory_usage_dir_size($path)
@@ -168,21 +187,27 @@ class Adminify_Memory_Usage
 		// Add trailing slash to path if missing
 		if (substr($path, -1) != '/') $path .= '/';
 
+		$readable = @is_readable($path);
 
-		if (false === ($total_size = get_transient($path))) {
+		if ($readable) {
 
-			$total_size = 0;
-			foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path, \FilesystemIterator::FOLLOW_SYMLINKS)) as $file) {
-				$total_size += $file->getSize();
+			if (false === ($total_size = get_transient($path))) {
+
+				$total_size = 0;
+				foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path, \FilesystemIterator::FOLLOW_SYMLINKS)) as $file) {
+					$total_size += $file->getSize();
+				}
+
+				// Set transient, expires in 1 hour
+				set_transient($path, $total_size, 1 * HOUR_IN_SECONDS);
+
+				return $total_size;
+			} else {
+
+				return $total_size;
 			}
-
-			// Set transient, expires in 1 hour
-			set_transient($path, $total_size, 1 * HOUR_IN_SECONDS);
-
-			return $total_size;
 		} else {
-
-			return $total_size;
+			return 'error_not_readable';
 		}
 	}
 }

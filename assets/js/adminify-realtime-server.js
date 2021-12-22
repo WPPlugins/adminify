@@ -144,12 +144,8 @@
                 },
             });
         }
-    },
-
+    }
 
     // Documents Loaded
-    jQuery(document).ready(function (){
-        setInterval(Adminify_Realtime_Server.Ajax_Server_Data, 5000);
-    });
-
+    setInterval(Adminify_Realtime_Server.Ajax_Server_Data, 5000);
 })(jQuery);

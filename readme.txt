@@ -339,6 +339,35 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 1.0.9 (03-12-2021)=
+* Added: Multisite Network settings added on Network Options. Copy Options settings from one site to "All Sites" or "Specific Sites", "Exclude Sites" settings option added for Network Admin
+* Fixed: Admin Columns not working on Free version issue fixed
+* Fixed: Admin Bar "Search Form" options settings not working issue fixed
+* Fixed: Admin Bar "Comments Icon" options not working issue fixed
+* Fixed: Admin Bar "View Website Icon" options not working issue fixed
+* Fixed: Admin Bar "Light/Dark Switcher" options not working issue fixed
+* Fixed: Renamed text "Light/Dark Button" to "Light/Dark Switcher" on "WP Adminify>Admin Bar" options settings
+* Updated: Custom CSS and JS for Admin Area enqueued properly
+* Support: New Plugin support - ali2woo, Oxygen Builder, WPBackery Visual Composer, wpDataTables, GDPR Cookie Compliance (CCPA ready), Swift Performance Lite Plugins supports given
+* Fixed: If no Post Types selected then Folders Module showing error issue fixed
+* Fixed: Dashboard Widget "WP Memory Usage" warning on CENTOS - "SPIFileInfo::getSize() open_basedir restriction in effect" issue fixed
+* Updated: Folders - Dashicons not working issue fixed
+* Fixed: Dark Mode input field not visible on "WP Adminify>Customize" issue fixed
+* Updated: Admin Notice Text Color on Dark Mode not showing good issue fixed
+* Uupdated: Multisite Plugins menu text "Network Only" and "Network Active" visibility issue fixed
+* Added: (Requested by Philip Levine) "WP Adminify" dropdown menu options hide from Admin Bar settings added "WP Adminify>Admin Bar>Hide 'WP Adminify' Menu"
+* Added: (Requested by Philip Levine) admin.php?page=wp-adminify-settings#tab=admin-bar -> Styles - The text color does not seem to be applying issue fixed
+* Fixed: (Requested by Philip Levine) - "jQuery(document).ready(function(){ he Google Console says  "Unexpected token '('" From the debugging I did, I believe there is an extra } on line 146 plus in issue with the jQuery call on 151" issue has been fixed
+* Fixed: (Solution by Philip Levine) - "The URL is adding an extra wp-admin/ and is referencing index.php instead of admin.php for Admin Notices. Thanks a lot @Philip Levine for the solution.
+* Updated: Icons not showing on Admin Pages issue fixed
+* Fixed: WP Admin Bar "WP Adminify" broken menu url's updated for - Notification Bar, Admin Page and Login Customizer
+* Removed: Temporarily removed "Rollback" feature
+* Added: (Requested by Drijen Shah) Oxygen Builder support given
+* Added: (Requested by Drijen Shah) Oxygen Builder supports Support given for Admin Pages
+* Updated: Option settings "Backup" renamed "Import/Export"
+* Support: Given Elementor Page Builder support for Admin Pages
+
+
 = 1.0.8 (24-11-2021)=
 * Fixed: Duplicate "Notices" sub menu under Dashboard Menu issue fixed
 * Fixed: Admin Notices not showing on "Notices" Menu

@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     die;
 } // Cannot access directly.
 
-class Custom_CSS_JS_Backup extends AdminSettingsModel
+class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
 {
     public function __construct()
     {
@@ -45,7 +45,7 @@ class Custom_CSS_JS_Backup extends AdminSettingsModel
         $fields[] = array(
             'id'    => 'custom_css',
             'type'  => 'code_editor',
-            'title' => __('Custom CSS', WP_ADMINIFY_TD),
+            'title' => __('Custom CSS (Admin Area)', WP_ADMINIFY_TD),
             'desc'  => __('Write your own <strong>Custom CSS</strong> for WordPress Admin here', WP_ADMINIFY_TD),
             'settings' => array(
                 'theme' => 'mbo',
@@ -58,7 +58,7 @@ class Custom_CSS_JS_Backup extends AdminSettingsModel
         $fields[] = array(
             'id'       => 'custom_js',
             'type'     => 'code_editor',
-            'title'    => __('Custom JavaScript', WP_ADMINIFY_TD),
+            'title'    => __('Custom JavaScript  (Admin Area)', WP_ADMINIFY_TD),
             'desc'  => 'Write your own <strong>Custom Script</strong> for WordPress Admin here',
             'settings' => array(
                 'theme'  => 'dracula',

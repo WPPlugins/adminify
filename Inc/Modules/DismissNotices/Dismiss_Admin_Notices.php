@@ -299,10 +299,8 @@ if (!class_exists('Dismiss_Admin_Notices')) {
             </style>
             <div class="wrap">
                 <div class="wp-adminify-notices">
-                    <?php
-                    $aStored = $this->get_data();
-
-                    $sAdminURL = is_network_admin() ? network_admin_url('wp-admin/network/index.php?page=wp-adminify-notices') : admin_url('wp-admin/index.php?page=wp-adminify-notices');
+                    <?php $aStored = $this->get_data();
+                    $sAdminURL = is_network_admin() ? network_admin_url('wp-admin/network/index.php?page=wp-adminify-notices') : admin_url('admin.php?page=wp-adminify-notices');
                     ?>
                     <h3>
                         <?php _e('New Notices', WP_ADMINIFY_TD); ?>

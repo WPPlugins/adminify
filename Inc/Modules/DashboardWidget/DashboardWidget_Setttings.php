@@ -68,6 +68,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'widget_template_type'              => 'specific_page',
                 'custom_page'                       => '',
                 'elementor_template_id'             => '',
+                'oxygen_template_id'                => '',
                 'dismissible'                       => true,
                 'user_roles'                        => '',
             ),
@@ -106,25 +107,81 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'default'    => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['enable_custom_welcome_dash_widget'],
                 'text_width' => 100,
             );
+            // Default Page
+            $page_type_options = [
+                'specific_page' => __( 'Page', WP_ADMINIFY_TD ),
+            ];
+            // Oxygen Builder Support
+            
+            if ( Utils::is_plugin_active( 'oxygen/functions.php' ) ) {
+                $page_oxygen_options = [];
+                $page_oxygen_options = [
+                    'oxygen_template' => __( 'Oxygen Template', WP_ADMINIFY_TD ),
+                ];
+                $page_type_options = array_merge( $page_type_options, $page_oxygen_options );
+            }
+            
+            // Elementor Builder
             
             if ( Utils::is_plugin_active( 'elementor/elementor.php' ) ) {
-                $welcome_widget_fields[] = array(
-                    'id'          => 'widget_template_type',
-                    'type'        => 'button_set',
-                    'title'       => __( 'Select Page/Template', WP_ADMINIFY_TD ),
-                    'placeholder' => __( 'Select an option', WP_ADMINIFY_TD ),
-                    'options'     => array(
-                    'specific_page'      => __( 'Page', WP_ADMINIFY_TD ),
+                $page_elementory_options = [];
+                $page_elementory_options = [
                     'elementor_template' => __( 'Elementor Template', WP_ADMINIFY_TD ),
+                ];
+                $page_type_options = array_merge( $page_type_options, $page_elementory_options );
+            }
+            
+            $welcome_widget_fields[] = array(
+                'id'          => 'widget_template_type',
+                'type'        => 'button_set',
+                'title'       => __( 'Select Page/Template', WP_ADMINIFY_TD ),
+                'placeholder' => __( 'Select an option', WP_ADMINIFY_TD ),
+                'options'     => $page_type_options,
+                'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['widget_template_type'],
+                'dependency'  => array(
+                'enable_custom_welcome_dash_widget',
+                '==',
+                'true',
+                true
+            ),
+            );
+            // Default Page
+            $welcome_widget_fields[] = array(
+                'id'          => 'custom_page',
+                'type'        => 'select',
+                'title'       => __( 'Select Page', WP_ADMINIFY_TD ),
+                'placeholder' => __( 'Select a Page', WP_ADMINIFY_TD ),
+                'options'     => 'pages',
+                'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['custom_page'],
+                'dependency'  => array(
+                'widget_template_type|enable_custom_welcome_dash_widget',
+                '==|==',
+                'specific_page|true',
+                true
+            ),
+            );
+            // Oxygen Builder
+            if ( Utils::is_plugin_active( 'oxygen/functions.php' ) ) {
+                $welcome_widget_fields[] = array(
+                    'id'          => 'oxygen_template_id',
+                    'type'        => 'select',
+                    'title'       => __( 'Select Template', WP_ADMINIFY_TD ),
+                    'placeholder' => __( 'Select a Template', WP_ADMINIFY_TD ),
+                    'options'     => 'posts',
+                    'query_args'  => array(
+                    'post_type' => 'ct_template',
                 ),
-                    'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['widget_template_type'],
+                    'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['oxygen_template_id'],
                     'dependency'  => array(
-                    'enable_custom_welcome_dash_widget',
-                    '==',
-                    'true',
+                    'widget_template_type|enable_custom_welcome_dash_widget',
+                    '==|==',
+                    'oxygen_template|true',
                     true
                 ),
                 );
+            }
+            // Elementor Builder
+            if ( Utils::is_plugin_active( 'elementor/elementor.php' ) ) {
                 $welcome_widget_fields[] = array(
                     'id'          => 'elementor_template_id',
                     'type'        => 'select',
@@ -142,39 +199,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                     true
                 ),
                 );
-            } else {
-                $welcome_widget_fields[] = array(
-                    'id'          => 'widget_template_type',
-                    'type'        => 'button_set',
-                    'title'       => __( 'Select Page/Template', WP_ADMINIFY_TD ),
-                    'placeholder' => __( 'Select an option', WP_ADMINIFY_TD ),
-                    'options'     => array(
-                    'specific_page' => __( 'Page', WP_ADMINIFY_TD ),
-                ),
-                    'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['widget_template_type'],
-                    'dependency'  => array(
-                    'enable_custom_welcome_dash_widget',
-                    '==',
-                    'true',
-                    true
-                ),
-                );
             }
-            
-            $welcome_widget_fields[] = array(
-                'id'          => 'custom_page',
-                'type'        => 'select',
-                'title'       => __( 'Select Page', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select a Page', WP_ADMINIFY_TD ),
-                'options'     => 'pages',
-                'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['custom_page'],
-                'dependency'  => array(
-                'enable_custom_welcome_dash_widget',
-                '==',
-                'true',
-                true
-            ),
-            );
             $welcome_widget_fields[] = array(
                 'type'       => 'notice',
                 'title'      => __( 'Dismissible', WP_ADMINIFY_TD ),

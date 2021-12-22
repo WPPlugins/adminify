@@ -76,7 +76,7 @@ if (!class_exists('LoginCustomizer')) {
         public function jltwp_adminify_template_include($template)
         {
             if (is_customize_preview() && isset($_REQUEST['wp-adminify-login-customizer']) && is_user_logged_in()) {
-                $new_template = plugin_dir_path(__FILE__) . 'inc/wp-adminify-login-template.php';
+                $new_template = plugin_dir_path(__FILE__) . 'Inc/wp-adminify-login-template.php';
 
                 return $new_template;
             }
@@ -168,7 +168,7 @@ if (!class_exists('LoginCustomizer')) {
 
             $selected_template = $_POST['template_id'];
             if ($selected_template == 'template-01') {
-                include_once plugin_dir_path(__FILE__) . 'inc/templates/template-01.php';
+                include_once plugin_dir_path(__FILE__) . 'Inc/templates/template-01.php';
             } else {
                 do_action('wp_adminify_add_templates', $selected_template);
             }

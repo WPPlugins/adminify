@@ -254,8 +254,10 @@ class OutputCSS extends AdminSettingsModel
             }
         }
         // Custom CSS
-        if ( !empty($this->options['custom_css']) ) {
-            $jltwp_adminify_output_css .= esc_attr( $this->options['custom_css'] );
+        $custom_css_js = AdminSettings::get_instance()->get();
+        // Custom CSS
+        if ( !empty($custom_css_js['custom_css']) ) {
+            $jltwp_adminify_output_css .= esc_attr( $custom_css_js['custom_css'] );
         }
         // Combine the values from above and minifiy them.
         $jltwp_adminify_output_css = preg_replace( '#/\\*.*?\\*/#s', '', $jltwp_adminify_output_css );
@@ -263,15 +265,13 @@ class OutputCSS extends AdminSettingsModel
         $jltwp_adminify_output_css = preg_replace( '/\\s\\s+(.*)/', '$1', $jltwp_adminify_output_css );
         wp_add_inline_style( 'wp-adminify-admin', wp_strip_all_tags( $jltwp_adminify_output_css ) );
         // Custom JS
-        $custom_js = (array) AdminSettings::get_instance()->get();
-        $custom_js = ( !empty($custom_js['custom_js']) ? $custom_js['custom_js'] : '' );
+        $custom_js = ( !empty($custom_css_js['custom_js']) ? $custom_css_js['custom_js'] : '' );
         
         if ( !empty($custom_js) ) {
-            echo  "\n<!-- Start of WP Adminify Custom JS -->\n" ;
-            echo  '<script type="text/javascript">' ;
-            echo  "\n{$custom_js}\n" ;
-            echo  '</script>' ;
-            echo  "\n<!-- /End of WP Adminify Custom JS -->\n" ;
+            $custom_js_formatted = "\n<!-- Start of WP Adminify - Admin Area Custom JS -->\n";
+            $custom_js_formatted .= $custom_js;
+            $custom_js_formatted .= "\n<!-- /End of WP Adminify - Admin Area Custom JS -->\n";
+            wp_add_inline_script( 'wp-adminify-admin', $custom_js_formatted, 'after' );
         }
     
     }

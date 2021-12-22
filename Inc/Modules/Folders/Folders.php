@@ -103,7 +103,7 @@ class Folders
             return (bool) $this->options['folders_media'];
         }
         $default_post_types = [ 'post', 'page' ];
-        $folders_enable_for = $this->options['folders_enable_for'];
+        $folders_enable_for = (array) $this->options['folders_enable_for'];
         $folders_enable_for = array_intersect( $folders_enable_for, $default_post_types );
         if ( in_array( $post_type, $folders_enable_for ) ) {
             return true;

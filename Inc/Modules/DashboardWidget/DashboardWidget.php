@@ -175,6 +175,16 @@ class DashboardWidget extends DashboardWidgetModel
                     }
                     
                     break;
+                case 'oxygen_template':
+                    
+                    if ( is_plugin_active( 'oxygen/functions.php' ) ) {
+                        $template_id = $option['oxygen_template_id'];
+                        if ( $template_id ) {
+                            echo  do_shortcode( get_post_meta( $template_id, 'ct_builder_shortcodes', true ) ) ;
+                        }
+                    }
+                    
+                    break;
             }
             if ( $switch_blog ) {
                 restore_current_blog();

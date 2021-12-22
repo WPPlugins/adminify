@@ -10,7 +10,7 @@ use WPAdminify\Inc\Modules\ServerInformation\ServerInfo_Robots_Details;
 use WPAdminify\Inc\Modules\ServerInformation\ServerInfo_Error_Logs_Details;
 
 // no direct access allowed
-if (!defined('ABSPATH'))  exit;
+if (!defined('ABSPATH')) exit;
 
 /**
  * WPAdminify
@@ -26,6 +26,9 @@ class ServerInformation
 
     public function __construct()
     {
+
+        if ( is_multisite() && ! is_network_admin() ) return; // only display to network admin if multisite is enbaled
+
         $this->url = WP_ADMINIFY_URL . 'Inc/Modules/ServerInformation';
         add_action('adminify_loaded', [$this, 'jltwp_adminify_server_info_menu']);
 

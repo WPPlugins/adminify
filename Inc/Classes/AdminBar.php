@@ -36,7 +36,7 @@ class AdminBar extends AdminSettingsModel
             }
             
             // Remove Unnecessary Menus from Admin bar
-            add_action( 'wp_before_admin_bar_render', [ $this, 'jltma_adminify_remove_admin_bar_menus' ], 0 );
+            add_action( 'wp_before_admin_bar_render', [ $this, 'jltma_adminify_modify_admin_bar_menus' ], 0 );
             add_filter( 'admin_body_class', [ $this, 'admin_bar_body_class' ] );
             add_action( 'admin_head', [ $this, 'jltwp_adminify_admin_bar_css' ], 999 );
             add_action( 'wp_ajax_adminify_all_search', [ $this, 'adminify_all_search' ] );
@@ -543,6 +543,7 @@ class AdminBar extends AdminSettingsModel
     
     public function jltwp_adminify_admin_bar_css()
     {
+        $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
         $admin_bar_mode = AdminSettings::get_instance()->get();
         $admin_bar_mode = ( !empty($admin_bar_mode['admin_bar_mode']) ? $admin_bar_mode['admin_bar_mode'] : '' );
         $output_css = '';
@@ -619,25 +620,25 @@ class AdminBar extends AdminSettingsModel
             $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { background-color:' . $new_btn_dropwon['bg_color'] . ' !important;}';
         }
         if ( !empty($new_btn_dropwon['link_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { color:' . $new_btn_dropwon['link_color'] . ' !important }';
+            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { color:' . $new_btn_dropwon['link_color'] . ' !important; }';
         }
         if ( !empty($new_btn_dropwon['hover_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { color:' . $new_btn_dropwon['hover_color'] . ' !important }';
+            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { color:' . $new_btn_dropwon['hover_color'] . ' !important; }';
         }
         // Text Color
         
         if ( !empty($this->options['admin_bar_text_color']) ) {
-            $output_css .= '.adminify-top_bar nav.navbar .navbar-brand .navbar-item .wp-adminify-site-name, .adminify-top_bar nav.navbar .navbar-menu .wp-adminify-user-site-list button { color:' . $this->options['admin_bar_text_color'] . ' }';
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item { color:' . $this->options['admin_bar_text_color'] . ' ; }';
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item .ab-icon:before { color:' . $this->options['admin_bar_text_color'] . ' ; }';
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item .ab-label { color:' . $this->options['admin_bar_text_color'] . ' ; }';
+            $output_css .= '.adminify-top_bar nav.navbar .navbar-brand .navbar-item .wp-adminify-site-name, .adminify-top_bar nav.navbar .navbar-menu .wp-adminify-user-site-list button { color:' . $this->options['admin_bar_text_color'] . '  !important; }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default li > .ab-item { color:' . $this->options['admin_bar_text_color'] . '  !important; }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default li > .ab-item .ab-icon:before { color:' . $this->options['admin_bar_text_color'] . '  !important; }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default li > .ab-item .ab-label { color:' . $this->options['admin_bar_text_color'] . '  !important; }';
         }
         
         // Icon Color
         
         if ( !empty($this->options['admin_bar_icon_color']) ) {
-            $output_css .= '.adminify-top_bar nav.navbar .navbar-menu .topbar-icon svg path { fill:' . $this->options['admin_bar_icon_color'] . ' }';
-            $output_css .= '.adminify-top_bar nav.navbar .navbar-end i, .adminify-top_bar nav.navbar .navbar-burger i { color:' . $this->options['admin_bar_icon_color'] . ' }';
+            $output_css .= '.adminify-top_bar nav.navbar .navbar-menu .topbar-icon svg path { fill:' . $this->options['admin_bar_icon_color'] . '  !important;}';
+            $output_css .= '.adminify-top_bar nav.navbar .navbar-end i, .adminify-top_bar nav.navbar .navbar-burger i { color:' . $this->options['admin_bar_icon_color'] . '  !important;}';
         }
         
         $output_css .= ' </style>';
@@ -763,8 +764,8 @@ class AdminBar extends AdminSettingsModel
                     <div class="navbar-start">
 
                         <?php 
-        $admin_bar_search = ( !empty($this->options['admin_bar_search']) ? $this->options['admin_bar_search'] : true );
-        if ( $admin_bar_search ) {
+        $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
+        if ( isset( $this->options['admin_bar_search'] ) && !empty($this->options['admin_bar_search']) ) {
             ?>
                             <div class="wp-adminify-top-header--search--form">
                                 <form class="top-header--search--form" action="$">
@@ -1231,7 +1232,7 @@ class AdminBar extends AdminSettingsModel
     }
     
     /* Remove from the administration bar */
-    public function jltma_adminify_remove_admin_bar_menus()
+    public function jltma_adminify_modify_admin_bar_menus()
     {
         global  $wp_admin_bar ;
         $restricted_user = ( !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '' );
@@ -1248,6 +1249,45 @@ class AdminBar extends AdminSettingsModel
         $wp_admin_bar->remove_menu( 'updates' );
         $wp_admin_bar->remove_menu( 'menu-toggle' );
         $wp_admin_bar->remove_menu( 'top-secondary' );
+        // WP Adminify Settings
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-4' );
+        // Notification Page
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-6' );
+        // Login Customizer
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-10' );
+        // Admin Pages
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-11' );
+        // Affiliation Page
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-12' );
+        // Account Page
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-13' );
+        // Contact Page
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-14' );
+        // Pricing Page
+        $wp_admin_bar->remove_menu( 'wp-adminify-settings-16' );
+        // Pricing Page
+        // Add/Modify Admin bar links
+        // Notification Bar
+        $wp_admin_bar->add_menu( array(
+            'id'     => 'wp-adminify-settings-4',
+            'parent' => 'wp-adminify-settings',
+            'title'  => __( 'Notification Bar', WP_ADMINIFY_TD ),
+            'href'   => 'customize.php?autofocus%5Bpanel%5D=jltwp_notification_bar_panel',
+        ) );
+        // Login Customizer
+        $wp_admin_bar->add_menu( array(
+            'id'     => 'wp-adminify-settings-6',
+            'parent' => 'wp-adminify-settings',
+            'title'  => __( 'Login Customizer', WP_ADMINIFY_TD ),
+            'href'   => 'customize.php?autofocus[panel]=jltwp_adminify_panel',
+        ) );
+        // Admin Pages
+        $wp_admin_bar->add_menu( array(
+            'id'     => 'wp-adminify-settings-10',
+            'parent' => 'wp-adminify-settings',
+            'title'  => __( 'Admin Pages', WP_ADMINIFY_TD ),
+            'href'   => 'edit.php?post_type=adminify_admin_page',
+        ) );
     }
 
 }
