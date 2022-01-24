@@ -157,7 +157,7 @@ if ( $logo_width ) {
     width: <?php 
     echo  esc_attr( $logo_width ) ;
     ?>;
-<?php 
+    <?php 
 }
 
 ?>

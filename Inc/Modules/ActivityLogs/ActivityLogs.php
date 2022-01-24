@@ -103,8 +103,9 @@ class ActivityLogs
      * @return void
      */
     public function admin_head_css()
-    { ?><style>
-            .wp-adminify_page_adminify-activity-logs .label {
+    {
+        $activity_custom_css = '';
+        $activity_custom_css .= '.wp-adminify_page_adminify-activity-logs .label {
                 font-size: inherit !important;
             }
 
@@ -154,9 +155,18 @@ class ActivityLogs
                 .wp-adminify_page_adminify-activity-logs .column-author .avatar {
                     display: none;
                 }
-            }
-        </style>
-    <?php }
+            }';
+
+        $activity_custom_css = preg_replace('#/\*.*?\*/#s', '', $activity_custom_css);
+        $activity_custom_css = preg_replace('/\s*([{}|:;,])\s+/', '$1', $activity_custom_css);
+        $activity_custom_css = preg_replace('/\s\s+(.*)/', '$1', $activity_custom_css);
+
+        if (!empty($this->options['admin_ui'])) {
+            wp_add_inline_style('wp-adminify-admin', wp_strip_all_tags($activity_custom_css));
+        } else {
+            wp_add_inline_style('wp-adminify-default-ui', wp_strip_all_tags($activity_custom_css));
+        }
+    }
 
     /**
      * Get List Table
@@ -174,7 +184,7 @@ class ActivityLogs
     public function jltwp_adminify_activity_logs_contents()
     {
         $this->jltwp_adminify_get_list_table()->prepare_items();
-    ?>
+?>
         <div class="wrap">
             <h1 class="wp-adminify-page-title"><?php _ex('Activity Log', 'Page and Menu Title', WP_ADMINIFY_TD); ?></h1>
 

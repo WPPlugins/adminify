@@ -163,7 +163,7 @@ class Adminify_UserActivities
         $page = isset($_GET['p']) ? $_GET['p'] : 1;
 
         // Limit users to show per page
-        $users_per_page = 10;
+        $users_per_page = 5;
 
         // Calculate the total number of pages
         $total_pages = 1;

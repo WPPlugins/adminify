@@ -73,14 +73,20 @@ class General_Layout_Mode extends AdminSettingsModel
             'default' => $this->get_default_field( 'admin_bar_mode' ),
         );
         $fields[] = array(
-            'id'      => 'admin_bar_logo_type',
-            'type'    => 'button_set',
-            'title'   => __( 'Logo Type', WP_ADMINIFY_TD ),
-            'options' => array(
+            'id'         => 'admin_bar_logo_type',
+            'type'       => 'button_set',
+            'title'      => __( 'Logo Type', WP_ADMINIFY_TD ),
+            'options'    => array(
             'image_logo' => __( 'Image', WP_ADMINIFY_TD ),
             'text_logo'  => __( 'Text', WP_ADMINIFY_TD ),
         ),
-            'default' => $this->get_default_field( 'admin_bar_logo_type' ),
+            'default'    => $this->get_default_field( 'admin_bar_logo_type' ),
+            'dependency' => array(
+            'admin_ui',
+            '==',
+            'true',
+            'true'
+        ),
         );
         $fields[] = array(
             'id'         => 'admin_bar_light_mode',
@@ -124,9 +130,9 @@ class General_Layout_Mode extends AdminSettingsModel
         ),
         ) ),
             'dependency' => array(
-            'admin_bar_mode',
-            '==',
-            'light',
+            'admin_ui|admin_bar_mode',
+            '==|==',
+            'true|light',
             'true'
         ),
         );
@@ -172,9 +178,9 @@ class General_Layout_Mode extends AdminSettingsModel
         ),
         ) ),
             'dependency' => array(
-            'admin_bar_mode',
-            '==',
-            'dark',
+            'admin_ui|admin_bar_mode',
+            '==|==',
+            'true|dark',
             'true'
         ),
         );

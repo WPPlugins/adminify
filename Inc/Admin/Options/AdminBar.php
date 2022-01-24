@@ -28,6 +28,7 @@ class AdminBar extends AdminSettingsModel
             'admin_bar_menu'                => true,
             'admin_bar_search'              => true,
             'admin_bar_comments'            => true,
+            'admin_bar_howdy_text'          => __( 'Howdy', WP_ADMINIFY_TD ),
             'admin_bar_view_website'        => true,
             'admin_bar_dark_light_btn'      => true,
             'admin_bar_container'           => 'admin_bar_only',
@@ -157,9 +158,9 @@ class AdminBar extends AdminSettingsModel
             'text_off'   => __( 'Hide', WP_ADMINIFY_TD ),
             'text_width' => '100',
             'dependency' => array(
-            'enable_admin_bar',
-            '==',
-            'true',
+            'admin_ui|enable_admin_bar',
+            '==|==',
+            'true|true',
             'true'
         ),
         );
@@ -179,6 +180,18 @@ class AdminBar extends AdminSettingsModel
         ),
         );
         $fields[] = array(
+            'id'         => 'admin_bar_howdy_text',
+            'type'       => 'text',
+            'title'      => __( '"Howdy" Text', WP_ADMINIFY_TD ),
+            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_howdy_text'],
+            'dependency' => array(
+            'enable_admin_bar',
+            '==',
+            'true',
+            'true'
+        ),
+        );
+        $fields[] = array(
             'id'         => 'admin_bar_view_website',
             'type'       => 'switcher',
             'title'      => 'View Website Icon',
@@ -187,9 +200,9 @@ class AdminBar extends AdminSettingsModel
             'text_width' => '100',
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_view_website'],
             'dependency' => array(
-            'enable_admin_bar',
-            '==',
-            'true',
+            'admin_ui|enable_admin_bar',
+            '==|==',
+            'true|true',
             'true'
         ),
         );
@@ -202,9 +215,9 @@ class AdminBar extends AdminSettingsModel
             'text_width' => '100',
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_dark_light_btn'],
             'dependency' => array(
-            'enable_admin_bar',
-            '==',
-            'true',
+            'admin_ui|enable_admin_bar',
+            '==|==',
+            'true|true',
             'true'
         ),
         );

@@ -14,11 +14,18 @@ class AdminBar extends AdminSettingsModel
     public  $post_types ;
     public function __construct()
     {
-        $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
         $admin_bar_user_roles = ( !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '' );
         if ( Utils::restricted_for( $admin_bar_user_roles ) ) {
             return;
         }
+        $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
+        $adminify_ui = AdminSettings::get_instance()->get( 'admin_ui' );
+        
+        if ( empty($adminify_ui) ) {
+            $this->jltwp_adminify_default_ui_admin_bar();
+            return;
+        }
+        
         $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
         // Disable the default admin bar
         // add_filter('show_admin_bar', '__return_false');
@@ -60,6 +67,46 @@ class AdminBar extends AdminSettingsModel
             }
         }
     
+    }
+    
+    public function jltwp_adminify_default_ui_admin_bar()
+    {
+        if ( empty($this->options['admin_bar_comments']) ) {
+            add_action( 'wp_before_admin_bar_render', [ $this, 'jltwp_adminify_remove_admin_bar_comments' ] );
+        }
+        // Mode Default Admin Bar Bottom Position
+        $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
+        
+        if ( $admin_bar_position == 'bottom' ) {
+            add_action( 'admin_head', [ $this, 'jltwp_adminify_move_bottom_default_admin_bar' ], 100 );
+            add_action( 'wp_head', [ $this, 'jltwp_adminify_move_bottom_default_admin_bar' ], 100 );
+        }
+        
+        if ( !empty($this->options['admin_bar_howdy_text']) ) {
+            add_filter( 'admin_bar_menu', [ $this, 'jltwp_adminify_replace_howdy_text' ], 25 );
+        }
+    }
+    
+    public function jltwp_adminify_replace_howdy_text( $wp_admin_bar )
+    {
+        $admin_bar_howdy_text = ( !empty($this->options['admin_bar_howdy_text']) ? $this->options['admin_bar_howdy_text'] : '' );
+        $my_account = $wp_admin_bar->get_node( 'my-account' );
+        $newtext = str_replace( 'Howdy,', $admin_bar_howdy_text, $my_account->title );
+        $wp_admin_bar->add_node( array(
+            'id'    => 'my-account',
+            'title' => $newtext,
+        ) );
+    }
+    
+    public function jltwp_adminify_move_bottom_default_admin_bar()
+    {
+        echo  '<style type="text/css"> * html body { margin-top: 0 !important; } body.admin-bar { margin-top: -28px; padding-bottom: 28px; } body.wp-admin #footer { padding-bottom: 28px; } #wpadminbar { top: auto !important; bottom: 0; } #wpadminbar .quicklinks .ab-sub-wrapper { bottom: 28px; } #wpadminbar .quicklinks .ab-sub-wrapper ul .ab-sub-wrapper { bottom: -7px; } </style>' ;
+    }
+    
+    function jltwp_adminify_remove_admin_bar_comments()
+    {
+        global  $wp_admin_bar ;
+        $wp_admin_bar->remove_menu( 'comments' );
     }
     
     public function jltwp_adminify_front_bar()
@@ -1280,13 +1327,6 @@ class AdminBar extends AdminSettingsModel
             'parent' => 'wp-adminify-settings',
             'title'  => __( 'Login Customizer', WP_ADMINIFY_TD ),
             'href'   => 'customize.php?autofocus[panel]=jltwp_adminify_panel',
-        ) );
-        // Admin Pages
-        $wp_admin_bar->add_menu( array(
-            'id'     => 'wp-adminify-settings-10',
-            'parent' => 'wp-adminify-settings',
-            'title'  => __( 'Admin Pages', WP_ADMINIFY_TD ),
-            'href'   => 'edit.php?post_type=adminify_admin_page',
         ) );
     }
 

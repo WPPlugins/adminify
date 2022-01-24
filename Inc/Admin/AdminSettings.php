@@ -110,6 +110,52 @@ if ( !class_exists( 'AdminSettings' ) ) {
         {
         }
         
+        public function get_pagespeed_data( $copy_from )
+        {
+            switch_to_blog( $copy_from );
+            global  $wpdb ;
+            $table_name = $wpdb->prefix . 'adminify_page_speed';
+            $histories = $wpdb->get_results( "SELECT * FROM {$table_name}", ARRAY_A );
+            restore_current_blog();
+            return $histories;
+        }
+        
+        public function clone_pagespeed_data( $histories, $copy_to )
+        {
+            switch_to_blog( $copy_to );
+            global  $wpdb ;
+            $table_name = $wpdb->prefix . 'adminify_page_speed';
+            foreach ( $histories as $history ) {
+                unset( $history['id'] );
+                $wpdb->insert( "{$table_name}", $history, array(
+                    'url'           => '%s',
+                    'score_desktop' => '%d',
+                    'score_mobile'  => '%d',
+                    'data_desktop'  => '%s',
+                    'data_mobile'   => '%s',
+                    'screenshot'    => '%s',
+                    'time'          => '%s',
+                ) );
+            }
+            restore_current_blog();
+        }
+        
+        public function get_admin_columns_options( $copy_from )
+        {
+            $options = [];
+            switch_to_blog( $copy_from );
+            $args = array(
+                'public' => true,
+            );
+            $types = get_post_types( $args );
+            unset( $types['attachment'] );
+            restore_current_blog();
+            foreach ( $types as $type ) {
+                $options[] = '_adminify_admin_columns_meta_' . $type;
+            }
+            return $options;
+        }
+        
         public static function get_instance()
         {
             if ( !is_null( self::$instance ) ) {

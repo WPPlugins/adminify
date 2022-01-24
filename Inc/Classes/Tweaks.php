@@ -747,7 +747,13 @@ class Tweaks extends AdminSettingsModel
     /** Remove Dashicons from Admin Bar for non logged in users **/
     public function jltwp_adminify_remove_dashicons()
     {
-        if (!is_admin_bar_showing() && !is_customize_preview()) {
+        $dequeue = ! (bool) apply_filters( 'wp_adminify_skip_removing_dashicons', false );
+        
+        if ( is_admin_bar_showing() || is_customize_preview() ) {
+            $dequeue = false;
+        }
+
+        if ( $dequeue ) {
             wp_dequeue_style('dashicons');
             wp_deregister_style('dashicons');
         }
@@ -786,6 +792,13 @@ class Tweaks extends AdminSettingsModel
     /** Secure method for Defer Parsing of JavaScript moving ALL JS from Header to Footer **/
     public function jltwp_adminify_defer_parsing_of_js($tag, $handle)
     {
+
+        $skip = apply_filters( 'wp_adminify_defer_skip', false, $tag, $handle );
+
+        if ( $skip ) {
+            return $tag;
+        }
+
         if (is_admin()) {
             return $tag;
         }

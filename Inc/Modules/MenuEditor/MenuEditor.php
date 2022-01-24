@@ -28,6 +28,7 @@ if (!class_exists('MenuEditor')) {
             $this->menu_settings = (new MenuEditorOptions())->get();
 
             add_action('admin_menu', [$this, 'jltwp_adminify_menu_editor_submenu'], 51);
+            add_filter('admin_body_class', [$this, 'jltwp_adminify_menu_editor_body_class']);
 
             add_filter('parent_file', [$this, 'set_menu'], 800);
             add_filter('parent_file', [$this, 'apply_menu'], 900);
@@ -40,6 +41,12 @@ if (!class_exists('MenuEditor')) {
             new MenuEditorAssets();
         }
 
+        // Menu Editor Body Class
+        public function jltwp_adminify_menu_editor_body_class($classes)
+        {
+            $classes .= ' adminify_menu_editor ';
+            return $classes;
+        }
 
 
         /**

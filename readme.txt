@@ -339,6 +339,34 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 1.2.0 (22-12-2021)=
+* Added: Module - "Adminify UI", you can completely disable Adminify UI and work on WordPress default UI.
+* Fixed: Menu Icon not showing issue fixed
+* Fixed: Conflict with "Fluent Form" issue fixed
+* Fixed: Conflict with "Fluent CRM" issue fixed
+* Updated: User Activities - Dashboard Widget pagination alignment and overlapping with heading issue fixed
+* Fixed: Dark Mode Color Issue - Custom CSS & JS, Dashboard Widgets, Sidebar Widgets Heading background color issue fixed
+* Fixed: Dark Mode Color Issue - Real-time Server Info
+* Updated: Dashboard widget "Real-time Server Info" will show only Linux Based server
+* Fixed: Activity Logs - sub heading color issue fixed
+* Fixed: Activity Logs - Dashboard Widget was showing 10 activities, made it latest 5 activities will show
+* Compatibility: New Plugins Compatibility - Fully Compatible with WP Ultimo, Brizy Builder, Fluent Forms, Fluent CRM, SQuirrly SEO, Meta Box Neve WordPress Theme supports given.
+* Fixed: Logo Login URL issue fixed. Thanks a lot @Philip Levine for informing about the issue
+* Added: "Register" Label added on Login Customizer
+* Updated: Brizy Page Builder supports for Media Library broken style
+* Updated: Admin Pages support for - divi, gutenberg, brizy, oxygen, elementor builder
+* Fixed: Yoast SEO Image stretched issue fixed
+* Fixed: Admin Footer Text not showing issue fixed
+* Updated: Dark Mode - Text Color not visible issue fixed
+* Fixed: "Admin Pages" Admin Bar Menu showing for Free Version issue fixed
+* Added: Default Blue Button color customization options with Background Color, Text Color, Border color options on "WP Adminify>Customize" Section
+* Fixed: WP Adminify Options Dark Mode Color Picker all time set in Blue color issue fixed
+* Fixed: Activity Logs - Heading and Table Row Background color in Dark Mode issue fixed
+* Fixed: Admin Columns - Range Slider background color issue fixed
+* Added: Change "Howdy" text on default Admin Bar
+
+
+
 = 1.0.9 (03-12-2021)=
 * Added: Multisite Network settings added on Network Options. Copy Options settings from one site to "All Sites" or "Specific Sites", "Exclude Sites" settings option added for Network Admin
 * Fixed: Admin Columns not working on Free version issue fixed

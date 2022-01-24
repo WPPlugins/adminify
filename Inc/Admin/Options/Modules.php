@@ -20,6 +20,7 @@ if (!class_exists('Modules')) {
     public function get_defaults()
     {
       return [
+        'admin_ui'           => true,
         'folders'            => true,
         'admin_notices'      => true,
         'login_customizer'   => true,
@@ -50,6 +51,17 @@ if (!class_exists('Modules')) {
      */
     public function module_fields(&$modules_fields)
     {
+      $modules_fields[] = array(
+        'id'         => 'admin_ui',
+        'type'       => 'switcher',
+        'title'      => __('Adminify UI', WP_ADMINIFY_TD),
+        'subtitle'   => __('Choose WordPress Default or Adminify UI for your Dashboard. Default: Adminify UI', WP_ADMINIFY_TD),
+        'text_on'    => __('Enabled', WP_ADMINIFY_TD),
+        'text_off'   => __('Disabled', WP_ADMINIFY_TD),
+        'text_width' => 100,
+        'default'    => $this->get_default_field('admin_ui'),
+      );
+
       $modules_fields[] = array(
         'id'         => 'folders',
         'type'       => 'switcher',

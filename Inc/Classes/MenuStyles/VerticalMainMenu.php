@@ -17,9 +17,15 @@ class VerticalMainMenu extends MenuStyleBase
     {
         parent::__construct();
         $this->options = (array) AdminSettings::get_instance()->get();
+
+        add_filter('admin_body_class', [$this, 'admin_menu_body_class']);
+
+        if (empty($this->options['admin_ui'])) {
+            return;
+        }
+
         add_filter('parent_file', [$this, 'render_adminify_admin_menu'], 999);
         add_action('adminmenu', [$this, 'render_output_adminify_admin_menu']);
-        add_filter('admin_body_class', [$this, 'admin_menu_body_class']);
     }
 
     // Body Class

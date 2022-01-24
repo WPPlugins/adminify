@@ -416,23 +416,6 @@
         });
 
 
-        // Tabs
-        $('.tab-content > div:not(.wp-adminify-page-speed-wrapper > div)').hide();
-        $('.tab-content > div:first-of-type').show();
-        $('.nav-tabs a:not(.wp-adminify-page-speed-wrapper a)').click(function (e)
-        {
-            e.preventDefault();
-            var $this = $(this),
-                tabgroup = '#' + $this.parents('.nav-tabs').data('tab-content'),
-                others = $this.closest('li').siblings().children('a'),
-                target = $this.attr('href');
-            others.removeClass('active');
-            $this.addClass('active');
-            $(tabgroup).children('div').hide();
-            $(target).show();
-            $(target).siblings().hide();
-        });
-
         // Extra space appears on Folder Widget in Horizontal Menu mode
 
         var hmenuHeight = $('.wp-adminify-horizontal-menu').height();

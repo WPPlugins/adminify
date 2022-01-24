@@ -27,7 +27,7 @@ class MenuEditorAssets extends AdminSettingsModel
     public function menu_editor_enqueue_scripts()
     {
         global $pagenow;
-        if ( ('admin.php' === $pagenow) && ('adminify-menu-editor' === $_GET['page']) ) {
+        if (('admin.php' === $pagenow) && ('adminify-menu-editor' === $_GET['page'])) {
             $this->import_css();
 
             // Enqueue Styles
@@ -48,18 +48,18 @@ class MenuEditorAssets extends AdminSettingsModel
         wp_enqueue_style('wp-adminify-icomoon');
         wp_enqueue_style('wp-adminify-themify-icons');
 
-        if ( Utils::is_plugin_active('elementor/elementor.php') ) {
+        if (Utils::is_plugin_active('elementor/elementor.php')) {
             wp_enqueue_style('elementor-icons');
         }
 
         // Plugins Packaged Icons Library
         $plugins_icons = [];
-        if ( Utils::is_plugin_active('elementor/elementor.php') ) {
+        if (Utils::is_plugin_active('elementor/elementor.php')) {
             $plugins_icons[] = 'elementor-icons';
         }
 
         // De-register and Dequeue Scripts/Styles
-        if ( !empty($this->options['adminify_assets']) ) {
+        if (!empty($this->options['adminify_assets'])) {
             foreach ($this->options['adminify_assets'] as $value) {
                 wp_dequeue_style($value);
                 wp_deregister_style($value);
@@ -81,22 +81,27 @@ class MenuEditorAssets extends AdminSettingsModel
     /**Import Menu CSS */
     public function import_css()
     {
-        echo '<style type="text/css">';
-        echo '#adminify_import_menu{
+        $menu_editor_custom_css = '';
+
+        // echo '<style type="text/css">';
+        $menu_editor_custom_css .= '.dropdown-content{
+            position          : relative;
+        }
+        #adminify_import_menu{
+            cursor            : pointer;
             overflow          : hidden;
             font-size         : 500px;
             position          : absolute;
-            top               : 0;
+            top               : 38px;
             z-index           : 1;
             width             : 100%;
-            height            : 100%;
+            height            : 30px;
             left              : 0;
             -webkit-appearance: none;
             opacity           : 0;
             cursor            : pointer;
-        }';
-
-        echo '.icon-picker-container {
+        }
+        .icon-picker-container {
             position          : absolute;
             width             : 550px;
             height            : 290px;
@@ -221,6 +226,13 @@ class MenuEditorAssets extends AdminSettingsModel
             pointer-events: none;
             opacity       : 0.4;
         }';
-        echo '</style>';
+
+
+        // Combine the values from above and minifiy them.
+        $menu_editor_custom_css = preg_replace('#/\*.*?\*/#s', '', $menu_editor_custom_css);
+        $menu_editor_custom_css = preg_replace('/\s*([{}|:;,])\s+/', '$1', $menu_editor_custom_css);
+        $menu_editor_custom_css = preg_replace('/\s\s+(.*)/', '$1', $menu_editor_custom_css);
+
+        wp_add_inline_style('wp-adminify-menu-editor', wp_strip_all_tags($menu_editor_custom_css));
     }
 }

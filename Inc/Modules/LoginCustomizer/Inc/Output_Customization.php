@@ -20,7 +20,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
             // Don't index any of these forms
             add_action( 'login_head', [ $this, 'login_viewport_meta' ] );
             add_action( 'login_init', [ $this, 'check_general_texts' ] );
-            add_action( 'login_form_login', [ $this, 'check_login_texts' ] );
+            // add_action('login_form_login', [$this, 'check_login_texts']);
             add_action( 'login_form_register', [ $this, 'check_register_texts' ] );
             add_action( 'login_form_lostpassword', [ $this, 'check_lostpasswords_texts' ] );
             add_action( 'login_header', [ $this, 'add_extra_div' ] );
@@ -335,10 +335,10 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function login_logo_url( $logo_url )
         {
-            $logo_link = !empty($this->options['logo_login_url']);
-            if ( isset( $logo_link ) && !empty($logo_link) ) {
-                $logo_url = str_ireplace( '{home_url}', home_url(), $logo_link );
-            }
+            $logo_link = ( isset( $this->options['logo_login_url']['url'] ) && !empty($this->options['logo_login_url']['url']) ? $this->options['logo_login_url']['url'] : "https://wordpress.org/" );
+            // $logo_text = !empty($this->options['logo_login_url']['text']);
+            // $logo_target = !empty($this->options['logo_login_url']['target']);
+            $logo_url = str_ireplace( '{home_url}', home_url(), $logo_link );
             return $logo_url;
         }
         
@@ -675,8 +675,8 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_register_username_label( $translated_text, $text, $domain )
         {
             $default = 'Username';
-            // $label   = $this->options['register-username-label'];
-            $label = 'This is Changed Label Register Username';
+            $label = $this->options['register-username-label'];
+            // $label   = 'This is Changed Label Register Username';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
@@ -703,8 +703,8 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_register_email_label( $translated_text, $text, $domain )
         {
             $default = 'Email';
-            // $label   = $this->options['register-email-label'];
-            $label = 'This is Changed Label Register Email';
+            $label = $this->options['register-email-label'];
+            // $label   = 'This is Changed Label Register Email';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
@@ -731,8 +731,8 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_register_register_label( $translated_text, $text, $domain )
         {
             $default = 'Register';
-            // $label   = $this->options['register-button-label'];
-            $label = 'This is Changed Label Register Button';
+            $label = $this->options['register-button-label'];
+            // $label   = 'This is Changed Label Register Button';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
@@ -931,7 +931,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
          */
         public function change_login_label( $translated_text, $text, $domain )
         {
-            $default = 'Log In';
+            $default = __( 'Log In', WP_ADMINIFY_TD );
             $label = ( isset( $this->options['login_form_fields']['input_login'] ) ? $this->options['login_form_fields']['input_login'] : $default );
             // Check if is our text
             if ( $default !== $text ) {
@@ -950,9 +950,8 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function change_register_login_link_text( $translated_text, $text, $domain )
         {
-            $default = 'Register';
-            // $label   = $this->options['register-link-label'];
-            $label = 'This is Changed Label Register Login';
+            $default = __( 'Register', WP_ADMINIFY_TD );
+            $label = ( isset( $this->options['login_form_fields']['label_register'] ) ? $this->options['login_form_fields']['label_register'] : $default );
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;

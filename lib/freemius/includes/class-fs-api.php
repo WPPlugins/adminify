@@ -108,7 +108,7 @@
 			self::$_cache   = FS_Cache_Manager::get_manager( WP_FS__API_CACHE_OPTION_NAME );
 
 			self::$_clock_diff = self::$_options->get_option( 'api_clock_diff', 0 );
-			Freemius_Api_WordPress::SetClockDiff( self::$_clock_diff );
+			// Freemius_Api_WordPress::SetClockDiff( self::$_clock_diff );
 
 			if ( self::$_options->get_option( 'api_force_http', false ) ) {
 				Freemius_Api_WordPress::SetHttp();
@@ -162,7 +162,7 @@
 			self::$_clock_diff = $new_clock_diff;
 
 			// Update API clock's diff.
-			Freemius_Api_WordPress::SetClockDiff( self::$_clock_diff );
+			// Freemius_Api_WordPress::SetClockDiff( self::$_clock_diff );
 
 			// Store new clock diff in storage.
 			self::$_options->set_option( 'api_clock_diff', self::$_clock_diff, true );

@@ -2,6 +2,7 @@
 
 namespace WPAdminify\Inc\Classes;
 
+use  WPAdminify\Inc\Utils ;
 use  WPAdminify\Inc\Admin\AdminSettings ;
 use  WPAdminify\Inc\Classes\OutputCSS_Body ;
 use  WPAdminify\Inc\Admin\AdminSettingsModel ;
@@ -255,15 +256,24 @@ class OutputCSS extends AdminSettingsModel
         }
         // Custom CSS
         $custom_css_js = AdminSettings::get_instance()->get();
-        // Custom CSS
         if ( !empty($custom_css_js['custom_css']) ) {
             $jltwp_adminify_output_css .= esc_attr( $custom_css_js['custom_css'] );
+        }
+        if ( Utils::is_plugin_active( 'brizy/brizy.php' ) ) {
+            $jltwp_adminify_output_css .= '.brz-review-notice-container a { padding-left: 14px !important; }';
         }
         // Combine the values from above and minifiy them.
         $jltwp_adminify_output_css = preg_replace( '#/\\*.*?\\*/#s', '', $jltwp_adminify_output_css );
         $jltwp_adminify_output_css = preg_replace( '/\\s*([{}|:;,])\\s+/', '$1', $jltwp_adminify_output_css );
         $jltwp_adminify_output_css = preg_replace( '/\\s\\s+(.*)/', '$1', $jltwp_adminify_output_css );
-        wp_add_inline_style( 'wp-adminify-admin', wp_strip_all_tags( $jltwp_adminify_output_css ) );
+        $adminify_ui = AdminSettings::get_instance()->get( 'admin_ui' );
+        
+        if ( !empty($adminify_ui) ) {
+            wp_add_inline_style( 'wp-adminify-admin', wp_strip_all_tags( $jltwp_adminify_output_css ) );
+        } else {
+            wp_add_inline_style( 'wp-adminify-default-ui', wp_strip_all_tags( $jltwp_adminify_output_css ) );
+        }
+        
         // Custom JS
         $custom_js = ( !empty($custom_css_js['custom_js']) ? $custom_css_js['custom_js'] : '' );
         
@@ -271,7 +281,13 @@ class OutputCSS extends AdminSettingsModel
             $custom_js_formatted = "\n<!-- Start of WP Adminify - Admin Area Custom JS -->\n";
             $custom_js_formatted .= $custom_js;
             $custom_js_formatted .= "\n<!-- /End of WP Adminify - Admin Area Custom JS -->\n";
-            wp_add_inline_script( 'wp-adminify-admin', $custom_js_formatted, 'after' );
+            
+            if ( !empty($adminify_ui) ) {
+                wp_add_inline_style( 'wp-adminify-admin', wp_strip_all_tags( $jltwp_adminify_output_css ) );
+            } else {
+                wp_add_inline_style( 'wp-adminify-default-ui', wp_strip_all_tags( $jltwp_adminify_output_css ) );
+            }
+        
         }
     
     }

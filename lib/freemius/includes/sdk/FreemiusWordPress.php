@@ -133,7 +133,7 @@ if (!class_exists('Freemius_Api_WordPress')) {
 		 *
 		 * @param $pSeconds
 		 */
-		public static function SetClockDiff($pSeconds)
+		public function SetClockDiff($pSeconds)
 		{
 			self::$_clock_diff = $pSeconds;
 		}
@@ -144,7 +144,7 @@ if (!class_exists('Freemius_Api_WordPress')) {
 		 * @since 1.0.2
 		 * @return int Clock diff in seconds.
 		 */
-		public static function FindClockDiff()
+		public function FindClockDiff()
 		{
 			$time = time();
 			$pong = self::Ping();
@@ -570,7 +570,7 @@ if (!class_exists('Freemius_Api_WordPress')) {
 		 *
 		 * @return bool
 		 */
-		public static function Test($pPong = null)
+		public function Test($pPong = null)
 		{
 			$pong = is_null($pPong) ?
 				self::Ping() :

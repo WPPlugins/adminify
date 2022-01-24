@@ -42,6 +42,14 @@ class General_Settings extends AdminSettingsModel
             'admin_general_bg_video_loop'        => true,
             'admin_general_bg_video_poster'      => '',
             'admin_glass_effect'                 => true,
+            'admin_general_button_color'         => [
+            'bg_color'           => '#0347FF',
+            'hover_bg_color'     => '#fff',
+            'text_color'         => '#fff',
+            'hover_text_color'   => '#0347FF',
+            'border_color'       => '#0347FF',
+            'hover_border_color' => '#0347FF',
+        ],
         ];
     }
     
@@ -143,7 +151,7 @@ class General_Settings extends AdminSettingsModel
     {
         $fields[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Body Color Customization', WP_ADMINIFY_TD ),
+            'content' => __( 'Body Color', WP_ADMINIFY_TD ),
         );
         $fields[] = array(
             'id'      => 'admin_general_bg',
@@ -172,6 +180,29 @@ class General_Settings extends AdminSettingsModel
         );
     }
     
+    public function general_customization( &$fields )
+    {
+        $fields[] = array(
+            'type'    => 'subheading',
+            'content' => __( 'General Customization', WP_ADMINIFY_TD ),
+        );
+        $fields[] = array(
+            'id'       => 'admin_general_button_color',
+            'type'     => 'color_group',
+            'title'    => __( 'Button Color', WP_ADMINIFY_TD ),
+            'subtitle' => __( 'Change Admin default Button Colors', WP_ADMINIFY_TD ),
+            'options'  => array(
+            'bg_color'           => __( 'BG Color', WP_ADMINIFY_TD ),
+            'hover_bg_color'     => __( 'Hover BG Color', WP_ADMINIFY_TD ),
+            'text_color'         => __( 'Text Color', WP_ADMINIFY_TD ),
+            'hover_text_color'   => __( 'Hover Text Color', WP_ADMINIFY_TD ),
+            'border_color'       => __( 'Border Color', WP_ADMINIFY_TD ),
+            'hover_border_color' => __( 'Hover Border Color', WP_ADMINIFY_TD ),
+        ),
+            'default'  => $this->get_default_field( 'admin_general_button_color' ),
+        );
+    }
+    
     public function general_settings()
     {
         if ( !class_exists( 'ADMINIFY' ) ) {
@@ -185,6 +216,7 @@ class General_Settings extends AdminSettingsModel
         $this->general_slideshow_bg( $fields );
         $this->general_video_bg( $fields );
         // self::general_glass_effect_bg($fields);
+        $this->general_customization( $fields );
         \ADMINIFY::createSection( $this->prefix, array(
             'title'  => __( 'Customize', WP_ADMINIFY_TD ),
             'icon'   => 'fas fa-fill-drip',

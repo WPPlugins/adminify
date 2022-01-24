@@ -94,6 +94,17 @@ class MenuLayout extends AdminSettingsModel
             'default' => $this->get_default_field( 'menu_layout_settings' )['layout_type'],
         );
         $settings_tab[] = array(
+            'type'       => 'notice',
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro( 'Horizontal Menu Requires "Adminify UI" Module Enabled from "WP Adminify>Modules" list ' ),
+            'dependency' => array(
+            'admin_ui|layout_type',
+            '!=|==',
+            'true|horizontal',
+            'true'
+        ),
+        );
+        $settings_tab[] = array(
             'id'         => 'menu_hover_submenu',
             'type'       => 'button_set',
             'title'      => __( 'Sub Menu Style', WP_ADMINIFY_TD ),
@@ -132,9 +143,9 @@ class MenuLayout extends AdminSettingsModel
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array(
-            'layout_type',
-            '==',
-            'horizontal',
+            'admin_ui|layout_type',
+            '==|==',
+            'true|horizontal',
             'true'
         ),
         );

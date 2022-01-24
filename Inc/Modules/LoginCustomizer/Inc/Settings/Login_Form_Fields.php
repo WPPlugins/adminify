@@ -27,6 +27,7 @@ class Login_Form_Fields extends Customize_Model
             'input_login'             => __( 'Log In', WP_ADMINIFY_TD ),
             'label_lost_password'     => __( 'Lost your password?', WP_ADMINIFY_TD ),
             'label_back_to_site'      => __( 'Back to ', WP_ADMINIFY_TD ),
+            'label_register'          => __( 'Register', WP_ADMINIFY_TD ),
             'style_label_font_size'   => 16,
             'style_fields_height'     => 50,
             'style_fields_font_size'  => 16,
@@ -79,6 +80,12 @@ class Login_Form_Fields extends Customize_Model
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['input_login'],
             'title'   => __( 'Login', WP_ADMINIFY_TD ),
+        );
+        $login_form_fields[] = array(
+            'id'      => 'label_register',
+            'type'    => 'text',
+            'default' => $this->get_default_field( 'login_form_fields' )['label_register'],
+            'title'   => __( 'Register', WP_ADMINIFY_TD ),
         );
         $login_form_fields[] = array(
             'id'      => 'label_lost_password',

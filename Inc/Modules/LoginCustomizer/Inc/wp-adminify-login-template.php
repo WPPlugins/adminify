@@ -116,7 +116,7 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 		 */
 		do_action('login_head');
 
-		$login_header_url = __('https://wordpress.org/');
+		$login_header_url = 'https://wordpress.org/';
 
 		/**
 		 * Filters link URL of the header logo above login form.
@@ -220,7 +220,8 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 		<div class="columns all-centered">
 			<div id="login">
 				<h1>
-					<a class="wp-adminify-logo-login-link" id="wp-adminify-logo-login-link" href="<?php echo esc_url($login_header_url); ?>" title="<?php echo esc_attr($login_header_text); ?>">
+					<a class="wp-adminify-logo-login-link" id="wp-adminify-logo-login-link" href="https://litoanoare.com<?php //echo esc_url($login_header_url);
+																														?>" title="<?php echo esc_attr($login_header_text); ?>">
 						<span id="logo-text"><?php echo esc_html($login_header_text); ?></span>
 					</a>
 				</h1>
