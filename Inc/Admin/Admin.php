@@ -31,7 +31,7 @@ if (!class_exists('Admin')) {
             $this->jltwp_adminify_modules_manager();
 
             //Remove Page Header like - Dashboard, Plugins, Users etc
-            add_action('admin_head', [$this, 'remove_page_headline']);
+            add_action('admin_head', [$this, 'remove_page_headline'], 99);
 
             jltwp_adminify()->add_filter('support_forum_url', [$this, 'jltwp_adminify_support_forum_url']);
 
@@ -75,6 +75,10 @@ if (!class_exists('Admin')) {
         public function remove_page_headline()
         {
             $screen = get_current_screen();
+            if (empty($screen->id)) {
+                return;
+            }
+
             if (in_array($screen->id, array(
                 'dashboard',
                 'nav-menus',

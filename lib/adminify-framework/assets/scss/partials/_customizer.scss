@@ -73,9 +73,15 @@
     }
   }
 
-  .adminify-field-date{
+  .adminify-field-date,
+  .adminify-field-datetime{
+
+    label{
+      display: block;
+    }
 
     .adminify--to{
+      margin-top: 4px;
       margin-left: 0;
     }
   }

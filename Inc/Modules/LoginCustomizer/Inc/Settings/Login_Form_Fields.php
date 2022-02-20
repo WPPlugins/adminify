@@ -19,7 +19,7 @@ class Login_Form_Fields extends Customize_Model
     {
         return [
             'login_form_fields' => array(
-            'label_username'          => __( 'Username', WP_ADMINIFY_TD ),
+            'label_username'          => __( 'Username or Email Address', WP_ADMINIFY_TD ),
             'fields_user_placeholder' => __( 'Username/Email', WP_ADMINIFY_TD ),
             'fields_pass_placeholder' => __( 'Password', WP_ADMINIFY_TD ),
             'label_password'          => __( 'Password', WP_ADMINIFY_TD ),
@@ -82,10 +82,10 @@ class Login_Form_Fields extends Customize_Model
             'title'   => __( 'Login', WP_ADMINIFY_TD ),
         );
         $login_form_fields[] = array(
+            'title'   => __( 'Register', WP_ADMINIFY_TD ),
             'id'      => 'label_register',
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['label_register'],
-            'title'   => __( 'Register', WP_ADMINIFY_TD ),
         );
         $login_form_fields[] = array(
             'id'      => 'label_lost_password',

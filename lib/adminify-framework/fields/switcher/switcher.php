@@ -27,7 +27,7 @@ if ( ! class_exists( 'ADMINIFY_Field_switcher' ) ) {
       echo '<span class="adminify--on">'. esc_attr( $text_on ) .'</span>';
       echo '<span class="adminify--off">'. esc_attr( $text_off ) .'</span>';
       echo '<span class="adminify--ball"></span>';
-      echo '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' />';
+      echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .' />';
       echo '</div>';
 
       echo ( ! empty( $this->field['label'] ) ) ? '<span class="adminify--label">'. esc_attr( $this->field['label'] ) . '</span>' : '';

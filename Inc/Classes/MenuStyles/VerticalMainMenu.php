@@ -31,8 +31,18 @@ class VerticalMainMenu extends MenuStyleBase
     // Body Class
     public function admin_menu_body_class($classes)
     {
+
+
+        $this->options = (array) AdminSettings::get_instance()->get('menu_layout_settings');
+        $menu_layout = !empty($this->options['layout_type']) ? $this->options['layout_type'] : 'vertical';
+        $menu_mode = !empty($this->options['menu_mode']) ? $this->options['menu_mode'] : 'classic';
+
+        $bodyclass = '';
+        if ($menu_layout == 'vertical' && $menu_mode === 'icon_menu') {
+            $classes .= " folded ";
+        }
         $classes .= ' adminify_admin_menu ';
-        return $classes;
+        return $classes . $bodyclass;
     }
 
     /**

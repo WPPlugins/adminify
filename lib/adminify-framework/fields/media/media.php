@@ -68,7 +68,7 @@ if ( ! class_exists( 'ADMINIFY_Field_media' ) ) {
 
         echo '<div class="adminify--preview'. esc_attr( $hidden_auto ) .'">';
         echo '<div class="adminify-image-preview"'. $preview_style .'>';
-        echo '<a href="#" class="adminify--remove fas fa-times"></a><span><img src="'. esc_url( $preview_src ) .'" class="adminify--src" /></span>';
+        echo '<i class="adminify--remove fas fa-times"></i><span><img src="'. esc_url( $preview_src ) .'" class="adminify--src" /></span>';
         echo '</div>';
         echo '</div>';
 

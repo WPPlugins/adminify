@@ -657,7 +657,7 @@ msgid "Adminify Framework"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
-msgid "https://wpadminify.com/"
+msgid "http://adminifyframework.com/"
 msgstr ""
 
 #. Description of the plugin/theme
@@ -669,5 +669,5 @@ msgid "Adminify"
 msgstr ""
 
 #. Author URI of the plugin/theme
-msgid "https://wpadminify.com/"
+msgid "http://adminifythemes.com/"
 msgstr ""

@@ -48,8 +48,8 @@ if (!class_exists('Dismiss_Admin_Notices')) {
                 if (!class_exists('DOMDocument')) {
                     return;
                 }
-                add_action('admin_notices', [$this, 'jltwp_adminify_notices_loading'], 0);
-                add_action('network_admin_notices', [$this, 'jltwp_adminify_notices_loading'], 0);
+                add_action('admin_notices', [$this, 'jltwp_adminify_notices_loading'], -999999 );
+                add_action('network_admin_notices', [$this, 'jltwp_adminify_notices_loading'], -999999 );
                 add_action('admin_footer', [$this, 'show_count'], 0);
                 add_action('init', [$this, 'remove_notices_user_roles']);
             }
@@ -249,21 +249,21 @@ if (!class_exists('Dismiss_Admin_Notices')) {
             $this->get_count();
 
             if ($this->iNoticesAvoided == 0) return;
-?>
+            ?>
             <script>
                 (function($) {
                     var count = <?php echo $this->iNoticesAvoided; ?>;
                     $('[href="index.php?page=wp-adminify-notices"]').append('<span class="update-plugins count-' + count + '"><span class="update-count">' + count + '</span></span>');
                 })(jQuery);
             </script>
-        <?php
+            <?php
         }
 
 
         public function jltwp_adminify_notices_loading()
         {
             ob_start();
-            add_action('all_admin_notices', [$this, 'jltwp_adminify_store_notices'], 99999999);
+            add_action('all_admin_notices', [$this, 'jltwp_adminify_store_notices'], PHP_INT_MAX);
         }
 
 
@@ -291,7 +291,7 @@ if (!class_exists('Dismiss_Admin_Notices')) {
             }
 
 
-        ?>
+            ?>
             <style>
                 .wp-adminify-notices .notice-dismiss {
                     display: none
@@ -365,7 +365,7 @@ if (!class_exists('Dismiss_Admin_Notices')) {
                     ?>
                 </div>
             </div>
-<?php
+            <?php
         }
 
 

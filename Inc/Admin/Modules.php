@@ -39,7 +39,7 @@ class Modules extends AdminSettingsModel
     public function __construct()
     {
         $this->modules_init();
-        add_action( 'admin_notices', [ $this, 'module_conflict_notice' ], -1 );
+        add_action( 'admin_notices', [ $this, 'module_conflict_notice' ], -9999999 );
     }
     
     /**
@@ -81,7 +81,7 @@ class Modules extends AdminSettingsModel
             new MenuDuplicator();
         }
         if ( Utils::check_modules( $this->options['activity_logs'] ) ) {
-            new ActivityLogs();
+            ActivityLogs::get_instance();
         }
         if ( Utils::check_modules( $this->options['notification_bar'] ) ) {
             new NotificationBar();

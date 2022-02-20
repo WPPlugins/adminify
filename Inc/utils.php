@@ -605,7 +605,7 @@ class Utils
         _e( '', WP_ADMINIFY_TD );
         ?><br>
                 <em><?php 
-        _e( 'Note: Agency Plans Only', WP_ADMINIFY_TD );
+        _e( 'Note: Agency or Higher Plans Only', WP_ADMINIFY_TD );
         ?></em>
             </p>
             <a class="wp-adminify-btn wp-adminify-get-pro" href="<?php 
@@ -631,6 +631,50 @@ class Utils
         }
         
         return $options;
+    }
+    
+    public static function get_theme_presets( $theme = null )
+    {
+        $presets = [
+            'preset1' => [
+            '--adminify-preset-background'         => '#F9F9F9',
+            '--adminify-menu-bg'                   => '#ffffff',
+            '--adminify-menu-text-color'           => 'rgba(78, 75, 102, 0.72)',
+            '--adminify-admin-bar-bg'              => 'var(--adminify-menu-bg)',
+            '--adminify-admin-bar-icon'            => '#14142B',
+            '--adminify-admin-bar-input-bg'        => '#F1F1F3',
+            '--adminify-admin-bar-input-text'      => '#14142B',
+            '--adminify-admin-bar-icon-brightness' => '1',
+            '--adminify-notif-bg-color'            => '#FF1C69',
+            '--adminify-text-color'                => '#ffffff',
+            '--adminify-btn-bg'                    => '#0347FF',
+            '--adminify-admin-bar-icon-filter'     => '0.5',
+        ],
+            'preset2' => [
+            '--adminify-preset-background'         => '#F9F9F9',
+            '--adminify-menu-bg'                   => '#14142B',
+            '--adminify-menu-text-color'           => '#ffffff',
+            '--adminify-admin-bar-bg'              => 'var(--adminify-menu-bg)',
+            '--adminify-admin-bar-icon'            => '#ffffff',
+            '--adminify-admin-bar-input-bg'        => '#2b2a3f',
+            '--adminify-admin-bar-input-text'      => '#9391A0',
+            '--adminify-admin-bar-icon-brightness' => '11',
+            '--adminify-notif-bg-color'            => '#FF1C69',
+            '--adminify-text-color'                => '#ffffff',
+            '--adminify-btn-bg'                    => '#0347FF',
+            '--adminify-admin-bar-icon-filter'     => '1',
+        ],
+        ];
+        // return all presets
+        if ( is_null( $theme ) ) {
+            return $presets;
+        }
+        // return specific preset
+        if ( array_key_exists( $theme, $presets ) ) {
+            return $presets[$theme];
+        }
+        // specific preset not found
+        return [];
     }
     
     public static function jltwp_adminify_get_page_templates( $type = '' )

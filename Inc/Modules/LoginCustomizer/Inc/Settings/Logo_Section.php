@@ -21,10 +21,10 @@ class Logo_Section extends Customize_Model
             'show_logo'         => true,
             'logo_settings'     => 'image-only',
             'logo_image'        => '',
-            'logo_text'         => 'Website Name',
+            'logo_text'         => get_bloginfo( 'name' ),
             'logo_login_url'    => array(
-            'url'    => 'https://wpadminify.com',
-            'text'   => 'WP Adminify',
+            'url'    => site_url( '/' ),
+            'text'   => get_bloginfo( 'name' ),
             'target' => '_blank',
         ),
             'login_page_title'  => '',
@@ -146,10 +146,10 @@ class Logo_Section extends Customize_Model
             'title'      => __( 'Title Typography', WP_ADMINIFY_TD ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array( array( 'show_logo', '==', 'true' ), array(
-            'logo_settings',
-            '==',
-            'text-only',
+            'dependency' => array( array(
+            'show_logo|logo_settings|logo_settings',
+            '==|!=|!=',
+            'true|image-only|none',
             true
         ) ),
         );

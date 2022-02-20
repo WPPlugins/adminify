@@ -18,16 +18,24 @@ class Layout_Section extends Customize_Model
     public function get_defaults()
     {
         return [
-            'alignment_login_width'      => 'fullwidth',
-            'alignment_login_column'     => 'right',
-            'alignment_login_horizontal' => 'center_center',
-            'alignment_login_vertical'   => 'center_center',
-            'alignment_login_bg'         => array(
-            'background-color'              => '#009e44',
-            'background-gradient-color'     => '#81d742',
-            'background-gradient-direction' => '135deg',
+            'alignment_login_width'             => '',
+            'alignment_login_column'            => '',
+            'alignment_login_horizontal'        => '',
+            'alignment_login_vertical'          => '',
+            'alignment_login_bg_type'           => 'color',
+            'alignment_login_bg_color'          => array(
+            'background-color'      => '',
+            'background-position'   => 'center center',
+            'background-repeat'     => 'repeat-x',
+            'background-attachment' => 'fixed',
+            'background-size'       => 'cover',
         ),
-            'alignment_login_bg_skew'    => 0,
+            'alignment_login_bg_gradient_color' => array(
+            'background-color'              => '',
+            'background-gradient-color'     => '',
+            'background-gradient-direction' => '',
+        ),
+            'alignment_login_bg_skew'           => 0,
         ];
     }
     
@@ -62,8 +70,8 @@ class Layout_Section extends Customize_Model
             'type'    => 'image_select',
             'title'   => __( 'Horizontal Alignment', WP_ADMINIFY_TD ),
             'options' => array(
-            'center_center' => $url . 'form-center.png',
             'left_center'   => $url . 'form-left-center.png',
+            'center_center' => $url . 'form-center.png',
             'right_center'  => $url . 'form-right-center.png',
         ),
             'default' => $this->get_default_field( 'alignment_login_horizontal' ),
@@ -80,18 +88,49 @@ class Layout_Section extends Customize_Model
             'default' => $this->get_default_field( 'alignment_login_vertical' ),
         );
         $layout_fields[] = array(
+            'id'      => 'alignment_login_bg_type',
+            'type'    => 'button_set',
+            'title'   => __( 'Side Background', WP_ADMINIFY_TD ),
+            'options' => array(
+            'color'    => __( 'Color ', WP_ADMINIFY_TD ),
+            'gradient' => __( 'Gradient', WP_ADMINIFY_TD ),
+        ),
+            'default' => $this->get_default_field( 'alignment_login_bg_type' ),
+            'class'   => 'wp-adminify-cs',
+        );
+        $layout_fields[] = array(
+            'id'         => 'alignment_login_bg_color',
+            'type'       => 'background',
+            'default'    => $this->get_default_field( 'alignment_login_bg_color' ),
+            'dependency' => array(
+            'alignment_login_bg_type',
+            '==',
+            'color',
+            true
+        ),
+        );
+        $layout_fields[] = array(
             'type'       => 'notice',
-            'title'      => __( 'Column Background', WP_ADMINIFY_TD ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array( 'alignment_login_width', '==', 'width_two_column' ),
+            'dependency' => array(
+            'alignment_login_bg_type',
+            '==',
+            'gradient',
+            true
+        ),
         );
         $layout_fields[] = array(
             'type'       => 'notice',
             'title'      => __( 'Skew', WP_ADMINIFY_TD ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array( 'alignment_login_width', '==', 'width_two_column' ),
+            'dependency' => array(
+            'alignment_login_width',
+            '==',
+            'fullwidth',
+            true
+        ),
         );
     }
     

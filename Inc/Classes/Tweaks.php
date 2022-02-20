@@ -335,11 +335,9 @@ class Tweaks extends AdminSettingsModel
             remove_action('wp_head', 'parent_post_rel_link', 10, 0); // Remove Parent Post Link.
         }
 
-
         // Remove styles for .recentcomments
         if (!empty($this->options['remove_recentcomments'])) {
-            global $wp_widget_factory;
-            remove_action('wp_head', array($wp_widget_factory->widgets['WP_Widget_Recent_Comments'], 'recent_comments_style'));
+            add_action('widgets_init', [$this, 'jltwp_adminify_remove_recent_comments_style']);
         }
 
         // Remove styles for .recentcomments
@@ -348,6 +346,12 @@ class Tweaks extends AdminSettingsModel
         }
     }
 
+    // Remove styles for .recentcomments
+    public function jltwp_adminify_remove_recent_comments_style()
+    {
+        global $wp_widget_factory;
+        remove_action('wp_head', array($wp_widget_factory->widgets['WP_Widget_Recent_Comments'], 'recent_comments_style'));
+    }
 
     // Remove Visual Composer Generator
     public function _remove_visual_composer_generator()
@@ -747,13 +751,13 @@ class Tweaks extends AdminSettingsModel
     /** Remove Dashicons from Admin Bar for non logged in users **/
     public function jltwp_adminify_remove_dashicons()
     {
-        $dequeue = ! (bool) apply_filters( 'wp_adminify_skip_removing_dashicons', false );
-        
-        if ( is_admin_bar_showing() || is_customize_preview() ) {
+        $dequeue = !(bool) apply_filters('wp_adminify_skip_removing_dashicons', false);
+
+        if (is_admin_bar_showing() || is_customize_preview()) {
             $dequeue = false;
         }
 
-        if ( $dequeue ) {
+        if ($dequeue) {
             wp_dequeue_style('dashicons');
             wp_deregister_style('dashicons');
         }
@@ -793,9 +797,9 @@ class Tweaks extends AdminSettingsModel
     public function jltwp_adminify_defer_parsing_of_js($tag, $handle)
     {
 
-        $skip = apply_filters( 'wp_adminify_defer_skip', false, $tag, $handle );
+        $skip = apply_filters('wp_adminify_defer_skip', false, $tag, $handle);
 
-        if ( $skip ) {
+        if ($skip) {
             return $tag;
         }
 

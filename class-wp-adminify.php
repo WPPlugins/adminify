@@ -24,6 +24,12 @@ if ( !class_exists( 'WP_Adminify' ) ) {
             $this->jltwp_is_plugin_row_meta();
             $this->jltwp_adminify_include_files();
             jltwp_adminify()->add_filter( 'freemius_pricing_js_path', [ $this, 'jltwp_new_freemius_pricing_js' ] );
+            
+            if ( apply_filters( 'jltwp_adminify_show_setup_wizard', true ) ) {
+                new \WPAdminify\Inc\Classes\Setup_Wizard();
+                set_transient( '_adminify_activation_redirect', 1, 30 );
+            }
+        
         }
         
         public function jltwp_is_plugin_row_meta()
@@ -122,10 +128,13 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         // Activation Hook
         public static function jltwp_adminify_activation_hook()
         {
+            $current_adminify_version = get_option( 'wp_adminify_version', null );
             if ( get_option( 'jltwp_adminify_activation_time' ) === false ) {
                 update_option( 'jltwp_adminify_activation_time', strtotime( "now" ) );
             }
-            update_option( 'wp_adminify_version', self::VERSION );
+            if ( is_null( $current_adminify_version ) ) {
+                update_option( 'wp_adminify_version', self::VERSION );
+            }
         }
         
         // Deactivation Hook

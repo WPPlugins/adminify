@@ -22,11 +22,9 @@ class Sidebar_Generator extends Sidebar_Generator_Model
         $this->url = WP_ADMINIFY_URL . 'Inc/Modules/SidebarGenerator';
         $this->options = (new Sidebar_Generator_Settings())->get();
 
-        if (is_admin()) {
-            add_action('admin_enqueue_scripts', [$this, 'sidebar_generator_scripts'], 99);
-            add_action('admin_init', [$this, 'get_all_sidebars']);
-            add_action('widgets_init', [$this, 'render_generate_sidebars']);
-        }
+        add_action('admin_enqueue_scripts', [$this, 'sidebar_generator_scripts'], 99);
+        add_action('admin_init', [$this, 'get_all_sidebars']);
+        add_action('widgets_init', [$this, 'render_generate_sidebars']);
     }
 
 

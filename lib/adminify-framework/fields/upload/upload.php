@@ -19,7 +19,6 @@ if ( ! class_exists( 'ADMINIFY_Field_upload' ) ) {
       $args = wp_parse_args( $this->field, array(
         'library'        => array(),
         'preview'        => false,
-        'preview'        => true,
         'preview_width'  => '',
         'preview_height' => '',
         'button_title'   => esc_html__( 'Upload', 'adminify' ),
@@ -43,7 +42,7 @@ if ( ! class_exists( 'ADMINIFY_Field_upload' ) ) {
 
         echo '<div class="adminify--preview'. esc_attr( $preview_hidden ) .'">';
         echo '<div class="adminify-image-preview"'. $preview_style .'>';
-        echo '<a href="#" class="adminify--remove fas fa-times"></a><span><img src="'. esc_url( $preview_src ) .'" class="adminify--src" /></span>';
+        echo '<i class="adminify--remove fas fa-times"></i><span><img src="'. esc_url( $preview_src ) .'" class="adminify--src" /></span>';
         echo '</div>';
         echo '</div>';
 

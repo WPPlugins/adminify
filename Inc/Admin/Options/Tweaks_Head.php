@@ -246,6 +246,7 @@ class Tweaks_Head extends AdminSettingsModel
             'id'         => 'disable_xmlrpc',
             'type'       => 'switcher',
             'title'      => __('Disable XML-RPC', WP_ADMINIFY_TD),
+            'label'      => __('Use for WordPress APP, Trackbacks and pingbacks and JetPack Plugin.', WP_ADMINIFY_TD),
             'text_on'    => __('Yes', WP_ADMINIFY_TD),
             'text_off'   => __('No', WP_ADMINIFY_TD),
             'text_width' => 80,

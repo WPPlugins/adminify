@@ -106,6 +106,21 @@ if ( !class_exists( 'AdminSettings' ) ) {
             echo  '</div>' ;
         }
         
+        public function option_modules()
+        {
+            return (array) apply_filters( 'adminify_clone_blog_option_modules', [
+                '_wpadminify'                                 => __( 'Adminify Core' ),
+                '_wp_adminify_sidebar_settings'               => __( 'Sidebar Settings' ),
+                '_wpadminify_custom_js_css'                   => __( 'Custom JS CSS' ),
+                '_adminify_admin_columns_adminify_admin_page' => __( 'Admin Page Columns Data' ),
+                '_adminify_admin_columns_page'                => __( 'Page Columns Data' ),
+                '_adminify_admin_columns_post'                => __( 'Post Columns Data' ),
+                '_wpadminify_admin_saved_notices'             => __( 'Saved Notices' ),
+                '_adminify_notification_bar'                  => __( 'Notification Bar' ),
+                'jltwp_adminify_login'                        => __( 'Login Customizer' ),
+            ] );
+        }
+        
         public function maybe_clone_blog_options()
         {
         }

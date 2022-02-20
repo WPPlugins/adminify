@@ -4,54 +4,39 @@
     'use strict';
 
     var set_default = false;
+    var uptime_interval;
+    var interval_count = 0;
 
-    var Adminify_Realtime_Server={
+    var Adminify_Realtime_Server = {
 
-        // Server Uptime Counter
-        ServerUptime: function(upsec){
+        UpdateServerUptime: function( $days, $hours, $minutes, $seconds, upsec ) {
 
-            const second = 1000,
-                minute = second * 60,
-                hour = minute * 60,
-                day = hour * 24;
+            $days.innerText = Math.floor(upsec / 86400);
+            $hours.innerText = String( Math.floor((upsec % 86400) / 3600) ).padStart(2, '0');
+            $minutes.innerText = String( Math.floor(((upsec % 86400) % 3600) / 60) ).padStart(2, '0');
+            $seconds.innerText = String( Math.floor(((upsec % 86400) % 3600) % 60) ).padStart(2, '0');
 
-            var session_time,
-                get_session_time;
-
-            get_session_time = localStorage.getItem('adminify_server_uptime');
-
-            if (get_session_time === null) {
-                 session_time = get_session_time;
-            } else{
-                session_time = upsec;
-            }
-
-
-            var adminifyUptime = session_time,
-                countUp = new Date(adminifyUptime).getTime(),
-                x = setInterval(function () {
-
-                    var now = new Date().getTime(),
-                    distance = now - countUp;
-
-                    document.getElementById("adminify-days").innerText = Math.floor(distance / (day)),
-                    document.getElementById("adminify-hours").innerText = Math.floor((distance % (day)) / (hour)),
-                    document.getElementById("adminify-minutes").innerText = Math.floor((distance % (hour)) / (minute)),
-                    document.getElementById("adminify-seconds").innerText = Math.floor((distance % (minute)) / second);
-
-                    //do something later when date is reached
-                    if (distance < 0) {
-                            countUp = document.getElementById("adminify-countdown"),
-                        clearInterval(x);
-                    }
-
-                    localStorage.setItem('adminify_server_uptime', adminifyUptime);
-                //seconds
-            }, 10);
-
-            // setInterval(adminifyUptime, 1000);
         },
 
+        // Server Uptime Counter
+        ServerUptime: function(upsec) {
+
+            upsec = Number(upsec);
+            
+            var $days = document.getElementById("adminify-days"),
+                $hours = document.getElementById("adminify-hours"),
+                $minutes = document.getElementById("adminify-minutes"),
+                $seconds = document.getElementById("adminify-seconds");
+
+            // Init
+            Adminify_Realtime_Server.UpdateServerUptime( $days, $hours, $minutes, $seconds, Number(upsec) );
+
+            // 1 Sec Interval
+            uptime_interval = setInterval( function() {
+                Adminify_Realtime_Server.UpdateServerUptime( $days, $hours, $minutes, $seconds, ++upsec );
+            }, 1000);
+
+        },
 
         ProgressBar: function(){
             var totalProgress, progress;
@@ -79,8 +64,10 @@
                 cache: false,
                 success: function (response) {
 
+                    if ( ! response.success ) return;
+
                     // CPU Loads
-                    var $cpu_load = response.cpu_load;
+                    var $cpu_load = response.data.cpu_load;
                     $('#adminify-cpu-load').attr('data-percent', $cpu_load);
 
                     if ($cpu_load <= 10) {
@@ -93,7 +80,7 @@
 
 
                     // PHP Memory Usage
-                    var $memory_load_mb = response.memory_usage_MB;
+                    var $memory_load_mb = response.data.memory_usage_MB;
                     $('#adminify-php-memory-usage').attr('data-percent', $memory_load_mb);
 
                     if ($memory_load_mb <= 10) {
@@ -106,7 +93,7 @@
 
 
                     // RAM Usage
-                    var $ram_used = response.used_ram;
+                    var $ram_used = response.data.used_ram;
                     $('#adminify-ram-usage').attr('data-percent', $ram_used);
 
 
@@ -121,7 +108,7 @@
 
 
                     // WP Memory Usage
-                    var $wp_memory_usage = response.wp_memory_usage;
+                    var $wp_memory_usage = response.data.wp_memory_usage;
                     $('#adminify-wp-memory-usage').attr('data-percent', $wp_memory_usage);
 
 
@@ -137,7 +124,7 @@
                     Adminify_Realtime_Server.ProgressBar();
 
                     if (set_default == false) {
-                        Adminify_Realtime_Server.ServerUptime(response.uptime);
+                        Adminify_Realtime_Server.ServerUptime(response.data.uptime);
                         set_default = true;
                     }
 
@@ -147,5 +134,19 @@
     }
 
     // Documents Loaded
-    setInterval(Adminify_Realtime_Server.Ajax_Server_Data, 5000);
+    Adminify_Realtime_Server.Ajax_Server_Data();
+    setInterval( function() {
+        
+        interval_count++;
+        
+        if ( interval_count > 10 ) {
+            interval_count = 0;
+            set_default = false;
+            if ( uptime_interval ) clearInterval(uptime_interval);
+        }
+
+        Adminify_Realtime_Server.Ajax_Server_Data();
+
+    }, 5000 );
+
 })(jQuery);

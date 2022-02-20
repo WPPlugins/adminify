@@ -570,7 +570,7 @@ if (!class_exists('Freemius_Api_WordPress')) {
 		 *
 		 * @return bool
 		 */
-		public function Test($pPong = null)
+		public static function Test($pPong = null)
 		{
 			$pong = is_null($pPong) ?
 				self::Ping() :

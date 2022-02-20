@@ -1,5 +1,7 @@
 <?php
 
+use WPAdminify\Inc\Modules\ActivityLogs\ActivityLogs;
+
 /**
  * Check given value empty or not
  *
@@ -43,6 +45,6 @@ function is_site_wide($plugin)
 
 function adminify_activity_logs($args = array())
 {
-    $adminify_activity_logs = new \WPAdminify\Inc\Modules\ActivityLogs\ActivityLogs();
+    $adminify_activity_logs = ActivityLogs::get_instance();
     $adminify_activity_logs->api->insert($args);
 }

@@ -1,60 +1,62 @@
 <?php
 defined('ABSPATH') or die('No Direct Access Sir!');
 
-$video_yt = esc_url($this->options['jltwp_adminify_login_bg_video_youtube']);
-$video_local = esc_attr($this->options['jltwp_adminify_login_bg_video_self_hosted']['url']);
+$video_type = $this->options['jltwp_adminify_login_bg_video_type'];
 
-$source = !empty($video_yt) ? empty($video_local) ? null : 'video/mp4' : 'YouTube';
+if ( $video_type == 'youtube' ) {
+    $source = $this->options['jltwp_adminify_login_bg_video_youtube'];
+} else {
+    $source = $this->options['jltwp_adminify_login_bg_video_self_hosted']['url'];
+}
 
-if ($source) {
+if ( empty($source) ) return;
+
+if ( $video_type ) {
+
     $video_autoloop = $this->options['jltwp_adminify_login_bg_video_loop'];
-    $video_poster   = $this->options['jltwp_adminify_login_bg_video_poster']['url'];
+    $video_poster   = '';
 
-    if (!empty($video_poster)) {
-        $video_poster = $video_poster;
+    if ( !empty($this->options['jltwp_adminify_login_bg_video_poster']) && !empty($this->options['jltwp_adminify_login_bg_video_poster']['url']) ) {
+        $this->options['jltwp_adminify_login_bg_video_poster']['url'];
     }
 
-    ob_start();  ?>
+    ob_start(); ?>
     <script type='text/javascript' src='<?php echo WP_ADMINIFY_ASSETS . 'vendors/vidim/vidim.min.js'; ?>?ver=<?php echo WP_ADMINIFY_VER; ?>'></script>
     <script>
         <?php
-        switch ($source) {
-            case 'YouTube': ?>
-                var src = '<?php echo $video_yt; ?>';
-                var adminifyVideoBG = new vidim('.login-background', {
+        switch ($video_type) {
+
+            case 'youtube': ?>
+                var src = '<?php echo esc_url($source); ?>';
+               new vidim('.login-background', {
                     src: src,
                     type: 'YouTube',
-                    poster: '<?php echo esc_url($video_poster); ?>',
                     quality: 'hd1080',
                     muted: true,
-                    loop: <?php echo $video_autoloop ? 'true' : 'false'; ?>,
-                    startAt: src.length > 1 ? src[1] : '0',
-                    showPosterBeforePlay: <?php echo $video_poster ? 'true' : 'false'; ?>
+                    startAt: 0,
+                    poster: '<?php echo esc_url($video_poster); ?>',
+                    loop: '<?php echo wp_validate_boolean($video_autoloop); ?>',
+                    showPosterBeforePlay: '<?php echo !empty($video_poster); ?>'
                 });
+            <?php break;
 
-            <?php
-                break;
-
-            case 'video/mp4':
-                $video_url = $video_local;
-                $video_url = $video_url; ?>
-                var adminifyVideoBG = new vidim('.login-background', {
+            case 'self_hosted': ?>
+               new vidim('.login-background', {
                     src: [{
                         type: 'video/mp4',
-                        src: '<?php echo esc_url($video_url); ?>',
-                    }, ],
+                        src: '<?php echo esc_url($source); ?>',
+                    }],
                     poster: '<?php echo esc_url($video_poster); ?>',
-                    showPosterBeforePlay: <?php echo $video_poster ? 'true' : 'false'; ?>,
-                    loop: <?php echo $video_autoloop ? 'true' : 'false'; ?>
+                    loop: '<?php echo wp_validate_boolean($video_autoloop); ?>',
+                    showPosterBeforePlay: '<?php echo !empty($video_poster); ?>'
                 });
-        <?php
-                break;
+            <?php break;
+
             default:
                 break;
         } ?>
     </script>
-<?php
+    <?php
 
-    $video_html = ob_get_clean();
-    echo $video_html;
+    echo ob_get_clean();
 }

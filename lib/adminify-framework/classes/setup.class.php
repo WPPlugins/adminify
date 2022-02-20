@@ -12,7 +12,7 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
 
     // Default constants
     public static $premium  = true;
-    public static $version  = '2.2.3';
+    public static $version  = '2.2.6';
     public static $dir      = '';
     public static $url      = '';
     public static $css      = '';
@@ -190,6 +190,7 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
       // Setup widget option framework
       if ( class_exists( 'ADMINIFY_Widget' ) && class_exists( 'WP_Widget_Factory' ) && ! empty( self::$args['widget_options'] ) ) {
         $wp_widget_factory = new WP_Widget_Factory();
+        global $wp_widget_factory;
         foreach ( self::$args['widget_options'] as $key => $value ) {
           if ( ! isset( self::$inited[$key] ) ) {
 
@@ -306,6 +307,7 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
       $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
       $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
       $plugin_dir     = str_replace( '//', '/', wp_normalize_path( WP_PLUGIN_DIR ) );
+      $plugin_dir     = str_replace( '/opt/bitnami', '/bitnami', $plugin_dir );
       $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
       $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
       $directory_uri  = ( $located_plugin ) ? WP_PLUGIN_URL : get_parent_theme_file_uri();
@@ -412,6 +414,7 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
         'color_group',
         'content',
         'date',
+        'datetime',
         'dimensions',
         'fieldset',
         'gallery',
@@ -492,67 +495,67 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
     // Enqueue admin and fields styles and scripts
     public static function add_admin_enqueue_scripts() {
 
-      // Loads scripts and styles only when needed
-      $wpscreen = get_current_screen();
+      if ( ! self::$enqueue ) {
 
-      if ( ! empty( self::$args['admin_options'] ) ) {
-        foreach ( self::$args['admin_options'] as $argument ) {
-          if ( substr( $wpscreen->id, -strlen( $argument['menu_slug'] ) ) === $argument['menu_slug'] ) {
-            self::$enqueue = true;
+        // Loads scripts and styles only when needed
+        $wpscreen = get_current_screen();
+
+        if ( ! empty( self::$args['admin_options'] ) ) {
+          foreach ( self::$args['admin_options'] as $argument ) {
+            if ( substr( $wpscreen->id, -strlen( $argument['menu_slug'] ) ) === $argument['menu_slug'] ) {
+              self::$enqueue = true;
+            }
           }
         }
-      }
 
-      if ( ! empty( self::$args['metabox_options'] ) ) {
-        foreach ( self::$args['metabox_options'] as $argument ) {
-          if ( in_array( $wpscreen->post_type, (array) $argument['post_type'] ) ) {
-            self::$enqueue = true;
+        if ( ! empty( self::$args['metabox_options'] ) ) {
+          foreach ( self::$args['metabox_options'] as $argument ) {
+            if ( in_array( $wpscreen->post_type, (array) $argument['post_type'] ) ) {
+              self::$enqueue = true;
+            }
           }
         }
-      }
 
-      if ( ! empty( self::$args['taxonomy_options'] ) ) {
-        foreach ( self::$args['taxonomy_options'] as $argument ) {
-          if ( in_array( $wpscreen->taxonomy, (array) $argument['taxonomy'] ) ) {
-            self::$enqueue = true;
+        if ( ! empty( self::$args['taxonomy_options'] ) ) {
+          foreach ( self::$args['taxonomy_options'] as $argument ) {
+            if ( in_array( $wpscreen->taxonomy, (array) $argument['taxonomy'] ) ) {
+              self::$enqueue = true;
+            }
           }
         }
-      }
 
-      if ( ! empty( self::$shortcode_instances ) ) {
-        foreach ( self::$shortcode_instances as $argument ) {
-          if ( ( $argument['show_in_editor'] && $wpscreen->base === 'post' ) || $argument['show_in_custom'] ) {
-            self::$enqueue = true;
+        if ( ! empty( self::$shortcode_instances ) ) {
+          foreach ( self::$shortcode_instances as $argument ) {
+            if ( ( $argument['show_in_editor'] && $wpscreen->base === 'post' ) || $argument['show_in_custom'] ) {
+              self::$enqueue = true;
+            }
           }
         }
-      }
 
-      if ( ! empty( self::$args['widget_options'] ) && ( $wpscreen->id === 'widgets' || $wpscreen->id === 'customize' ) ) {
-        self::$enqueue = true;
-      }
+        if ( ! empty( self::$args['widget_options'] ) && ( $wpscreen->id === 'widgets' || $wpscreen->id === 'customize' ) ) {
+          self::$enqueue = true;
+        }
 
-      if ( ! empty( self::$args['customize_options'] ) && $wpscreen->id === 'customize' ) {
-        self::$enqueue = true;
-      }
+        if ( ! empty( self::$args['customize_options'] ) && $wpscreen->id === 'customize' ) {
+          self::$enqueue = true;
+        }
 
-      if ( ! empty( self::$args['nav_menu_options'] ) && $wpscreen->id === 'nav-menus' ) {
-        self::$enqueue = true;
-      }
+        if ( ! empty( self::$args['nav_menu_options'] ) && $wpscreen->id === 'nav-menus' ) {
+          self::$enqueue = true;
+        }
 
-      if ( ! empty( self::$args['profile_options'] ) && ( $wpscreen->id === 'profile' || $wpscreen->id === 'user-edit' ) ) {
-        self::$enqueue = true;
-      }
+        if ( ! empty( self::$args['profile_options'] ) && ( $wpscreen->id === 'profile' || $wpscreen->id === 'user-edit' ) ) {
+          self::$enqueue = true;
+        }
 
-      if ( ! empty( self::$args['comment_options'] ) && $wpscreen->id === 'comment' ) {
-        self::$enqueue = true;
-      }
+        if ( ! empty( self::$args['comment_options'] ) && $wpscreen->id === 'comment' ) {
+          self::$enqueue = true;
+        }
 
-      if ( $wpscreen->id === 'tools_page_adminify-welcome' ) {
-        self::$enqueue = true;
-      }
+        if ( $wpscreen->id === 'tools_page_adminify-welcome' ) {
+          self::$enqueue = true;
+        }
 
-      if ( $wpscreen->is_network && strpos($wpscreen->id, 'wp-adminify_page_adminify') !== false ) {
-        self::$enqueue = true;
       }
 
       if ( ! apply_filters( 'adminify_enqueue_assets', self::$enqueue ) ) {
@@ -573,8 +576,8 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
       if ( apply_filters( 'adminify_fa4', false ) ) {
         wp_enqueue_style( 'adminify-fa', 'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome'. $min .'.css', array(), '4.7.0', 'all' );
       } else {
-        wp_enqueue_style( 'adminify-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/all'. $min .'.css', array(), '5.15.3', 'all' );
-        wp_enqueue_style( 'adminify-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/v4-shims'. $min .'.css', array(), '5.15.3', 'all' );
+        wp_enqueue_style( 'adminify-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all'. $min .'.css', array(), '5.15.5', 'all' );
+        wp_enqueue_style( 'adminify-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims'. $min .'.css', array(), '5.15.5', 'all' );
       }
 
       // Main style
@@ -742,10 +745,10 @@ if ( ! class_exists( 'ADMINIFY' ) ) {
 
       }
 
-      if ( ! empty( $field_type ) ) {
+      // These attributes has been sanitized above.
+      echo '<div class="adminify-field adminify-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>';
 
-        // These attributes has been sanitized above.
-        echo '<div class="adminify-field adminify-field-'. $field_type . $is_pseudo . $class . $visible .'"'. $depend .'>';
+      if ( ! empty( $field_type ) ) {
 
         if ( ! empty( $field['fancy_title'] ) ) {
           echo '<div class="adminify-fancy-title">' . $field['fancy_title'] .'</div>';

@@ -1,4 +1,4 @@
-# Copyright (C) 2021 WP_Adminify
+# Copyright (C) 2022 WP_Adminify
 # This file is distributed under the same license as the WP_Adminify package.
 msgid ""
 msgstr ""
@@ -13,47 +13,47 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../Inc/Modules/Folders/Folders.php:502, ../Inc/Modules/Folders/Folders.php:509
+#: ../Inc/Modules/Folders/Folders.php:504, ../Inc/Modules/Folders/Folders.php:511
 msgid "Folders"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:503, ../Inc/Modules/Folders/Folders.php:515
+#: ../Inc/Modules/Folders/Folders.php:505, ../Inc/Modules/Folders/Folders.php:517
 msgid "Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:504
+#: ../Inc/Modules/Folders/Folders.php:506
 msgid "All Folders"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:505
+#: ../Inc/Modules/Folders/Folders.php:507
 msgid "Edit Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:506
+#: ../Inc/Modules/Folders/Folders.php:508
 msgid "Update Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:507
+#: ../Inc/Modules/Folders/Folders.php:509
 msgid "Add New Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:508
+#: ../Inc/Modules/Folders/Folders.php:510
 msgid "Add folder name"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:510
+#: ../Inc/Modules/Folders/Folders.php:512
 msgid "Search Folders"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:511
+#: ../Inc/Modules/Folders/Folders.php:513
 msgid "Parent Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:595
+#: ../Inc/Modules/Folders/Folders.php:597
 msgid "Move selected items"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:636
+#: ../Inc/Modules/Folders/Folders.php:638
 msgid "Move to Folder"
 msgstr ""
 

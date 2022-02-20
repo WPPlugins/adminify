@@ -42,7 +42,7 @@ if ( ! class_exists( 'ADMINIFY_Field_gallery' ) ) {
       echo '<a href="#" class="button button-primary adminify-button">'. $args['add_title'] .'</a>';
       echo '<a href="#" class="button adminify-edit-gallery'. esc_attr( $hidden ) .'">'. $args['edit_title'] .'</a>';
       echo '<a href="#" class="button adminify-warning-primary adminify-clear-gallery'. esc_attr( $hidden ) .'">'. $args['clear_title'] .'</a>';
-      echo '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .'/>';
+      echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. $this->field_attributes() .'/>';
 
       echo $this->field_after();
 

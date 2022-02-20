@@ -25,6 +25,13 @@ class ActivityLogs
     protected $_list_table = null;
     protected $_screens = array();
 
+    public static $instance;
+
+    public static function get_instance() {
+        if ( is_null(self::$instance) ) self::$instance = new self();
+        return self::$instance;
+    }
+
     public function __construct()
     {
         global $wpdb;
@@ -36,7 +43,7 @@ class ActivityLogs
             new DB_Table();
 
             $this->api = new Api();
-            $this->hooks = new Hooks();
+            $this->hooks = Hooks::get_instance();
 
             $wpdb->adminify_activity_logs = $wpdb->prefix . 'adminify_activity_logs';
         }
@@ -72,7 +79,7 @@ class ActivityLogs
 
         if ($action == 'delete') {
             check_admin_referer('delete-log_' . $log_id);
-            $adminify_activity_logs = new \WPAdminify\Inc\Modules\ActivityLogs\ActivityLogs();
+            $adminify_activity_logs = ActivityLogs::get_instance();
             $adminify_activity_logs->api->delete($log_id);
         }
 

@@ -15,7 +15,7 @@ class Folders
     {
         $needed_keys = [ 'folders_user_roles', 'folders_enable_for', 'folders_media' ];
         $this->options = (array) array_intersect_key( AdminSettings::get_instance()->get(), array_flip( $needed_keys ) );
-        add_action( 'init', [ $this, 'register_folders_terms' ] );
+        add_action( 'init', [ $this, 'register_folders_terms' ], 999 );
         add_action( 'admin_footer', [ $this, 'add_footer_markup' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
         add_action( 'wp_ajax_adminify_folder', [ $this, 'handle_adminify_folder' ] );
@@ -143,6 +143,9 @@ class Folders
             'hide_empty' => false,
             'pad_counts' => true,
         ) );
+        if ( is_wp_error( $folders ) ) {
+            return [];
+        }
         foreach ( $folders as $folder ) {
             $count = $this->items_in_taxonomy( $folder->term_id, $post_type, $post_type_tax );
             $color = get_term_meta( $folder->term_id, '_wp_adminify_fodler_color', true );

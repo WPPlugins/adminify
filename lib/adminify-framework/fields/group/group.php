@@ -24,8 +24,8 @@ if (!class_exists('ADMINIFY_Field_group')) {
       $args = wp_parse_args($this->field, array(
         'max'                    => 0,
         'min'                    => 0,
-        'min_text'              => '',
-        'max_text'              => '',
+        'min_text'               => '',
+        'max_text'               => '',
         'fields'                 => array(),
         'button_title'           => esc_html__('Add New', 'adminify'),
         'accordion_title_prefix' => '',

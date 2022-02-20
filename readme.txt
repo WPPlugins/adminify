@@ -2,7 +2,7 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 5.8.2
+Tested up to: 5.9
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPLv2
@@ -16,11 +16,10 @@ WordPress Dashboard customization is easier than before with [WP Adminify](https
 
 
 >[Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
->
-> 50% Discount for Black Friday and Cyber Monday, Coupon Code: BFCM50  [Purchase Now](https://wpadminify.com/pricing/)
 
+WP Adminify comes with some pre-built themes for your dashboard. With a single click, you can change the entire color scheme of your WordPress Admin area. It has a perfect setup wizard, where you can enable or disable all necessary modules, define your website's logo, and more.
 
-***A great tool for Customize WordPress Dashboard by WP Adminify***
+***Some modules to customize WordPress Dashboard by WP Adminify***
 
 
 ## WP Adminify - Powerhouse Toolkit for WordPress Dashboard ##
@@ -78,7 +77,9 @@ This plugin gives you access to the following feature:
 
 18. [Server Information](https://wpadminify.com/server-information/): WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file.
 
+19. [Light & Dark Mode](https://wpadminify.com/dark-mode/): Set schedule dark mode on specific type or operating system. When your OS will be on dark mode, your website dashbaord automatically turn into dark. You can customize the logo for light and dark mode too.
 
+20. Default Admin Theme: WP Adminify comes with some pre built Admin Theme. From the Customize option, you can select your desire color palate to see instant changes.
 
 
 == More Key Features by WP Adminify ==
@@ -293,7 +294,17 @@ Rate us on [WordPress Forum](https://wordpress.org/support/plugin/adminify/revie
 [Support Forum](https://wpadminify.com/support/)
 [Pre-Sale Questions](https://wpadminify.com/contact/)
 
+== ✋Want More - ==
 
+If you like our Master Addons plugin then why not check some other plugins that developed by us:
+
+🚀 [Master Addons:](https://wordpress.org/plugins/adminify/) - One of the best Elementor Addon plugin that packed with 70+ elements and extensions. You will get all essential elements to design any type Website.
+
+🚴🏻‍♂️ [Image Comparison for Elementor:](https://wordpress.org/plugins/image-comparison-elementor-addon/) - This plugin dedicatedly made for image comparison element. You will get a multiple variation for image comparison. Showcase your before after work easily with the help of this plugin.
+
+🍡 [Master Accordion:](https://wordpress.org/plugins/wp-awesome-faq/) - If you are a default WordPress user and need a proper accordion plugin then Master Accordion is for you. You can add as much accordion as you need in multiple way.
+
+🏕 [WordPress prettyPhoto:](https://wordpress.org/plugins/prettyphoto/) - This plugin helps you to enable lightbox for your any media file, flash, YouTube, iframes and ajax. Just enable PreetyPhoto in your desired media file and you are done.
 
 
 == Frequently Asked Questions ==
@@ -337,9 +348,49 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 
-
 == Changelog ==
-= 1.2.0 (22-12-2021)=
+= 2.0.1 (24-01-2022)=
+* Added: Setup Wizard added for easily configure full plugin settings
+* Added: Added New Menu "Setup Wizard"
+* Added: Menu Settings - Mini Mode not Folded Menu settings issue fixed
+* Added: Added 9 Preset Templates with Custom Color Selections like - Body Background Color, Menu Background, Menu Text Color, Admin Bar Background, Admin Bar Icon Color, Admin Bar Search Background, Admin Bar Text Color, Notification Background, Text Color,  Button Background etc.
+* Updated: Login Customizer Module fully re-coded with Live Preview and Templates structure re-coded
+* Updated: Network Data Clone with Checkbox options added. Supported Clone data - Adminify Options, Sidebar Settings, Custom CSS and JS, Admin Columns Data, Saved Admin Notices, Notification Bar, Login Customizer etc.
+* Updated: Networks Options Clone UI updated with Dark Mode supports
+* Fixed: Admin Dashboard CSS not working issue fixed
+* Updated: Adminify Framework Updated
+* Updated: Enable Schedule Dark Mode "Start Time" and "End Time" updated with time picker.
+* Updated: Admin Pages updated Compatability with any page builder like Elementor, Brizy, Oxygen Builder, Beaver Builder etc.
+* Improved: Network Theme Admin style page improved styles and UX
+* Fixed: Admin Bar issue with WP Ultimo, Fluent Forms, Fluent CRM and few other plugins fixed
+* Fixed: Logo Login URL "http://1" issue fixed. Thanks a lot @Philip Levine for informing about the issue
+* Updated: Plugin Compatability for Network or Multisite and Individual Sites configuration updated
+* Updated: Elementor Notice toolbar partially hidden issue fixed. Thanks a lot @brian.dragutsky for informing about this.
+* Updated: Dismiss Admin Notices Description updated
+* Fixed: Fatal Error while Activation WP Adminify. Thanks to @gerold1968, Support URL: https://wordpress.org/support/topic/cannot-install-fatal-error/
+* Fixed: Folder Modules conflicting with Blocksy Theme issue fixed.
+* Fixed: PHP Deprecated:  Non-static method Freemius_Api_WordPress::Test() should not be called statically in '../plugins/adminify/lib/freemius/includes/class-fs-api.php' on line 404 issue fixed
+* Fixed: If Adminify Activated then WooCommerce needs to click twice on "Active" Plugin and not activation issue fixed.
+* Fixed: If any other Plugin or Theme has Freemius then conflicting with Freemius Library and "WP Adminify" not activating with fatal error issue fixed
+* Updated: Admin Bar SVG Icon visibility issue fixed
+* Fixed: Dashboard widget "Real-time Server Info" shows accurate data from Linux Server
+* Fixed: "Real-time Server Info" counting original Server Time
+* Updated: Sidebar Generator not working while on Gutenberg Editor issue fixed
+* Updated: For Network Admin Page - Dark/Light switcher not working issue fixed
+* Updated: Individual Multisite sites Light/Dark Switcher not working issue fixed
+* Fixed: Conflicting with Elementor Pro - "An error appears on every page of the site: Warning: array_merge(): Expected parameter 1 to be an array, null given" issue fixed
+* Updated: If "Admin Notice" enabled then WooCommerce product "wp-admin/edit.php?post_type=product", Product Import not working issue fixed
+* Fixed: If Admin Notice enabled then WooCommerce Products/Orders not showing issue fixed
+* Updated: WP Adminify White Labeling can be done for "Agency or Higher" plans
+* Updated: Admin Bar Bottom position dropdown not working vertically issue fixed
+* Updated: "WP Adminify" White Label was only for "Agency". Now it'll work for Agency and Higher plans
+* Fixed: "Admin Bar Scroll" on Gutenberg Post Editor issue fixed.
+* Fixed: Publish Button Overlap on Gutenberg Post Editor issue fixed
+* Fixed: Settings, Yoast SEO, Brizy icons on Gutenberg Post Editor alignment and style issue fixed
+
+
+
+= 2.0.0 (22-12-2021)=
 * Added: Module - "Adminify UI", you can completely disable Adminify UI and work on WordPress default UI.
 * Fixed: Menu Icon not showing issue fixed
 * Fixed: Conflict with "Fluent Form" issue fixed

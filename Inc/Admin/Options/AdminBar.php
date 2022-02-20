@@ -102,24 +102,8 @@ class AdminBar extends AdminSettingsModel
         ),
         );
         $fields[] = array(
-            'id'         => 'admin_bar_position',
-            'type'       => 'button_set',
-            'title'      => __( 'Admin Bar Postion', WP_ADMINIFY_TD ),
-            'options'    => array(
-            'top'         => __( 'Top', WP_ADMINIFY_TD ),
-            'pro_feature' => __( 'Bottom', WP_ADMINIFY_TD ),
-        ),
-            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_position'],
-            'dependency' => array(
-            'enable_admin_bar',
-            '==',
-            'true',
-            'true'
-        ),
-        );
-        $fields[] = array(
             'type'       => 'notice',
-            'title'      => '',
+            'title'      => __( 'Admin Bar Postion', WP_ADMINIFY_TD ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array(
@@ -137,7 +121,7 @@ class AdminBar extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'admin_bar_menu',
             'type'       => 'switcher',
-            'title'      => __( 'Hide "WP Adminify" Menu', WP_ADMINIFY_TD ),
+            'title'      => __( '"WP Adminify" Menu', WP_ADMINIFY_TD ),
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_menu'],
             'text_on'    => __( 'Show', WP_ADMINIFY_TD ),
             'text_off'   => __( 'Hide', WP_ADMINIFY_TD ),

@@ -35,6 +35,7 @@ class Adminify_Server_Uptime
         add_action('wp_dashboard_setup', [$this, 'jltwp_adminify_server_uptime']);
         add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_server_uptime_scripts']);
         add_action('wp_ajax_adminify_live_server_stats', [$this, 'adminify_live_server_stats']);
+
     }
 
 
@@ -93,6 +94,8 @@ class Adminify_Server_Uptime
             $wp_memory_usage            = $this->server_info->get_server_memory_usage();
             $wp_memory_usage_percentage = ServerInfo::wp_memory_usage_percentage();
 
+            $server_uptime = $this->server_info->get_server_uptime();
+
             if ($this->server_info->is_shell_enable()) {
 
                 // CPU Details
@@ -105,27 +108,6 @@ class Adminify_Server_Uptime
                 $free_ram_server           = $server_ram_details['MemFree'];
                 $used_ram_server           = ($total_ram_server - $free_ram_server);
 
-
-                // $server_uptime             = trim(shell_exec("cut -d. -f1 /proc/uptime"));
-                if (function_exists('shell_exec')) {
-                    $data = shell_exec('uptime');
-                    $uptime = explode(' up ', $data);
-                    $uptime = explode(',', $uptime[1]);
-                    // $uptime = $uptime[0] .', '.$uptime[1];
-                    // $uptime = str_replace(' days', '', $uptime[0]) .','.$uptime[1];
-                    $hours = explode(':', $uptime[1])[0];
-                    $minutes = explode(':', $uptime[1])[1];
-                }
-
-
-                $datetime = time();
-                $seconds_of_days = $uptime[0] * 24 * 60 * 60;
-                $seconds_of_hours = $hours * 60 * 60;
-                $seconds_of_minutes = $minutes * 60;
-
-                $datetime_diff = $datetime - $seconds_of_days - $seconds_of_hours - $seconds_of_minutes;
-                $server_uptime_date  = date('M j, Y H:i:s', $datetime_diff);
-
                 $output_json = array(
                     'cpu_load'           => round($cpu_load, 0, PHP_ROUND_HALF_UP),
                     'memory_usage_MB'    => round($memory_usage_MB, 0, PHP_ROUND_HALF_UP),
@@ -134,27 +116,31 @@ class Adminify_Server_Uptime
                     'free_ram'           => $free_ram_server,
                     'used_ram'           => round($used_ram_server, 0, PHP_ROUND_HALF_UP),
                     'ram_usage_pos'      => $server_ram_details['MemUsagePercentage'],
-                    'uptime'             => $server_uptime_date,
+                    'uptime'             => $server_uptime,
                     'wp_memory_usage'    => round($wp_memory_usage_percentage, 0, PHP_ROUND_HALF_UP),
                     'refresh_interval'   => 200
                 );
 
-                echo json_encode($output_json);
+                wp_send_json_success( $output_json );
+                
             } else {
 
-                $memory_usage_MB           = function_exists('memory_get_usage') ? round(memory_get_usage() / 1024 / 1024, 2) : 0;
+                $memory_usage_MB = function_exists('memory_get_usage') ? round(memory_get_usage() / 1024 / 1024, 2) : 0;
 
                 $output_json = array(
                     'cpu_load'         => null,
                     'memory_usage_MB'    => $memory_usage_MB,
                     'memory_usage_pos'   => $wp_memory_usage['MemUsageFormat'],
+                    'uptime'             => $server_uptime,
                     'wp_memory_usage'    => $wp_memory_usage_percentage,
                     'refresh_interval'   => 200
                 );
-                echo json_encode($output_json);
+
+                wp_send_json_success( $output_json );
             }
-            die();
+            
         }
+
     }
 
     /**
@@ -164,9 +150,11 @@ class Adminify_Server_Uptime
      */
     public function jltwp_adminify_server_uptime_details()
     {
-?>
+        ?>
         <div class="adminify-server-right-now">
+
             <div class="columns mb-5">
+
                 <div class="column">
                     <div class="adminify-server-right-now has-text-centered mb-2">
                         <h4 class="adminify-title">
@@ -179,8 +167,6 @@ class Adminify_Server_Uptime
                             </svg>
                         </div>
                     </div>
-
-
                 </div>
 
                 <div class="column">
@@ -196,9 +182,11 @@ class Adminify_Server_Uptime
                         </div>
                     </div>
                 </div>
+
             </div>
 
             <div class="columns">
+
                 <div class="column">
                     <div class="adminify-server-right-now has-text-centered mb-2">
                         <h4 class="adminify-title">
@@ -227,11 +215,12 @@ class Adminify_Server_Uptime
 
             </div>
 
-
             <div class="adminify-server-uptime has-text-centered" id="adminify-server-uptime">
+
                 <h4 class="adminify-title">
                     <?php echo esc_html__('Server Uptime: ', WP_ADMINIFY_TD); ?>
                 </h4>
+
                 <div class="adminify-uptime-counter">
                     <div id="time-elapsed">
                         <ul class="mb-0 is-flex is-align-items-center is-justify-content-center is-uppercase">
@@ -254,13 +243,11 @@ class Adminify_Server_Uptime
                         </ul>
                     </div>
 
-                    <!-- <div id=""></div> -->
-
                 </div>
+
             </div>
 
         </div>
-<?php
-
+        <?php
     }
 }

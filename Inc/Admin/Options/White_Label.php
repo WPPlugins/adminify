@@ -20,7 +20,7 @@ class White_Label extends AdminSettingsModel
         return [
             'jltwp_adminify_wl_plugin_logo'            => '',
             'jltwp_adminify_wl_plugin_name'            => 'WP Adminify',
-            'jltwp_adminify_wl_plugin_desc'            => ' Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Professional & Clean UI, White Label, Analytics, Charts, Menu UI, WP Dark Theme, User Roles management, Multisite Support and many more to get amazed.',
+            'jltwp_adminify_wl_plugin_desc'            => 'Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Professional & Clean UI, White Label, Analytics, Charts, Menu UI, WP Dark Theme, User Roles management, Multisite Support and many more to get amazed.',
             'jltwp_adminify_wl_plugin_author_name'     => 'Jewel Theme',
             'jltwp_adminify_wl_plugin_menu_label'      => 'WP Adminify',
             'jltwp_adminify_wl_plugin_url'             => 'https://wpadminify.com',

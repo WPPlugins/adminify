@@ -18,6 +18,18 @@ class General_Settings extends AdminSettingsModel
     public function get_defaults()
     {
         return [
+            'adminify_theme'                     => 'preset1',
+            'adminify_theme_custom_colors'       => [
+            '--adminify-preset-background'    => '#F9F9F9',
+            '--adminify-menu-bg'              => '#4738a6',
+            '--adminify-menu-text-color'      => '#ffffff',
+            '--adminify-admin-bar-bg'         => '#4738a6',
+            '--adminify-admin-bar-icon'       => '#ffffff',
+            '--adminify-admin-bar-input-bg'   => '#594caf',
+            '--adminify-admin-bar-input-text' => '#ffffff',
+            '--adminify-notif-bg-color'       => '#FD49A0',
+            '--adminify-btn-bg'               => '#48c7fd',
+        ],
             'admin_general_google_font'          => array(
             'font-family' => 'Nunito Sans',
             'font-weight' => '400',
@@ -53,7 +65,7 @@ class General_Settings extends AdminSettingsModel
         ];
     }
     
-    public function general_google_fonts( &$fields )
+    public function general_template_preset_google_fonts( &$fields )
     {
         $fields[] = array(
             'type'    => 'subheading',
@@ -63,6 +75,36 @@ class General_Settings extends AdminSettingsModel
             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
             'https://www.facebook.com/groups/jeweltheme',
             'https://wpadminify.com/support/'
+        ),
+        );
+        $fields[] = array(
+            'id'      => 'adminify_theme',
+            'type'    => 'image_select',
+            'title'   => __( 'Adminify UI Templates', WP_ADMINIFY_TD ),
+            'options' => array(
+            'preset1' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-1.png',
+            'preset2' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-2.png',
+            'preset3' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-3.png',
+            'preset4' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-4.png',
+            'preset5' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-5.png',
+            'preset6' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-6.png',
+            'preset7' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-7.png',
+            'preset8' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-8.png',
+            'preset9' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-9.png',
+            'custom'  => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-10.png',
+        ),
+            'default' => $this->get_default_field( 'adminify_theme' ),
+        );
+        $fields[] = array(
+            'title'      => '',
+            'type'       => 'notice',
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro(),
+            'dependency' => array(
+            'adminify_theme|adminify_theme',
+            '!=|!=',
+            'preset1|preset2',
+            'any'
         ),
         );
         $fields[] = array(
@@ -151,7 +193,7 @@ class General_Settings extends AdminSettingsModel
     {
         $fields[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Body Color', WP_ADMINIFY_TD ),
+            'content' => __( 'Body Background', WP_ADMINIFY_TD ),
         );
         $fields[] = array(
             'id'      => 'admin_general_bg',
@@ -209,7 +251,7 @@ class General_Settings extends AdminSettingsModel
             return;
         }
         $fields = [];
-        $this->general_google_fonts( $fields );
+        $this->general_template_preset_google_fonts( $fields );
         $this->general_fields( $fields );
         $this->general_gradient_bg( $fields );
         $this->general_image_bg( $fields );

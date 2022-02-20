@@ -18,25 +18,25 @@ class Background_Section extends Customize_Model
     public function get_defaults()
     {
         return [
-            'jltwp_adminify_login_bg_video_type'        => 'self_hosted',
-            'jltwp_adminify_login_bg_video_self_hosted' => '',
-            'jltwp_adminify_login_bg_video_youtube'     => '',
-            'jltwp_adminify_login_bg_video_loop'        => true,
-            'jltwp_adminify_login_bg_video_poster'      => '',
-            'jltwp_adminify_login_bg_slideshow'         => '',
-            'jltwp_adminify_login_bg_type'              => 'color_image',
-            'jltwp_adminify_login_bg_color_opt'         => 'color',
-            'jltwp_adminify_login_bg_color'             => array(
+            'jltwp_adminify_login_bg_video_type'             => '',
+            'jltwp_adminify_login_bg_video_self_hosted'      => '',
+            'jltwp_adminify_login_bg_video_youtube'          => '',
+            'jltwp_adminify_login_bg_video_loop'             => true,
+            'jltwp_adminify_login_bg_video_poster'           => '',
+            'jltwp_adminify_login_bg_slideshow'              => '',
+            'jltwp_adminify_login_bg_type'                   => 'color_image',
+            'jltwp_adminify_login_bg_color_opt'              => 'color',
+            'jltwp_adminify_login_bg_color'                  => array(
             'background-color'      => '',
             'background-position'   => 'center center',
             'background-repeat'     => 'repeat-x',
             'background-attachment' => 'fixed',
             'background-size'       => 'cover',
         ),
-            'jltwp_adminify_login_gradient_bg'          => array(
-            'background-color'              => '#009e44',
-            'background-gradient-color'     => '#81d742',
-            'background-gradient-direction' => '135deg',
+            'jltwp_adminify_login_gradient_bg'               => array(
+            'background-color'              => '',
+            'background-gradient-color'     => '',
+            'background-gradient-direction' => '',
             'background-position'           => 'center center',
             'background-repeat'             => 'repeat-x',
             'background-attachment'         => 'fixed',
@@ -45,6 +45,10 @@ class Background_Section extends Customize_Model
             'background-clip'               => 'padding-box',
             'background-blend-mode'         => 'normal',
         ),
+            'jltwp_adminify_login_bg_overlay_type'           => '',
+            'jltwp_adminify_login_bg_overlay_color'          => '',
+            'jltwp_adminify_login_bg_overlay_gradient_color' => '',
+            'jltwp_adminify_login_overlay_opacity'           => '',
         ];
     }
     
@@ -107,6 +111,50 @@ class Background_Section extends Customize_Model
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array( 'jltwp_adminify_login_bg_type', 'any', 'video,slideshow' ),
+        );
+        $bg_fields[] = array(
+            'id'      => 'jltwp_adminify_login_bg_overlay_type',
+            'type'    => 'button_set',
+            'title'   => __( 'Overlay', WP_ADMINIFY_TD ),
+            'options' => array(
+            'color'    => __( 'Color ', WP_ADMINIFY_TD ),
+            'gradient' => __( 'Gradient', WP_ADMINIFY_TD ),
+        ),
+            'default' => $this->get_default_field( 'jltwp_adminify_login_bg_overlay_type' ),
+        );
+        $bg_fields[] = array(
+            'id'                    => 'jltwp_adminify_login_bg_overlay_color',
+            'type'                  => 'background',
+            'background_image'      => false,
+            'background_position'   => false,
+            'background_repeat'     => false,
+            'background_attachment' => false,
+            'background_size'       => false,
+            'default'               => $this->get_default_field( 'jltwp_adminify_login_bg_overlay_color' ),
+            'dependency'            => array(
+            'jltwp_adminify_login_bg_overlay_type',
+            '==',
+            'color',
+            true
+        ),
+        );
+        $bg_fields[] = array(
+            'type'       => 'notice',
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro(),
+            'dependency' => array( 'jltwp_adminify_login_bg_overlay_type', '==', 'gradient' ),
+        );
+        $bg_fields[] = array(
+            'id'         => 'jltwp_adminify_login_overlay_opacity',
+            'type'       => 'slider',
+            'title'      => __( 'Overlay Opacity', WP_ADMINIFY_TD ),
+            'dependency' => array(
+            'jltwp_adminify_login_bg_overlay_type',
+            '!=',
+            '',
+            true
+        ),
+            'default'    => $this->get_default_field( 'jltwp_adminify_login_overlay_opacity' ),
         );
     }
     

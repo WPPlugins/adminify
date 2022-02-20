@@ -217,109 +217,102 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 		do_action('jltwp_adminify_login_header');
 
 		?>
-		<div class="columns all-centered">
-			<div id="login">
-				<h1>
-					<a class="wp-adminify-logo-login-link" id="wp-adminify-logo-login-link" href="https://litoanoare.com<?php //echo esc_url($login_header_url);
-																														?>" title="<?php echo esc_attr($login_header_text); ?>">
-						<span id="logo-text"><?php echo esc_html($login_header_text); ?></span>
-					</a>
-				</h1>
-				<?php
-				/**
-				 * Filters the message to display above the login form.
-				 *
-				 * @since 2.1.0
-				 *
-				 * @param string $message Login message text.
-				 */
-				$message = apply_filters('login_message', $message);
+		<div id="login">
+			<h1><a href="<?php echo esc_url($login_header_url); ?>"><?php echo esc_html($login_header_text); ?></a></h1>
+			<?php
+			/**
+			 * Filters the message to display above the login form.
+			 *
+			 * @since 2.1.0
+			 *
+			 * @param string $message Login message text.
+			 */
+			$message = apply_filters('login_message', $message);
 
-				if (!empty($message)) {
-					echo $message . "\n";
-				}
+			if (!empty($message)) {
+				echo $message . "\n";
+			}
 
-				// In case a plugin uses $error rather than the $wp_errors object.
-				if (!empty($error)) {
-					$wp_error->add('error', $error);
-					unset($error);
-				}
+			// In case a plugin uses $error rather than the $wp_errors object.
+			if (!empty($error)) {
+				$wp_error->add('error', $error);
+				unset($error);
+			}
 
-				if ($wp_error->has_errors()) {
-					$errors   = '';
-					$messages = '';
+			if ($wp_error->has_errors()) {
+				$errors   = '';
+				$messages = '';
 
-					foreach ($wp_error->get_error_codes() as $code) {
-						$severity = $wp_error->get_error_data($code);
-						foreach ($wp_error->get_error_messages($code) as $error_message) {
-							if ('message' === $severity) {
-								$messages .= '	' . $error_message . "<br />\n";
-							} else {
-								$errors .= '	' . $error_message . "<br />\n";
-							}
+				foreach ($wp_error->get_error_codes() as $code) {
+					$severity = $wp_error->get_error_data($code);
+					foreach ($wp_error->get_error_messages($code) as $error_message) {
+						if ('message' === $severity) {
+							$messages .= '	' . $error_message . "<br />\n";
+						} else {
+							$errors .= '	' . $error_message . "<br />\n";
 						}
 					}
-
-					if (!empty($errors)) {
-						/**
-						 * Filters the error messages displayed above the login form.
-						 *
-						 * @param string $errors Login error message.
-						 */
-						echo '<div id="login_error">' . apply_filters('login_errors', $errors) . "</div>\n";
-					}
-
-					if (!empty($messages)) {
-						/**
-						 * Filters instructional messages displayed above the login form.
-						 *
-						 * @param string $messages Login messages.
-						 */
-						echo '<p class="message">' . apply_filters('login_messages', $messages) . "</p>\n";
-					}
-				}
-			} // End of jltwp_adminify_login_header()
-
-			/**
-			 * Outputs the footer for the login page.
-			 *
-			 * @since 3.1.0
-			 *
-			 * @param string $input_id Which input to auto-focus.
-			 */
-			function jltwp_adminify_login_footer($input_id = '')
-			{
-				global $interim_login;
-
-				// Don't allow interim logins to navigate away from the page.
-				if (!$interim_login) {
-				?>
-					<p id="backtoblog">
-						<a href="<?php echo esc_url(home_url('/')); ?>">
-							<?php
-							/* translators: %s: Site title. */
-							printf(_x('&larr; <span id="wp-adminify-back-to-site">Back to</span> %s', 'site'), get_bloginfo('title', 'display'));
-							?>
-						</a>
-					</p>
-				<?php
-
-					the_privacy_policy_link('<div class="privacy-policy-page-link">', '</div>');
 				}
 
+				if (!empty($errors)) {
+					/**
+					 * Filters the error messages displayed above the login form.
+					 *
+					 * @param string $errors Login error message.
+					 */
+					echo '<div id="login_error">' . apply_filters('login_errors', $errors) . "</div>\n";
+				}
+
+				if (!empty($messages)) {
+					/**
+					 * Filters instructional messages displayed above the login form.
+					 *
+					 * @param string $messages Login messages.
+					 */
+					echo '<p class="message">' . apply_filters('login_messages', $messages) . "</p>\n";
+				}
+			}
+		} // End of jltwp_adminify_login_header()
+
+		/**
+		 * Outputs the footer for the login page.
+		 *
+		 * @since 3.1.0
+		 *
+		 * @param string $input_id Which input to auto-focus.
+		 */
+		function jltwp_adminify_login_footer($input_id = '')
+		{
+			global $interim_login;
+
+			// Don't allow interim logins to navigate away from the page.
+			if (!$interim_login) {
+			?>
+				<p id="backtoblog">
+					<a href="<?php echo esc_url(home_url('/')); ?>">
+						<?php
+						/* translators: %s: Site title. */
+						printf(_x('&larr; <span id="wp-adminify-back-to-site">Back to</span> %s', 'site'), get_bloginfo('title', 'display'));
+						?>
+					</a>
+				</p>
+			<?php
+
+				the_privacy_policy_link('<div class="privacy-policy-page-link">', '</div>');
+			}
+
+			?>
+		</div><?php // End of <div id="login">
 				?>
-			</div><?php // End of <div id="login">
-					?>
-		</div>
 
 		<?php
 
-				/**
-				 * Fires in the login page footer.
-				 *
-				 * @since 3.1.0
-				 */
-				do_action('jltwp_adminify_login_footer');
+			/**
+			 * Fires in the login page footer.
+			 *
+			 * @since 3.1.0
+			 */
+			do_action('jltwp_adminify_login_footer');
 
 		?>
 		<div class="clear"></div>
@@ -327,15 +320,15 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 
 	</html>
 <?php
-			}
+		}
 
-			/**
-			 * Outputs the Javascript to handle the form shaking.
-			 *
-			 * @since 3.0.0
-			 */
-			function jltwp_adminify_shake_js()
-			{
+		/**
+		 * Outputs the Javascript to handle the form shaking.
+		 *
+		 * @since 3.0.0
+		 */
+		function jltwp_adminify_shake_js()
+		{
 ?>
 	<script type="text/javascript">
 		addLoadEvent = function(func) {
@@ -382,299 +375,299 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 		});
 	</script>
 	<?php
+		}
+
+
+		/**
+		 * Handles sending password retrieval email to user.
+		 *
+		 * @return bool|WP_Error True: when finish. WP_Error on error
+		 */
+		function jltwp_adminify_retrieve_password()
+		{
+			$errors = new WP_Error();
+
+			if (empty($_POST['user_login']) || !is_string($_POST['user_login'])) {
+				$errors->add('empty_username', __('<strong>ERROR</strong>: Enter a username or email address.'));
+			} elseif (strpos($_POST['user_login'], '@')) {
+				$user_data = get_user_by('email', trim(wp_unslash($_POST['user_login'])));
+				if (empty($user_data)) {
+					$errors->add('invalid_email', __('<strong>ERROR</strong>: There is no account with that username or email address.'));
+				}
+			} else {
+				$login     = trim($_POST['user_login']);
+				$user_data = get_user_by('login', $login);
 			}
 
-
 			/**
-			 * Handles sending password retrieval email to user.
+			 * Fires before errors are returned from a password reset request.
+			 * @since 4.4.0 Added the `$errors` parameter.
 			 *
-			 * @return bool|WP_Error True: when finish. WP_Error on error
+			 * @param WP_Error $errors A WP_Error object containing any errors generated
+			 *                         by using invalid credentials.
 			 */
-			function jltwp_adminify_retrieve_password()
-			{
-				$errors = new WP_Error();
+			do_action('lostpassword_post', $errors);
 
-				if (empty($_POST['user_login']) || !is_string($_POST['user_login'])) {
-					$errors->add('empty_username', __('<strong>ERROR</strong>: Enter a username or email address.'));
-				} elseif (strpos($_POST['user_login'], '@')) {
-					$user_data = get_user_by('email', trim(wp_unslash($_POST['user_login'])));
-					if (empty($user_data)) {
-						$errors->add('invalid_email', __('<strong>ERROR</strong>: There is no account with that username or email address.'));
-					}
-				} else {
-					$login     = trim($_POST['user_login']);
-					$user_data = get_user_by('login', $login);
-				}
+			if ($errors->has_errors()) {
+				return $errors;
+			}
 
-				/**
-				 * Fires before errors are returned from a password reset request.
-				 * @since 4.4.0 Added the `$errors` parameter.
-				 *
-				 * @param WP_Error $errors A WP_Error object containing any errors generated
-				 *                         by using invalid credentials.
-				 */
-				do_action('lostpassword_post', $errors);
+			if (!$user_data) {
+				$errors->add('invalidcombo', __('<strong>ERROR</strong>: There is no account with that username or email address.'));
+				return $errors;
+			}
 
-				if ($errors->has_errors()) {
-					return $errors;
-				}
+			// Redefining user_login ensures we return the right case in the email.
+			$user_login = $user_data->user_login;
+			$user_email = $user_data->user_email;
+			$key        = get_password_reset_key($user_data);
 
-				if (!$user_data) {
-					$errors->add('invalidcombo', __('<strong>ERROR</strong>: There is no account with that username or email address.'));
-					return $errors;
-				}
+			if (is_wp_error($key)) {
+				return $key;
+			}
 
-				// Redefining user_login ensures we return the right case in the email.
-				$user_login = $user_data->user_login;
-				$user_email = $user_data->user_email;
-				$key        = get_password_reset_key($user_data);
-
-				if (is_wp_error($key)) {
-					return $key;
-				}
-
-				if (is_multisite()) {
-					$site_name = get_network()->site_name;
-				} else {
-					/*
+			if (is_multisite()) {
+				$site_name = get_network()->site_name;
+			} else {
+				/*
 					* The blogname option is escaped with esc_html on the way into the database
 					* in sanitize_option we want to reverse this for the plain text arena of emails.
 					*/
-					$site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
+				$site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
+			}
+
+			$message = __('Someone has requested a password reset for the following account:') . "\r\n\r\n";
+			/* translators: %s: Site name. */
+			$message .= sprintf(__('Site Name: %s'), $site_name) . "\r\n\r\n";
+			/* translators: %s: User login. */
+			$message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
+			$message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
+			$message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
+			$message .= '<' . network_site_url("wp-login.php?action=rp&key=$key&login=" . rawurlencode($user_login), 'login') . ">\r\n";
+
+			/* translators: Password reset notification email subject. %s: Site title. */
+			$title = sprintf(__('[%s] Password Reset'), $site_name);
+
+			/**
+			 * Filters the subject of the password reset email.
+			 *
+			 * @since 4.4.0 Added the `$user_login` and `$user_data` parameters.
+			 *
+			 * @param string  $title      Default email title.
+			 * @param string  $user_login The username for the user.
+			 * @param WP_User $user_data  WP_User object.
+			 */
+			$title = apply_filters('retrieve_password_title', $title, $user_login, $user_data);
+
+			/**
+			 * Filters the message body of the password reset mail.
+			 *
+			 * If the filtered message is empty, the password reset email will not be sent.
+			 *
+			 * @since 4.1.0 Added `$user_login` and `$user_data` parameters.
+			 *
+			 * @param string  $message    Default mail message.
+			 * @param string  $key        The activation key.
+			 * @param string  $user_login The username for the user.
+			 * @param WP_User $user_data  WP_User object.
+			 */
+			$message = apply_filters('retrieve_password_message', $message, $key, $user_login, $user_data);
+
+			if ($message && !wp_mail($user_email, wp_specialchars_decode($title), $message)) {
+				$errors->add(
+					'retrieve_password_email_failure',
+					sprintf(
+						/* translators: %s: Documentation URL. */
+						__('<strong>ERROR</strong>: The email could not be sent. Your site may not be correctly configured to send emails. <a href="%s">Get support for resetting your password</a>.'),
+						esc_url(__('https://wordpress.org/support/article/resetting-your-password/'))
+					)
+				);
+				return $errors;
+			}
+
+			return true;
+		}
+
+		//
+		// Main.
+		//
+
+		$action = isset($_REQUEST['action']) ? $_REQUEST['action'] : 'login';
+		$errors = new WP_Error();
+
+		if (isset($_GET['key'])) {
+			$action = 'resetpass';
+		}
+
+		$default_actions = array(
+			'confirm_admin_email',
+			'postpass',
+			'logout',
+			'lostpassword',
+			'retrievepassword',
+			'resetpass',
+			'rp',
+			'register',
+			'login',
+			'confirmaction',
+			WP_Recovery_Mode_Link_Service::LOGIN_ACTION_ENTERED,
+		);
+
+		// Validate action so as to default to the login screen.
+		if (!in_array($action, $default_actions, true) && false === has_filter('login_form_' . $action)) {
+			$action = 'login';
+		}
+
+		nocache_headers();
+
+		header('Content-Type: ' . get_bloginfo('html_type') . '; charset=' . get_bloginfo('charset'));
+
+		if (defined('RELOCATE') && RELOCATE) { // Move flag is set
+			if (isset($_SERVER['PATH_INFO']) && ($_SERVER['PATH_INFO'] !== $_SERVER['PHP_SELF'])) {
+				$_SERVER['PHP_SELF'] = str_replace($_SERVER['PATH_INFO'], '', $_SERVER['PHP_SELF']);
+			}
+
+			$url = dirname(set_url_scheme('http://' . $_SERVER['HTTP_HOST'] . $_SERVER['PHP_SELF']));
+
+			if ($url !== get_option('siteurl')) {
+				update_option('siteurl', $url);
+			}
+		}
+
+		// Set a cookie now to see if they are supported by the browser.
+		$secure = ('https' === parse_url(wp_login_url(), PHP_URL_SCHEME));
+		setcookie(TEST_COOKIE, 'WP Cookie check', 0, COOKIEPATH, COOKIE_DOMAIN, $secure);
+
+		if (SITECOOKIEPATH != COOKIEPATH) {
+			setcookie(TEST_COOKIE, 'WP Cookie check', 0, SITECOOKIEPATH, COOKIE_DOMAIN, $secure);
+		}
+
+		/**
+		 * Fires when the login form is initialized.
+		 *
+		 */
+		do_action('login_init');
+
+		/**
+		 * Fires before a specified login form action.
+		 *
+		 * The dynamic portion of the hook name, `$action`, refers to the action
+		 * that brought the visitor to the login form. Actions include 'postpass',
+		 * 'logout', 'lostpassword', etc.
+		 *
+		 */
+		do_action("login_form_{$action}");
+
+		$http_post     = ('POST' === $_SERVER['REQUEST_METHOD']);
+		$interim_login = isset($_REQUEST['interim-login']);
+
+		/**
+		 * Filters the separator used between login form navigation links.
+		 *
+		 * @since 4.9.0
+		 *
+		 * @param string $login_link_separator The separator used between login form navigation links.
+		 */
+		$login_link_separator = apply_filters('login_link_separator', ' | ');
+
+		if (!empty($_REQUEST['redirect_to'])) {
+			$redirect_to = $_REQUEST['redirect_to'];
+		} else {
+			$redirect_to = admin_url();
+		}
+
+		switch ($action) {
+
+			case 'confirm_admin_email':
+				// Note that `is_user_logged_in()` will return false immediately after logging in
+				// as the current user is not set, see wp-includes/pluggable.php.
+				// However this action runs on a redirect after logging in.
+				if (!is_user_logged_in()) {
+					wp_safe_redirect(wp_login_url());
+					exit;
 				}
 
-				$message = __('Someone has requested a password reset for the following account:') . "\r\n\r\n";
-				/* translators: %s: Site name. */
-				$message .= sprintf(__('Site Name: %s'), $site_name) . "\r\n\r\n";
-				/* translators: %s: User login. */
-				$message .= sprintf(__('Username: %s'), $user_login) . "\r\n\r\n";
-				$message .= __('If this was a mistake, just ignore this email and nothing will happen.') . "\r\n\r\n";
-				$message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
-				$message .= '<' . network_site_url("wp-login.php?action=rp&key=$key&login=" . rawurlencode($user_login), 'login') . ">\r\n";
-
-				/* translators: Password reset notification email subject. %s: Site title. */
-				$title = sprintf(__('[%s] Password Reset'), $site_name);
+				if (current_user_can('manage_options')) {
+					$admin_email = get_option('admin_email');
+				} else {
+					wp_safe_redirect($redirect_to);
+					exit;
+				}
 
 				/**
-				 * Filters the subject of the password reset email.
+				 * Filters the interval for dismissing the admin email confirmation screen.
 				 *
-				 * @since 4.4.0 Added the `$user_login` and `$user_data` parameters.
+				 * If `0` (zero) is returned, the "Remind me later" link will not be displayed.
 				 *
-				 * @param string  $title      Default email title.
-				 * @param string  $user_login The username for the user.
-				 * @param WP_User $user_data  WP_User object.
+				 * @since 5.3.1
+				 *
+				 * @param int $interval Interval time (in seconds). Default is 3 days.
 				 */
-				$title = apply_filters('retrieve_password_title', $title, $user_login, $user_data);
+				$remind_interval = (int) apply_filters('admin_email_remind_interval', 3 * DAY_IN_SECONDS);
 
-				/**
-				 * Filters the message body of the password reset mail.
-				 *
-				 * If the filtered message is empty, the password reset email will not be sent.
-				 *
-				 * @since 4.1.0 Added `$user_login` and `$user_data` parameters.
-				 *
-				 * @param string  $message    Default mail message.
-				 * @param string  $key        The activation key.
-				 * @param string  $user_login The username for the user.
-				 * @param WP_User $user_data  WP_User object.
-				 */
-				$message = apply_filters('retrieve_password_message', $message, $key, $user_login, $user_data);
-
-				if ($message && !wp_mail($user_email, wp_specialchars_decode($title), $message)) {
-					$errors->add(
-						'retrieve_password_email_failure',
-						sprintf(
-							/* translators: %s: Documentation URL. */
-							__('<strong>ERROR</strong>: The email could not be sent. Your site may not be correctly configured to send emails. <a href="%s">Get support for resetting your password</a>.'),
-							esc_url(__('https://wordpress.org/support/article/resetting-your-password/'))
-						)
-					);
-					return $errors;
-				}
-
-				return true;
-			}
-
-			//
-			// Main.
-			//
-
-			$action = isset($_REQUEST['action']) ? $_REQUEST['action'] : 'login';
-			$errors = new WP_Error();
-
-			if (isset($_GET['key'])) {
-				$action = 'resetpass';
-			}
-
-			$default_actions = array(
-				'confirm_admin_email',
-				'postpass',
-				'logout',
-				'lostpassword',
-				'retrievepassword',
-				'resetpass',
-				'rp',
-				'register',
-				'login',
-				'confirmaction',
-				WP_Recovery_Mode_Link_Service::LOGIN_ACTION_ENTERED,
-			);
-
-			// Validate action so as to default to the login screen.
-			if (!in_array($action, $default_actions, true) && false === has_filter('login_form_' . $action)) {
-				$action = 'login';
-			}
-
-			nocache_headers();
-
-			header('Content-Type: ' . get_bloginfo('html_type') . '; charset=' . get_bloginfo('charset'));
-
-			if (defined('RELOCATE') && RELOCATE) { // Move flag is set
-				if (isset($_SERVER['PATH_INFO']) && ($_SERVER['PATH_INFO'] !== $_SERVER['PHP_SELF'])) {
-					$_SERVER['PHP_SELF'] = str_replace($_SERVER['PATH_INFO'], '', $_SERVER['PHP_SELF']);
-				}
-
-				$url = dirname(set_url_scheme('http://' . $_SERVER['HTTP_HOST'] . $_SERVER['PHP_SELF']));
-
-				if ($url !== get_option('siteurl')) {
-					update_option('siteurl', $url);
-				}
-			}
-
-			// Set a cookie now to see if they are supported by the browser.
-			$secure = ('https' === parse_url(wp_login_url(), PHP_URL_SCHEME));
-			setcookie(TEST_COOKIE, 'WP Cookie check', 0, COOKIEPATH, COOKIE_DOMAIN, $secure);
-
-			if (SITECOOKIEPATH != COOKIEPATH) {
-				setcookie(TEST_COOKIE, 'WP Cookie check', 0, SITECOOKIEPATH, COOKIE_DOMAIN, $secure);
-			}
-
-			/**
-			 * Fires when the login form is initialized.
-			 *
-			 */
-			do_action('login_init');
-
-			/**
-			 * Fires before a specified login form action.
-			 *
-			 * The dynamic portion of the hook name, `$action`, refers to the action
-			 * that brought the visitor to the login form. Actions include 'postpass',
-			 * 'logout', 'lostpassword', etc.
-			 *
-			 */
-			do_action("login_form_{$action}");
-
-			$http_post     = ('POST' === $_SERVER['REQUEST_METHOD']);
-			$interim_login = isset($_REQUEST['interim-login']);
-
-			/**
-			 * Filters the separator used between login form navigation links.
-			 *
-			 * @since 4.9.0
-			 *
-			 * @param string $login_link_separator The separator used between login form navigation links.
-			 */
-			$login_link_separator = apply_filters('login_link_separator', ' | ');
-
-			if (!empty($_REQUEST['redirect_to'])) {
-				$redirect_to = $_REQUEST['redirect_to'];
-			} else {
-				$redirect_to = admin_url();
-			}
-
-			switch ($action) {
-
-				case 'confirm_admin_email':
-					// Note that `is_user_logged_in()` will return false immediately after logging in
-					// as the current user is not set, see wp-includes/pluggable.php.
-					// However this action runs on a redirect after logging in.
-					if (!is_user_logged_in()) {
+				if (!empty($_GET['remind_me_later'])) {
+					if (!wp_verify_nonce($_GET['remind_me_later'], 'remind_me_later_nonce')) {
 						wp_safe_redirect(wp_login_url());
 						exit;
 					}
 
-					if (current_user_can('manage_options')) {
-						$admin_email = get_option('admin_email');
-					} else {
-						wp_safe_redirect($redirect_to);
+					if ($remind_interval > 0) {
+						update_option('admin_email_lifespan', time() + $remind_interval);
+					}
+
+					wp_safe_redirect($redirect_to);
+					exit;
+				}
+
+				if (!empty($_POST['correct-admin-email'])) {
+					if (!check_admin_referer('confirm_admin_email', 'confirm_admin_email_nonce')) {
+						wp_safe_redirect(wp_login_url());
 						exit;
 					}
 
 					/**
-					 * Filters the interval for dismissing the admin email confirmation screen.
+					 * Filters the interval for redirecting the user to the admin email confirmation screen.
 					 *
-					 * If `0` (zero) is returned, the "Remind me later" link will not be displayed.
-					 *
-					 * @since 5.3.1
-					 *
-					 * @param int $interval Interval time (in seconds). Default is 3 days.
-					 */
-					$remind_interval = (int) apply_filters('admin_email_remind_interval', 3 * DAY_IN_SECONDS);
-
-					if (!empty($_GET['remind_me_later'])) {
-						if (!wp_verify_nonce($_GET['remind_me_later'], 'remind_me_later_nonce')) {
-							wp_safe_redirect(wp_login_url());
-							exit;
-						}
-
-						if ($remind_interval > 0) {
-							update_option('admin_email_lifespan', time() + $remind_interval);
-						}
-
-						wp_safe_redirect($redirect_to);
-						exit;
-					}
-
-					if (!empty($_POST['correct-admin-email'])) {
-						if (!check_admin_referer('confirm_admin_email', 'confirm_admin_email_nonce')) {
-							wp_safe_redirect(wp_login_url());
-							exit;
-						}
-
-						/**
-						 * Filters the interval for redirecting the user to the admin email confirmation screen.
-						 *
-						 * If `0` (zero) is returned, the user will not be redirected.
-						 *
-						 * @since 5.3.0
-						 *
-						 * @param int $interval Interval time (in seconds). Default is 6 months.
-						 */
-						$admin_email_check_interval = (int) apply_filters('admin_email_check_interval', 6 * MONTH_IN_SECONDS);
-
-						if ($admin_email_check_interval > 0) {
-							update_option('admin_email_lifespan', time() + $admin_email_check_interval);
-						}
-
-						wp_safe_redirect($redirect_to);
-						exit;
-					}
-
-					jltwp_adminify_login_header(__('Confirm your administration email'), '', $errors);
-
-					/**
-					 * Fires before the admin email confirm form.
+					 * If `0` (zero) is returned, the user will not be redirected.
 					 *
 					 * @since 5.3.0
 					 *
-					 * @param WP_Error $errors A `WP_Error` object containing any errors generated by using invalid
-					 *                         credentials. Note that the error object may not contain any errors.
+					 * @param int $interval Interval time (in seconds). Default is 6 months.
 					 */
-					do_action('admin_email_confirm', $errors);
+					$admin_email_check_interval = (int) apply_filters('admin_email_check_interval', 6 * MONTH_IN_SECONDS);
+
+					if ($admin_email_check_interval > 0) {
+						update_option('admin_email_lifespan', time() + $admin_email_check_interval);
+					}
+
+					wp_safe_redirect($redirect_to);
+					exit;
+				}
+
+				jltwp_adminify_login_header(__('Confirm your administration email'), '', $errors);
+
+				/**
+				 * Fires before the admin email confirm form.
+				 *
+				 * @since 5.3.0
+				 *
+				 * @param WP_Error $errors A `WP_Error` object containing any errors generated by using invalid
+				 *                         credentials. Note that the error object may not contain any errors.
+				 */
+				do_action('admin_email_confirm', $errors);
 
 	?>
 
 		<form class="admin-email-confirm-form" name="admin-email-confirm-form" action="<?php echo esc_url(site_url('wp-login.php?action=confirm_admin_email', 'login_post')); ?>" method="post">
 			<?php
-					/**
-					 * Fires inside the admin-email-confirm-form form tags, before the hidden fields.
-					 *
-					 * @since 5.3.0
-					 */
-					do_action('admin_email_confirm_form');
+				/**
+				 * Fires inside the admin-email-confirm-form form tags, before the hidden fields.
+				 *
+				 * @since 5.3.0
+				 */
+				do_action('admin_email_confirm_form');
 
-					wp_nonce_field('confirm_admin_email', 'confirm_admin_email_nonce');
+				wp_nonce_field('confirm_admin_email', 'confirm_admin_email_nonce');
 
 			?>
 			<input type="hidden" name="redirect_to" value="<?php echo esc_attr($redirect_to); ?>" />
@@ -686,29 +679,29 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 				<?php _e('Please verify that the <strong>administration email</strong> for this website is still correct.'); ?>
 				<?php
 
-					/* translators: URL to the WordPress help section about admin email. */
-					$admin_email_help_url = __('https://wordpress.org/support/article/settings-general-screen/#email-address');
+				/* translators: URL to the WordPress help section about admin email. */
+				$admin_email_help_url = __('https://wordpress.org/support/article/settings-general-screen/#email-address');
 
-					/* translators: accessibility text */
-					$accessibility_text = sprintf('<span class="screen-reader-text"> %s</span>', __('(opens in a new tab)'));
+				/* translators: accessibility text */
+				$accessibility_text = sprintf('<span class="screen-reader-text"> %s</span>', __('(opens in a new tab)'));
 
-					printf(
-						'<a href="%s" rel="noopener noreferrer" target="_blank">%s%s</a>',
-						esc_url($admin_email_help_url),
-						__('Why is this important?'),
-						$accessibility_text
-					);
+				printf(
+					'<a href="%s" rel="noopener noreferrer" target="_blank">%s%s</a>',
+					esc_url($admin_email_help_url),
+					__('Why is this important?'),
+					$accessibility_text
+				);
 
 				?>
 			</p>
 			<p class="admin-email__details">
 				<?php
 
-					printf(
-						/* translators: %s: Admin email address. */
-						__('Current administration email: %s'),
-						'<strong>' . esc_html($admin_email) . '</strong>'
-					);
+				printf(
+					/* translators: %s: Admin email address. */
+					__('Current administration email: %s'),
+					'<strong>' . esc_html($admin_email) . '</strong>'
+				);
 
 				?>
 			</p>
@@ -749,126 +742,126 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 
 	<?php
 
-					jltwp_adminify_login_footer();
-					break;
+				jltwp_adminify_login_footer();
+				break;
 
-				case 'postpass':
-					if (!array_key_exists('post_password', $_POST)) {
-						wp_safe_redirect(wp_get_referer());
-						exit;
-					}
-
-					require_once ABSPATH . WPINC . '/class-phpass.php';
-					$hasher = new PasswordHash(8, true);
-
-					/**
-					 * Filters the life span of the post password cookie.
-					 *
-					 * By default, the cookie expires 10 days from creation. To turn this
-					 * into a session cookie, return 0.
-					 *
-					 * @since 3.7.0
-					 *
-					 * @param int $expires The expiry time, as passed to setcookie().
-					 */
-					$expire  = apply_filters('post_password_expires', time() + 10 * DAY_IN_SECONDS);
-					$referer = wp_get_referer();
-
-					if ($referer) {
-						$secure = ('https' === parse_url($referer, PHP_URL_SCHEME));
-					} else {
-						$secure = false;
-					}
-
-					setcookie('wp-postpass_' . COOKIEHASH, $hasher->HashPassword(wp_unslash($_POST['post_password'])), $expire, COOKIEPATH, COOKIE_DOMAIN, $secure);
-
+			case 'postpass':
+				if (!array_key_exists('post_password', $_POST)) {
 					wp_safe_redirect(wp_get_referer());
-					exit();
+					exit;
+				}
 
-				case 'logout':
-					check_admin_referer('log-out');
+				require_once ABSPATH . WPINC . '/class-phpass.php';
+				$hasher = new PasswordHash(8, true);
 
-					$user = wp_get_current_user();
+				/**
+				 * Filters the life span of the post password cookie.
+				 *
+				 * By default, the cookie expires 10 days from creation. To turn this
+				 * into a session cookie, return 0.
+				 *
+				 * @since 3.7.0
+				 *
+				 * @param int $expires The expiry time, as passed to setcookie().
+				 */
+				$expire  = apply_filters('post_password_expires', time() + 10 * DAY_IN_SECONDS);
+				$referer = wp_get_referer();
 
-					wp_logout();
+				if ($referer) {
+					$secure = ('https' === parse_url($referer, PHP_URL_SCHEME));
+				} else {
+					$secure = false;
+				}
 
-					if (!empty($_REQUEST['redirect_to'])) {
-						$redirect_to           = $_REQUEST['redirect_to'];
-						$requested_redirect_to = $redirect_to;
-					} else {
-						$redirect_to = add_query_arg(
-							array(
-								'loggedout' => 'true',
-								'wp_lang'   => get_user_locale($user),
-							),
-							wp_login_url()
-						);
+				setcookie('wp-postpass_' . COOKIEHASH, $hasher->HashPassword(wp_unslash($_POST['post_password'])), $expire, COOKIEPATH, COOKIE_DOMAIN, $secure);
 
-						$requested_redirect_to = '';
+				wp_safe_redirect(wp_get_referer());
+				exit();
+
+			case 'logout':
+				check_admin_referer('log-out');
+
+				$user = wp_get_current_user();
+
+				wp_logout();
+
+				if (!empty($_REQUEST['redirect_to'])) {
+					$redirect_to           = $_REQUEST['redirect_to'];
+					$requested_redirect_to = $redirect_to;
+				} else {
+					$redirect_to = add_query_arg(
+						array(
+							'loggedout' => 'true',
+							'wp_lang'   => get_user_locale($user),
+						),
+						wp_login_url()
+					);
+
+					$requested_redirect_to = '';
+				}
+
+				/**
+				 * Filters the log out redirect URL.
+				 *
+				 * @since 4.2.0
+				 *
+				 * @param string  $redirect_to           The redirect destination URL.
+				 * @param string  $requested_redirect_to The requested redirect destination URL passed as a parameter.
+				 * @param WP_User $user                  The WP_User object for the user that's logging out.
+				 */
+				$redirect_to = apply_filters('logout_redirect', $redirect_to, $requested_redirect_to, $user);
+
+				wp_safe_redirect($redirect_to);
+				exit();
+
+			case 'lostpassword':
+			case 'retrievepassword':
+				if ($http_post) {
+					$errors = jltwp_adminify_retrieve_password();
+
+					if (!is_wp_error($errors)) {
+						$redirect_to = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : 'wp-login.php?checkemail=confirm';
+						wp_safe_redirect($redirect_to);
+						exit();
 					}
+				}
 
-					/**
-					 * Filters the log out redirect URL.
-					 *
-					 * @since 4.2.0
-					 *
-					 * @param string  $redirect_to           The redirect destination URL.
-					 * @param string  $requested_redirect_to The requested redirect destination URL passed as a parameter.
-					 * @param WP_User $user                  The WP_User object for the user that's logging out.
-					 */
-					$redirect_to = apply_filters('logout_redirect', $redirect_to, $requested_redirect_to, $user);
-
-					wp_safe_redirect($redirect_to);
-					exit();
-
-				case 'lostpassword':
-				case 'retrievepassword':
-					if ($http_post) {
-						$errors = jltwp_adminify_retrieve_password();
-
-						if (!is_wp_error($errors)) {
-							$redirect_to = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : 'wp-login.php?checkemail=confirm';
-							wp_safe_redirect($redirect_to);
-							exit();
-						}
+				if (isset($_GET['error'])) {
+					if ('invalidkey' === $_GET['error']) {
+						$errors->add('invalidkey', __('Your password reset link appears to be invalid. Please request a new link below.'));
+					} elseif ('expiredkey' === $_GET['error']) {
+						$errors->add('expiredkey', __('Your password reset link has expired. Please request a new link below.'));
 					}
+				}
 
-					if (isset($_GET['error'])) {
-						if ('invalidkey' === $_GET['error']) {
-							$errors->add('invalidkey', __('Your password reset link appears to be invalid. Please request a new link below.'));
-						} elseif ('expiredkey' === $_GET['error']) {
-							$errors->add('expiredkey', __('Your password reset link has expired. Please request a new link below.'));
-						}
-					}
+				$lostpassword_redirect = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
+				/**
+				 * Filters the URL redirected to after submitting the lostpassword/retrievepassword form.
+				 *
+				 * @since 3.0.0
+				 *
+				 * @param string $lostpassword_redirect The redirect destination URL.
+				 */
+				$redirect_to = apply_filters('lostpassword_redirect', $lostpassword_redirect);
 
-					$lostpassword_redirect = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
-					/**
-					 * Filters the URL redirected to after submitting the lostpassword/retrievepassword form.
-					 *
-					 * @since 3.0.0
-					 *
-					 * @param string $lostpassword_redirect The redirect destination URL.
-					 */
-					$redirect_to = apply_filters('lostpassword_redirect', $lostpassword_redirect);
+				/**
+				 * Fires before the lost password form.
+				 *
+				 * @since 1.5.1
+				 * @since 5.1.0 Added the `$errors` parameter.
+				 *
+				 * @param WP_Error $errors A `WP_Error` object containing any errors generated by using invalid
+				 *                         credentials. Note that the error object may not contain any errors.
+				 */
+				do_action('lost_password', $errors);
 
-					/**
-					 * Fires before the lost password form.
-					 *
-					 * @since 1.5.1
-					 * @since 5.1.0 Added the `$errors` parameter.
-					 *
-					 * @param WP_Error $errors A `WP_Error` object containing any errors generated by using invalid
-					 *                         credentials. Note that the error object may not contain any errors.
-					 */
-					do_action('lost_password', $errors);
+				jltwp_adminify_login_header(__('Lost Password'), '<p class="message">' . __('Please enter your username or email address. You will receive a link to create a new password via email.') . '</p>', $errors);
 
-					jltwp_adminify_login_header(__('Lost Password'), '<p class="message">' . __('Please enter your username or email address. You will receive a link to create a new password via email.') . '</p>', $errors);
+				$user_login = '';
 
-					$user_login = '';
-
-					if (isset($_POST['user_login']) && is_string($_POST['user_login'])) {
-						$user_login = wp_unslash($_POST['user_login']);
-					}
+				if (isset($_POST['user_login']) && is_string($_POST['user_login'])) {
+					$user_login = wp_unslash($_POST['user_login']);
+				}
 
 	?>
 
@@ -879,11 +872,11 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 			</p>
 			<?php
 
-					/**
-					 * Fires inside the lostpassword form tags, before the hidden fields.
-					 *
-					 */
-					do_action('lostpassword_form');
+				/**
+				 * Fires inside the lostpassword form tags, before the hidden fields.
+				 *
+				 */
+				do_action('lostpassword_form');
 
 			?>
 			<input type="hidden" name="redirect_to" value="<?php echo esc_attr($redirect_to); ?>" />
@@ -896,88 +889,88 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 			<a href="<?php echo esc_url(wp_login_url()); ?>"><?php _e('Log in'); ?></a>
 			<?php
 
-					if (get_option('users_can_register')) {
-						$registration_url = sprintf('<a href="%s">%s</a>', esc_url(wp_registration_url()), __('Register'));
+				if (get_option('users_can_register')) {
+					$registration_url = sprintf('<a href="%s">%s</a>', esc_url(wp_registration_url()), __('Register'));
 
-						echo esc_html($login_link_separator);
+					echo esc_html($login_link_separator);
 
-						/** This filter is documented in wp-includes/general-template.php */
-						echo apply_filters('register', $registration_url);
-					}
+					/** This filter is documented in wp-includes/general-template.php */
+					echo apply_filters('register', $registration_url);
+				}
 
 			?>
 		</p>
 
 	<?php
 
-					jltwp_adminify_login_footer('user_login');
-					break;
+				jltwp_adminify_login_footer('user_login');
+				break;
 
-				case 'resetpass':
-				case 'rp':
-					list($rp_path) = explode('?', wp_unslash($_SERVER['REQUEST_URI']));
-					$rp_cookie       = 'wp-resetpass-' . COOKIEHASH;
+			case 'resetpass':
+			case 'rp':
+				list($rp_path) = explode('?', wp_unslash($_SERVER['REQUEST_URI']));
+				$rp_cookie       = 'wp-resetpass-' . COOKIEHASH;
 
-					if (isset($_GET['key'])) {
-						$value = sprintf('%s:%s', wp_unslash($_GET['login']), wp_unslash($_GET['key']));
-						setcookie($rp_cookie, $value, 0, $rp_path, COOKIE_DOMAIN, is_ssl(), true);
+				if (isset($_GET['key'])) {
+					$value = sprintf('%s:%s', wp_unslash($_GET['login']), wp_unslash($_GET['key']));
+					setcookie($rp_cookie, $value, 0, $rp_path, COOKIE_DOMAIN, is_ssl(), true);
 
-						wp_safe_redirect(remove_query_arg(array('key', 'login')));
-						exit;
-					}
+					wp_safe_redirect(remove_query_arg(array('key', 'login')));
+					exit;
+				}
 
-					if (isset($_COOKIE[$rp_cookie]) && 0 < strpos($_COOKIE[$rp_cookie], ':')) {
-						list($rp_login, $rp_key) = explode(':', wp_unslash($_COOKIE[$rp_cookie]), 2);
+				if (isset($_COOKIE[$rp_cookie]) && 0 < strpos($_COOKIE[$rp_cookie], ':')) {
+					list($rp_login, $rp_key) = explode(':', wp_unslash($_COOKIE[$rp_cookie]), 2);
 
-						$user = check_password_reset_key($rp_key, $rp_login);
+					$user = check_password_reset_key($rp_key, $rp_login);
 
-						if (isset($_POST['pass1']) && !hash_equals($rp_key, $_POST['rp_key'])) {
-							$user = false;
-						}
-					} else {
+					if (isset($_POST['pass1']) && !hash_equals($rp_key, $_POST['rp_key'])) {
 						$user = false;
 					}
+				} else {
+					$user = false;
+				}
 
-					if (!$user || is_wp_error($user)) {
-						setcookie($rp_cookie, ' ', time() - YEAR_IN_SECONDS, $rp_path, COOKIE_DOMAIN, is_ssl(), true);
+				if (!$user || is_wp_error($user)) {
+					setcookie($rp_cookie, ' ', time() - YEAR_IN_SECONDS, $rp_path, COOKIE_DOMAIN, is_ssl(), true);
 
-						if ($user && $user->get_error_code() === 'expired_key') {
-							wp_redirect(site_url('wp-login.php?action=lostpassword&error=expiredkey'));
-						} else {
-							wp_redirect(site_url('wp-login.php?action=lostpassword&error=invalidkey'));
-						}
-
-						exit;
+					if ($user && $user->get_error_code() === 'expired_key') {
+						wp_redirect(site_url('wp-login.php?action=lostpassword&error=expiredkey'));
+					} else {
+						wp_redirect(site_url('wp-login.php?action=lostpassword&error=invalidkey'));
 					}
 
-					$errors = new WP_Error();
+					exit;
+				}
 
-					if (isset($_POST['pass1']) && $_POST['pass1'] != $_POST['pass2']) {
-						$errors->add('password_reset_mismatch', __('The passwords do not match.'));
-					}
+				$errors = new WP_Error();
 
-					/**
-					 * Fires before the password reset procedure is validated.
-					 *
-					 * @since 3.5.0
-					 *
-					 * @param object           $errors WP Error object.
-					 * @param WP_User|WP_Error $user   WP_User object if the login and reset key match. WP_Error object otherwise.
-					 */
-					do_action('validate_password_reset', $errors, $user);
+				if (isset($_POST['pass1']) && $_POST['pass1'] != $_POST['pass2']) {
+					$errors->add('password_reset_mismatch', __('The passwords do not match.'));
+				}
 
-					if ((!$errors->has_errors()) && isset($_POST['pass1']) && !empty($_POST['pass1'])) {
-						reset_password($user, $_POST['pass1']);
-						setcookie($rp_cookie, ' ', time() - YEAR_IN_SECONDS, $rp_path, COOKIE_DOMAIN, is_ssl(), true);
-						jltwp_adminify_login_header(__('Password Reset'), '<p class="message reset-pass">' . __('Your password has been reset.') . ' <a href="' . esc_url(wp_login_url()) . '">' . __('Log in') . '</a></p>');
-						jltwp_adminify_login_footer();
-						exit;
-					}
+				/**
+				 * Fires before the password reset procedure is validated.
+				 *
+				 * @since 3.5.0
+				 *
+				 * @param object           $errors WP Error object.
+				 * @param WP_User|WP_Error $user   WP_User object if the login and reset key match. WP_Error object otherwise.
+				 */
+				do_action('validate_password_reset', $errors, $user);
 
-					wp_enqueue_script('utils');
-					wp_enqueue_script('user-profile');
+				if ((!$errors->has_errors()) && isset($_POST['pass1']) && !empty($_POST['pass1'])) {
+					reset_password($user, $_POST['pass1']);
+					setcookie($rp_cookie, ' ', time() - YEAR_IN_SECONDS, $rp_path, COOKIE_DOMAIN, is_ssl(), true);
+					jltwp_adminify_login_header(__('Password Reset'), '<p class="message reset-pass">' . __('Your password has been reset.') . ' <a href="' . esc_url(wp_login_url()) . '">' . __('Log in') . '</a></p>');
+					jltwp_adminify_login_footer();
+					exit;
+				}
 
-					jltwp_adminify_login_header(__('Reset Password'), '<p class="message reset-pass">' . __('Enter your new password below.') . '</p>', $errors);
+				wp_enqueue_script('utils');
+				wp_enqueue_script('user-profile');
+
+				jltwp_adminify_login_header(__('Reset Password'), '<p class="message reset-pass">' . __('Enter your new password below.') . '</p>', $errors);
 
 	?>
 
@@ -1013,14 +1006,14 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 
 			<?php
 
-					/**
-					 * Fires following the 'Strength indicator' meter in the user password reset form.
-					 *
-					 * @since 3.9.0
-					 *
-					 * @param WP_User $user User object of the user whose password is being reset.
-					 */
-					do_action('resetpass_form', $user);
+				/**
+				 * Fires following the 'Strength indicator' meter in the user password reset form.
+				 *
+				 * @since 3.9.0
+				 *
+				 * @param WP_User $user User object of the user whose password is being reset.
+				 */
+				do_action('resetpass_form', $user);
 
 			?>
 			<input type="hidden" name="rp_key" value="<?php echo esc_attr($rp_key); ?>" />
@@ -1033,74 +1026,74 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 			<a href="<?php echo esc_url(wp_login_url()); ?>"><?php _e('Log in'); ?></a>
 			<?php
 
-					if (get_option('users_can_register')) {
-						$registration_url = sprintf('<a href="%s">%s</a>', esc_url(wp_registration_url()), __('Register'));
+				if (get_option('users_can_register')) {
+					$registration_url = sprintf('<a href="%s">%s</a>', esc_url(wp_registration_url()), __('Register'));
 
-						echo esc_html($login_link_separator);
+					echo esc_html($login_link_separator);
 
-						/** This filter is documented in wp-includes/general-template.php */
-						echo apply_filters('register', $registration_url);
-					}
+					/** This filter is documented in wp-includes/general-template.php */
+					echo apply_filters('register', $registration_url);
+				}
 
 			?>
 		</p>
 
 	<?php
 
-					jltwp_adminify_login_footer('user_pass');
-					break;
+				jltwp_adminify_login_footer('user_pass');
+				break;
 
-				case 'register':
-					if (is_multisite()) {
-						/**
-						 * Filters the Multisite sign up URL.
-						 *
-						 * @since 3.0.0
-						 *
-						 * @param string $sign_up_url The sign up URL.
-						 */
-						wp_redirect(apply_filters('wp_signup_location', network_site_url('wp-signup.php')));
-						exit;
-					}
-
-					if (!get_option('users_can_register')) {
-						wp_redirect(site_url('wp-login.php?registration=disabled'));
-						exit();
-					}
-
-					$user_login = '';
-					$user_email = '';
-
-					if ($http_post) {
-						if (isset($_POST['user_login']) && is_string($_POST['user_login'])) {
-							$user_login = $_POST['user_login'];
-						}
-
-						if (isset($_POST['user_email']) && is_string($_POST['user_email'])) {
-							$user_email = wp_unslash($_POST['user_email']);
-						}
-
-						$errors = register_new_user($user_login, $user_email);
-
-						if (!is_wp_error($errors)) {
-							$redirect_to = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'wp-login.php?checkemail=registered';
-							wp_safe_redirect($redirect_to);
-							exit();
-						}
-					}
-
-					$registration_redirect = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
-
+			case 'register':
+				if (is_multisite()) {
 					/**
-					 * Filters the registration redirect URL.
+					 * Filters the Multisite sign up URL.
 					 *
 					 * @since 3.0.0
 					 *
-					 * @param string $registration_redirect The redirect destination URL.
+					 * @param string $sign_up_url The sign up URL.
 					 */
-					$redirect_to = apply_filters('registration_redirect', $registration_redirect);
+					wp_redirect(apply_filters('wp_signup_location', network_site_url('wp-signup.php')));
+					exit;
+				}
 
-					jltwp_adminify_login_header(__('Registration Form'), '<p class="message register">' . __('Register For This Site') . '</p>', $errors);
+				if (!get_option('users_can_register')) {
+					wp_redirect(site_url('wp-login.php?registration=disabled'));
+					exit();
+				}
+
+				$user_login = '';
+				$user_email = '';
+
+				if ($http_post) {
+					if (isset($_POST['user_login']) && is_string($_POST['user_login'])) {
+						$user_login = $_POST['user_login'];
+					}
+
+					if (isset($_POST['user_email']) && is_string($_POST['user_email'])) {
+						$user_email = wp_unslash($_POST['user_email']);
+					}
+
+					$errors = register_new_user($user_login, $user_email);
+
+					if (!is_wp_error($errors)) {
+						$redirect_to = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'wp-login.php?checkemail=registered';
+						wp_safe_redirect($redirect_to);
+						exit();
+					}
+				}
+
+				$registration_redirect = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
+
+				/**
+				 * Filters the registration redirect URL.
+				 *
+				 * @since 3.0.0
+				 *
+				 * @param string $registration_redirect The redirect destination URL.
+				 */
+				$redirect_to = apply_filters('registration_redirect', $registration_redirect);
+
+				jltwp_adminify_login_header(__('Registration Form'), '<p class="message register">' . __('Register For This Site') . '</p>', $errors);
 
 	?>
 
@@ -1115,12 +1108,12 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 			</p>
 			<?php
 
-					/**
-					 * Fires following the 'Email' field in the user registration form.
-					 *
-					 * @since 2.1.0
-					 */
-					do_action('register_form');
+				/**
+				 * Fires following the 'Email' field in the user registration form.
+				 *
+				 * @since 2.1.0
+				 */
+				do_action('register_form');
 
 			?>
 			<p id="reg_passmail">
@@ -1136,70 +1129,66 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 		<p id="nav">
 			<a href="<?php echo esc_url(wp_login_url()); ?>"><?php _e('Log in'); ?></a>
 			<?php echo esc_html($login_link_separator); ?>
-			<a href="<?php echo esc_url(wp_lostpassword_url()); ?>">
-				<span id="wp-adminify-lost-password">
-					<?php _e('Lost your password?'); ?>
-				</span>
-			</a>
+			<a href="<?php echo esc_url(wp_lostpassword_url()); ?>"><?php _e('Lost your password?'); ?>/a>
 		</p>
 
 	<?php
 
-					jltwp_adminify_login_footer('user_login');
-					break;
+				jltwp_adminify_login_footer('user_login');
+				break;
 
-				case 'confirmaction':
-					if (!isset($_GET['request_id'])) {
-						wp_die(__('Missing request ID.'));
-					}
+			case 'confirmaction':
+				if (!isset($_GET['request_id'])) {
+					wp_die(__('Missing request ID.'));
+				}
 
-					if (!isset($_GET['confirm_key'])) {
-						wp_die(__('Missing confirm key.'));
-					}
+				if (!isset($_GET['confirm_key'])) {
+					wp_die(__('Missing confirm key.'));
+				}
 
-					$request_id = (int) $_GET['request_id'];
-					$key        = sanitize_text_field(wp_unslash($_GET['confirm_key']));
-					$result     = wp_validate_user_request_key($request_id, $key);
+				$request_id = (int) $_GET['request_id'];
+				$key        = sanitize_text_field(wp_unslash($_GET['confirm_key']));
+				$result     = wp_validate_user_request_key($request_id, $key);
 
-					if (is_wp_error($result)) {
-						wp_die($result);
-					}
+				if (is_wp_error($result)) {
+					wp_die($result);
+				}
 
-					/**
-					 * Fires an action hook when the account action has been confirmed by the user.
-					 *
-					 * Using this you can assume the user has agreed to perform the action by
-					 * clicking on the link in the confirmation email.
-					 *
-					 * After firing this action hook the page will redirect to wp-login a callback
-					 * redirects or exits first.
-					 *
-					 * @since 4.9.6
-					 *
-					 * @param int $request_id Request ID.
-					 */
-					do_action('user_request_action_confirmed', $request_id);
+				/**
+				 * Fires an action hook when the account action has been confirmed by the user.
+				 *
+				 * Using this you can assume the user has agreed to perform the action by
+				 * clicking on the link in the confirmation email.
+				 *
+				 * After firing this action hook the page will redirect to wp-login a callback
+				 * redirects or exits first.
+				 *
+				 * @since 4.9.6
+				 *
+				 * @param int $request_id Request ID.
+				 */
+				do_action('user_request_action_confirmed', $request_id);
 
-					$message = _wp_privacy_account_request_confirmed_message($request_id);
+				$message = _wp_privacy_account_request_confirmed_message($request_id);
 
-					jltwp_adminify_login_header(__('User action confirmed.'), $message);
-					jltwp_adminify_login_footer();
-					exit;
+				jltwp_adminify_login_header(__('User action confirmed.'), $message);
+				jltwp_adminify_login_footer();
+				exit;
 
-				case 'login':
-				default:
-					$secure_cookie   = '';
-					$customize_login = isset($_REQUEST['customize-login']);
+			case 'login':
+			default:
+				$secure_cookie   = '';
+				$customize_login = isset($_REQUEST['customize-login']);
 
-					if ($customize_login) {
-						wp_enqueue_script('customize-base');
-					}
+				if ($customize_login) {
+					wp_enqueue_script('customize-base');
+				}
 
-					jltwp_adminify_login_header(__('Log In'), '', $errors);
+				jltwp_adminify_login_header(__('Log In'), '', $errors);
 
-					$rememberme = !empty($_POST['rememberme']);
+				$rememberme = !empty($_POST['rememberme']);
 
-					$aria_describedby_error = '';
+				$aria_describedby_error = '';
 
 	?>
 
@@ -1210,7 +1199,7 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 						<?php _e('Username or Email Address'); ?>
 					</span>
 				</label>
-				<input type="text" name="log" id="user_login" <?php echo $aria_describedby_error; ?> class="input" placeholder="Username/Email" value="<?php echo esc_attr($user_login); ?>" size="20" autocapitalize="off" />
+				<input type="text" name="log" id="user_login" <?php echo $aria_describedby_error; ?> class="input" value="<?php echo esc_attr($user_login); ?>" size="20" autocapitalize="off" />
 			</p>
 
 			<div class="user-pass-wrap">
@@ -1220,7 +1209,7 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 					</span>
 				</label>
 				<div class="wp-pwd">
-					<input type="password" name="pwd" id="user_pass" <?php echo $aria_describedby_error; ?> class="input password-input" value="" placeholder="Password" size="20" />
+					<input type="password" name="pwd" id="user_pass" <?php echo $aria_describedby_error; ?> class="input password-input" value="" size="20" />
 					<button type="button" class="button button-secondary wp-hide-pw hide-if-no-js" data-toggle="0" aria-label="<?php esc_attr_e('Show password'); ?>">
 						<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
 					</button>
@@ -1228,11 +1217,11 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 			</div>
 			<?php
 
-					/**
-					 * Fires following the 'Password' field in the login form.
-					 *
-					 */
-					do_action('login_form');
+				/**
+				 * Fires following the 'Password' field in the login form.
+				 *
+				 */
+				do_action('login_form');
 
 			?>
 			<p class="forgetmenot"><input name="rememberme" type="checkbox" id="rememberme" value="forever" <?php checked($rememberme); ?> />
@@ -1246,21 +1235,21 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="<?php esc_attr_e('Log In'); ?>" />
 				<?php
 
-					if ($interim_login) {
+				if ($interim_login) {
 				?>
 					<input type="hidden" name="interim-login" value="1" />
 				<?php
-					} else {
+				} else {
 				?>
 					<input type="hidden" name="redirect_to" value="<?php echo esc_attr($redirect_to); ?>" />
 				<?php
-					}
+				}
 
-					if ($customize_login) {
+				if ($customize_login) {
 				?>
 					<input type="hidden" name="customize-login" value="1" />
 				<?php
-					}
+				}
 
 				?>
 				<input type="hidden" name="testcookie" value="1" />
@@ -1269,39 +1258,31 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 
 		<?php
 
-					if (!$interim_login) {
+				if (!$interim_login) {
 		?>
 			<p id="nav">
 				<?php
 
-						if (!isset($_GET['checkemail']) || !in_array($_GET['checkemail'], array('confirm', 'newpass'), true)) {
-							if (get_option('users_can_register')) {
-								$registration_url = sprintf('<a href="%s">%s</a>', esc_url(wp_registration_url()), __('Register'));
+					if (!isset($_GET['checkemail']) || !in_array($_GET['checkemail'], array('confirm', 'newpass'), true)) {
+						if (get_option('users_can_register')) {
+							$registration_url = sprintf('<a href="%s">%s</a>', esc_url(wp_registration_url()), __('Register'));
 
-								/** This filter is documented in wp-includes/general-template.php */
-								echo apply_filters('register', $registration_url);
+							/** This filter is documented in wp-includes/general-template.php */
+							echo apply_filters('register', $registration_url);
 
-								echo esc_html($login_link_separator);
-							}
-
-				?>
-
-					<a href="<?php echo esc_url(wp_lostpassword_url()); ?>">
-						<span id="wp-adminify-lost-password">
-							<?php _e('Lost your password?'); ?>
-						</span>
-					</a>
-
-				<?php
-
+							echo esc_html($login_link_separator);
 						}
+				?>
+					<a id="wp-adminify-lost-password" href="<?php echo esc_url(wp_lostpassword_url()); ?>"><?php _e('Lost your password?'); ?></a>
+				<?php
+					}
 
 				?>
 			</p>
 		<?php
-					}
+				}
 
-					if ($interim_login) {
+				if ($interim_login) {
 		?>
 			<script type="text/javascript">
 				(function() {
@@ -1317,11 +1298,11 @@ function jltwp_adminify_login_header($title = 'Log In', $message = '', $wp_error
 				}());
 			</script>
 <?php
-					}
+				}
 
-					jltwp_adminify_login_footer();
-					break;
-			} // End action switch.
+				jltwp_adminify_login_footer();
+				break;
+		} // End action switch.
 ?>
 
 <script>

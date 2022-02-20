@@ -10,7 +10,7 @@
 if ( ! class_exists( 'ADMINIFY_Field_code_editor' ) ) {
   class ADMINIFY_Field_code_editor extends ADMINIFY_Fields {
 
-    public $version = '5.60.0';
+    public $version = '5.64.0';
     public $cdn_url = 'https://cdn.jsdelivr.net/npm/codemirror@';
 
     public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {

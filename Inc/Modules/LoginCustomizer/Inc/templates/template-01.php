@@ -1,9 +1,10 @@
 <style media="screen" class="wp-adminify-style-wp">
-    body.wp-adminify-login-customizer {
+    
+    body.wp-adminify-login-customizer .login-background {
         background-color: #F9F9F9;
     }
 
-    body.wp-adminify-login-customizer #login a.wp-adminify-logo-login-link:focus {
+    body.wp-adminify-login-customizer #login h1 a:focus {
         border: 0;
         box-shadow: none;
         outline: 0;
@@ -62,7 +63,7 @@
         margin-top: 0;
     }
 
-    body.wp-adminify-login-customizer #login #wp-adminify-lost-password {
+    body.wp-adminify-login-customizer #login #nav a {
         color: #0347FF;
         font-size: 14px;
         font-weight: 700;

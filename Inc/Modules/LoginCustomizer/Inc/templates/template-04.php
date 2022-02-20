@@ -1,13 +1,14 @@
 <style media="screen" class="wp-adminify-style-wp">
-    body.wp-adminify-login-customizer{
+
+    body.wp-adminify-login-customizer .login-background {
         background: url('https://wpadminify.com/wp-content/uploads/2021/06/login-bg-04.png');
-        background-attachment: fixed !important;
-        background-position: 45% 150px !important;
-        background-repeat: no-repeat !important;
-        background-size: cover !important;
+        background-attachment: fixed;
+        background-position: 45% 150px;
+        background-repeat: no-repeat;
+        background-size: cover;
     }
 
-    body.wp-adminify-login-customizer #login a.wp-adminify-logo-login-link:focus {
+    body.wp-adminify-login-customizer #login h1 a:focus {
         border: 0;
         box-shadow: none;
         outline: 0;
@@ -66,7 +67,7 @@
         margin-top: 0;
     }
 
-    body.wp-adminify-login-customizer #login #wp-adminify-lost-password {
+    body.wp-adminify-login-customizer #login #nav a {
         color: #fff;
         font-size: 14px;
         font-weight: 700;

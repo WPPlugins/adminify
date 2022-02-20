@@ -303,27 +303,56 @@ class ServerInfo
      */
     public function get_server_uptime()
     {
+        
+        error_reporting(0);
+        
+        if (ini_get('disable_functions')) {
+            $disabled_funcs = array_map('trim',explode(',',ini_get('disable_functions')));
+        }
+    
+        if (strpos(strtolower(PHP_OS),'win') !== FALSE) {
+    
+            // For Windaz
+            if (!in_array('exec',$disabled_funcs)) {
+        
+                set_time_limit(150); // 'systeminfo' command can take a while...
+        
+                $uptime = exec('systeminfo | find "System Up"');
+                $parts = explode(':',$uptime);
+                $parts = array_pop($parts);
+                $parts = explode(',',trim($parts));
+                
+                foreach (array('days','hours','mins','secs') as $k => $v) {
+                    $parts[$k] = explode(' ',trim($parts[$k]));
+                    $$v = ($k) ? str_pad(array_shift($parts[$k]),2,'0',STR_PAD_LEFT) : array_shift($parts[$k]);
+                }
 
-        $file = '/proc/uptime';
+                return ( $days * DAY_IN_SECONDS ) + ( $hours * HOUR_IN_SECONDS ) + ( $mins * MINUTE_IN_SECONDS ) + $secs;
+        
+            }
+    
+        } else {
+    
+            // For *nix
+            
+            if (in_array('shell_exec',$disabled_funcs)) {
+                $uptime_text = file_get_contents("/proc/uptime");
+                $uptime = substr($uptime_text,0,strpos($uptime_text," "));
+            } else {
+                $uptime = shell_exec("cut -d. -f1 /proc/uptime");
+            }
 
-        if (file_exists($file)) {
-            $str = file_get_contents($file);
+            $days   = floor($uptime/60/60/24);
+            $hours  = str_pad($uptime/60/60%24,2,"0",STR_PAD_LEFT);
+            $mins   = str_pad($uptime/60%60,2,"0",STR_PAD_LEFT);
+            $secs   = str_pad($uptime%60,2,"0",STR_PAD_LEFT);
 
-            $num = floatval($str);
-            $secs = fmod($num, 60);
-            $num = (int)($num / 60);
-            $mins = $num % 60;
-            $num = (int)($num / 60);
-            $hours = $num % 24;
-            $num = (int)($num / 24);
-            $days = $num;
-
-            $uptime = $days . ' ' . esc_html__('Days', WP_ADMINIFY_TD) . ' ' . $hours . ' ' . esc_html__('Hours', WP_ADMINIFY_TD) . ' ' . $mins . ' ' . esc_html__('Minutes', WP_ADMINIFY_TD);
-
-            return $uptime;
+            return ( $days * DAY_IN_SECONDS ) + ( $hours * HOUR_IN_SECONDS ) + ( $mins * MINUTE_IN_SECONDS ) + $secs;
+    
         }
 
-        return 'N/A';
+        return false;
+
     }
 
 

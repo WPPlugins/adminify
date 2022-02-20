@@ -122,6 +122,17 @@ class MenuLayout extends AdminSettingsModel
             'default'    => $this->get_default_field( 'menu_layout_settings' )['menu_hover_submenu'],
         );
         $settings_tab[] = array(
+            'type'       => 'notice',
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro( 'Accordion Menu Requires "Adminify UI" Module Enabled from "WP Adminify>Modules" list ' ),
+            'dependency' => array(
+            'admin_ui|layout_type|menu_hover_submenu',
+            '!=|==|!=',
+            'true|vertical|classic',
+            'true'
+        ),
+        );
+        $settings_tab[] = array(
             'id'         => 'active_menu_style',
             'type'       => 'button_set',
             'title'      => __( 'Active Menu Style', WP_ADMINIFY_TD ),
@@ -130,9 +141,9 @@ class MenuLayout extends AdminSettingsModel
             'rounded' => __( 'Rounded', WP_ADMINIFY_TD ),
         ),
             'dependency' => array(
-            'layout_type',
-            '==',
-            'vertical',
+            'admin_ui|layout_type',
+            '==|==',
+            'true|vertical',
             'true'
         ),
             'default'    => $this->get_default_field( 'menu_layout_settings' )['active_menu_style'],
@@ -163,6 +174,17 @@ class MenuLayout extends AdminSettingsModel
             'layout_type',
             '==',
             'vertical',
+            'true'
+        ),
+        );
+        $settings_tab[] = array(
+            'type'       => 'notice',
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro( 'Rounded Menu Mode Requires "Adminify UI" Module Enabled from "WP Adminify>Modules" list ' ),
+            'dependency' => array(
+            'admin_ui|layout_type|menu_mode',
+            '!=|==|==',
+            'true|vertical|rounded',
             'true'
         ),
         );

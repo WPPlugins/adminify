@@ -20,7 +20,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
             // Don't index any of these forms
             add_action( 'login_head', [ $this, 'login_viewport_meta' ] );
             add_action( 'login_init', [ $this, 'check_general_texts' ] );
-            // add_action('login_form_login', [$this, 'check_login_texts']);
+            add_action( 'login_form_login', [ $this, 'check_login_texts' ] );
             add_action( 'login_form_register', [ $this, 'check_register_texts' ] );
             add_action( 'login_form_lostpassword', [ $this, 'check_lostpasswords_texts' ] );
             add_action( 'login_header', [ $this, 'add_extra_div' ] );
@@ -58,9 +58,9 @@ if ( !class_exists( 'Output_Customization' ) ) {
             }
             
             add_filter( 'login_errors', [ $this, 'login_error_messages' ] );
+            add_filter( 'login_title', [ $this, 'login_page_title' ], 99 );
             // TODO
             // add_filter('login_messages', [$this, 'change_welcome_message']);
-            // add_filter('login_title', [$this, 'login_page_title'], 99);
             // add_filter('woocommerce_process_login_errors',     [$this, 'woo_login_errors'], 10, 3);
             $this->enable_wp_shake_js();
         }
@@ -75,25 +75,22 @@ if ( !class_exists( 'Output_Customization' ) ) {
             $classes[] = 'wp-adminify-login-customizer';
             // Logo Settings
             if ( isset( $this->options['logo_settings'] ) && 'text-only' == $this->options['logo_settings'] ) {
-                $classes[] = 'wp-adminify-both-logo';
-            }
-            if ( isset( $this->options['logo_settings'] ) && 'both' == $this->options['logo_settings'] ) {
-                $classes[] = 'wp-adminify-both-logo wp-adminify-text-logo';
-            }
-            if ( isset( $this->options['logo_settings'] ) && 'show-text-only' == $this->options['logo_settings'] ) {
                 $classes[] = 'wp-adminify-text-logo';
             }
-            if ( isset( $this->options['logo_settings'] ) && 'use-both' == $this->options['logo_settings'] ) {
-                $classes[] = 'wp-adminify-text-logo wp-adminify-both-logo';
+            if ( isset( $this->options['logo_settings'] ) && 'both' == $this->options['logo_settings'] ) {
+                $classes[] = 'wp-adminify-image-logo wp-adminify-text-logo';
+            }
+            if ( isset( $this->options['logo_settings'] ) && 'image-only' == $this->options['logo_settings'] ) {
+                $classes[] = 'wp-adminify-image-logo';
             }
             // Column Widths
-            if ( 'fullwidth' == !empty($this->options['alignment_login_width']) ) {
+            if ( !empty($this->options['alignment_login_width']) && $this->options['alignment_login_width'] == 'fullwidth' ) {
                 if ( !empty($this->options['alignment_login_bg_skew']) != 0 ) {
                     $classes[] = 'wp-adminify-fullwidth';
                 }
             }
             
-            if ( 'width_two_column' == !empty($this->options['alignment_login_width']) ) {
+            if ( !empty($this->options['alignment_login_width']) && $this->options['alignment_login_width'] == 'width_two_column' ) {
                 $classes[] = 'wp-adminify-half-screen';
                 if ( isset( $this->options['alignment_login_column'] ) ) {
                     $classes[] = 'jltwp-adminify-login-' . esc_attr( $this->options['alignment_login_column'] );
@@ -109,13 +106,6 @@ if ( !class_exists( 'Output_Customization' ) ) {
             if ( !empty($this->options['jltwp_adminify_login_bg_type']) == 'slideshow' ) {
                 $classes[] = 'adminify-slideshow';
             }
-            // Templates Class
-            
-            if ( $this->options['templates'] == 'template-05' || $this->options['templates'] == 'template-11' || $this->options['templates'] == 'template-12' || $this->options['templates'] == 'template-13' ) {
-                $classes[] = 'wp-adminify-half-screen';
-                $classes[] = 'jltwp-adminify-login-right';
-            }
-            
             return $classes;
         }
         
@@ -335,10 +325,10 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function login_logo_url( $logo_url )
         {
-            $logo_link = ( isset( $this->options['logo_login_url']['url'] ) && !empty($this->options['logo_login_url']['url']) ? $this->options['logo_login_url']['url'] : "https://wordpress.org/" );
-            // $logo_text = !empty($this->options['logo_login_url']['text']);
-            // $logo_target = !empty($this->options['logo_login_url']['target']);
-            $logo_url = str_ireplace( '{home_url}', home_url(), $logo_link );
+            $logo_link = $this->options['logo_login_url'];
+            if ( !empty($logo_link) && !empty($logo_link['url']) ) {
+                return $logo_link['url'];
+            }
             return $logo_url;
         }
         
@@ -359,8 +349,8 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function login_page_title( $title )
         {
-            if ( isset( $this->options['login-page-title'] ) ) {
-                return esc_html( $this->options['login-page-title'] );
+            if ( !empty($this->options['login_page_title']) ) {
+                return esc_html( $this->options['login_page_title'] );
             }
             return $title;
         }
@@ -372,13 +362,12 @@ if ( !class_exists( 'Output_Customization' ) ) {
         {
             $position_class = !empty($this->options['credits_logo_position']['background-position']);
             $position_class = Utils::jltwp_adminify_class_cleanup( $position_class );
-            echo  '<style class="wp-adminify-login-customizer-style">' ;
-            ob_start();
+            // Login Style
             require dirname( __FILE__ ) . '/login-styles.php';
-            $css = ob_get_clean();
-            echo  apply_filters( 'wp_adminify_login_styles', $css ) ;
-            echo  '</style>' ;
+            // Login Preset Style
             include dirname( __FILE__ ) . '/login-preset-styles.php';
+            // Login Custom Style
+            include dirname( __FILE__ ) . '/login-custom-styles.php';
             // Google Font
             require dirname( __FILE__ ) . '/google-font.php';
             // Branding
@@ -516,22 +505,27 @@ if ( !class_exists( 'Output_Customization' ) ) {
                     <div class="login-background"></div>
                 </div>
             </div>
-        <?php 
+            <div class="columns all-centered">
+            <?php 
         }
         
         public function add_footer_html()
         {
-            echo  '</div></div>' ;
+            echo  '</div></div></div>' ;
         }
         
         // Video Background
         public function add_video_html()
         {
             
-            if ( !empty($this->options['jltwp_adminify_login_bg_type']) === "video" ) {
+            if ( !empty($this->options['jltwp_adminify_login_bg_type']) && $this->options['jltwp_adminify_login_bg_type'] === "video" ) {
                 $video_html = '';
                 require dirname( __FILE__ ) . '/footer-video.php';
                 return $video_html;
+            } else {
+                if ( is_customize_preview() ) {
+                    printf( '<script type="text/javascript" src="%s?ver=%s"></script>', WP_ADMINIFY_ASSETS . 'vendors/vidim/vidim.min.js', WP_ADMINIFY_VER );
+                }
             }
         
         }
@@ -540,7 +534,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function add_slideshow_html()
         {
             
-            if ( !empty($this->options['jltwp_adminify_login_bg_type']) === "slideshow" ) {
+            if ( !empty($this->options['jltwp_adminify_login_bg_type']) && $this->options['jltwp_adminify_login_bg_type'] === "slideshow" ) {
                 $slideshow_html = '';
                 require dirname( __FILE__ ) . '/footer-slideshow.php';
                 return $slideshow_html;
@@ -550,14 +544,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function add_extra_div()
         {
-            $templates = ( !empty($this->options['templates']) ? $this->options['templates'] : 'template-01' );
-            
-            if ( $templates === 'template-05' || $templates === 'template-11' || $templates === 'template-12' || $templates === 'template-13' ) {
-                echo  '<div class="wp-adminify-container"><div class="wp-adminify-extra-div"></div><div class="wp-adminify-form-container">' ;
-            } else {
-                echo  '<div class="wp-adminify-container"><div class="wp-adminify-form-container">' ;
-            }
-        
+            echo  '<div class="wp-adminify-container"><div class="wp-adminify-form-container">' ;
         }
         
         public function close_extra_div()
@@ -664,6 +651,24 @@ if ( !class_exists( 'Output_Customization' ) ) {
             );
         }
         
+        public function get_image_urls_by_ids( $ids = '' )
+        {
+            if ( empty($ids) ) {
+                return [];
+            }
+            $image_ids = explode( ',', $ids );
+            $images = [];
+            foreach ( $image_ids as $image_id ) {
+                $image_url = wp_get_attachment_url( $image_id );
+                if ( !empty($image_url) ) {
+                    $images[] = [
+                        'src' => $image_url,
+                    ];
+                }
+            }
+            return $images;
+        }
+        
         /**
          * Customizer output for custom register username label.
          *
@@ -675,12 +680,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_register_username_label( $translated_text, $text, $domain )
         {
             $default = 'Username';
-            $label = $this->options['register-username-label'];
-            // $label   = 'This is Changed Label Register Username';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_username'] ) ? $this->options['login_form_fields']['label_username'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -702,13 +706,12 @@ if ( !class_exists( 'Output_Customization' ) ) {
          */
         public function change_register_email_label( $translated_text, $text, $domain )
         {
-            $default = 'Email';
-            $label = $this->options['register-email-label'];
-            // $label   = 'This is Changed Label Register Email';
+            $default = 'Username or Email Address';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_username'] ) ? $this->options['login_form_fields']['label_username'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -731,12 +734,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_register_register_label( $translated_text, $text, $domain )
         {
             $default = 'Register';
-            $label = $this->options['register-button-label'];
-            // $label   = 'This is Changed Label Register Button';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_register'] ) ? $this->options['login_form_fields']['label_register'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -759,12 +761,12 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_register_confirmation_text( $translated_text, $text, $domain )
         {
             $default = 'Registration confirmation will be emailed to you.';
-            // $label   = $this->options['register-confirmation-email'];
-            $label = 'This is Changed Label Conf Email';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            // $label   = $this->options['register-confirmation-email'];
+            $label = 'Confirm your Email';
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -779,12 +781,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_login_register_link_text( $translated_text, $text, $domain )
         {
             $default = 'Log in';
-            // $label   = $this->options['login-link-label'];
-            $label = 'This is Changed Login Link Label';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['input_login'] ) ? $this->options['login_form_fields']['input_login'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -807,11 +808,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_username_label( $translated_text, $text, $domain )
         {
             $default = 'Username or Email Address';
-            $label = ( isset( $this->options['login_form_fields']['label_username'] ) ? $this->options['login_form_fields']['label_username'] : $default );
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_username'] ) ? $this->options['login_form_fields']['label_username'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -834,11 +835,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_password_label( $translated_text, $text, $domain )
         {
             $default = 'Password';
-            $label = ( isset( $this->options['login_form_fields']['label_password'] ) ? $this->options['login_form_fields']['label_password'] : $default );
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_password'] ) ? $this->options['login_form_fields']['label_password'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -861,11 +862,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_rememberme_label( $translated_text, $text, $domain )
         {
             $default = 'Remember Me';
-            $label = ( isset( $this->options['login_form_fields']['label_remember_me'] ) ? $this->options['login_form_fields']['label_remember_me'] : $default );
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_remember_me'] ) ? $this->options['login_form_fields']['label_remember_me'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -931,12 +932,12 @@ if ( !class_exists( 'Output_Customization' ) ) {
          */
         public function change_login_label( $translated_text, $text, $domain )
         {
-            $default = __( 'Log In', WP_ADMINIFY_TD );
-            $label = ( isset( $this->options['login_form_fields']['input_login'] ) ? $this->options['login_form_fields']['input_login'] : $default );
+            $default = 'Log In';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['input_login'] ) ? $this->options['login_form_fields']['input_login'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -950,12 +951,12 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function change_register_login_link_text( $translated_text, $text, $domain )
         {
-            $default = __( 'Register', WP_ADMINIFY_TD );
-            $label = ( isset( $this->options['login_form_fields']['label_register'] ) ? $this->options['login_form_fields']['label_register'] : $default );
+            $default = 'Register';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_register'] ) ? $this->options['login_form_fields']['label_register'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -970,11 +971,11 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function change_lostpasswords_username_label( $translated_text, $text, $domain )
         {
             $default = 'Username or Email Address';
-            $label = $this->options['login_form_fields']['label_lost_password'];
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = ( isset( $this->options['login_form_fields']['label_lost_password'] ) ? $this->options['login_form_fields']['label_lost_password'] : $default );
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -988,13 +989,12 @@ if ( !class_exists( 'Output_Customization' ) ) {
         
         public function change_lostpasswords_button_label( $translated_text, $text, $domain )
         {
-            $default = 'Get New Password';
-            // $label   = $this->options['lostpassword-button-label'];
-            $label = 'This is Changed Label Get New Pass';
+            $default = 'Reset Password';
             // Check if is our text
             if ( $default !== $text ) {
                 return $translated_text;
             }
+            $label = 'Reset Password';
             // Check if the label is changed
             
             if ( $label === $text ) {
@@ -1044,8 +1044,8 @@ if ( !class_exists( 'Output_Customization' ) ) {
         function login_viewport_meta()
         {
             ?>
-            <meta name="viewport" content="width=device-width" />
-<?php 
+                <meta name="viewport" content="width=device-width" />
+    <?php 
         }
     
     }

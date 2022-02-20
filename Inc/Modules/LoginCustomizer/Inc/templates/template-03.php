@@ -1,13 +1,19 @@
 <style media="screen" class="wp-adminify-style-wp">
-    body.wp-adminify-login-customizer {
+    
+    body.wp-adminify-login-customizer .login-background {
         background: linear-gradient(246.04deg, #0347FF 0%, #8348FF 30.21%, #AB59C6 64.06%, #E089FF 100%);
     }
 
-    body.wp-adminify-login-customizer #login a.wp-adminify-logo-login-link {
-        filter: brightness(100);
+    body.wp-adminify-login-customizer #login h1 a {
+        color: #fff;
     }
 
-    body.wp-adminify-login-customizer #login a.wp-adminify-logo-login-link:focus {
+    body.wp-adminify-login-customizer.wp-adminify-image-logo:not(.wp-adminify-text-logo) #login h1 a,
+    body.wp-adminify-login-customizer #login h1 a:before {
+        filter: brightness(0) invert(1);
+    }
+
+    body.wp-adminify-login-customizer #login h1 a.wp-adminify-logo-login-link:focus {
         border: 0;
         box-shadow: none;
         outline: 0;
@@ -66,7 +72,7 @@
         margin-top: 0;
     }
 
-    body.wp-adminify-login-customizer #login #wp-adminify-lost-password {
+    body.wp-adminify-login-customizer #login #nav a {
         color: #fff;
         font-size: 14px;
         font-weight: 700;

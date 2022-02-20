@@ -73,7 +73,7 @@ if ( !class_exists( 'DismissNotices' ) ) {
                 'id'         => 'remove_welcome_panel',
                 'type'       => 'switcher',
                 'title'      => __( 'Remove Welcome Panel', WP_ADMINIFY_TD ),
-                'label'      => __( 'Show/Remove Welcome Panel', WP_ADMINIFY_TD ),
+                'label'      => __( 'Show/Remove Dashboard Welcome Panel', WP_ADMINIFY_TD ),
                 'text_on'    => 'Yes',
                 'text_off'   => 'No',
                 'text_width' => 80,

@@ -142,7 +142,7 @@ if (!class_exists('Modules')) {
       $modules_fields[] = array(
         'id'         => 'custom_css_js',
         'type'       => 'switcher',
-        'title'      => __('Header/Footer Script', WP_ADMINIFY_TD),
+        'title'      => __('Header/Footer Scripts', WP_ADMINIFY_TD),
         'subtitle'   => __('Inject Custom CSS/JS on Header or Footer', WP_ADMINIFY_TD),
         'text_on'    => __('Enabled', WP_ADMINIFY_TD),
         'text_off'   => __('Disabled', WP_ADMINIFY_TD),

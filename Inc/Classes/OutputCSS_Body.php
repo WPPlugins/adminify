@@ -15,7 +15,39 @@ class OutputCSS_Body extends AdminSettingsModel
     {
         $this->options = (array) AdminSettings::get_instance()->get();
         add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_output_body_styles'], 9999);
+
+        // Customize Colors Preset
+        // add_action('wp_head', [$this, 'jltwp_adminify_output_body_preset_vars']);
+        add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_output_body_preset_vars']);
     }
+
+
+    public function jltwp_adminify_output_body_preset_vars()
+    {
+        if (array_key_exists('adminify_theme', $this->options) && !empty($this->options['adminify_theme'])) {
+            $theme = $this->options['adminify_theme'];
+        } else {
+            $theme = 'preset1'; // get the default value dynamically
+        }
+
+        $preset = (array) Utils::get_theme_presets($theme);
+
+        if (empty($preset)) {
+            $preset = $this->options['adminify_theme_custom_colors'];
+        }
+        $preset_style = '';
+
+        foreach ($preset as $prop => $val) $preset_style .= sprintf('%s:%s;', $prop, $val);
+
+        if (empty($preset_style)) return;
+
+        printf('<style>body.wp-adminify{%s}</style>', $preset_style);
+
+        wp_enqueue_script('adminify-theme-presetter', WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify-theme-presetter.js', ['jquery'], null, true);
+
+        wp_localize_script('adminify-theme-presetter', 'adminify_preset_themes', Utils::get_theme_presets());
+    }
+
 
     public function jltwp_adminify_output_body_styles()
     {

@@ -1,19 +1,10 @@
 <?php
+
 defined('ABSPATH') or die('No Direct Access Sir!');
 
-$jltwp_adminify_slides = esc_url($this->options['jltwp_adminify_login_bg_slideshow']);
-$jltwp_adminify_slides_cleanup = preg_replace('#^https?://#', '', $jltwp_adminify_slides);
-$jltwp_adminify_slide_ids = explode(',', $jltwp_adminify_slides_cleanup);
+$slides = (array) $this->get_image_urls_by_ids( $this->options['jltwp_adminify_login_bg_slideshow'] );
 
-$slides = [];
-foreach ($jltwp_adminify_slide_ids as $slide_item_id) {
-    $image_url = wp_get_attachment_url($slide_item_id);
-    $slides[]  = ['src' => $image_url];
-}
-
-if (empty($slides)) {
-    return;
-}
+if ( empty($slides) ) return;
 
 //Slideshow Effects
 // fade,
@@ -41,27 +32,17 @@ if (empty($slides)) {
 // flash,
 // flash2,
 
-
-if (!empty($jltwp_adminify_slide_ids)) {
-    ob_start();
 ?>
 
-
-    <script type="text/javascript">
-        jQuery(document).ready(function() {
-            jQuery(function() {
-                jQuery('body').vegas({
-                    slides: <?php echo json_encode($slides) ?>,
-                    transition: 'fade',
-                    delay: 5000,
-                    timer: false,
-                    overlay: '<?php echo WP_ADMINIFY_ASSETS . 'vendors/vegas/overlays/01.png'; ?>'
-                });
-
+<script type="text/javascript">
+    jQuery(document).ready(function() {
+        jQuery(function() {
+            jQuery('body.wp-adminify-login-customizer .login-background').vegas({
+                slides: <?php echo json_encode($slides) ?>,
+                transition: 'fade',
+                delay: 5000,
+                timer: false
             });
         });
-    </script>
-<?php
-    $slideshow_html = ob_get_clean();
-    echo $slideshow_html;
-}
+    });
+</script>
