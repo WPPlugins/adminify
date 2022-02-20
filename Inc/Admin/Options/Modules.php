@@ -20,7 +20,7 @@ if (!class_exists('Modules')) {
     public function get_defaults()
     {
       return [
-        'admin_ui'           => true,
+        'admin_ui'           => false,
         'folders'            => true,
         'admin_notices'      => true,
         'login_customizer'   => true,

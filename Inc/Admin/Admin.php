@@ -13,6 +13,7 @@ use \WPAdminify\Inc\Classes\ThirdPartyCompatibility;
 use \WPAdminify\Inc\Classes\AdminFooterText;
 use \WPAdminify\Inc\Admin\Modules;
 use WPAdminify\Inc\Classes\Adminify_Rollback;
+use WPAdminify\Inc\Admin\AdminSettings;
 
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
@@ -48,10 +49,13 @@ if (!class_exists('Admin')) {
          */
         public function jltwp_adminify_modules_manager()
         {
+            $this->options = (array) AdminSettings::get_instance()->get();
             new Modules();
             new CustomAdminColumns();
             new MenuStyle();
-            new AdminBar();
+            if (!empty($this->options['admin_ui'])) {
+                new AdminBar();
+            }
             new Tweaks();
             new Sidebar_Widgets();
             new OutputCSS();

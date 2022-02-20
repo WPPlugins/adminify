@@ -38,7 +38,7 @@ if (empty($this->options['jltwp_adminify_credits'])) {
             </g>
         </svg>
 
-        <a class="wp-adminify-badge__link" href="https://wordpress.org/plugins/adminify/" alt="<?php echo __('Get WP Adminify today', WP_ADMINIFY_TD); ?>" target="_blank"></a>
+        <a class="wp-adminify-badge__link" href="https://wpadminify.com/" alt="<?php echo __('Get WP Adminify today', WP_ADMINIFY_TD); ?>" target="_blank"></a>
         <button class="wp-adminify-event-button customizer-event-overlay" data-wp-adminify-customizer-event="wp-adminify-edit-branding"></button>
     </div>
 </div>

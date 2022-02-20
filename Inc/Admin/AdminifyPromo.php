@@ -55,7 +55,7 @@ class AdminifyPromo
             return;
         }
         $jltwp_adminify_changelog_message = sprintf(
-            __( '%3$s %4$s %5$s %6$s %7$s %8$s %9$s <br> <strong>Check Changelogs for </strong> <a href="%1$s" target="__blank">%2$s</a>', WP_ADMINIFY_TD ),
+            __( '%3$s %4$s %5$s %6$s %7$s %8$s <br> <strong>Check Changelogs for </strong> <a href="%1$s" target="__blank">%2$s</a>', WP_ADMINIFY_TD ),
             esc_url_raw( 'https://wpadminify.com/changelogs/' ),
             __( 'More Details', WP_ADMINIFY_TD ),
             /** Changelog Items
@@ -63,12 +63,11 @@ class AdminifyPromo
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', WP_ADMINIFY_TD ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Setup Wizard Added </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> 10+ Custom Templates Added </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> 5+ more Network Clone Options added </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Login Customizer Module fully re-coded </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Gutenberg Editor issues fixed </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> All WooCommerce related bugs fixed </span><br>', WP_ADMINIFY_TD )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Notices not translating issue fixed </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WooCommerce All Products page not working issue fixed </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Search Bar not hiding for Pro version issue fixed </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor Icon Picker script loading issue fixed. Compatability given with jQuery </span><br>', WP_ADMINIFY_TD ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Bar Logo grayscale issue fixed. Requested by @Philip </span><br>', WP_ADMINIFY_TD )
         );
         printf( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>', $jltwp_adminify_changelog_message );
     }

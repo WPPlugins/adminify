@@ -144,10 +144,10 @@ class DashboardWidgets extends AdminSettingsModel
             $widget_data = explode("|", $meta_box);
             $widget_id = $widget_data[0];
             $widget_pos = '';
-            if(!empty($widget_data[1])){
+            if (!empty($widget_data[1])) {
                 $widget_pos = $widget_data[1];
             }
-            
+
 
             if ('dashboard_welcome_panel' === $widget_id) {
                 remove_action('welcome_panel', 'wp_welcome_panel');

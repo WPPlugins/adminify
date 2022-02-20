@@ -298,7 +298,7 @@ Rate us on [WordPress Forum](https://wordpress.org/support/plugin/adminify/revie
 
 If you like our Master Addons plugin then why not check some other plugins that developed by us:
 
-🚀 [Master Addons:](https://wordpress.org/plugins/adminify/) - One of the best Elementor Addon plugin that packed with 70+ elements and extensions. You will get all essential elements to design any type Website.
+🚀 [Master Addons:](https://wordpress.org/plugins/master-addons/) - One of the best Elementor Addon plugin that packed with 70+ elements and extensions. You will get all essential elements to design any type Website.
 
 🚴🏻‍♂️ [Image Comparison for Elementor:](https://wordpress.org/plugins/image-comparison-elementor-addon/) - This plugin dedicatedly made for image comparison element. You will get a multiple variation for image comparison. Showcase your before after work easily with the help of this plugin.
 
@@ -349,6 +349,24 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.2 (20-02-2022)=
+* Fixed: Search Bar not hiding for Pro version issue fixed
+* Fixed: Admin bar on WordPress Core UI showing while "Disabled" Adminify UI issue fixed
+* Updated: Menu Editor Icon Picker script loading issue fixed. Compatability given with jQuery.
+* Fixed: Tweaks.php warning issue fixed
+* Updated: Admin Bar Logo grayscale issue fixed. Requested by @Philip
+* Supports: Gravity Forms Supports given
+* Supports: New Plugin supports - "Smash Balloon Custom Facebook Feed"
+* Supports: Adminbar class error "Undefined variable: light_bg_color" issue fixed
+* Updated: "Howdy" text option hidden for Adminify UI, text change option will show only for default UI.
+* Updated:  Change or Remove ‘Howdy Admin’ in WordPress not working issue fixed
+* Updated: Dismiss Notice Updated - not translating to other language and broken UTF-8 codes encode and decoding issue fixed
+* Fixed: warning '_remove_visual_composer_generator' issue fixed
+* Fixed: WP Adminify>Widget Settings Icon alignment issue fixed
+* Fixed: Metabox color picker style issue fixed
+* Updated: Dismiss Admin Notices conflicts with WooCommerce issue fixed
+
+
 = 2.0.1 (24-01-2022)=
 * Added: Setup Wizard added for easily configure full plugin settings
 * Added: Added New Menu "Setup Wizard"

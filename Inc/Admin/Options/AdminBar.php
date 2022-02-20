@@ -169,9 +169,9 @@ class AdminBar extends AdminSettingsModel
             'title'      => __( '"Howdy" Text', WP_ADMINIFY_TD ),
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_howdy_text'],
             'dependency' => array(
-            'enable_admin_bar',
-            '==',
-            'true',
+            'admin_ui|enable_admin_bar',
+            '!=|==',
+            'true|true',
             'true'
         ),
         );

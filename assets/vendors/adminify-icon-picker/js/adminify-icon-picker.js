@@ -1,5 +1,4 @@
-jQuery(function($) {
-
+(function($) {
 	"use strict";
 
 	function debounce(func, wait, immediate) {
@@ -457,4 +456,4 @@ jQuery(function($) {
 
 	}
 
-});
+})(jQuery);

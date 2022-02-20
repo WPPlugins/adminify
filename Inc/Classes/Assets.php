@@ -13,7 +13,7 @@ class Assets extends AdminSettingsModel
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get();
-        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 5 );
+        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 100 );
         add_action( 'wp_enqueue_scripts', [ $this, 'jltwp_adminify_enqueue_scripts' ], 100 );
     }
     
@@ -129,7 +129,7 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify-menu-editor',
             WP_ADMINIFY_ASSETS . 'js/wp-adminify-menu-editor.js',
-            [ 'jquery', 'jquery-ui-sortable' ],
+            [ 'jquery', 'jquery-ui-sortable', 'wp-adminify-icon-picker' ],
             WP_ADMINIFY_VER,
             true
         );
@@ -157,7 +157,7 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify-icon-picker',
             WP_ADMINIFY_ASSETS . 'vendors/adminify-icon-picker/js/adminify-icon-picker.js',
-            [],
+            [ 'jquery' ],
             WP_ADMINIFY_VER,
             true
         );

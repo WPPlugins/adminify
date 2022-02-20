@@ -31,7 +31,7 @@ class Tweaks extends AdminSettingsModel
         $this->performance_cleanup();
         $this->remove_welcome_panel();
         $this->remove_try_gutenberg_panel();
-        // $this->remove_items_from_admin_bar();
+        $this->jltwp_adminify_customize_admin_bar();
     }
 
     public function tweaks_init()
@@ -139,11 +139,28 @@ class Tweaks extends AdminSettingsModel
 
 
     // Remove Items from Admin bar
-    public function remove_items_from_admin_bar()
+    public function jltwp_adminify_customize_admin_bar()
     {
         // add_action('admin_bar_menu', [$this, 'remove_from_admin_bar'], 999);
         add_action('admin_bar_menu', [$this, 'clear_node_title'], 999);
+        add_filter('admin_bar_menu', [$this, 'jltma_adminify_change_howdy_text'], 25);
     }
+
+    /*
+    * Change Howdy Text
+    */
+    public function jltma_adminify_change_howdy_text($wp_admin_bar)
+    {
+        $my_account = $wp_admin_bar->get_node('my-account');
+        $admin_bar_howdy_text = $this->options['admin_bar_settings']['admin_bar_howdy_text'];
+        $changed_howdy_text   = str_replace('Howdy,', $admin_bar_howdy_text, $my_account->title);
+        $wp_admin_bar->add_node(array(
+            'id' => 'my-account',
+            'title' => $changed_howdy_text,
+        ));
+    }
+
+
 
     // Clear the node titles
     // This will only work if the node is using a :before element for the icon
@@ -275,7 +292,7 @@ class Tweaks extends AdminSettingsModel
 
         // Remove wpbakery visual_composer meta generator tag
         if (!empty($this->options['remove_visual_composer_generator'])) {
-            add_action('wp_head', '_remove_visual_composer_generator', 1);
+            add_action('wp_head', [$this, 'jltwp_adminify_remove_visual_composer_generator'], 1);
         }
 
         // Remove Yoast SEO meta generator tag
@@ -354,7 +371,7 @@ class Tweaks extends AdminSettingsModel
     }
 
     // Remove Visual Composer Generator
-    public function _remove_visual_composer_generator()
+    public function jltwp_adminify_remove_visual_composer_generator()
     {
         if (class_exists('Vc_Manager')) {
             remove_action('wp_head', array(visual_composer(), 'addMetaData'));
@@ -706,6 +723,10 @@ class Tweaks extends AdminSettingsModel
     //Display Last Updated Date of Your Posts
     public function jltwp_adminify_last_updated_date($content)
     {
+        if (!is_single()) {
+            return;
+        }
+
         $u_time = get_the_time('U');
         $u_modified_time = get_the_modified_time('U');
         $custom_content = '';
@@ -713,14 +734,16 @@ class Tweaks extends AdminSettingsModel
             $updated_date = get_the_modified_time('F jS, Y');
             $updated_time = get_the_modified_time('h:i a');
             $modified_date = esc_html__('Last Updated on', WP_ADMINIFY_TD);
-            $custom_content .= '<p class="last-updated"><span>' . $modified_date . '</span>' . $updated_date . ' ' . $updated_time . '</p>';
+            $custom_content .= '<p class="wp-adminify-last-updated"><div>' . $modified_date . '</div>' . $updated_date . ' ' . $updated_time . '</p>';
             $custom_content .= $content;
             return $custom_content;
         }
+        return $custom_content . $content;
     }
+
     public function jltwp_adminify_last_updated_date_style()
     {
-        echo '<style>.last-updated{background-color: #E8FFD7;border: 1px dashed red;} .last-updated span{padding: 0 10px;}</style>';
+        echo '<style>.last-updated{ border: 1px dashed red; padding: 5px 10px;}</style>';
     }
 
 

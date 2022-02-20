@@ -102,13 +102,13 @@ class ThirdPartyCompatibility
         $plugin_supports['bbpress'] = WP_ADMINIFY_ASSETS . 'css/plugins/bbpress.css';
         $plugin_supports['buddy-press'] = WP_ADMINIFY_ASSETS . 'css/plugins/buddy-press.css';
         $plugin_supports['instagram-feed'] = WP_ADMINIFY_ASSETS . 'css/plugins/instagram-feed.css';
+        $plugin_supports['custom-facebook-feed'] = WP_ADMINIFY_ASSETS . 'css/plugins/custom-facebook-feed.css';
         // Forms Plugins
         $plugin_supports['contact-form-7'] = WP_ADMINIFY_ASSETS . 'css/plugins/contact-form-7.css';
         $plugin_supports['forminator-contact-form'] = WP_ADMINIFY_ASSETS . 'css/plugins/forminator-contact-form.css';
         $plugin_supports['wpforms-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/wpforms.css';
         $plugin_supports['wpforms'] = WP_ADMINIFY_ASSETS . 'css/plugins/wpforms.css';
         $plugin_supports['weforms'] = WP_ADMINIFY_ASSETS . 'css/plugins/weforms.css';
-        $plugin_supports['gravityforms'] = WP_ADMINIFY_ASSETS . 'css/plugins/gravityforms.css';
         $plugin_supports['aio-contact-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/aio-contact-lite.css';
         // Themes
         // SEO Plugins
@@ -139,7 +139,7 @@ class ThirdPartyCompatibility
         $plugin_supports['post-types-order'] = WP_ADMINIFY_ASSETS . 'css/plugins/post-types-order.css';
         // Others
         $plugin_supports['modern-events-calendar-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/modern-events-calendar-lite.css';
-        $plugin_supports['sfwd-lms'] = WP_ADMINIFY_ASSETS . 'css/plugins/sfwd-lms.css';
+        // $plugin_supports['sfwd-lms']                    = WP_ADMINIFY_ASSETS . 'css/plugins/sfwd-lms.css';
         // $plugin_supports['visualizer']                  = WP_ADMINIFY_ASSETS . 'css/plugins/visualizer.css';
         // $plugin_supports['wpdatatables']                = WP_ADMINIFY_ASSETS . 'css/plugins/wpdatatables.css';
         $plugin_supports['cookie-notice'] = WP_ADMINIFY_ASSETS . 'css/plugins/cookie-notice.css';

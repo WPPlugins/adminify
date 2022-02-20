@@ -96,8 +96,7 @@
 
 
 
-    $(window).load(function ()
-    {
+    $(window).on( 'load', function () {
 
         // WP_Adminify.animateCSS('body.wp-adminify', 'fadeIn');
         // WP_Adminify.animateCSS('.my-element', 'fadeIn').then((message) => {
@@ -313,29 +312,27 @@
         },
 
         Dismiss_Notice: function(){
-			$( 'div[data-dismissible] .notice-dismiss,div[data-dismissible] .adminify-notice-dismiss, div[data-dismissible] .dismiss-this' ).click(
-				function (event) {
-					event.preventDefault();
-					var $this = $( this );
-					var attr_value, option_name, dismissible_length, data;
+			$( 'div[data-dismissible] .notice-dismiss,div[data-dismissible] .adminify-notice-dismiss, div[data-dismissible] .dismiss-this' ).on('click', function (event) {
+                event.preventDefault();
+                var $this = $( this );
+                var attr_value, option_name, dismissible_length, data;
 
-                    attr_value = $this.closest("div[data-dismissible]").attr( 'data-dismissible' ).split( '-' );
+                attr_value = $this.closest("div[data-dismissible]").attr( 'data-dismissible' ).split( '-' );
 
-					// remove the dismissible length from the attribute value and rejoin the array.
-					dismissible_length = attr_value.pop();
-					option_name = attr_value.join( '-' );
-					data = {
-						'action'            : 'adminify_dismiss_admin_notice',
-						'option_name'       : option_name,
-						'dismissible_length': dismissible_length,
-						'notice_nonce'      : WPAdminify.notice_nonce
-					};
+                // remove the dismissible length from the attribute value and rejoin the array.
+                dismissible_length = attr_value.pop();
+                option_name = attr_value.join( '-' );
+                data = {
+                    'action'            : 'adminify_dismiss_admin_notice',
+                    'option_name'       : option_name,
+                    'dismissible_length': dismissible_length,
+                    'notice_nonce'      : WPAdminify.notice_nonce
+                };
 
-					// We can also pass the url value separately from ajaxurl for front end AJAX implementations
-					$.post( WPAdminify.ajax_url, data );
-                    $this.closest("div[data-dismissible]").hide('slow');
-				}
-			);
+                // We can also pass the url value separately from ajaxurl for front end AJAX implementations
+                $.post( WPAdminify.ajax_url, data );
+                $this.closest("div[data-dismissible]").hide('slow');
+            });
         },
 
         animateCSS: function (element, animation, prefix = 'animate__')
@@ -387,8 +384,7 @@
     };
 
     // Documents Loaded
-    $(document).ready(function ()
-    {
+    $(function () {
 
         // Adminify vertical menu
 
@@ -398,8 +394,7 @@
 
         // Adminify Accordion type vertical menu
 
-        $(".adminify-accordion-v-menu #adminmenu .wp-adminify-parent > a.menu-top").on('click', function (e)
-        {
+        $(".adminify-accordion-v-menu #adminmenu .wp-adminify-parent > a.menu-top").on('click', function (e) {
             $(this).each(function ()
             {
                 $(".wp_adminify_admin-menu ul").slideUp().parent('li.menu-top').removeClass('wp-adminify-active');
@@ -410,8 +405,7 @@
 
         // Adminify Toggle type vertical menu
 
-        $(".adminify-toggle-v-menu #adminmenu .wp-adminify-parent > a.menu-top").on('click', function ()
-        {
+        $(".adminify-toggle-v-menu #adminmenu .wp-adminify-parent > a.menu-top").on('click', function () {
             $(this).parent(".adminify-toggle-v-menu #adminmenu li.wp-adminify-parent").toggleClass('wp-adminify-active');
         });
 
@@ -477,8 +471,7 @@
 
 
         // Copy to Clipboard Section
-        (function (n)
-        {
+        (function (n) {
             n.fn.copyToClipboard = function (e)
             {
                 var t = n.extend({
@@ -511,7 +504,7 @@
         })(jQuery);
 
 
-        $('.adminify-copy-btn').click(function (e)
+        $('.adminify-copy-btn').on( 'click', function (e)
         {
             e.preventDefault();
             $('.adminify-copy-btn').copyToClipboard({
@@ -528,8 +521,6 @@
             });
         });
 
-
-
         if ($(window).innerWidth() <= 1200)
         {
             $('.adminify-search-expand').on('click', function ()
@@ -537,9 +528,6 @@
                 $('.top-header--search--form').toggleClass('adminify-form-expand');
             });
         }
-
-
-
 
     });
 

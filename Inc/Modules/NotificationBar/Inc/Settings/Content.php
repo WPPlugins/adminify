@@ -23,7 +23,7 @@ class Content extends Notification_Customize
             'show_notif_bar_btn'            => false,
             'notif_btn'                     => 'Learn More',
             'notif_btn_url'                 => array(
-            'url'    => 'https://wordpress.org/plugins/adminify/',
+            'url'    => 'https://wpadminify.com/',
             'text'   => __( 'WP Adminify', WP_ADMINIFY_TD ),
             'target' => '_blank',
         ),

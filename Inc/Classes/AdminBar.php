@@ -41,7 +41,7 @@ class AdminBar extends AdminSettingsModel
             add_action( 'admin_head', [ $this, 'jltwp_adminify_admin_bar_css' ], 999 );
             add_action( 'wp_ajax_adminify_all_search', [ $this, 'adminify_all_search' ] );
             add_action( 'wp_ajax_wp_adminify_color_mode', [ $this, 'wp_adminify_color_mode' ] );
-            add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 99 );
+            add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 100 );
             // Screen Option and Help Tab
             add_action(
                 'admin_head',
@@ -147,7 +147,6 @@ class AdminBar extends AdminSettingsModel
         if ( is_admin_bar_showing() ) {
         }
         wp_enqueue_style( 'wp-adminify-admin-bar' );
-        wp_enqueue_script( 'wp-adminify-admin' );
         wp_localize_script( 'wp-adminify-admin', 'WPAdminify', $this->adminify_create_admin_bar_js_object() );
         $this->admin_topbar_loader_css();
         // wp_enqueue_style('wp-adminify-admin-bar', WP_ADMINIFY_ASSETS . 'css/admin-bar.css', false, WP_ADMINIFY_VER);
@@ -551,15 +550,13 @@ class AdminBar extends AdminSettingsModel
         
         if ( $admin_bar_mode === 'light' ) {
             $light_bg_type = ( !empty($this->options['admin_bar_light_bg']) ? $this->options['admin_bar_light_bg'] : 'color' );
+            $light_bg_color = ( !empty($this->options['admin_bar_light_bg_color']) ? $this->options['admin_bar_light_bg_color'] : '' );
             // Full Container Colors
             
             if ( $admin_bar_container == 'full_container' ) {
-                
                 if ( $light_bg_type === 'color' ) {
-                    $light_bg_color = ( !empty($this->options['admin_bar_light_bg_color']) ? $this->options['admin_bar_light_bg_color'] : '' );
                     $output_css .= '.wp-adminify.adminify-light-mode .adminify-top_bar nav.navbar, .wp-adminify .wp-adminify-horizontal-menu { background-color:' . $light_bg_color . ' ; }';
                 }
-            
             } elseif ( $admin_bar_container == 'admin_bar_only' ) {
                 // Admin Bar Colors
                 if ( $light_bg_type === 'color' ) {
@@ -764,8 +761,7 @@ class AdminBar extends AdminSettingsModel
                     <div class="navbar-start">
 
                         <?php 
-        $admin_bar_search = ( !empty($this->options['admin_bar_search']) ? $this->options['admin_bar_search'] : true );
-        if ( $admin_bar_search ) {
+        if ( !empty($this->options['admin_bar_search']) ) {
             ?>
                             <div class="wp-adminify-top-header--search--form">
                                 <form class="top-header--search--form" action="$">
