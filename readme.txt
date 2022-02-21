@@ -349,6 +349,9 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.3 (20-02-2022)=
+* Fixed: Menu Editor not working issue fixed
+
 = 2.0.2 (20-02-2022)=
 * Fixed: Search Bar not hiding for Pro version issue fixed
 * Fixed: Admin bar on WordPress Core UI showing while "Disabled" Adminify UI issue fixed

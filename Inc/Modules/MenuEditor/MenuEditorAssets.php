@@ -21,7 +21,7 @@ class MenuEditorAssets extends AdminSettingsModel
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get();
-        add_action('admin_enqueue_scripts', [$this, 'menu_editor_enqueue_scripts'], 99);
+        add_action('admin_enqueue_scripts', [$this, 'menu_editor_enqueue_scripts'], 100);
     }
 
     public function menu_editor_enqueue_scripts()

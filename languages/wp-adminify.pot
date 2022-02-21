@@ -13,50 +13,50 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../Inc/Modules/Folders/Folders.php:504, ../Inc/Modules/Folders/Folders.php:511
+#: ../built/Inc/Modules/Folders/Folders.php:463, ../built/Inc/Modules/Folders/Folders.php:470, ../Inc/Modules/Folders/Folders.php:504, ../Inc/Modules/Folders/Folders.php:511
 msgid "Folders"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:505, ../Inc/Modules/Folders/Folders.php:517
+#: ../built/Inc/Modules/Folders/Folders.php:464, ../built/Inc/Modules/Folders/Folders.php:475, ../Inc/Modules/Folders/Folders.php:505, ../Inc/Modules/Folders/Folders.php:517
 msgid "Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:506
+#: ../built/Inc/Modules/Folders/Folders.php:465, ../Inc/Modules/Folders/Folders.php:506
 msgid "All Folders"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:507
+#: ../built/Inc/Modules/Folders/Folders.php:466, ../Inc/Modules/Folders/Folders.php:507
 msgid "Edit Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:508
+#: ../built/Inc/Modules/Folders/Folders.php:467, ../Inc/Modules/Folders/Folders.php:508
 msgid "Update Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:509
+#: ../built/Inc/Modules/Folders/Folders.php:468, ../Inc/Modules/Folders/Folders.php:509
 msgid "Add New Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:510
+#: ../built/Inc/Modules/Folders/Folders.php:469, ../Inc/Modules/Folders/Folders.php:510
 msgid "Add folder name"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:512
+#: ../built/Inc/Modules/Folders/Folders.php:471, ../Inc/Modules/Folders/Folders.php:512
 msgid "Search Folders"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:513
+#: ../built/Inc/Modules/Folders/Folders.php:472, ../Inc/Modules/Folders/Folders.php:513
 msgid "Parent Folder"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:597
+#: ../built/Inc/Modules/Folders/Folders.php:573, ../Inc/Modules/Folders/Folders.php:597
 msgid "Move selected items"
 msgstr ""
 
-#: ../Inc/Modules/Folders/Folders.php:638
+#: ../built/Inc/Modules/Folders/Folders.php:612, ../Inc/Modules/Folders/Folders.php:638
 msgid "Move to Folder"
 msgstr ""
 
-#: ../Inc/Modules/LoginCustomizer/Inc/wp-adminify-login-template.php:3, ../Inc/Modules/LoginCustomizer/Inc/templates/login-both-half.php:3
+#: ../built/Inc/Modules/LoginCustomizer/Inc/wp-adminify-login-template.php:3, ../built/Inc/Modules/LoginCustomizer/Inc/templates/login-both-half.php:3, ../Inc/Modules/LoginCustomizer/Inc/wp-adminify-login-template.php:3, ../Inc/Modules/LoginCustomizer/Inc/templates/login-both-half.php:3
 msgid "Login Customizer"
 msgstr ""
