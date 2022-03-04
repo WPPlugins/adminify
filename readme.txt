@@ -349,6 +349,10 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.4 (21-02-2022)=
+* Fixed: Folder Modules not working issue fixed
+* Fixed: Quick Menu not showing issue fixed
+
 = 2.0.3 (20-02-2022)=
 * Fixed: Menu Editor not working issue fixed
 

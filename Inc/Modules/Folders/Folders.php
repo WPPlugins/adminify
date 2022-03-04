@@ -17,7 +17,7 @@ class Folders
         $this->options = (array) array_intersect_key( AdminSettings::get_instance()->get(), array_flip( $needed_keys ) );
         add_action( 'init', [ $this, 'register_folders_terms' ], 999 );
         add_action( 'admin_footer', [ $this, 'add_footer_markup' ] );
-        add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
+        add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], 100 );
         add_action( 'wp_ajax_adminify_folder', [ $this, 'handle_adminify_folder' ] );
         add_action( 'ajax_query_attachments_args', [ $this, 'filter_grid' ] );
         add_filter( 'pre_get_posts', [ $this, 'filter_list' ] );

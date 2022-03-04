@@ -26,7 +26,7 @@ class QuickCircleMenu extends AdminSettingsModel
                 return;
             }
 
-            add_action('admin_enqueue_scripts', [$this, 'quick_circle_menu_scripts'], 99);
+            add_action('admin_enqueue_scripts', [$this, 'quick_circle_menu_scripts'], 100);
             add_action('admin_footer', [$this, 'adminify_quick_circle_menu']);
         }
     }
