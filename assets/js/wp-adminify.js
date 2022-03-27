@@ -117,18 +117,11 @@
 
         // Adminbar Loader
         $(".wp-adminify-topbar-loader").delay(100).fadeOut("fast");
-        setTimeout(function () { $('.wp-adminify.adminify-top_bar').show(); }, 200);
+        setTimeout(function () { $('.wp-adminify.adminify-top_bar').fast(); }, 100);
 
         // Menu Editor Preloader
-        setTimeout(function ()
-        {
-            $('.wp-adminify-menu-editor-loader').css({ 'display': 'none' });
-        }, 700)
-
-        setTimeout(function ()
-        {
-            $('.wp-adminify--menu--editor--settings').addClass('loaded');
-        }, 700);
+        setTimeout(function () { $('.wp-adminify-menu-editor-loader').css({ 'display': 'none' }); }, 700)
+        setTimeout(function () { $('.wp-adminify--menu--editor--settings').addClass('loaded'); }, 700);
 
     });
 
@@ -409,36 +402,34 @@
             $(this).parent(".adminify-toggle-v-menu #adminmenu li.wp-adminify-parent").toggleClass('wp-adminify-active');
         });
 
-
         // Extra space appears on Folder Widget in Horizontal Menu mode
-
         var hmenuHeight = $('.wp-adminify-horizontal-menu').height();
         $('.wp-adminify.horizontal-menu.has-folder-options .wp-adminify--folder-widget').css('top', hmenuHeight * 1.05);
 
-        if ($(window).innerWidth() <= 1023)
-        {
-            $('body').addClass('folded');
+        function fixClasses() {
+            var width = $(window).innerWidth();
+            if ( width <= 767 ) {
+                $('body').removeClass('folded auto-fold');
+            }
+            if ( width <= 1023 && width > 767 ) {
+                $('body').addClass('folded');
+            }
         }
-        if ($(window).innerWidth() <= 767)
-        {
-            $('body').removeClass('folded auto-fold');
 
-            $('.navbar-brand .navbar-burger').on('click', function ()
-            {
+        fixClasses();
+
+        $(window).on('resize', function() {
+            fixClasses();
+        });
+
+        $('.navbar-brand .navbar-burger').on('click', function () {
+            if ( $(window).innerWidth() <= 767 ) {
                 $('body').toggleClass('adminify-collapse-menu');
                 $('#adminmenumain').toggleClass('adminify-menu-expanded');
-
-            });
-        }
-        if ($(window).innerWidth() >= 1024)
-        {
-            // Sidebar Nenu toggler
-            $('.navbar-brand .navbar-burger').on('click', function ()
-            {
-                $('body').toggleClass('folded');
-            });
-        }
-
+            } else {
+                jQuery('#collapse-button').trigger('click');
+            }
+        });
 
         // Range Slider
 

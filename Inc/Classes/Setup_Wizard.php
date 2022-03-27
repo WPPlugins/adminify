@@ -49,13 +49,13 @@ class Setup_Wizard
 
         if (is_admin()) {
             global $pagenow;
-            if (($pagenow == 'index.php' && !isset($_GET['page'])) || ($pagenow == 'admin.php' && $_GET['page'] == 'wp-adminify-settings')) {
+            if (($pagenow == 'index.php' && !isset($_GET['page'])) || ($pagenow == 'admin.php' && (isset($_GET['page']) && $_GET['page'] == 'wp-adminify-settings'))) {
                 if ($is_ran == '2') {
                     update_option('jltwp_adminify_setup_wizard_ran', '3');
                 }
             }
 
-            if ((($pagenow == 'index.php' && !isset($_GET['page'])) || ($pagenow == 'admin.php' && $_GET['page'] == 'wp-adminify-settings')) && isset($_GET['adminify_setup_done_config']) && $_GET['adminify_setup_done_config'] == '1') {
+            if ((($pagenow == 'index.php' && !isset($_GET['page'])) || ($pagenow == 'admin.php' && (isset($_GET['page']) && $_GET['page'] == 'wp-adminify-settings'))) && isset($_GET['adminify_setup_done_config']) && $_GET['adminify_setup_done_config'] == '1') {
                 if ($is_ran == '2') {
                     update_option('jltwp_adminify_setup_wizard_ran', '1');
                 }

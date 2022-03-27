@@ -126,12 +126,14 @@ class PostDuplicator
                 foreach ($post_meta_infos as $meta_info) {
                     $meta_key = $meta_info->meta_key;
                     if ($meta_key == '_wp_old_slug') continue;
-                    $meta_value = addslashes($meta_info->meta_value);
-                    $sql_query_sel[] = "SELECT $new_post_id, '$meta_key', '$meta_value'";
+                    if ($meta_key == \Elementor\Core\Files\CSS\Post::META_KEY) continue;
+                    $meta_value = $meta_info->meta_value;
+                    $sql_query_sel[] = $wpdb->prepare("SELECT %d, %s, %s", $new_post_id, $meta_key, $meta_value);
                 }
                 $sql_query .= implode(" UNION ALL ", $sql_query_sel);
                 $wpdb->query($sql_query);
             }
+
 
 
             /*

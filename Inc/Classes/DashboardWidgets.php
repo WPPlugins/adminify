@@ -191,7 +191,7 @@ class DashboardWidgets extends AdminSettingsModel
         new Adminify_SystemInfo();
 
         // Memory Usage
-        new Adminify_Memory_Usage();
+        // new Adminify_Memory_Usage();
 
         // Search Engine Visibility
         new Adminify_Search_Engine_Visibility();

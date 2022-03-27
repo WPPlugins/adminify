@@ -725,22 +725,23 @@ class Tweaks extends AdminSettingsModel
     //Display Last Updated Date of Your Posts
     public function jltwp_adminify_last_updated_date($content)
     {
-        if (!is_single()) {
-            return;
+        if ( !is_single() ) {
+            return $content;
         }
 
         $u_time = get_the_time('U');
         $u_modified_time = get_the_modified_time('U');
-        $custom_content = '';
-        if ($u_modified_time >= $u_time + 86400) {
-            $updated_date = get_the_modified_time('F jS, Y');
-            $updated_time = get_the_modified_time('h:i a');
-            $modified_date = esc_html__('Last Updated on', 'adminify');
-            $custom_content .= '<p class="wp-adminify-last-updated"><div>' . $modified_date . '</div>' . $updated_date . ' ' . $updated_time . '</p>';
-            $custom_content .= $content;
-            return $custom_content;
+
+        if ( $u_modified_time >= $u_time + 86400 ) {
+            $custom_content = sprintf( '<div class="wp-adminify-last-updated"><p>%s</p><p>%s %s</p></div>',
+                esc_html__('Last Updated on', 'adminify'),
+                get_the_modified_time('F jS, Y'),
+                get_the_modified_time('h:i a')
+            );
+            return $custom_content . $content;
         }
-        return $custom_content . $content;
+
+        return $content;
     }
 
     public function jltwp_adminify_last_updated_date_style()

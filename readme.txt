@@ -383,6 +383,20 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.6 (27-03-2022)=
+* Fixed: Adminify Clone updated to protect SQL Query
+* Fixed: After Installing WP Adminify, frontend content blank issue fixed
+* Fixed: WooCommerce Order Number Input, Delete Button, Input Toggle button style issue fixed
+* Fixed: Ronded Menu Style background issue fixed
+* Fixed: User Info text color changed to var scss.
+* Fixed: CSS Color issues - Plugin Name, Description, Post Meta Field, Widget Title issue fixed.
+* Updated: Dark Mode Admin Bar Search icon not showing issue fixed.
+* Updated: Dashboard Welcome widget style issue fixed
+* Updated: Folders search Input and Create Folder Input Placeholder color issue fixed
+* Updated: Wordfence style updated
+* Fixed: Logo Height issue on "New Post" Gutenberg editor. Thanks to @jim.roberts, Support URL: https://wpadminify.com/forums/topic/added-light-logo/
+
+
 = 2.0.5 (04-03-2022)=
 * Updated: Login Customizer - missing Templates styles for Lost Password and Register page issue fixed. Thanks a lot @Rogar for informing about the issue
 * Fixed: Folder Modules not working issue fixed

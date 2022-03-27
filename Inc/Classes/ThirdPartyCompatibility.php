@@ -35,7 +35,6 @@ class ThirdPartyCompatibility
                 WP_ADMINIFY_VER
             );
         }
-        // wp_enqueue_style('wp-adminify_google-calendar-events_css', WP_ADMINIFY_ASSETS . 'css/plugins/google-calendar-events.css', array(), WP_ADMINIFY_VER);
     }
     
     public function register_actions_on_init()
@@ -68,94 +67,99 @@ class ThirdPartyCompatibility
         if ( !is_array( $plugin_supports ) ) {
             $plugin_supports = array();
         }
-        $plugin_supports['jetpack'] = WP_ADMINIFY_ASSETS . 'css/plugins/jetpack.css';
-        $plugin_supports['akismet'] = WP_ADMINIFY_ASSETS . 'css/plugins/akismet.css';
+        $plugin_dir = WP_ADMINIFY_ASSETS . 'css/plugins/';
+        $pro_plugin_dir = WP_ADMINIFY_URL . 'Pro/assets/css/plugins/';
+        $plugin_supports['jetpack'] = $plugin_dir . 'jetpack.css';
+        $plugin_supports['akismet'] = $plugin_dir . 'akismet.css';
         // Page Builders & Metabox
-        $plugin_supports['gutenberg'] = WP_ADMINIFY_ASSETS . 'css/plugins/gutenberg.css';
-        $plugin_supports['elementor'] = WP_ADMINIFY_ASSETS . 'css/plugins/elementor.css';
-        $plugin_supports['siteorigin-page-builder'] = WP_ADMINIFY_ASSETS . 'css/plugins/siteorigin-page-builder.css';
-        $plugin_supports['google-site-kit'] = WP_ADMINIFY_ASSETS . 'css/plugins/google-site-kit.css';
-        $plugin_supports['meta-box'] = WP_ADMINIFY_ASSETS . 'css/plugins/meta-box.css';
-        $plugin_supports['breeze'] = WP_ADMINIFY_ASSETS . 'css/plugins/breeze.css';
-        $plugin_supports['codepress-admin-columns'] = WP_ADMINIFY_ASSETS . 'css/plugins/codepress-admin-columns.css';
-        $plugin_supports['admin-menu-editor'] = WP_ADMINIFY_ASSETS . 'css/plugins/admin-menu-editor.css';
-        // $plugin_supports['admin-menu-editor-pro']      = WP_ADMINIFY_ASSETS . 'css/plugins/admin-menu-editor-pro.css';
-        $plugin_supports['master-addons'] = WP_ADMINIFY_ASSETS . 'css/plugins/master-addons.css';
-        $plugin_supports['advanced-custom-fields'] = WP_ADMINIFY_ASSETS . 'css/plugins/advanced-custom-fields.css';
-        // $plugin_supports['advanced-custom-fields-pro'] = WP_ADMINIFY_ASSETS . 'css/plugins/advanced-custom-fields-pro.css';
+        $plugin_supports['gutenberg'] = $plugin_dir . 'gutenberg.css';
+        $plugin_supports['elementor'] = $plugin_dir . 'elementor.css';
+        $plugin_supports['siteorigin-page-builder'] = $plugin_dir . 'siteorigin-page-builder.css';
+        $plugin_supports['google-site-kit'] = $plugin_dir . 'google-site-kit.css';
+        $plugin_supports['meta-box'] = $plugin_dir . 'meta-box.css';
+        $plugin_supports['breeze'] = $plugin_dir . 'breeze.css';
+        $plugin_supports['codepress-admin-columns'] = $plugin_dir . 'codepress-admin-columns.css';
+        $plugin_supports['admin-menu-editor'] = $plugin_dir . 'admin-menu-editor.css';
+        // $plugin_supports['admin-menu-editor-pro']      = $plugin_dir . 'admin-menu-editor-pro.css';
+        $plugin_supports['master-addons'] = $plugin_dir . 'master-addons.css';
+        $plugin_supports['advanced-custom-fields'] = $plugin_dir . 'advanced-custom-fields.css';
+        // $plugin_supports['advanced-custom-fields-pro'] = $plugin_dir . 'advanced-custom-fields-pro.css';
         //Customizer
-        $plugin_supports['loginpress'] = WP_ADMINIFY_ASSETS . 'css/plugins/loginpress.css';
-        // $plugin_supports['easy-digital-downloads'] = WP_ADMINIFY_ASSETS . 'css/plugins/easy-digital-downloads.css';
+        $plugin_supports['loginpress'] = $plugin_dir . 'loginpress.css';
+        // $plugin_supports['easy-digital-downloads'] = $plugin_dir . 'easy-digital-downloads.css';
         // Security & Performance Plugins
-        $plugin_supports['wordfence'] = WP_ADMINIFY_ASSETS . 'css/plugins/wordfence.css';
-        $plugin_supports['litespeed-cache'] = WP_ADMINIFY_ASSETS . 'css/plugins/litespeed-cache.css';
-        $plugin_supports['w3-total-cache'] = WP_ADMINIFY_ASSETS . 'css/plugins/w3-total-cache.css';
-        $plugin_supports['wp-super-cache'] = WP_ADMINIFY_ASSETS . 'css/plugins/wp-super-cache.css';
-        $plugin_supports['limit-login-attempts'] = WP_ADMINIFY_ASSETS . 'css/plugins/limit-login-attempts.css';
-        $plugin_supports['autoptimize'] = WP_ADMINIFY_ASSETS . 'css/plugins/autoptimize.css';
-        $plugin_supports['disable-comments'] = WP_ADMINIFY_ASSETS . 'css/plugins/disable-comments.css';
-        $plugin_supports['better-search-replace'] = WP_ADMINIFY_ASSETS . 'css/plugins/better-search-replace.css';
-        $plugin_supports['better-wp-security'] = WP_ADMINIFY_ASSETS . 'css/plugins/better-wp-security.css';
-        $plugin_supports['wp-rocket'] = WP_ADMINIFY_ASSETS . 'css/plugins/wp-rocket.css';
-        $plugin_supports['hide-my-wp'] = WP_ADMINIFY_ASSETS . 'css/plugins/hide-my-wp.css';
-        $plugin_supports['swift-performance-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/swift-performance-lite.css';
+        $plugin_supports['wp-security-audit-log'] = $plugin_dir . 'wp-security-audit-log.css';
+        $plugin_supports['wordfence'] = $plugin_dir . 'wordfence.css';
+        $plugin_supports['litespeed-cache'] = $plugin_dir . 'litespeed-cache.css';
+        $plugin_supports['w3-total-cache'] = $plugin_dir . 'w3-total-cache.css';
+        $plugin_supports['wp-super-cache'] = $plugin_dir . 'wp-super-cache.css';
+        $plugin_supports['limit-login-attempts'] = $plugin_dir . 'limit-login-attempts.css';
+        $plugin_supports['autoptimize'] = $plugin_dir . 'autoptimize.css';
+        $plugin_supports['disable-comments'] = $plugin_dir . 'disable-comments.css';
+        $plugin_supports['better-search-replace'] = $plugin_dir . 'better-search-replace.css';
+        $plugin_supports['better-wp-security'] = $plugin_dir . 'better-wp-security.css';
+        $plugin_supports['wp-rocket'] = $plugin_dir . 'wp-rocket.css';
+        $plugin_supports['hide-my-wp'] = $plugin_dir . 'hide-my-wp.css';
+        $plugin_supports['swift-performance-lite'] = $plugin_dir . 'swift-performance-lite.css';
         // Forum & Social Plugins
-        $plugin_supports['bbpress'] = WP_ADMINIFY_ASSETS . 'css/plugins/bbpress.css';
-        $plugin_supports['buddy-press'] = WP_ADMINIFY_ASSETS . 'css/plugins/buddy-press.css';
-        $plugin_supports['instagram-feed'] = WP_ADMINIFY_ASSETS . 'css/plugins/instagram-feed.css';
-        $plugin_supports['custom-facebook-feed'] = WP_ADMINIFY_ASSETS . 'css/plugins/custom-facebook-feed.css';
+        $plugin_supports['bbpress'] = $plugin_dir . 'bbpress.css';
+        $plugin_supports['buddy-press'] = $plugin_dir . 'buddy-press.css';
+        $plugin_supports['instagram-feed'] = $plugin_dir . 'instagram-feed.css';
+        $plugin_supports['custom-facebook-feed'] = $plugin_dir . 'custom-facebook-feed.css';
         // Forms Plugins
-        $plugin_supports['contact-form-7'] = WP_ADMINIFY_ASSETS . 'css/plugins/contact-form-7.css';
-        $plugin_supports['forminator-contact-form'] = WP_ADMINIFY_ASSETS . 'css/plugins/forminator-contact-form.css';
-        $plugin_supports['wpforms-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/wpforms.css';
-        $plugin_supports['wpforms'] = WP_ADMINIFY_ASSETS . 'css/plugins/wpforms.css';
-        $plugin_supports['weforms'] = WP_ADMINIFY_ASSETS . 'css/plugins/weforms.css';
-        $plugin_supports['aio-contact-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/aio-contact-lite.css';
+        $plugin_supports['contact-form-7'] = $plugin_dir . 'contact-form-7.css';
+        $plugin_supports['forminator-contact-form'] = $plugin_dir . 'forminator-contact-form.css';
+        $plugin_supports['wpforms-lite'] = $plugin_dir . 'wpforms.css';
+        $plugin_supports['wpforms'] = $plugin_dir . 'wpforms.css';
+        $plugin_supports['weforms'] = $plugin_dir . 'weforms.css';
+        $plugin_supports['aio-contact-lite'] = $plugin_dir . 'aio-contact-lite.css';
+        // $plugin_supports['ninja-forms']             = $plugin_dir . 'ninja-forms.css';
         // Themes
         // SEO Plugins
-        $plugin_supports['seo-by-rank-math'] = WP_ADMINIFY_ASSETS . 'css/plugins/seo-by-rank-math.css';
-        $plugin_supports['yoast-seo'] = WP_ADMINIFY_ASSETS . 'css/plugins/wordpress-seo.css';
-        $plugin_supports['yoast-duplicate'] = WP_ADMINIFY_ASSETS . 'css/plugins/yoast-duplicate.css';
-        $plugin_supports['redirection'] = WP_ADMINIFY_ASSETS . 'css/plugins/redirection.css';
-        $plugin_supports['wordpress-seo'] = WP_ADMINIFY_ASSETS . 'css/plugins/wordpress-seo.css';
-        $plugin_supports['wp-seopress'] = WP_ADMINIFY_ASSETS . 'css/plugins/wp-seopress.css';
-        $plugin_supports['all-in-one-seo-pack'] = WP_ADMINIFY_ASSETS . 'css/plugins/all-in-one-seo-pack.css';
-        $plugin_supports['xml-sitemap'] = WP_ADMINIFY_ASSETS . 'css/plugins/xml-sitemap.css';
-        $plugin_supports['duplicate-page'] = WP_ADMINIFY_ASSETS . 'css/plugins/duplicate-page.css';
-        $plugin_supports['google-analytics-for-wordpress'] = WP_ADMINIFY_ASSETS . 'css/plugins/monster-insights-for-google-analytics.css';
+        $plugin_supports['seo-by-rank-math'] = $plugin_dir . 'seo-by-rank-math.css';
+        $plugin_supports['yoast-seo'] = $plugin_dir . 'wordpress-seo.css';
+        $plugin_supports['yoast-duplicate'] = $plugin_dir . 'yoast-duplicate.css';
+        $plugin_supports['redirection'] = $plugin_dir . 'redirection.css';
+        $plugin_supports['wordpress-seo'] = $plugin_dir . 'wordpress-seo.css';
+        $plugin_supports['wp-seopress'] = $plugin_dir . 'wp-seopress.css';
+        $plugin_supports['all-in-one-seo-pack'] = $plugin_dir . 'all-in-one-seo-pack.css';
+        $plugin_supports['xml-sitemap'] = $plugin_dir . 'xml-sitemap.css';
+        $plugin_supports['duplicate-page'] = $plugin_dir . 'duplicate-page.css';
+        $plugin_supports['google-analytics-for-wordpress'] = $plugin_dir . 'monster-insights-for-google-analytics.css';
         // Backup Pluins
-        $plugin_supports['updrafts-backup'] = WP_ADMINIFY_ASSETS . 'css/plugins/updrafts-backup.css';
-        $plugin_supports['updraftplus'] = WP_ADMINIFY_ASSETS . 'css/plugins/updraftplus.css';
-        $plugin_supports['all-in-one-wp-migration'] = WP_ADMINIFY_ASSETS . 'css/plugins/all-in-one-wp-migration.css';
-        $plugin_supports['wp-rocket'] = WP_ADMINIFY_ASSETS . 'css/plugins/wp-rocket.css';
-        $plugin_supports['duplicate-wp-migration'] = WP_ADMINIFY_ASSETS . 'css/plugins/duplicate-wp-migration.css';
-        $plugin_supports['backup'] = WP_ADMINIFY_ASSETS . 'css/plugins/backup.css';
+        $plugin_supports['updrafts-backup'] = $plugin_dir . 'updrafts-backup.css';
+        $plugin_supports['updraftplus'] = $plugin_dir . 'updraftplus.css';
+        $plugin_supports['all-in-one-wp-migration'] = $plugin_dir . 'all-in-one-wp-migration.css';
+        $plugin_supports['wp-rocket'] = $plugin_dir . 'wp-rocket.css';
+        $plugin_supports['duplicate-wp-migration'] = $plugin_dir . 'duplicate-wp-migration.css';
+        $plugin_supports['backup'] = $plugin_dir . 'backup.css';
         // Mailing Service
-        $plugin_supports['mailpoet'] = WP_ADMINIFY_ASSETS . 'css/plugins/mailpoet.css';
-        $plugin_supports['mc4wp-mailchimp'] = WP_ADMINIFY_ASSETS . 'css/plugins/mc4wp-mailchimp.css';
+        $plugin_supports['mailpoet'] = $plugin_dir . 'mailpoet.css';
+        $plugin_supports['mc4wp-mailchimp'] = $plugin_dir . 'mc4wp-mailchimp.css';
         // Icons
-        $plugin_supports['font-awesome'] = WP_ADMINIFY_ASSETS . 'css/plugins/font-awesome.css';
+        $plugin_supports['font-awesome'] = $plugin_dir . 'font-awesome.css';
         // Blog / Post Related
-        $plugin_supports['fakerpress'] = WP_ADMINIFY_ASSETS . 'css/plugins/fakerpress.css';
-        $plugin_supports['post-types-order'] = WP_ADMINIFY_ASSETS . 'css/plugins/post-types-order.css';
+        $plugin_supports['fakerpress'] = $plugin_dir . 'fakerpress.css';
+        $plugin_supports['post-types-order'] = $plugin_dir . 'post-types-order.css';
         // Others
-        $plugin_supports['modern-events-calendar-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/modern-events-calendar-lite.css';
-        // $plugin_supports['sfwd-lms']                    = WP_ADMINIFY_ASSETS . 'css/plugins/sfwd-lms.css';
-        // $plugin_supports['visualizer']                  = WP_ADMINIFY_ASSETS . 'css/plugins/visualizer.css';
-        // $plugin_supports['wpdatatables']                = WP_ADMINIFY_ASSETS . 'css/plugins/wpdatatables.css';
-        $plugin_supports['cookie-notice'] = WP_ADMINIFY_ASSETS . 'css/plugins/cookie-notice.css';
-        $plugin_supports['loco-translate'] = WP_ADMINIFY_ASSETS . 'css/plugins/loco-translate.css';
-        $plugin_supports['insert-header-footer'] = WP_ADMINIFY_ASSETS . 'css/plugins/insert-header-footer.css';
-        $plugin_supports['custom-post-type-ui'] = WP_ADMINIFY_ASSETS . 'css/plugins/custom-post-type-ui.css';
-        $plugin_supports['notificationx'] = WP_ADMINIFY_ASSETS . 'css/plugins/notificationx.css';
-        $plugin_supports['antispam-bee'] = WP_ADMINIFY_ASSETS . 'css/plugins/antispam-bee.css';
-        $plugin_supports['filebird'] = WP_ADMINIFY_ASSETS . 'css/plugins/filebird.css';
-        $plugin_supports['folders'] = WP_ADMINIFY_ASSETS . 'css/plugins/folders.css';
-        $plugin_supports['media-library-plus'] = WP_ADMINIFY_ASSETS . 'css/plugins/media-library-plus.css';
-        $plugin_supports['wp-media-folders'] = WP_ADMINIFY_ASSETS . 'css/plugins/wp-media-folders.css';
-        $plugin_supports['wicked-folders'] = WP_ADMINIFY_ASSETS . 'css/plugins/wicked-folders.css';
-        $plugin_supports['real-media-library-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/real-media-library-lite.css';
-        $plugin_supports['real-category-library-lite'] = WP_ADMINIFY_ASSETS . 'css/plugins/real-category-library-lite.css';
+        $plugin_supports['modern-events-calendar-lite'] = $plugin_dir . 'modern-events-calendar-lite.css';
+        $plugin_supports['google-calendar-events'] = $plugin_dir . 'google-calendar-events.css';
+        // $plugin_supports['sfwd-lms']                    = $plugin_dir . 'sfwd-lms.css';
+        // $plugin_supports['visualizer']                  = $plugin_dir . 'visualizer.css';
+        // $plugin_supports['wpdatatables']                = $plugin_dir . 'wpdatatables.css';
+        $plugin_supports['cookie-notice'] = $plugin_dir . 'cookie-notice.css';
+        $plugin_supports['loco-translate'] = $plugin_dir . 'loco-translate.css';
+        $plugin_supports['insert-header-footer'] = $plugin_dir . 'insert-header-footer.css';
+        $plugin_supports['custom-post-type-ui'] = $plugin_dir . 'custom-post-type-ui.css';
+        $plugin_supports['notificationx'] = $plugin_dir . 'notificationx.css';
+        $plugin_supports['antispam-bee'] = $plugin_dir . 'antispam-bee.css';
+        $plugin_supports['filebird'] = $plugin_dir . 'filebird.css';
+        $plugin_supports['folders'] = $plugin_dir . 'folders.css';
+        $plugin_supports['media-library-plus'] = $plugin_dir . 'media-library-plus.css';
+        $plugin_supports['wp-media-folders'] = $plugin_dir . 'wp-media-folders.css';
+        $plugin_supports['wicked-folders'] = $plugin_dir . 'wicked-folders.css';
+        $plugin_supports['real-media-library-lite'] = $plugin_dir . 'real-media-library-lite.css';
+        $plugin_supports['real-category-library-lite'] = $plugin_dir . 'real-category-library-lite.css';
         return $plugin_supports;
     }
     

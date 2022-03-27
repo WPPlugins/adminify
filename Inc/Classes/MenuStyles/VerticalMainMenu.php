@@ -395,7 +395,7 @@ class VerticalMainMenu extends MenuStyleBase
         $files = $this->get_admin_files();
         $this->files = $files;
 
-        if ( $menu_link == 'woocommerce' ) {
+        if ($menu_link == 'woocommerce') {
             $menu_link = 'wc-admin';
         }
 
