@@ -26,27 +26,27 @@ class ServerInfo_Robots_Details
     {
 ?>
 
-    <div class="wrap">
+        <div class="wrap">
 
-        <h1>
-            <?php echo Utils::admin_page_title(esc_html__('Robots.txt File', WP_ADMINIFY_TD)); ?>
-        </h1>
+            <h1>
+                <?php echo Utils::admin_page_title(esc_html__('Robots.txt File', 'adminify')); ?>
+            </h1>
 
-        <p style="color: #ce2754; font-weight: bold">
-            <?php $name = 'robots.txt';
-            printf(wp_kses_post(__('For security reasons you can only read the %1$s file! Please connect to your server and modify the file in a file editor.', WP_ADMINIFY_TD)), $name); ?>
-        </p>
+            <p style="color: #ce2754; font-weight: bold">
+                <?php $name = 'robots.txt';
+                printf(wp_kses_post(__('For security reasons you can only read the %1$s file! Please connect to your server and modify the file in a file editor.', 'adminify')), $name); ?>
+            </p>
 
-        <p>
-            <strong><?php esc_html_e('To affect your custom configuration in the robots.txt file, you have to save the file in the "root" folder of your WordPress installation.', WP_ADMINIFY_TD); ?></strong>
-        </p>
+            <p>
+                <strong><?php esc_html_e('To affect your custom configuration in the robots.txt file, you have to save the file in the "root" folder of your WordPress installation.', 'adminify'); ?></strong>
+            </p>
 
-        <p>
-            <?php esc_html_e("Search Engines read a file at yourdomain.com/robots.txt to get information on what they should and shouldn’t check. Adding entries to robots.txt to help SEO is popular misconception. Google says you are welcome to use robots.txt to block parts of your site but these days prefers you don’t.", WP_ADMINIFY_TD); ?>
-            <br>
-            <a href="https://wordpress.org/support/article/search-engine-optimization/#robots-txt-optimization" target="_blank" rel="noopener"><?php esc_html_e('Learn more about the robots.txt file in WordPress.', WP_ADMINIFY_TD); ?></a>
-        </p>
-    </div>
+            <p>
+                <?php esc_html_e("Search Engines read a file at yourdomain.com/robots.txt to get information on what they should and shouldn’t check. Adding entries to robots.txt to help SEO is popular misconception. Google says you are welcome to use robots.txt to block parts of your site but these days prefers you don’t.", 'adminify'); ?>
+                <br>
+                <a href="https://wordpress.org/support/article/search-engine-optimization/#robots-txt-optimization" target="_blank" rel="noopener"><?php esc_html_e('Learn more about the robots.txt file in WordPress.', 'adminify'); ?></a>
+            </p>
+        </div>
 
         <?php
 
@@ -58,7 +58,7 @@ class ServerInfo_Robots_Details
 
         if ($file) { ?>
             <p>
-                <?php echo esc_html__('robots.txt file was found at:', WP_ADMINIFY_TD) . ' <strong>' . esc_html($file) . '</strong>'; ?>
+                <?php echo esc_html__('robots.txt file was found at:', 'adminify') . ' <strong>' . esc_html($file) . '</strong>'; ?>
                 <br>
             </p>
         <?php } ?>
@@ -102,7 +102,7 @@ class ServerInfo_Robots_Details
         WP_Filesystem();
 
         // Show this notice, if no file exist
-        $content = esc_html__('robots.txt file not found!', WP_ADMINIFY_TD);
+        $content = esc_html__('robots.txt file not found!', 'adminify');
 
         // Check if "robots.txt" file exist
         if ($wp_filesystem->exists($file)) {
@@ -110,7 +110,7 @@ class ServerInfo_Robots_Details
 
             // Check if the file content is empty
             if ($wp_filesystem->get_contents($file) == '') {
-                $content = esc_html__('File content is empty.', WP_ADMINIFY_TD);
+                $content = esc_html__('File content is empty.', 'adminify');
             }
         }
 

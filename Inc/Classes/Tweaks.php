@@ -151,13 +151,15 @@ class Tweaks extends AdminSettingsModel
     */
     public function jltma_adminify_change_howdy_text($wp_admin_bar)
     {
-        $my_account = $wp_admin_bar->get_node('my-account');
         $admin_bar_howdy_text = $this->options['admin_bar_settings']['admin_bar_howdy_text'];
-        $changed_howdy_text   = str_replace('Howdy,', $admin_bar_howdy_text, $my_account->title);
-        $wp_admin_bar->add_node(array(
-            'id' => 'my-account',
-            'title' => $changed_howdy_text,
-        ));
+        if (!empty($admin_bar_howdy_text)) {
+            $my_account = $wp_admin_bar->get_node('my-account');
+            $changed_howdy_text   = str_replace('Howdy,', $admin_bar_howdy_text, $my_account->title);
+            $wp_admin_bar->add_node(array(
+                'id' => 'my-account',
+                'title' => $changed_howdy_text,
+            ));
+        }
     }
 
 
@@ -733,7 +735,7 @@ class Tweaks extends AdminSettingsModel
         if ($u_modified_time >= $u_time + 86400) {
             $updated_date = get_the_modified_time('F jS, Y');
             $updated_time = get_the_modified_time('h:i a');
-            $modified_date = esc_html__('Last Updated on', WP_ADMINIFY_TD);
+            $modified_date = esc_html__('Last Updated on', 'adminify');
             $custom_content .= '<p class="wp-adminify-last-updated"><div>' . $modified_date . '</div>' . $updated_date . ' ' . $updated_time . '</p>';
             $custom_content .= $content;
             return $custom_content;

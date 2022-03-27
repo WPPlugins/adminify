@@ -41,7 +41,7 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
-            __( 'Disable Comments Settings', WP_ADMINIFY_TD ),
+            __( 'Disable Comments Settings', 'adminify' ),
             'https://wpadminify.com/kb/disable-comments-in-wordpress/',
             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
             'https://www.facebook.com/groups/jeweltheme',
@@ -51,8 +51,8 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'id'      => 'disable_comments_post_types',
             'type'    => 'checkbox',
-            'title'   => __( 'Disable Comments for', WP_ADMINIFY_TD ),
-            'label'   => __( 'Select Post Types where you want to Disable Comments', WP_ADMINIFY_TD ),
+            'title'   => __( 'Disable Comments for', 'adminify' ),
+            'label'   => __( 'Select Post Types where you want to Disable Comments', 'adminify' ),
             'options' => 'post_types',
             'default' => $this->get_default_field( 'disable_comments_post_types' ),
         );
@@ -65,8 +65,8 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'disable_comments_menu_redirect',
             'type'       => 'switcher',
-            'title'      => __( '"Comments" Menu Redirect to Admin?', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Admin Menu "Comments" redirect to Admin', WP_ADMINIFY_TD ),
+            'title'      => __( '"Comments" Menu Redirect to Admin?', 'adminify' ),
+            'subtitle'   => __( 'Admin Menu "Comments" redirect to Admin', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -74,16 +74,16 @@ class Module_Disable_Comments extends AdminSettingsModel
         );
         $fields[] = array(
             'type'     => 'notice',
-            'title'    => __( 'Remove Comments for Attachments?', WP_ADMINIFY_TD ),
-            'subtitle' => __( 'Remove Comments for Attachments File', WP_ADMINIFY_TD ),
+            'title'    => __( 'Remove Comments for Attachments?', 'adminify' ),
+            'subtitle' => __( 'Remove Comments for Attachments File', 'adminify' ),
             'style'    => 'warning',
             'content'  => Utils::adminify_upgrade_pro(),
         );
         $fields[] = array(
             'id'         => 'disable_comments_dashboard_widget',
             'type'       => 'switcher',
-            'title'      => __( 'Remove Dashboard Comments Widget?', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Do you want to Remove Dashboard <a href="https://wpadminify.com/kb/disable-comments-in-wordpress/" target="_blank">Comments Widget </a>', WP_ADMINIFY_TD ),
+            'title'      => __( 'Remove Dashboard Comments Widget?', 'adminify' ),
+            'subtitle'   => __( 'Do you want to Remove Dashboard <a href="https://wpadminify.com/kb/disable-comments-in-wordpress/" target="_blank">Comments Widget </a>', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -92,8 +92,8 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'disable_comments_admin_menu',
             'type'       => 'switcher',
-            'title'      => __( 'Remove Admin Menu "Comments"', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Remove Comments Menu from Admin Menu', WP_ADMINIFY_TD ),
+            'title'      => __( 'Remove Admin Menu "Comments"', 'adminify' ),
+            'subtitle'   => __( 'Remove Comments Menu from Admin Menu', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -102,8 +102,8 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'disable_comments_discussion_menu',
             'type'       => 'switcher',
-            'title'      => __( 'Remove Submenu "Discussion"', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Remove Discussion Menu from "Settings>Discussion" Sub Menu', WP_ADMINIFY_TD ),
+            'title'      => __( 'Remove Submenu "Discussion"', 'adminify' ),
+            'subtitle'   => __( 'Remove Discussion Menu from "Settings>Discussion" Sub Menu', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -112,8 +112,8 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'disable_comments_close_front',
             'type'       => 'switcher',
-            'title'      => __( 'Close Comments Front-end', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Close Comments from front-end', WP_ADMINIFY_TD ),
+            'title'      => __( 'Close Comments Front-end', 'adminify' ),
+            'subtitle'   => __( 'Close Comments from front-end', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -121,16 +121,16 @@ class Module_Disable_Comments extends AdminSettingsModel
         );
         $fields[] = array(
             'type'     => 'notice',
-            'title'    => __( 'Hide Existing Comments', WP_ADMINIFY_TD ),
-            'subtitle' => __( 'Hide Existing Comments from front-end', WP_ADMINIFY_TD ),
+            'title'    => __( 'Hide Existing Comments', 'adminify' ),
+            'subtitle' => __( 'Hide Existing Comments from front-end', 'adminify' ),
             'style'    => 'warning',
             'content'  => Utils::adminify_upgrade_pro(),
         );
         $fields[] = array(
             'id'         => 'disable_comments_admin_bar',
             'type'       => 'switcher',
-            'title'      => __( 'Remove Comments Admin Bar', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Remove Comments from Admin Bar', WP_ADMINIFY_TD ),
+            'title'      => __( 'Remove Comments Admin Bar', 'adminify' ),
+            'subtitle'   => __( 'Remove Comments from Admin Bar', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -139,8 +139,8 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'disable_comments_url_field',
             'type'       => 'switcher',
-            'title'      => __( 'Remove Comment Form URL Field?', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Remove URL Field from Comment Form', WP_ADMINIFY_TD ),
+            'title'      => __( 'Remove Comment Form URL Field?', 'adminify' ),
+            'subtitle'   => __( 'Remove URL Field from Comment Form', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'text_width' => 70,
@@ -148,17 +148,17 @@ class Module_Disable_Comments extends AdminSettingsModel
         );
         $fields[] = array(
             'type'     => 'notice',
-            'title'    => __( 'Replace Comment Links to JavaScript?', WP_ADMINIFY_TD ),
+            'title'    => __( 'Replace Comment Links to JavaScript?', 'adminify' ),
             'subtitle' => 'Replace external links in comments to JavaScript form to avoid',
-            'help'     => __( 'Superfluous external links from comments, which can be typed from a dozen and more for one article, do not bring anything good for promotion.', WP_ADMINIFY_TD ) . '<br><br><b>Clearfy: </b>' . sprintf( __( 'Replaces the links of this kind of %s, on links of this kind %s', WP_ADMINIFY_TD ), '<code>a href="http://yourdomain.com" rel="nofollow"</code>', '<code>span data-uri="http://yourdomain.com"</code>' ),
+            'help'     => __( 'Superfluous external links from comments, which can be typed from a dozen and more for one article, do not bring anything good for promotion.', 'adminify' ) . '<br><br><b>Clearfy: </b>' . sprintf( __( 'Replaces the links of this kind of %s, on links of this kind %s', 'adminify' ), '<code>a href="http://yourdomain.com" rel="nofollow"</code>', '<code>span data-uri="http://yourdomain.com"</code>' ),
             'style'    => 'warning',
             'content'  => Utils::adminify_upgrade_pro(),
         );
         $fields[] = array(
             'type'     => 'notice',
-            'title'    => __( 'Replace Author Links to JavaScript?', WP_ADMINIFY_TD ),
-            'subtitle' => __( 'Replace external links in comments to JavaScript form to avoid', WP_ADMINIFY_TD ),
-            'help'     => __( 'Up to 90 percent of comments in the blog can be left for the sake of an external link. Even nofollow from page weight loss here does not help.', WP_ADMINIFY_TD ) . '<br><br><b>Clearfy: </b>' . __( 'Replaces the links of the authors of comments on the JavaScript code, it is impossible to distinguish it from usual links.', WP_ADMINIFY_TD ) . '<br>--<br><i>' . __( 'In some Wordpress topics this may not work.', WP_ADMINIFY_TD ) . '</i>',
+            'title'    => __( 'Replace Author Links to JavaScript?', 'adminify' ),
+            'subtitle' => __( 'Replace external links in comments to JavaScript form to avoid', 'adminify' ),
+            'help'     => __( 'Up to 90 percent of comments in the blog can be left for the sake of an external link. Even nofollow from page weight loss here does not help.', 'adminify' ) . '<br><br><b>Clearfy: </b>' . __( 'Replaces the links of the authors of comments on the JavaScript code, it is impossible to distinguish it from usual links.', 'adminify' ) . '<br>--<br><i>' . __( 'In some Wordpress topics this may not work.', 'adminify' ) . '</i>',
             'style'    => 'warning',
             'content'  => Utils::adminify_upgrade_pro(),
         );
@@ -172,7 +172,7 @@ class Module_Disable_Comments extends AdminSettingsModel
         $fields = [];
         $this->disable_comments_default_settings( $fields );
         \ADMINIFY::createSection( $this->prefix, array(
-            'title'  => __( 'Disable Comments', WP_ADMINIFY_TD ),
+            'title'  => __( 'Disable Comments', 'adminify' ),
             'parent' => 'module_settings',
             'id'     => 'disable_comments',
             'icon'   => 'fas fa-comment-slash',

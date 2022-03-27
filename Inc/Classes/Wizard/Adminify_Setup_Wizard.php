@@ -227,35 +227,35 @@ class Adminify_Setup_Wizard
     {
         $this->steps = array(
             'intro'         => [
-            'name' => esc_html__( 'Introduction', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Introduction', 'adminify' ),
             'view' => [ $this, 'jltwp_adminify_step_introduction' ],
         ],
             'module'        => [
-            'name' => esc_html__( 'Module', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Module', 'adminify' ),
             'view' => [ $this, 'setup_step_modules' ],
         ],
             'customize'     => [
-            'name' => esc_html__( 'Customize', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Customize', 'adminify' ),
             'view' => [ $this, 'setup_step_customize' ],
         ],
             'menu'          => [
-            'name' => esc_html__( 'Menu', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Menu', 'adminify' ),
             'view' => [ $this, 'setup_step_menu' ],
         ],
             'admin_bar'     => [
-            'name' => esc_html__( 'Admin Bar', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Admin Bar', 'adminify' ),
             'view' => [ $this, 'setup_step_admin_bar' ],
         ],
             'tweaks'        => [
-            'name' => esc_html__( 'Tweaks', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Tweaks', 'adminify' ),
             'view' => [ $this, 'setup_step_tweaks' ],
         ],
             'admin_notices' => array(
-            'name' => esc_html__( 'Admin Notices', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Admin Notices', 'adminify' ),
             'view' => array( $this, 'setup_step_admin_notices' ),
         ),
             'next_steps'    => array(
-            'name' => esc_html__( 'Ready!', WP_ADMINIFY_TD ),
+            'name' => esc_html__( 'Ready!', 'adminify' ),
             'view' => array( $this, 'setup_step_ready' ),
         ),
         );
@@ -453,7 +453,7 @@ class Adminify_Setup_Wizard
             echo  esc_url( admin_url() . '?adminify_setup_done_config=1' ) ;
             ?>">
                     <?php 
-            esc_html_e( 'Return to the WordPress Dashboard', WP_ADMINIFY_TD );
+            esc_html_e( 'Return to the WordPress Dashboard', 'adminify' );
             ?>
                 </a>
             <?php 
@@ -516,19 +516,19 @@ class Adminify_Setup_Wizard
         ?>
         <p class="wp-adminify-sw-setup-actions step">
             <input type="submit" class="button-primary button button-large button-next" value="<?php 
-        esc_attr_e( 'Continue', WP_ADMINIFY_TD );
+        esc_attr_e( 'Continue', 'adminify' );
         ?>" />
             <a href="<?php 
         echo  esc_url( $this->get_next_step_link() ) ;
         ?>" class="button button-large button-next"><?php 
-        esc_html_e( 'Skip this step', WP_ADMINIFY_TD );
+        esc_html_e( 'Skip this step', 'adminify' );
         ?></a>
             <?php 
         
         if ( $first == false ) {
-            echo  '<a href="' . esc_url( $this->get_prev_step_link() ) . '" class="button button-large button-next">' . esc_html__( 'Back', WP_ADMINIFY_TD ) . '</a>' ;
+            echo  '<a href="' . esc_url( $this->get_prev_step_link() ) . '" class="button button-large button-next">' . esc_html__( 'Back', 'adminify' ) . '</a>' ;
         } else {
-            echo  '<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings&adminify_setup_done_config=1' ) ) . '" class="button button-large button-next">' . esc_html__( 'Abort', WP_ADMINIFY_TD ) . '</a>' ;
+            echo  '<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings&adminify_setup_done_config=1' ) ) . '" class="button button-large button-next">' . esc_html__( 'Abort', 'adminify' ) . '</a>' ;
         }
         
         ?>
@@ -541,27 +541,27 @@ class Adminify_Setup_Wizard
     {
         ?>
         <h1><?php 
-        esc_html_e( 'Welcome to the future of configuring WordPress!', WP_ADMINIFY_TD );
+        esc_html_e( 'Welcome to the future of configuring WordPress!', 'adminify' );
         ?></h1>
         <p>
             <?php 
-        $intro_content = sprintf( __( 'Thank you for choosing <a href="%1$s" target="_blank>%2$s</a>. An easier way to set up and manage your WordPress website! This quick setup wizard will help you configure the basic settings for your site. It’s completely optional and shouldn’t take longer than five minutes.', WP_ADMINIFY_TD ), esc_url( 'https://wpadminify.com' ), __( 'WP Adminify', WP_ADMINIFY_TD ) );
+        $intro_content = sprintf( __( 'Thank you for choosing <a href="%1$s" target="_blank>%2$s</a>. An easier way to set up and manage your WordPress website! This quick setup wizard will help you configure the basic settings for your site. It’s completely optional and shouldn’t take longer than five minutes.', 'adminify' ), esc_url( 'https://wpadminify.com' ), __( 'WP Adminify', 'adminify' ) );
         echo  wp_kses_post( $intro_content ) ;
         ?>
         </p>
         <p>
             <?php 
-        esc_html_e( 'Need help with configuring WP Adminify? Check this tutorial on: ', WP_ADMINIFY_TD );
+        esc_html_e( 'Need help with configuring WP Adminify? Check this tutorial on: ', 'adminify' );
         ?>
             <a href="https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8" target="_blank">
                 <?php 
-        esc_html_e( 'Youtube', WP_ADMINIFY_TD );
+        esc_html_e( 'Youtube', 'adminify' );
         ?>
             </a>
         </p>
         <p>
             <?php 
-        esc_html_e( 'No time right now? If you don’t want to go through the wizard, you can skip and return to the plugin\'s dashboard. Come back anytime if you change your mind!', WP_ADMINIFY_TD );
+        esc_html_e( 'No time right now? If you don’t want to go through the wizard, you can skip and return to the plugin\'s dashboard. Come back anytime if you change your mind!', 'adminify' );
         ?>
         </p>
         <p class="wp-adminify-sw-setup-actions step">
@@ -569,14 +569,14 @@ class Adminify_Setup_Wizard
         echo  esc_url( $this->get_next_step_link() ) ;
         ?>" class="button-primary button button-large button-next">
                 <?php 
-        esc_html_e( 'Let\'s Go!', WP_ADMINIFY_TD );
+        esc_html_e( 'Let\'s Go!', 'adminify' );
         ?>
             </a>
             <a href="<?php 
         echo  esc_url( admin_url( 'admin.php?page=wp-adminify-settings' ) ) ;
         ?>" class="button button-large">
                 <?php 
-        esc_html_e( 'Not right now', WP_ADMINIFY_TD );
+        esc_html_e( 'Not right now', 'adminify' );
         ?>
             </a>
         </p>
@@ -588,7 +588,7 @@ class Adminify_Setup_Wizard
     {
         ?>
         <h1><?php 
-        esc_html_e( 'Module Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Module Settings', 'adminify' );
         ?></h1>
         <form method="post" @submit.prevent="handleSubmit">
 
@@ -598,7 +598,7 @@ class Adminify_Setup_Wizard
                     <th scope="row">
                         <label for="admin_ui">
                             <?php 
-        esc_html_e( 'Dashboard Design UI', WP_ADMINIFY_TD );
+        esc_html_e( 'Dashboard Design UI', 'adminify' );
         ?>
                         </label>
                     </th>
@@ -607,15 +607,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="admin_ui" id="admin_ui" class="switch-input" v-model="settings.admin_ui" />
                         <label for="admin_ui" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'WP Adminify', WP_ADMINIFY_TD );
+        esc_html_e( 'WP Adminify', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'WordPress Default', WP_ADMINIFY_TD );
+        esc_html_e( 'WordPress Default', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Select which design you want - WordPress UI / Adminify UI', WP_ADMINIFY_TD );
+        esc_html_e( 'Select which design you want - WordPress UI / Adminify UI', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -624,7 +624,7 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="folders"><?php 
-        esc_html_e( 'Folders', WP_ADMINIFY_TD );
+        esc_html_e( 'Folders', 'adminify' );
         ?></label>
                     </th>
 
@@ -632,15 +632,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="folders" id="folders" class="switch-input" v-model="settings.folders">
                         <label for="folders" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Folders Module for Post/Page/Media', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Folders Module for Post/Page/Media', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -649,7 +649,7 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="login_customizer"><?php 
-        esc_html_e( 'Login Customizer', WP_ADMINIFY_TD );
+        esc_html_e( 'Login Customizer', 'adminify' );
         ?></label>
                     </th>
 
@@ -657,15 +657,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="login_customizer" id="login_customizer" class="switch-input" v-model="settings.login_customizer">
                         <label for="login_customizer" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Login Customizer Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Login Customizer Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -674,22 +674,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="admin_columns"><?php 
-        esc_html_e( 'Admin Columns', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Columns', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="admin_columns" id="admin_columns" class="switch-input" v-model="settings.admin_columns">
                         <label for="admin_columns" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Admin Columns Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Admin Columns Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -698,22 +698,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="menu_editor"><?php 
-        esc_html_e( 'Menu Editor', WP_ADMINIFY_TD );
+        esc_html_e( 'Menu Editor', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="menu_editor" id="menu_editor" class="switch-input" v-model="settings.menu_editor">
                         <label for="menu_editor" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Menu Editor Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Menu Editor Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -722,22 +722,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="dashboard_widgets"><?php 
-        esc_html_e( 'Dashboard & Welcome Widget', WP_ADMINIFY_TD );
+        esc_html_e( 'Dashboard & Welcome Widget', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="dashboard_widgets" id="dashboard_widgets" class="switch-input" v-model="settings.dashboard_widgets">
                         <label for="dashboard_widgets" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Dashboard & Welcome Widget Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Dashboard & Welcome Widget Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -746,22 +746,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="pagespeed_insights"><?php 
-        esc_html_e( 'Pagespeed Insights', WP_ADMINIFY_TD );
+        esc_html_e( 'Pagespeed Insights', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="pagespeed_insights" id="pagespeed_insights" class="switch-input" v-model="settings.pagespeed_insights">
                         <label for="pagespeed_insights" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Pagespeed Insights Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Pagespeed Insights Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -770,22 +770,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="custom_css_js"><?php 
-        esc_html_e( 'Header/Footer Scripts', WP_ADMINIFY_TD );
+        esc_html_e( 'Header/Footer Scripts', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="custom_css_js" id="custom_css_js" class="switch-input" v-model="settings.custom_css_js">
                         <label for="custom_css_js" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Header/Footer Scripts Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Header/Footer Scripts Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -794,22 +794,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="quick_menu"><?php 
-        esc_html_e( 'Quick Menu', WP_ADMINIFY_TD );
+        esc_html_e( 'Quick Menu', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="quick_menu" id="quick_menu" class="switch-input" v-model="settings.quick_menu">
                         <label for="quick_menu" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Quick Menu Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Quick Menu Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -818,22 +818,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="menu_duplicator"><?php 
-        esc_html_e( 'Menu Duplicator', WP_ADMINIFY_TD );
+        esc_html_e( 'Menu Duplicator', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="menu_duplicator" id="menu_duplicator" class="switch-input" v-model="settings.menu_duplicator">
                         <label for="menu_duplicator" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Menu Duplicator Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Menu Duplicator Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -842,22 +842,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="notification_bar"><?php 
-        esc_html_e( 'Notification Bar', WP_ADMINIFY_TD );
+        esc_html_e( 'Notification Bar', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="notification_bar" id="notification_bar" class="switch-input" v-model="settings.notification_bar">
                         <label for="notification_bar" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Notification Bar Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Notification Bar Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -866,22 +866,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="activity_logs"><?php 
-        esc_html_e( 'Activity Logs', WP_ADMINIFY_TD );
+        esc_html_e( 'Activity Logs', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="activity_logs" id="activity_logs" class="switch-input" v-model="settings.activity_logs">
                         <label for="activity_logs" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Activity Logs Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Activity Logs Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -890,22 +890,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="post_duplicator"><?php 
-        esc_html_e( 'Post Duplicator', WP_ADMINIFY_TD );
+        esc_html_e( 'Post Duplicator', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="post_duplicator" id="post_duplicator" class="switch-input" v-model="settings.post_duplicator">
                         <label for="post_duplicator" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Post Duplicator Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Post Duplicator Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -914,22 +914,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="admin_pages"><?php 
-        esc_html_e( 'Admin Pages', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Pages', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="admin_pages" id="admin_pages" class="switch-input" v-model="settings.admin_pages">
                         <label for="admin_pages" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Admin Pages Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Admin Pages Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -938,22 +938,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="sidebar_generator"><?php 
-        esc_html_e( 'Sidebar Generator', WP_ADMINIFY_TD );
+        esc_html_e( 'Sidebar Generator', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="sidebar_generator" id="sidebar_generator" class="switch-input" v-model="settings.sidebar_generator">
                         <label for="sidebar_generator" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Sidebar Generator Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Sidebar Generator Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -962,22 +962,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="post_types_order"><?php 
-        esc_html_e( 'Post Types Order', WP_ADMINIFY_TD );
+        esc_html_e( 'Post Types Order', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="post_types_order" id="post_types_order" class="switch-input" v-model="settings.post_types_order">
                         <label for="post_types_order" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Post Types Order Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Post Types Order Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -986,22 +986,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="server_info"><?php 
-        esc_html_e( 'Server Info', WP_ADMINIFY_TD );
+        esc_html_e( 'Server Info', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="server_info" id="server_info" class="switch-input" v-model="settings.server_info">
                         <label for="server_info" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Server Info Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Server Info Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1010,22 +1010,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="disable_comments"><?php 
-        esc_html_e( 'Disable Comments', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable Comments', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="disable_comments" id="disable_comments" class="switch-input" v-model="settings.disable_comments">
                         <label for="disable_comments" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Enable', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Disable', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Enable/Disable Disable Comments Module', WP_ADMINIFY_TD );
+        esc_html_e( 'Enable/Disable Disable Comments Module', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1038,9 +1038,9 @@ class Adminify_Setup_Wizard
         ?>
         </form>
         <span><?php 
-        esc_html_e( 'For more settings, check the WP Adminify\'s ', WP_ADMINIFY_TD );
+        esc_html_e( 'For more settings, check the WP Adminify\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=modules' ) ) . '" target="_blank">' ;
-        esc_html_e( 'Module Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Module Settings', 'adminify' );
         echo  '</a>".' ;
         ?></span>
         <br /><br />
@@ -1052,7 +1052,7 @@ class Adminify_Setup_Wizard
     {
         ?>
         <h1><?php 
-        esc_html_e( 'Design Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Design Settings', 'adminify' );
         ?></h1>
 
         <form method="post" @submit.prevent="handleSubmit">
@@ -1061,22 +1061,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row"><label for="admin_bar_mode">
                             <?php 
-        esc_html_e( 'Color Mode', WP_ADMINIFY_TD );
+        esc_html_e( 'Color Mode', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="admin_bar_mode" id="admin_bar_mode" class="switch-input" v-model="settings.admin_bar_mode">
                         <label for="admin_bar_mode" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Light', WP_ADMINIFY_TD );
+        esc_html_e( 'Light', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Dark', WP_ADMINIFY_TD );
+        esc_html_e( 'Dark', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'You can choose Light/Dark Mode', WP_ADMINIFY_TD );
+        esc_html_e( 'You can choose Light/Dark Mode', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1085,21 +1085,21 @@ class Adminify_Setup_Wizard
                 <tr class="admin_bar_logo_type">
                     <th scope="row">
                         <label for="admin_bar_logo_type"><?php 
-        esc_html_e( 'Logo Type', WP_ADMINIFY_TD );
+        esc_html_e( 'Logo Type', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <select id="admin_bar_logo_type" name="admin_bar_logo_type" v-model="settings.admin_bar_logo_type">
                             <option value="image_logo"><?php 
-        esc_html_e( 'Image', WP_ADMINIFY_TD );
+        esc_html_e( 'Image', 'adminify' );
         ?></option>
                             <option value="text_logo"><?php 
-        esc_html_e( 'Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Text', 'adminify' );
         ?></option>
                         </select>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Select Admin Logo Type.', WP_ADMINIFY_TD );
+        esc_html_e( 'Select Admin Logo Type.', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1109,7 +1109,7 @@ class Adminify_Setup_Wizard
                     <!-- If color mode is light -->
                     <th scope="row">
                         <label for="admin_bar_light_logo"><?php 
-        esc_html_e( 'Light Logo', WP_ADMINIFY_TD );
+        esc_html_e( 'Light Logo', 'adminify' );
         ?></label>
                     </th>
                     <td>
@@ -1117,13 +1117,13 @@ class Adminify_Setup_Wizard
                             <input type="text" name="admin_bar_light_logo" class="adminify--url" readonly="readonly" placeholder="Not selected" v-model="settings.admin_bar_light_mode.admin_bar_light_logo.url">
                             <a href="#" class="button button-primary adminify--button" @click.prevent="handle_media( settings.admin_bar_light_mode.admin_bar_light_logo )">
                                 <?php 
-        esc_html_e( 'Add Light Logo', WP_ADMINIFY_TD );
+        esc_html_e( 'Add Light Logo', 'adminify' );
         ?>
                             </a>
                         </div>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Set Logo Image for Light Mode.', WP_ADMINIFY_TD );
+        esc_html_e( 'Set Logo Image for Light Mode.', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1133,18 +1133,18 @@ class Adminify_Setup_Wizard
                     <!-- If color mode is light -->
                     <th scope="row">
                         <label for="admin_bar_light_logo_text"><?php 
-        esc_html_e( 'Logo Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Logo Text', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <div>
                             <input type="text" placeholder="<?php 
-        esc_html_e( 'Logo Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Logo Text', 'adminify' );
         ?>" name="admin_bar_light_logo_text" v-model="settings.admin_bar_light_mode.admin_bar_light_logo_text" id="admin_bar_light_logo_text" class="wp-adminify-sw-date-field">
                         </div>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Light Logo Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Light Logo Text', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1154,7 +1154,7 @@ class Adminify_Setup_Wizard
                     <!-- If color mode is dark -->
                     <th scope="row">
                         <label for="admin_bar_dark_logo"><?php 
-        esc_html_e( 'Dark Logo', WP_ADMINIFY_TD );
+        esc_html_e( 'Dark Logo', 'adminify' );
         ?></label>
                     </th>
                     <td>
@@ -1162,13 +1162,13 @@ class Adminify_Setup_Wizard
                             <input type="text" name="admin_bar_dark_logo" class="adminify--url" readonly="readonly" placeholder="Not selected" v-model="settings.admin_bar_dark_mode.admin_bar_dark_logo.url">
                             <a href="#" class="button button-primary adminify--button" @click.prevent="handle_media( settings.admin_bar_dark_mode.admin_bar_dark_logo )">
                                 <?php 
-        esc_html_e( 'Add Dark Logo', WP_ADMINIFY_TD );
+        esc_html_e( 'Add Dark Logo', 'adminify' );
         ?>
                             </a>
                         </div>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Set Logo Image for Dark Mode', WP_ADMINIFY_TD );
+        esc_html_e( 'Set Logo Image for Dark Mode', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1178,20 +1178,20 @@ class Adminify_Setup_Wizard
                     <!-- If color mode is dark -->
                     <th scope="row">
                         <label for="admin_bar_dark_logo_text"><?php 
-        esc_html_e( 'Logo Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Logo Text', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <div>
                             <input type="text" placeholder="<?php 
-        esc_html_e( 'Logo Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Logo Text', 'adminify' );
         ?>" name="admin_bar_dark_logo_text" value="<?php 
         echo  ( !empty($this->options['admin_bar_dark_mode']['admin_bar_dark_logo_text']) ? $this->options['admin_bar_dark_mode']['admin_bar_dark_logo_text'] : "" ) ;
         ?>" id="admin_bar_dark_logo_text" class="wp-adminify-sw-text-field">
                         </div>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Light Logo Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Light Logo Text', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1200,7 +1200,7 @@ class Adminify_Setup_Wizard
                 <tr class="footer_text">
                     <th scope="row">
                         <label for="footer_text"><?php 
-        esc_html_e( 'Admin Footer Text', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Footer Text', 'adminify' );
         ?></label>
                     </th>
                     <td>
@@ -1209,7 +1209,7 @@ class Adminify_Setup_Wizard
                         </div>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Set the Admin Footer Text.', WP_ADMINIFY_TD );
+        esc_html_e( 'Set the Admin Footer Text.', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1222,9 +1222,9 @@ class Adminify_Setup_Wizard
         </form>
         <span>
             <?php 
-        esc_html_e( 'For more settings, check the plugin\'s ', WP_ADMINIFY_TD );
+        esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=dark-light-mode' ) ) . '" target="_blank">' ;
-        esc_html_e( 'Customize Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Customize Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
         </span>
@@ -1238,7 +1238,7 @@ class Adminify_Setup_Wizard
         ?>
 
         <h1><?php 
-        esc_html_e( 'Menu Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Menu Settings', 'adminify' );
         ?></h1>
 
         <form method="post" @submit.prevent="handleSubmit">
@@ -1248,25 +1248,25 @@ class Adminify_Setup_Wizard
                 <tr class="layout_type">
                     <th scope="row">
                         <label for="layout_type"><?php 
-        esc_html_e( 'Menu Type', WP_ADMINIFY_TD );
+        esc_html_e( 'Menu Type', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <select id="layout_type" name="layout_type" v-model="settings.menu_layout_settings.layout_type">
                             <option value="vertical"><?php 
-        esc_html_e( 'Vertical Menu', WP_ADMINIFY_TD );
+        esc_html_e( 'Vertical Menu', 'adminify' );
         ?></option>
                             <?php 
         ?>
                                 <option value="pro_menu_type"><?php 
-        esc_html_e( 'Horizontal Menu(Pro)', WP_ADMINIFY_TD );
+        esc_html_e( 'Horizontal Menu(Pro)', 'adminify' );
         ?></option>
                             <?php 
         ?>
                         </select>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Select Menu Layout Type.', WP_ADMINIFY_TD );
+        esc_html_e( 'Select Menu Layout Type.', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1276,24 +1276,24 @@ class Adminify_Setup_Wizard
                 <tr class="active_menu_style" v-if="settings.menu_layout_settings.layout_type == 'horizontal'">
                     <th scope="row">
                         <label for="site_name"><?php 
-        esc_html_e( 'Menu Item Style', WP_ADMINIFY_TD );
+        esc_html_e( 'Menu Item Style', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <div class="wp-adminify-sw-radio-group">
                             <input type="radio" id="horz_menu_type_icons_only" value="icons_only" v-model="settings.menu_layout_settings.horz_menu_type">
                             <label for="horz_menu_type_icons_only"><?php 
-        esc_html_e( 'Icon Only', WP_ADMINIFY_TD );
+        esc_html_e( 'Icon Only', 'adminify' );
         ?></label>
 
                             <input type="radio" id="horz_menu_type_text_only" value="text_only" v-model="settings.menu_layout_settings.horz_menu_type">
                             <label for="horz_menu_type_text_only"><?php 
-        esc_html_e( 'Text Only', WP_ADMINIFY_TD );
+        esc_html_e( 'Text Only', 'adminify' );
         ?></label>
 
                             <input type="radio" id="horz_menu_type_both" value="both" v-model="settings.menu_layout_settings.horz_menu_type">
                             <label for="horz_menu_type_both"><?php 
-        esc_html_e( 'Both', WP_ADMINIFY_TD );
+        esc_html_e( 'Both', 'adminify' );
         ?></label>
                         </div>
                     </td>
@@ -1305,24 +1305,24 @@ class Adminify_Setup_Wizard
                 <tr class="menu_hover_submenu" v-if="settings.menu_layout_settings.layout_type == 'vertical'">
                     <th scope="row">
                         <label for="site_name"><?php 
-        esc_html_e( 'Sub Menu Style', WP_ADMINIFY_TD );
+        esc_html_e( 'Sub Menu Style', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <div class="wp-adminify-sw-radio-group">
                             <input type="radio" id="menu_hover_submenu_classic" value="classic" v-model="settings.menu_layout_settings.menu_hover_submenu">
                             <label for="menu_hover_submenu_classic"><?php 
-        esc_html_e( 'Classic', WP_ADMINIFY_TD );
+        esc_html_e( 'Classic', 'adminify' );
         ?></label>
 
                             <input type="radio" id="menu_hover_submenu_accordion" value="accordion" v-model="settings.menu_layout_settings.menu_hover_submenu">
                             <label for="menu_hover_submenu_accordion"><?php 
-        esc_html_e( 'Accordion', WP_ADMINIFY_TD );
+        esc_html_e( 'Accordion', 'adminify' );
         ?></label>
 
                             <input type="radio" id="menu_hover_submenu_toggle" value="toggle" v-model="settings.menu_layout_settings.menu_hover_submenu">
                             <label for="menu_hover_submenu_toggle"><?php 
-        esc_html_e( 'Toggle', WP_ADMINIFY_TD );
+        esc_html_e( 'Toggle', 'adminify' );
         ?></label>
                         </div>
                     </td>
@@ -1331,19 +1331,19 @@ class Adminify_Setup_Wizard
                 <tr class="active_menu_style" v-if="settings.menu_layout_settings.layout_type == 'vertical'">
                     <th scope="row">
                         <label for="site_name"><?php 
-        esc_html_e( 'Active Menu Style', WP_ADMINIFY_TD );
+        esc_html_e( 'Active Menu Style', 'adminify' );
         ?></label>
                     </th>
                     <td>
                         <div class="wp-adminify-sw-radio-group">
                             <input type="radio" id="active_menu_style_classic" value="classic" v-model="settings.menu_layout_settings.active_menu_style">
                             <label for="active_menu_style_classic"><?php 
-        esc_html_e( 'Classic', WP_ADMINIFY_TD );
+        esc_html_e( 'Classic', 'adminify' );
         ?></label>
 
                             <input type="radio" id="active_menu_style_rounded" value="rounded" v-model="settings.menu_layout_settings.active_menu_style">
                             <label for="active_menu_style_rounded"><?php 
-        esc_html_e( 'Rounded', WP_ADMINIFY_TD );
+        esc_html_e( 'Rounded', 'adminify' );
         ?></label>
                         </div>
                     </td>
@@ -1358,9 +1358,9 @@ class Adminify_Setup_Wizard
         ?>
         </form>
         <span><?php 
-        esc_html_e( 'For more settings, check the plugin\'s ', WP_ADMINIFY_TD );
+        esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=menu-settings' ) ) . '" target="_blank">' ;
-        esc_html_e( 'Menu Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Menu Settings', 'adminify' );
         echo  '</a>".' ;
         ?></span>
         <br /><br />
@@ -1371,7 +1371,7 @@ class Adminify_Setup_Wizard
     {
         ?>
         <h1><?php 
-        esc_html_e( 'Admin Notices', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Notices', 'adminify' );
         ?></h1>
         <form method="post" @submit.prevent="handleSubmit">
             <table class="form-table">
@@ -1382,22 +1382,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_welcome_panel"><?php 
-        esc_html_e( 'Remove Welcome Panel?', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Welcome Panel?', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_welcome_panel" id="remove_welcome_panel" class="switch-input" v-model="settings.remove_welcome_panel">
                         <label for="remove_welcome_panel" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Remove Dashboard Welcome Panel', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Remove Dashboard Welcome Panel', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1409,22 +1409,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_try_gutenberg_panel"><?php 
-        esc_html_e( 'Remove "Try Gutenberg" Panel?', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove "Try Gutenberg" Panel?', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_try_gutenberg_panel" id="remove_try_gutenberg_panel" class="switch-input" v-model="settings.remove_try_gutenberg_panel">
                         <label for="remove_try_gutenberg_panel" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Remove "Try Gutenberg" Panel', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Remove "Try Gutenberg" Panel', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1441,9 +1441,9 @@ class Adminify_Setup_Wizard
         ?>
         </form>
         <span><?php 
-        esc_html_e( 'For more settings, check the plugin\'s ', WP_ADMINIFY_TD );
+        esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=admin-notices' ) ) . '" target="_blank">' ;
-        esc_html_e( 'Admin Notices Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Notices Settings', 'adminify' );
         echo  '</a>".' ;
         ?></span>
         <br /><br />
@@ -1455,7 +1455,7 @@ class Adminify_Setup_Wizard
         ?>
 
         <h1><?php 
-        esc_html_e( 'Admin Bar Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Bar Settings', 'adminify' );
         ?></h1>
 
         <form method="post" class="form-table" @submit.prevent="handleSubmit">
@@ -1469,7 +1469,7 @@ class Adminify_Setup_Wizard
                     <th scope="row">
                         <label for="admin_bar_menu">
                             <?php 
-        esc_html_e( '"WP Adminify" Menu', WP_ADMINIFY_TD );
+        esc_html_e( '"WP Adminify" Menu', 'adminify' );
         ?>
                         </label>
                     </th>
@@ -1477,15 +1477,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="admin_bar_menu" id="admin_bar_menu" class="switch-input" v-model="settings.admin_bar_settings.admin_bar_menu">
                         <label for="admin_bar_menu" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Show', WP_ADMINIFY_TD );
+        esc_html_e( 'Show', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Hide', WP_ADMINIFY_TD );
+        esc_html_e( 'Hide', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Hide Admin "WP Adminify" Menu on Admin bar', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Hide Admin "WP Adminify" Menu on Admin bar', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1495,7 +1495,7 @@ class Adminify_Setup_Wizard
                     <th scope="row">
                         <label for="admin_bar_search">
                             <?php 
-        esc_html_e( 'Search Form', WP_ADMINIFY_TD );
+        esc_html_e( 'Search Form', 'adminify' );
         ?>
                         </label>
                     </th>
@@ -1503,15 +1503,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="admin_bar_search" id="admin_bar_search" class="switch-input" v-model="settings.admin_bar_settings.admin_bar_search">
                         <label for="admin_bar_search" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Show', WP_ADMINIFY_TD );
+        esc_html_e( 'Show', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Hide', WP_ADMINIFY_TD );
+        esc_html_e( 'Hide', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Hide Admin Bar Search Form', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Hide Admin Bar Search Form', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1521,7 +1521,7 @@ class Adminify_Setup_Wizard
                     <th scope="row">
                         <label for="admin_bar_comments">
                             <?php 
-        esc_html_e( 'Comments Icon', WP_ADMINIFY_TD );
+        esc_html_e( 'Comments Icon', 'adminify' );
         ?>
                         </label>
                     </th>
@@ -1529,15 +1529,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="admin_bar_comments" id="admin_bar_comments" class="switch-input" v-model="settings.admin_bar_settings.admin_bar_comments">
                         <label for="admin_bar_comments" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Show', WP_ADMINIFY_TD );
+        esc_html_e( 'Show', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Hide', WP_ADMINIFY_TD );
+        esc_html_e( 'Hide', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Hide Admin Bar Comments Icon', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Hide Admin Bar Comments Icon', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1547,7 +1547,7 @@ class Adminify_Setup_Wizard
                     <th scope="row">
                         <label for="admin_bar_view_website">
                             <?php 
-        esc_html_e( 'View Website Icon', WP_ADMINIFY_TD );
+        esc_html_e( 'View Website Icon', 'adminify' );
         ?>
                         </label>
                     </th>
@@ -1555,15 +1555,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="admin_bar_view_website" id="admin_bar_view_website" class="switch-input" v-model="settings.admin_bar_settings.admin_bar_view_website">
                         <label for="admin_bar_view_website" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Show', WP_ADMINIFY_TD );
+        esc_html_e( 'Show', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Hide', WP_ADMINIFY_TD );
+        esc_html_e( 'Hide', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Hide Admin Bar View Website Icon', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Hide Admin Bar View Website Icon', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1573,7 +1573,7 @@ class Adminify_Setup_Wizard
                     <th scope="row">
                         <label for="admin_bar_dark_light_btn">
                             <?php 
-        esc_html_e( 'Light/Dark Switcher', WP_ADMINIFY_TD );
+        esc_html_e( 'Light/Dark Switcher', 'adminify' );
         ?>
                         </label>
                     </th>
@@ -1581,15 +1581,15 @@ class Adminify_Setup_Wizard
                         <input type="checkbox" name="admin_bar_dark_light_btn" id="admin_bar_dark_light_btn" class="switch-input" v-model="settings.admin_bar_settings.admin_bar_dark_light_btn">
                         <label for="admin_bar_dark_light_btn" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Show', WP_ADMINIFY_TD );
+        esc_html_e( 'Show', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'Hide', WP_ADMINIFY_TD );
+        esc_html_e( 'Hide', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Show/Hide Admin Bar Light/Dark Switcher', WP_ADMINIFY_TD );
+        esc_html_e( 'Show/Hide Admin Bar Light/Dark Switcher', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1602,9 +1602,9 @@ class Adminify_Setup_Wizard
         ?>
         </form>
         <span><?php 
-        esc_html_e( 'For more settings, check the plugin\'s ', WP_ADMINIFY_TD );
+        esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=admin-bar' ) ) . '" target="_blank">' ;
-        esc_html_e( 'Admin Bar Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Admin Bar Settings', 'adminify' );
         echo  '</a>".' ;
         ?></span>
         <br /><br />
@@ -1616,7 +1616,7 @@ class Adminify_Setup_Wizard
     {
         ?>
         <h1><?php 
-        esc_html_e( 'Tweaks Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Tweaks Settings', 'adminify' );
         ?></h1>
         <form method="post" class="form-table" @submit.prevent="handleSubmit">
 
@@ -1625,22 +1625,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="generator_wp_version"><?php 
-        esc_html_e( 'Remove Generator Version', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Generator Version', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="generator_wp_version" id="generator_wp_version" class="switch-input" v-model="settings.generator_wp_version">
                         <label for="generator_wp_version" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove WordPress Generator WordPress Version from Frontend and RSS Feed', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove WordPress Generator WordPress Version from Frontend and RSS Feed', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1649,22 +1649,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_version_strings"><?php 
-        esc_html_e( 'Remove Version from Style and Script', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Version from Style and Script', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_version_strings" id="remove_version_strings" class="switch-input" v-model="settings.remove_version_strings">
                         <label for="remove_version_strings" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove Version Number from Styles/Scripts', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Version Number from Styles/Scripts', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1673,22 +1673,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_dashicons"><?php 
-        esc_html_e( 'Remove Dashicons', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Dashicons', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_dashicons" id="remove_dashicons" class="switch-input" v-model="settings.remove_dashicons">
                         <label for="remove_dashicons" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove Dashicons from Admin Bar for non logged in users', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Dashicons from Admin Bar for non logged in users', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1697,22 +1697,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_shortlink"><?php 
-        esc_html_e( 'Remove Shortlink', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Shortlink', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_shortlink" id="remove_shortlink" class="switch-input" v-model="settings.remove_shortlink">
                         <label for="remove_shortlink" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove "<link rel=\'shortlink\'..." from head section', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove "<link rel=\'shortlink\'..." from head section', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1721,22 +1721,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_canonical"><?php 
-        esc_html_e( 'Remove Canonical URL', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Canonical URL', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_canonical" id="remove_canonical" class="switch-input" v-model="settings.remove_canonical">
                         <label for="remove_canonical" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove &lt;link rel="canonical" href="http://www.site.com/some-url" /&gt; from head section', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove &lt;link rel="canonical" href="http://www.site.com/some-url" /&gt; from head section', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1745,22 +1745,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_emoji"><?php 
-        esc_html_e( 'Remove Emoji Styles and Scripts', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Emoji Styles and Scripts', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_emoji" id="remove_emoji" class="switch-input" v-model="settings.remove_emoji">
                         <label for="remove_emoji" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove Emoji styles and scripts from head section', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Emoji styles and scripts from head section', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1769,22 +1769,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="disable_xmlrpc"><?php 
-        esc_html_e( 'Disable XML-RPC', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable XML-RPC', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="disable_xmlrpc" id="disable_xmlrpc" class="switch-input" v-model="settings.disable_xmlrpc">
                         <label for="disable_xmlrpc" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Disable XML-RPC from head section', WP_ADMINIFY_TD );
+        esc_html_e( 'Disable XML-RPC from head section', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1793,22 +1793,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_feed"><?php 
-        esc_html_e( 'Remove Feed Links', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Feed Links', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_feed" id="remove_feed" class="switch-input" v-model="settings.remove_feed">
                         <label for="remove_feed" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'It will not disable feed functionality, just cleans head section', WP_ADMINIFY_TD );
+        esc_html_e( 'It will not disable feed functionality, just cleans head section', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1817,22 +1817,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_pingback"><?php 
-        esc_html_e( 'Remove X-Pingback from HTTP Headers', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove X-Pingback from HTTP Headers', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_pingback" id="remove_pingback" class="switch-input" v-model="settings.remove_pingback">
                         <label for="remove_pingback" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove "X-Pingback:..." from server response HTTP headers', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove "X-Pingback:..." from server response HTTP headers', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1841,22 +1841,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="remove_powered"><?php 
-        esc_html_e( 'Remove X-Powered-By from HTTP Headers', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove X-Powered-By from HTTP Headers', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="remove_powered" id="remove_powered" class="switch-input" v-model="settings.remove_powered">
                         <label for="remove_powered" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove "X-Pingback:..." from server response HTTP headers', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove "X-Pingback:..." from server response HTTP headers', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1865,22 +1865,22 @@ class Adminify_Setup_Wizard
                 <tr>
                     <th scope="row">
                         <label for="gravatar_query_strings"><?php 
-        esc_html_e( 'Remove Gravatar Query Strings', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Gravatar Query Strings', 'adminify' );
         ?></label>
                     </th>
                     <td class="updated">
                         <input type="checkbox" name="gravatar_query_strings" id="gravatar_query_strings" class="switch-input" v-model="settings.gravatar_query_strings">
                         <label for="gravatar_query_strings" class="switch-label">
                             <span class="toggle--on"><?php 
-        esc_html_e( 'Yes', WP_ADMINIFY_TD );
+        esc_html_e( 'Yes', 'adminify' );
         ?></span>
                             <span class="toggle--off"><?php 
-        esc_html_e( 'No', WP_ADMINIFY_TD );
+        esc_html_e( 'No', 'adminify' );
         ?></span>
                         </label>
                         <span class="description">
                             <?php 
-        esc_html_e( 'Remove Query Strings from Gravatar', WP_ADMINIFY_TD );
+        esc_html_e( 'Remove Query Strings from Gravatar', 'adminify' );
         ?>
                         </span>
                     </td>
@@ -1895,9 +1895,9 @@ class Adminify_Setup_Wizard
         </form>
         <span>
             <?php 
-        esc_html_e( 'For more settings, check the plugin\'s ', WP_ADMINIFY_TD );
+        esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=tweaks' ) ) . '" target="_blank">' ;
-        esc_html_e( 'Tweaks Settings', WP_ADMINIFY_TD );
+        esc_html_e( 'Tweaks Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
         </span>
@@ -1909,19 +1909,19 @@ class Adminify_Setup_Wizard
         ?>
         <div class="final-step">
             <h1><?php 
-        esc_html_e( 'Your Site is Ready!', WP_ADMINIFY_TD );
+        esc_html_e( 'Your Site is Ready!', 'adminify' );
         ?></h1>
 
             <div class="wp-adminify-sw-setup-next-steps">
                 <div class="wp-adminify-sw-setup-next-steps-first">
                     <h2><?php 
-        esc_html_e( 'Next Steps', WP_ADMINIFY_TD );
+        esc_html_e( 'Next Steps', 'adminify' );
         ?> &rarr;</h2>
                     <a class="button button-primary button-large" href="<?php 
         echo  esc_url( admin_url( 'admin.php?page=wp-adminify-settings&adminify_setup_done_config=1' ) ) ;
         ?>">
                         <?php 
-        esc_html_e( 'Go to WP Adminify Dashboard!', WP_ADMINIFY_TD );
+        esc_html_e( 'Go to WP Adminify Dashboard!', 'adminify' );
         ?>
                     </a>
                 </div>

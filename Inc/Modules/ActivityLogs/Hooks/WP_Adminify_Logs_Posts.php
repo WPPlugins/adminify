@@ -22,7 +22,7 @@ class WP_Adminify_Logs_Posts extends Hooks_Base
         $title = esc_html(get_the_title($post));
 
         if (empty($title))
-            $title = __('(no title)', WP_ADMINIFY_TD);
+            $title = __('(no title)', 'adminify');
 
         return $title;
     }

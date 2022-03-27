@@ -16,7 +16,7 @@ class OutputCSS extends AdminSettingsModel
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get( 'menu_layout_settings' );
-        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_output_scripts' ], 99 );
+        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_output_scripts' ], 100 );
         add_filter( 'admin_body_class', [ $this, 'add_body_classes' ] );
         new OutputCSS_Body();
     }
@@ -257,7 +257,7 @@ class OutputCSS extends AdminSettingsModel
         // Custom CSS
         $custom_css_js = AdminSettings::get_instance()->get();
         if ( !empty($custom_css_js['custom_css']) ) {
-            $jltwp_adminify_output_css .= esc_attr( $custom_css_js['custom_css'] );
+            $jltwp_adminify_output_css .= $custom_css_js['custom_css'];
         }
         if ( Utils::is_plugin_active( 'brizy/brizy.php' ) ) {
             $jltwp_adminify_output_css .= '.brz-review-notice-container a { padding-left: 14px !important; }';

@@ -60,12 +60,12 @@ class Templates extends Customize_Model
             $this->prefix,
             array(
                 'assign' => 'jltwp_adminify_customizer_template_section',
-                'title' => __('Templates', WP_ADMINIFY_TD),
+                'title' => __('Templates', 'adminify'),
                 'fields' => array(
                     array(
                         'id'      => 'templates',
                         'type'    => 'image_select',
-                        'title'   => __('Templates', WP_ADMINIFY_TD),
+                        'title'   => __('Templates', 'adminify'),
                         'options' => self::get_default_templates(),
                         'class'   => jltwp_adminify()->can_use_premium_code__premium_only() ? 'upgrade-to-pro' : '',
                         'default' => $this->get_default_field('templates'),

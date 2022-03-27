@@ -53,7 +53,7 @@ class Google_Fonts extends Customize_Model
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'jltwp_adminify_customizer_fonts_section',
-            'title'  => __( 'Google Fonts', WP_ADMINIFY_TD ),
+            'title'  => __( 'Google Fonts', 'adminify' ),
             'fields' => $fonts_field,
         ) );
     }

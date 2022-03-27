@@ -82,25 +82,9 @@ class MenuEditorAssets extends AdminSettingsModel
     public function import_css()
     {
         $menu_editor_custom_css = '';
-
-        // echo '<style type="text/css">';
-        $menu_editor_custom_css .= '.dropdown-content{
-            position          : relative;
-        }
-        #adminify_import_menu{
-            cursor            : pointer;
-            overflow          : hidden;
-            font-size         : 500px;
-            position          : absolute;
-            top               : 38px;
-            z-index           : 1;
-            width             : 100%;
-            height            : 30px;
-            left              : 0;
-            -webkit-appearance: none;
-            opacity           : 0;
-            cursor            : pointer;
-        }
+        $menu_editor_custom_css .= '.wp-adminify #wpbody-content .page-title-action{ top: -3px !important; )
+        .dropdown-content{ position: relative; }
+        #adminify_import_menu{cursor: pointer;overflow: hidden;font-size: 500px;position: absolute;top: 38px;z-index: 1;width: 100%;height: 30px;left: 0;-webkit-appearance: none;opacity: 0;cursor: pointer;}
         .icon-picker-container {
             position          : absolute;
             width             : 550px;

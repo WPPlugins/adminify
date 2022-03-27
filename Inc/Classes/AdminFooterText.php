@@ -61,7 +61,7 @@ class AdminFooterText extends AdminSettingsModel
                 <?php
                 echo sprintf(
                     __('Developed by <a href="%s" target="_blank" title="WP Adminify by Jewel Theme" target="_blank">WP Adminify</a> <br>
-                        Powered by <a target="_blank" href="%s">WordPress</a>', WP_ADMINIFY_TD),
+                        Powered by <a target="_blank" href="%s">WordPress</a>', 'adminify'),
                     esc_url('https://wpadminify.com/'),
                     esc_url('https://wordpress.org/')
                 );
@@ -95,13 +95,13 @@ class AdminFooterText extends AdminSettingsModel
                 <?php if (is_rtl()) {
                     echo sprintf(
                         '<span class="info-details">%2$s</span><span class="info-id is-uppercase">%1$s</span>',
-                        esc_html__('IP: ', WP_ADMINIFY_TD),
+                        esc_html__('IP: ', 'adminify'),
                         $this->server_info->get_ip_address()
                     );
                 } else {
                     echo sprintf(
                         '<span class="info-id is-uppercase">%1$s</span><span class="info-details">%2$s</span>',
-                        esc_html__('IP: ', WP_ADMINIFY_TD),
+                        esc_html__('IP: ', 'adminify'),
                         $this->server_info->get_ip_address()
                     );
                 } ?>
@@ -122,13 +122,13 @@ class AdminFooterText extends AdminSettingsModel
                 <?php if (is_rtl()) {
                     echo sprintf(
                         '<span class="info-details">%2$s</span><span class="info-id">%1$s</span>',
-                        esc_html__('PHP: ', WP_ADMINIFY_TD),
+                        esc_html__('PHP: ', 'adminify'),
                         $this->server_info->get_php_version_lite()
                     );
                 } else {
                     echo sprintf(
                         '<span class="info-id">%1$s</span><span class="info-details">%2$s</span>',
-                        esc_html__('PHP: ', WP_ADMINIFY_TD),
+                        esc_html__('PHP: ', 'adminify'),
                         $this->server_info->get_php_version_lite()
                     );
                 } ?>
@@ -148,13 +148,13 @@ class AdminFooterText extends AdminSettingsModel
                 <?php if (is_rtl()) {
                     echo sprintf(
                         '<span class="info-details">%2$s</span><span class="info-id">%1$s</span>',
-                        esc_html__('WordPress: v', WP_ADMINIFY_TD),
+                        esc_html__('WordPress: v', 'adminify'),
                         $this->server_info->get_wp_version()
                     );
                 } else {
                     echo sprintf(
                         '<span class="info-id">%1$s</span><span class="info-details">%2$s</span>',
-                        esc_html__('WordPress: v', WP_ADMINIFY_TD),
+                        esc_html__('WordPress: v', 'adminify'),
                         $this->server_info->get_wp_version()
                     );
                 } ?>
@@ -187,9 +187,9 @@ class AdminFooterText extends AdminSettingsModel
 
                 <?php if (is_rtl()) {
                     echo sprintf(
-                        __('<span class="info-details">%2$s of %3$s <span class="percentage tag has-text-white is-rounded" style="background:%4$s">%5$s</span></span><span class="info-id">%1$s</span>', WP_ADMINIFY_TD),
+                        __('<span class="info-details">%2$s of %3$s <span class="percentage tag has-text-white is-rounded" style="background:%4$s">%5$s</span></span><span class="info-id">%1$s</span>', 'adminify'),
 
-                        esc_html__('WP Memory Usage: ', WP_ADMINIFY_TD),
+                        esc_html__('WP Memory Usage: ', 'adminify'),
                         $memory_usage_format,
                         $memory_limit,
                         esc_html($memory_status),
@@ -197,8 +197,8 @@ class AdminFooterText extends AdminSettingsModel
                     );
                 } else {
                     echo sprintf(
-                        __('<span class="info-id">%1$s</span><span class="info-details">%2$s of %3$s <span class="percentage tag has-text-white is-rounded" style="background:%4$s">%5$s</span></span>', WP_ADMINIFY_TD),
-                        esc_html__('WP Memory Usage: ', WP_ADMINIFY_TD),
+                        __('<span class="info-id">%1$s</span><span class="info-details">%2$s of %3$s <span class="percentage tag has-text-white is-rounded" style="background:%4$s">%5$s</span></span>', 'adminify'),
+                        esc_html__('WP Memory Usage: ', 'adminify'),
                         $memory_usage_format,
                         $memory_limit,
                         esc_html($memory_status),
@@ -224,13 +224,13 @@ class AdminFooterText extends AdminSettingsModel
                 <?php if (is_rtl()) {
                     echo sprintf(
                         '<span class="info-details">%2$s</span><span class="info-id">%1$s</span>',
-                        esc_html__('WP Memory Limit: ', WP_ADMINIFY_TD),
+                        esc_html__('WP Memory Limit: ', 'adminify'),
                         $memory_limit
                     );
                 } else {
                     echo sprintf(
                         '<span class="info-id">%1$s</span><span class="info-details">%2$s</span>',
-                        esc_html__('WP Memory Limit: ', WP_ADMINIFY_TD),
+                        esc_html__('WP Memory Limit: ', 'adminify'),
                         $memory_limit
                     );
                 } ?>
@@ -253,13 +253,13 @@ class AdminFooterText extends AdminSettingsModel
                 <?php if (is_rtl()) {
                     echo sprintf(
                         '<span class="info-details is-uppercase">%2$s</span><span class="info-id">%1$s</span>',
-                        esc_html__('WP Memory Available: ', WP_ADMINIFY_TD),
+                        esc_html__('WP Memory Available: ', 'adminify'),
                         $memory_available
                     );
                 } else {
                     echo sprintf(
                         '<span class="info-id">%1$s</span><span class="info-details is-uppercase">%2$s</span>',
-                        esc_html__('WP Memory Available: ', WP_ADMINIFY_TD),
+                        esc_html__('WP Memory Available: ', 'adminify'),
                         $memory_available
                     );
                 } ?>

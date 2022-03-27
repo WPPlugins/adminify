@@ -35,7 +35,7 @@ if (!class_exists('Tweaks')) {
 
             // Tweaks Section
             \ADMINIFY::createSection($this->prefix, array(
-                'title' => __('Tweaks', WP_ADMINIFY_TD),
+                'title' => __('Tweaks', 'adminify'),
                 'id'    => 'tweaks_performance',
                 'icon'  => 'fas fa-tools',
             ));

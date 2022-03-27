@@ -37,13 +37,13 @@ class Sidebar_Generator_Settings extends Sidebar_Generator_Model
         $sidebar_fields[] = array(
             'id'      => 'sidebar_title',
             'type'    => 'text',
-            'title'   => __('Sidebar Name', WP_ADMINIFY_TD),
+            'title'   => __('Sidebar Name', 'adminify'),
             'default' => $this->get_default_field('sidebar_title'),
         );
         $sidebar_fields[] = array(
             'id'      => 'sidebar_desc',
             'type'    => 'textarea',
-            'title'   => __('Sidebar Description', WP_ADMINIFY_TD),
+            'title'   => __('Sidebar Description', 'adminify'),
             'default' => $this->get_default_field('sidebar_title'),
         );
     }
@@ -125,13 +125,13 @@ class Sidebar_Generator_Settings extends Sidebar_Generator_Model
         \ADMINIFY::createSection(
             $this->prefix,
             array(
-                'title'  => __('Sidebar Generator', WP_ADMINIFY_TD),
+                'title'  => __('Sidebar Generator', 'adminify'),
                 'icon'   => 'fas fa-bolt',
                 'fields' => array(
                     array(
                         'type'    => 'subheading',
                         'content'   => Utils::adminfiy_help_urls(
-                            __('Custom Sidebar Generator', WP_ADMINIFY_TD),
+                            __('Custom Sidebar Generator', 'adminify'),
                             'https://wpadminify.com/kb/wordpress-custom-sidebar',
                             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                             'https://www.facebook.com/groups/jeweltheme',
@@ -142,10 +142,10 @@ class Sidebar_Generator_Settings extends Sidebar_Generator_Model
                         'id'                     => 'sidebars',
                         'type'                   => 'group',
                         'title'                  => '',
-                        'accordion_title_prefix' => __('Sidebar Name: ', WP_ADMINIFY_TD),
+                        'accordion_title_prefix' => __('Sidebar Name: ', 'adminify'),
                         'accordion_title_number' => true,
                         'accordion_title_auto'   => true,
-                        'button_title'           => __('Add New Sidebar', WP_ADMINIFY_TD),
+                        'button_title'           => __('Add New Sidebar', 'adminify'),
                         'fields'                 => $sidebar_fields
                     ),
                 )

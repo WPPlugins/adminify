@@ -33,7 +33,7 @@ if (!class_exists('Module_Activity_Logs')) {
             $fields[] = array(
                 'type'    => 'subheading',
                 'content'   => Utils::adminfiy_help_urls(
-                    __('Activity Logs Settings', WP_ADMINIFY_TD),
+                    __('Activity Logs Settings', 'adminify'),
                     'https://wpadminify.com/kb/organize-media-library-pages-posts-post-type-using-folder/',
                     'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                     'https://www.facebook.com/groups/jeweltheme',
@@ -43,8 +43,8 @@ if (!class_exists('Module_Activity_Logs')) {
             $fields[] = array(
                 'id'          => 'activity_logs_user_roles',
                 'type'        => 'select',
-                'title'       => __('Disable for', WP_ADMINIFY_TD),
-                'placeholder' => __('Select User roles you want to show', WP_ADMINIFY_TD),
+                'title'       => __('Disable for', 'adminify'),
+                'placeholder' => __('Select User roles you want to show', 'adminify'),
                 'options'     => 'roles',
                 'multiple'    => true,
                 'chosen'      => true,
@@ -53,8 +53,8 @@ if (!class_exists('Module_Activity_Logs')) {
             $fields[] = array(
                 'id'       => 'activity_logs_history_data',
                 'type'     => 'number',
-                'title'    => __('Keep Activity Logs Data', WP_ADMINIFY_TD),
-                'subtitle' => __('How many days Activity Logs data will store', WP_ADMINIFY_TD),
+                'title'    => __('Keep Activity Logs Data', 'adminify'),
+                'subtitle' => __('How many days Activity Logs data will store', 'adminify'),
                 'after'    => '<span style="padding-left:10px">days</span>',
                 'default'  => $this->get_default_field('activity_logs_history_data'),
             );
@@ -79,7 +79,7 @@ if (!class_exists('Module_Activity_Logs')) {
 
             // Activity Logs Order Section
             \ADMINIFY::createSection($this->prefix, array(
-                'title'  => __('Activity Logs', WP_ADMINIFY_TD),
+                'title'  => __('Activity Logs', 'adminify'),
                 'id'     => 'module_activity_logs_section',
                 'parent' => 'module_settings',
                 'icon'   => 'fas fa-history',

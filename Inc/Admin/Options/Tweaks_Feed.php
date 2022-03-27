@@ -38,7 +38,7 @@ class Tweaks_Feed extends AdminSettingsModel
         $feed_fields[] = array(
             'type'    => 'subheading',
             'content'   => Utils::adminfiy_help_urls(
-                __('Cleanup your head section from feed links and redirect them to the homepage if needed.', WP_ADMINIFY_TD),
+                __('Cleanup your head section from feed links and redirect them to the homepage if needed.', 'adminify'),
                 'https://wpadminify.com/kb/wp-adminify-tweaks/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -49,11 +49,11 @@ class Tweaks_Feed extends AdminSettingsModel
         $feed_fields[] = array(
             'id'         => 'remove_feed',
             'type'       => 'switcher',
-            'title'      => __('Remove Feed Links', WP_ADMINIFY_TD),
-            'subtitle'   => __('Remove all feed links from head section', WP_ADMINIFY_TD),
-            'label'      => __('This option does not disable feed functionality, just cleans head section.', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => __('Remove Feed Links', 'adminify'),
+            'subtitle'   => __('Remove all feed links from head section', 'adminify'),
+            'label'      => __('This option does not disable feed functionality, just cleans head section.', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('remove_feed'),
         );
@@ -61,11 +61,11 @@ class Tweaks_Feed extends AdminSettingsModel
         $feed_fields[] = array(
             'id'         => 'redirect_feed',
             'type'       => 'switcher',
-            'title'      => __('Redirect ALL Feeds', WP_ADMINIFY_TD),
-            'subtitle'   => __('Disable feeds feature by redirection to the homepage (also removes feed links from head section)', WP_ADMINIFY_TD),
-            'label'      => __('This option totally disables feed functionality. If you are using feeds on your site (e.g. FeedBurner) do not disable feeds.', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => __('Redirect ALL Feeds', 'adminify'),
+            'subtitle'   => __('Disable feeds feature by redirection to the homepage (also removes feed links from head section)', 'adminify'),
+            'label'      => __('This option totally disables feed functionality. If you are using feeds on your site (e.g. FeedBurner) do not disable feeds.', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('redirect_feed'),
         );
@@ -84,7 +84,7 @@ class Tweaks_Feed extends AdminSettingsModel
         \ADMINIFY::createSection(
             $this->prefix,
             array(
-                'title'       => __('Feed', WP_ADMINIFY_TD),
+                'title'       => __('Feed', 'adminify'),
                 'parent'      => 'tweaks_performance',
                 'icon'        => 'fas fa-rss-square',
                 'fields'      => $feed_fields

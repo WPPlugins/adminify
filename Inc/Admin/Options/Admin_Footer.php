@@ -41,14 +41,14 @@ class Admin_Footer extends AdminSettingsModel
         \ADMINIFY::createSection(
             $this->prefix,
             array(
-                'title'  => __('Admin Footer', WP_ADMINIFY_TD),
+                'title'  => __('Admin Footer', 'adminify'),
                 'icon'   => 'fas fa-grip-horizontal',
                 'fields' => array(
 
                     array(
                         'type'    => 'subheading',
                         'content'   => Utils::adminfiy_help_urls(
-                            __('Admin Footer Settings', WP_ADMINIFY_TD),
+                            __('Admin Footer Settings', 'adminify'),
                             'https://wpadminify.com/kb/admin-footer/',
                             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                             'https://www.facebook.com/groups/jeweltheme',
@@ -58,8 +58,8 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'          => 'admin_footer_user_roles',
                         'type'        => 'select',
-                        'title'       => __('Disable for', WP_ADMINIFY_TD),
-                        'placeholder' => __('Select User roles you don\'t want to show', WP_ADMINIFY_TD),
+                        'title'       => __('Disable for', 'adminify'),
+                        'placeholder' => __('Select User roles you don\'t want to show', 'adminify'),
                         'options'     => 'roles',
                         'multiple'    => true,
                         'chosen'      => true,
@@ -69,7 +69,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'         => 'admin_footer_default_wp_version',
                         'type'       => 'switcher',
-                        'title'      => __('Default WP Version', WP_ADMINIFY_TD),
+                        'title'      => __('Default WP Version', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -79,13 +79,13 @@ class Admin_Footer extends AdminSettingsModel
                     // Adminify Footer Text
                     array(
                         'type'    => 'subheading',
-                        'content' => __('Adminify Footer', WP_ADMINIFY_TD),
+                        'content' => __('Adminify Footer', 'adminify'),
                     ),
 
                     array(
                         'id'         => 'admin_footer_ip_address',
                         'type'       => 'switcher',
-                        'title'      => __('IP Address', WP_ADMINIFY_TD),
+                        'title'      => __('IP Address', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -95,7 +95,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'         => 'admin_footer_php_version',
                         'type'       => 'switcher',
-                        'title'      => __('PHP Version', WP_ADMINIFY_TD),
+                        'title'      => __('PHP Version', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -104,7 +104,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'         => 'admin_footer_wp_version',
                         'type'       => 'switcher',
-                        'title'      => __('WordPress Version', WP_ADMINIFY_TD),
+                        'title'      => __('WordPress Version', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -113,7 +113,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'         => 'admin_footer_memory_usage',
                         'type'       => 'switcher',
-                        'title'      => __('Memory Usage', WP_ADMINIFY_TD),
+                        'title'      => __('Memory Usage', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -122,7 +122,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'         => 'admin_footer_memory_limit',
                         'type'       => 'switcher',
-                        'title'      => __('Memory Limit', WP_ADMINIFY_TD),
+                        'title'      => __('Memory Limit', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -132,7 +132,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'         => 'admin_footer_memory_available',
                         'type'       => 'switcher',
-                        'title'      => __('Memory Available', WP_ADMINIFY_TD),
+                        'title'      => __('Memory Available', 'adminify'),
                         'text_on'    => 'Show',
                         'text_off'   => 'Hide',
                         'text_width' => 90,
@@ -142,7 +142,7 @@ class Admin_Footer extends AdminSettingsModel
                     array(
                         'id'            => 'footer_text',
                         'type'          => 'wp_editor',
-                        'title'         => __('Admin Footer Text', WP_ADMINIFY_TD),
+                        'title'         => __('Admin Footer Text', 'adminify'),
                         'height'        => '100px',
                         'media_buttons' => false,
                         'default'       => $this->get_default_field('footer_text'),

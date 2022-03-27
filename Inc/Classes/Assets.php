@@ -21,7 +21,7 @@ class Assets extends AdminSettingsModel
     function jltwp_adminify_google_fonts_url()
     {
         $font_url = '';
-        if ( 'off' !== _x( 'on', 'Google font: on or off', WP_ADMINIFY_TD ) ) {
+        if ( 'off' !== _x( 'on', 'Google font: on or off', 'adminify' ) ) {
             $font_url = add_query_arg( 'family', urlencode( 'Nunito Sans:300,400,600,700,800' ), "//fonts.googleapis.com/css" );
         }
         return $font_url;

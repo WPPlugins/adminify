@@ -1,5 +1,4 @@
 <style media="screen" class="wp-adminify-style-wp">
-    
     body.wp-adminify-login-customizer .login-background {
         background: linear-gradient(246.04deg, #0347FF 0%, #8348FF 30.21%, #AB59C6 64.06%, #E089FF 100%);
     }
@@ -19,7 +18,9 @@
         outline: 0;
     }
 
-    body.wp-adminify-login-customizer #loginform {
+    body.wp-adminify-login-customizer #loginform,
+    body.wp-adminify-login-customizer #registerform,
+    body.wp-adminify-login-customizer #lostpasswordform {
         background-color: rgba(255, 255, 255, 0.1);
         border: 0;
         border-radius: 8px;
@@ -27,13 +28,21 @@
         padding-bottom: 35px;
     }
 
-    body.wp-adminify-login-customizer #loginform label {
+    body.wp-adminify-login-customizer #loginform label,
+    body.wp-adminify-login-customizer #registerform label,
+    body.wp-adminify-login-customizer #lostpasswordform label {
         color: #fff;
     }
 
     body.wp-adminify-login-customizer #loginform input,
+    body.wp-adminify-login-customizer #registerform input,
+    body.wp-adminify-login-customizer #lostpasswordform input,
     body.wp-adminify-login-customizer #loginform textarea,
-    body.wp-adminify-login-customizer #loginform select {
+    body.wp-adminify-login-customizer #registerform textarea,
+    body.wp-adminify-login-customizer #lostpasswordform textarea,
+    body.wp-adminify-login-customizer #loginform select,
+    body.wp-adminify-login-customizer #registerform select,
+    body.wp-adminify-login-customizer #lostpasswordform select {
         background: #F1F1F3;
         border: 0;
         border-radius: 6px;
@@ -44,18 +53,26 @@
         height: 36px;
     }
 
-    body.wp-adminify-login-customizer #loginform textarea {
+    body.wp-adminify-login-customizer #loginform textarea,
+    body.wp-adminify-login-customizer #registerform textarea,
+    body.wp-adminify-login-customizer #lostpasswordform textarea {
         height: auto;
     }
 
-    body.wp-adminify-login-customizer #loginform input[type="submit"] {
+    body.wp-adminify-login-customizer #loginform input[type="submit"],
+    body.wp-adminify-login-customizer #registerform input[type="submit"],
+    body.wp-adminify-login-customizer #lostpasswordform input[type="submit"] {
         background-color: #0347FF;
         color: #fff;
         padding: 0 15px;
     }
 
     body.wp-adminify-login-customizer #loginform input[type="checkbox"],
-    body.wp-adminify-login-customizer #loginform input[type="radio"] {
+    body.wp-adminify-login-customizer #registerform input[type="checkbox"],
+    body.wp-adminify-login-customizer #lostpasswordform input[type="checkbox"],
+    body.wp-adminify-login-customizer #loginform input[type="radio"],
+    body.wp-adminify-login-customizer #registerform input[type="radio"],
+    body.wp-adminify-login-customizer #lostpasswordform input[type="radio"] {
         height: 14px;
         width: 14px;
         border-radius: 4px;

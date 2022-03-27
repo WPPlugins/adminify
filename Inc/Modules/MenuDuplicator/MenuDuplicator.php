@@ -34,7 +34,7 @@ class MenuDuplicator
         $current_menu   = get_user_option('nav_menu_recently_edited');
         if ($current_screen->id == 'nav-menus' && $_GET['menu'] != '0') {
             $return = '';
-            $return .= '<div style="display:none;" class="AdminifyDuplicateMenuSpinenr spinner is-active"></div><a class="AdminifyDuplicateMenuClick button button-primary button-large menu-save" href="?adminify-menu-duplicate=' . $current_menu . '">' . __('Duplicate Menu', WP_ADMINIFY_TD) . '</a>';
+            $return .= '<div style="display:none;" class="AdminifyDuplicateMenuSpinenr spinner is-active"></div><a class="AdminifyDuplicateMenuClick button button-primary button-large menu-save" href="?adminify-menu-duplicate=' . $current_menu . '">' . __('Duplicate Menu', 'adminify') . '</a>';
 ?>
             <script type="text/javascript">
                 var update_menu_form = jQuery('#update-nav-menu');
@@ -60,7 +60,7 @@ class MenuDuplicator
             if (isset($_GET['adminify-menu-duplicate'])) {
                 $id = intval($_GET['adminify-menu-duplicate']);
                 $source = wp_get_nav_menu_object($id);
-                $duplicate = $this->render_menu_duplicate($_GET['adminify-menu-duplicate'], $source->name . ' ' . __('(Copy)', WP_ADMINIFY_TD));
+                $duplicate = $this->render_menu_duplicate($_GET['adminify-menu-duplicate'], $source->name . ' ' . __('(Copy)', 'adminify'));
                 if ($duplicate) {
             ?>
                     <script type="text/javascript">
@@ -102,7 +102,7 @@ class MenuDuplicator
         if (!$menu_exists) {
             $new_id = wp_create_nav_menu($name);
         } else {
-            return $new_id = $this->render_menu_duplicate($id, $name . ' ' . __('(Copy)', WP_ADMINIFY_TD));
+            return $new_id = $this->render_menu_duplicate($id, $name . ' ' . __('(Copy)', 'adminify'));
         }
 
         if (!$new_id || is_array($new_id)) {

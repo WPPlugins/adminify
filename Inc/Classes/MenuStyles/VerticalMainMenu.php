@@ -95,7 +95,7 @@ class VerticalMainMenu extends MenuStyleBase
                                     </span>
 
                                     <a class="logout mt-2" href="<?php echo wp_logout_url(); ?>">
-                                        <?php echo esc_html__('Log Out', WP_ADMINIFY_TD); ?>
+                                        <?php echo esc_html__('Log Out', 'adminify'); ?>
                                     </a>
                                 </div>
 
@@ -394,6 +394,10 @@ class VerticalMainMenu extends MenuStyleBase
         $menu_link = $menu_item[2];
         $files = $this->get_admin_files();
         $this->files = $files;
+
+        if ( $menu_link == 'woocommerce' ) {
+            $menu_link = 'wc-admin';
+        }
 
         if (strpos($menu_link, 'admin.php') !== false) {
             $link = $menu_link;

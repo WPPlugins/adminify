@@ -46,19 +46,19 @@ class Error_Messages extends Customize_Model
         $field_username[] = array(
             'id'      => 'error_incorrect_username',
             'type'    => 'text',
-            'title'   => __('Incorrect Username', WP_ADMINIFY_TD),
+            'title'   => __('Incorrect Username', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_incorrect_username'],
         );
         $field_username[] = array(
             'id'      => 'error_empty_username',
             'type'    => 'text',
-            'title'   => __('Empty Username', WP_ADMINIFY_TD),
+            'title'   => __('Empty Username', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_empty_username'],
         );
         $field_username[] = array(
             'id'      => 'error_exists_username',
             'type'    => 'text',
-            'title'   => __('Exists Username', WP_ADMINIFY_TD),
+            'title'   => __('Exists Username', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_exists_username'],
         );
     }
@@ -76,19 +76,19 @@ class Error_Messages extends Customize_Model
         $field_password[] = array(
             'id'      => 'error_incorrect_password',
             'type'    => 'text',
-            'title'   => __('Incorrect Password', WP_ADMINIFY_TD),
+            'title'   => __('Incorrect Password', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_incorrect_password'],
         );
         $field_password[] = array(
             'id'      => 'error_empty_password',
             'type'    => 'text',
-            'title'   => __('Empty Password', WP_ADMINIFY_TD),
+            'title'   => __('Empty Password', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_empty_password'],
         );
         $field_password[] = array(
             'id'      => 'error_forget_password',
             'type'    => 'text',
-            'title'   => __('Forget Password', WP_ADMINIFY_TD),
+            'title'   => __('Forget Password', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_forget_password'],
         );
     }
@@ -106,19 +106,19 @@ class Error_Messages extends Customize_Model
         $field_email[] = array(
             'id'      => 'error_incorrect_email',
             'type'    => 'text',
-            'title'   => __('Invalid Email', WP_ADMINIFY_TD),
+            'title'   => __('Invalid Email', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_incorrect_email'],
         );
         $field_email[] = array(
             'id'      => 'error_empty_email',
             'type'    => 'text',
-            'title'   => __('Empty Email', WP_ADMINIFY_TD),
+            'title'   => __('Empty Email', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_empty_email'],
         );
         $field_email[] = array(
             'id'      => 'error_exists_email',
             'type'    => 'text',
-            'title'   => __('Exists Email', WP_ADMINIFY_TD),
+            'title'   => __('Exists Email', 'adminify'),
             'default' => $this->get_default_field('login_error_messages')['error_exists_email'],
         );
     }
@@ -144,7 +144,7 @@ class Error_Messages extends Customize_Model
             $this->prefix,
             array(
                 'assign' => 'jltwp_adminify_customizer_error_messages_section',
-                'title'  => __('Error Messages', WP_ADMINIFY_TD),
+                'title'  => __('Error Messages', 'adminify'),
                 'fields' => array(
 
                     array(
@@ -156,11 +156,11 @@ class Error_Messages extends Customize_Model
                                 'fields' => $field_username,
                             ),
                             array(
-                                'title'  => __('Password', WP_ADMINIFY_TD),
+                                'title'  => __('Password', 'adminify'),
                                 'fields' => $field_password,
                             ),
                             array(
-                                'title'  => __('Email', WP_ADMINIFY_TD),
+                                'title'  => __('Email', 'adminify'),
                                 'fields' => $field_email
                             )
                         ),

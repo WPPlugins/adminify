@@ -27,8 +27,9 @@ class ActivityLogs
 
     public static $instance;
 
-    public static function get_instance() {
-        if ( is_null(self::$instance) ) self::$instance = new self();
+    public static function get_instance()
+    {
+        if (is_null(self::$instance)) self::$instance = new self();
         return self::$instance;
     }
 
@@ -55,8 +56,8 @@ class ActivityLogs
     {
         $this->_screens['adminify_log'] = add_submenu_page(
             'wp-adminify-settings',
-            esc_html__('Activity Logs by WP Adminify', WP_ADMINIFY_TD),
-            esc_html__('Activity Logs', WP_ADMINIFY_TD),
+            esc_html__('Activity Logs by WP Adminify', 'adminify'),
+            esc_html__('Activity Logs', 'adminify'),
             apply_filters('jltwp_adminify_capability', 'manage_options'),
             'adminify-activity-logs', // Page slug, will be displayed in URL
             [$this, 'jltwp_adminify_activity_logs_contents']
@@ -193,7 +194,7 @@ class ActivityLogs
         $this->jltwp_adminify_get_list_table()->prepare_items();
 ?>
         <div class="wrap">
-            <h1 class="wp-adminify-page-title"><?php _ex('Activity Log', 'Page and Menu Title', WP_ADMINIFY_TD); ?></h1>
+            <h1 class="wp-adminify-page-title"><?php _ex('Activity Log', 'Page and Menu Title', 'adminify'); ?></h1>
 
             <form id="activity-filter" method="get">
                 <input type="hidden" name="page" value="<?php echo esc_attr($_REQUEST['page']); ?>" />

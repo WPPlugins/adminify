@@ -70,7 +70,7 @@ class General_Settings extends AdminSettingsModel
         $fields[] = array(
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
-            __( 'Customize Settings', WP_ADMINIFY_TD ),
+            __( 'Customize Settings', 'adminify' ),
             'https://wpadminify.com/kb/admin-customization/',
             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
             'https://www.facebook.com/groups/jeweltheme',
@@ -80,7 +80,7 @@ class General_Settings extends AdminSettingsModel
         $fields[] = array(
             'id'      => 'adminify_theme',
             'type'    => 'image_select',
-            'title'   => __( 'Adminify UI Templates', WP_ADMINIFY_TD ),
+            'title'   => __( 'Adminify UI Templates', 'adminify' ),
             'options' => array(
             'preset1' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-1.png',
             'preset2' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-2.png',
@@ -166,7 +166,7 @@ class General_Settings extends AdminSettingsModel
     public function general_glass_effect_bg( &$fields )
     {
         $fields[] = array(
-            'title'   => __( 'Glass Effect', WP_ADMINIFY_TD ),
+            'title'   => __( 'Glass Effect', 'adminify' ),
             'type'    => 'notice',
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
@@ -193,7 +193,7 @@ class General_Settings extends AdminSettingsModel
     {
         $fields[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Body Background', WP_ADMINIFY_TD ),
+            'content' => __( 'Body Background', 'adminify' ),
         );
         $fields[] = array(
             'id'      => 'admin_general_bg',
@@ -226,20 +226,20 @@ class General_Settings extends AdminSettingsModel
     {
         $fields[] = array(
             'type'    => 'subheading',
-            'content' => __( 'General Customization', WP_ADMINIFY_TD ),
+            'content' => __( 'General Customization', 'adminify' ),
         );
         $fields[] = array(
             'id'       => 'admin_general_button_color',
             'type'     => 'color_group',
-            'title'    => __( 'Button Color', WP_ADMINIFY_TD ),
-            'subtitle' => __( 'Change Admin default Button Colors', WP_ADMINIFY_TD ),
+            'title'    => __( 'Button Color', 'adminify' ),
+            'subtitle' => __( 'Change Admin default Button Colors', 'adminify' ),
             'options'  => array(
-            'bg_color'           => __( 'BG Color', WP_ADMINIFY_TD ),
-            'hover_bg_color'     => __( 'Hover BG Color', WP_ADMINIFY_TD ),
-            'text_color'         => __( 'Text Color', WP_ADMINIFY_TD ),
-            'hover_text_color'   => __( 'Hover Text Color', WP_ADMINIFY_TD ),
-            'border_color'       => __( 'Border Color', WP_ADMINIFY_TD ),
-            'hover_border_color' => __( 'Hover Border Color', WP_ADMINIFY_TD ),
+            'bg_color'           => __( 'BG Color', 'adminify' ),
+            'hover_bg_color'     => __( 'Hover BG Color', 'adminify' ),
+            'text_color'         => __( 'Text Color', 'adminify' ),
+            'hover_text_color'   => __( 'Hover Text Color', 'adminify' ),
+            'border_color'       => __( 'Border Color', 'adminify' ),
+            'hover_border_color' => __( 'Hover Border Color', 'adminify' ),
         ),
             'default'  => $this->get_default_field( 'admin_general_button_color' ),
         );
@@ -260,7 +260,7 @@ class General_Settings extends AdminSettingsModel
         // self::general_glass_effect_bg($fields);
         $this->general_customization( $fields );
         \ADMINIFY::createSection( $this->prefix, array(
-            'title'  => __( 'Customize', WP_ADMINIFY_TD ),
+            'title'  => __( 'Customize', 'adminify' ),
             'icon'   => 'fas fa-fill-drip',
             'fields' => $fields,
         ) );

@@ -41,7 +41,7 @@ class Hooks
 
     function jltwp_adminify_columns_attachments($attachmentCount)
     {
-        $attachmentCount['wp_adminify_post_attachments'] = esc_html__('Attachment(s)', WP_ADMINIFY_TD);
+        $attachmentCount['wp_adminify_post_attachments'] = esc_html__('Attachment(s)', 'adminify');
         return $attachmentCount;
     }
 

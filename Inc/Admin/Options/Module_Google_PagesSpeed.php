@@ -38,7 +38,7 @@ if (!class_exists('Module_Google_PagesSpeed')) {
             $fields[] = array(
                 'type'    => 'subheading',
                 'content'   => Utils::adminfiy_help_urls(
-                    __('Google Pagespeed Settings', WP_ADMINIFY_TD),
+                    __('Google Pagespeed Settings', 'adminify'),
                     'https://wpadminify.com/kb/google-pagespeed-insights/',
                     'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                     'https://www.facebook.com/groups/jeweltheme',
@@ -61,7 +61,7 @@ if (!class_exists('Module_Google_PagesSpeed')) {
                 'id'      => 'google_pagepseed_api_key',
                 'type'    => 'textarea',
                 'title'   => 'Google API Key',
-                'after'   => sprintf(__('Don\'t have API key? Create one from <a href="%1$s" target="_blank">Google Console</a> to Unlock this feature. Read the full <a href="%2$s" target="_blank">Documentation</a>', WP_ADMINIFY_TD), esc_url('https://console.developers.google.com'), esc_url('https://wpadminify.com/kb/how-to-create-google-api-key')),
+                'after'   => sprintf(__('Don\'t have API key? Create one from <a href="%1$s" target="_blank">Google Console</a> to Unlock this feature. Read the full <a href="%2$s" target="_blank">Documentation</a>', 'adminify'), esc_url('https://console.developers.google.com'), esc_url('https://wpadminify.com/kb/how-to-create-google-api-key')),
                 'default' => $this->get_default_field('google_pagepseed_api_key'),
             );
         }
@@ -79,7 +79,7 @@ if (!class_exists('Module_Google_PagesSpeed')) {
 
             // Google PageSpeed Order Section
             \ADMINIFY::createSection($this->prefix, array(
-                'title'  => __('Google PageSpeed', WP_ADMINIFY_TD),
+                'title'  => __('Google PageSpeed', 'adminify'),
                 'id'     => 'module_google_pagespeed_section',
                 'parent' => 'module_settings',
                 'icon'   => 'fas fa-tachometer-alt',

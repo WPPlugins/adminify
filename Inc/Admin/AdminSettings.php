@@ -71,7 +71,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
         
         public function get_sites_option_empty()
         {
-            return sprintf( '<option value="%s">%s</option>', 0, __( 'Select', WP_ADMINIFY_TD ) );
+            return sprintf( '<option value="%s">%s</option>', 0, __( 'Select', 'adminify' ) );
         }
         
         public function get_sites_option( $sites = array(), $add_empty_slot = false )
@@ -277,7 +277,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 'fields' => array( array(
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
-                __( 'Backup Config Settings', WP_ADMINIFY_TD ),
+                __( 'Backup Config Settings', 'adminify' ),
                 'https://wpadminify.com/kb/wp-adminify-options-panel/#adminify-backup',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',

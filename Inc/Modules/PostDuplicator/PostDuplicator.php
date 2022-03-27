@@ -37,7 +37,7 @@ class PostDuplicator
             $adminify_duplicate_link = admin_url('admin.php?action=adminify_duplicate&post=' . $post->ID);
             $adminify_duplicate_link = wp_nonce_url($adminify_duplicate_link, 'jltma_post_duplicator_nonce');
 
-            $actions['adminify_duplicate'] = sprintf('<a href="%s" title="%s" rel="permalink">%s</a>', $adminify_duplicate_link,  __('Duplicate this item ' . $post->post_title, WP_ADMINIFY_TD), esc_html__('Adminify Clone', WP_ADMINIFY_TD));
+            $actions['adminify_duplicate'] = sprintf('<a href="%s" title="%s" rel="permalink">%s</a>', $adminify_duplicate_link,  __('Duplicate this item ' . $post->post_title, 'adminify'), esc_html__('Adminify Clone', 'adminify'));
         }
         return $actions;
     }

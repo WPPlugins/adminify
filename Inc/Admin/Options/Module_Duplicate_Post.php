@@ -30,7 +30,7 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
             $fields[] = array(
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
-                __( 'Duplicate Post/Page/Custom Post Types Settings', WP_ADMINIFY_TD ),
+                __( 'Duplicate Post/Page/Custom Post Types Settings', 'adminify' ),
                 'https://wpadminify.com/kb/duplicate-post-using-wp-adminify/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -40,8 +40,8 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
             $fields[] = array(
                 'id'          => 'adminify_clone_post_user_roles',
                 'type'        => 'select',
-                'title'       => __( 'Disable for', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select User roles you want to show', WP_ADMINIFY_TD ),
+                'title'       => __( 'Disable for', 'adminify' ),
+                'placeholder' => __( 'Select User roles you want to show', 'adminify' ),
                 'options'     => 'roles',
                 'multiple'    => true,
                 'chosen'      => true,
@@ -50,8 +50,8 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
             $fields[] = array(
                 'id'         => 'adminify_clone_post_posts',
                 'type'       => 'checkbox',
-                'title'      => __( 'Enable for Post Types', WP_ADMINIFY_TD ),
-                'subtitle'   => __( 'Select Post Types for Enabling Duplicate feature', WP_ADMINIFY_TD ),
+                'title'      => __( 'Enable for Post Types', 'adminify' ),
+                'subtitle'   => __( 'Select Post Types for Enabling Duplicate feature', 'adminify' ),
                 'options'    => 'post_types',
                 'query_args' => array(
                 'orderby' => 'post_title',
@@ -82,7 +82,7 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
             $fields[] = array(
                 'type'    => 'notice',
                 'style'   => 'warning',
-                'title'   => __( 'Enable for Taxonomies', WP_ADMINIFY_TD ),
+                'title'   => __( 'Enable for Taxonomies', 'adminify' ),
                 'content' => Utils::adminify_upgrade_pro(),
             );
         }
@@ -100,7 +100,7 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
             // $this->adminify_duplicate_post_taxonomy($fields);
             // Duplicate Post Setttings
             \ADMINIFY::createSection( $this->prefix, array(
-                'title'  => __( 'Duplicate Post', WP_ADMINIFY_TD ),
+                'title'  => __( 'Duplicate Post', 'adminify' ),
                 'id'     => 'duplicate_post_section',
                 'parent' => 'module_settings',
                 'icon'   => 'far fa-copy',

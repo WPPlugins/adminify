@@ -30,6 +30,7 @@ if (!String.prototype.includes) {
 
 	wp.customize.bind('ready', function () {
 		wpAdminifyListen();
+		$( 'body' ).addClass( 'wp-adminify' );
 		if (!WPAdminifyLoginCustomizer.isProActive) adminifyUpgradeProLink();
 	});
 

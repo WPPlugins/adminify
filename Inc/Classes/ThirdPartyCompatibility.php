@@ -35,6 +35,7 @@ class ThirdPartyCompatibility
                 WP_ADMINIFY_VER
             );
         }
+        // wp_enqueue_style('wp-adminify_google-calendar-events_css', WP_ADMINIFY_ASSETS . 'css/plugins/google-calendar-events.css', array(), WP_ADMINIFY_VER);
     }
     
     public function register_actions_on_init()
@@ -197,21 +198,25 @@ class ThirdPartyCompatibility
         // Check Plugin Activated for Individual Sites
         $activeplugins = get_option( 'active_plugins' );
         foreach ( $activeplugins as $plugin ) {
-            $string = explode( '/', $plugin );
-            $pluginname = $string[0];
-            if ( isset( $plugin_supports[$pluginname] ) ) {
-                
-                if ( $plugin_supports[$pluginname] != "" ) {
-                    wp_register_style(
-                        'wp-adminify_' . $pluginname . '_css',
-                        $plugin_supports[$pluginname],
-                        array(),
-                        WP_ADMINIFY_VER
-                    );
-                    wp_enqueue_style( 'wp-adminify_' . $pluginname . '_css' );
-                }
             
+            if ( Utils::is_plugin_active( $plugin ) ) {
+                $string = explode( '/', $plugin );
+                $pluginname = $string[0];
+                if ( isset( $plugin_supports[$pluginname] ) ) {
+                    
+                    if ( $plugin_supports[$pluginname] != "" ) {
+                        wp_register_style(
+                            'wp-adminify_' . $pluginname . '_css',
+                            $plugin_supports[$pluginname],
+                            array(),
+                            WP_ADMINIFY_VER
+                        );
+                        wp_enqueue_style( 'wp-adminify_' . $pluginname . '_css' );
+                    }
+                
+                }
             }
+        
         }
     }
 

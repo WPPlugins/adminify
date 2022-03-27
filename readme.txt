@@ -1,8 +1,8 @@
-=== WP Adminify - Powerhouse Toolkit for WordPress Dashboard ===
+=== WP Adminify - WordPress Admin Dashboard Customization Toolkit ===
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 5.9
+Tested up to: 5.9.1
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPLv2
@@ -12,17 +12,20 @@ Best WordPress Dashbaord Customization & White Label Dashboard plugin to beautif
 
 
 == Description ==
-WordPress Dashboard customization is easier than before with [WP Adminify](https://wpadminify.com/). It can be your best choice as a [WordPress Dashboard plugin](https://wpadminify.com/) because of its clean UI and lightweight size. The interface with 18 super modules will make your WordPress dashboard more enjoyable.
+
+[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 18+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
 
 
 >[Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
 
-WP Adminify comes with some pre-built themes for your dashboard. With a single click, you can change the entire color scheme of your WordPress Admin area. It has a perfect setup wizard, where you can enable or disable all necessary modules, define your website's logo, and more.
+[youtube https://www.youtube.com/watch?v=6WWFTOk6xVo]
+
+WP Adminify comes with some pre-built Template for your Dashboard. With a single click, you can change the entire color scheme of your WordPress Admin area. It has a perfect setup wizard, where you can enable or disable all necessary modules, define your website's logo, and more.
 
 ***Some modules to customize WordPress Dashboard by WP Adminify***
 
 
-## WP Adminify - Powerhouse Toolkit for WordPress Dashboard ##
+## WP Adminify - Best WordPress Admin Dashboard Customization Tool ##
 This plugin gives you access to the following feature:
 
 1. [Admin Columns Customizer](https://wpadminify.com/admin-columns/): By default, WordPress provides a list of admin columns for different post types. Using this module, you can customize those admin columns and add or remove them when it's required.
@@ -79,44 +82,18 @@ This plugin gives you access to the following feature:
 
 19. [Light & Dark Mode](https://wpadminify.com/dark-mode/): Set schedule dark mode on specific type or operating system. When your OS will be on dark mode, your website dashbaord automatically turn into dark. You can customize the logo for light and dark mode too.
 
-20. Default Admin Theme: WP Adminify comes with some pre built Admin Theme. From the Customize option, you can select your desire color palate to see instant changes.
+20. WordPress Admin Theme: WP Adminify comes with some pre built Admin Theme. From the Customize option, you can select your desire color palate to see instant changes.
 
 
 == More Key Features by WP Adminify ==
 
-= Menu Duplicator & Menu Item Duplicator =
-* Copy the original menu
-* Duplicate menu item
-* Change Custom Menu Title & URL
 
-= Light & Dark Mode WordPress Dashboard =
+ = 👉  Light & Dark Mode WordPress Dashboard =
 * Schedule light / dark mode
 * Automatic light and dark on system preference
 * Change Logo for light & dark mode
 
-= Post type and Media Folder  =
-* Organized media files in folders
-* Keep Pages in Proper Order
-* Folder color variation
-* Create Unlimited Folders
-* Change order and hierarchy
-* Sort your folders
-* Rename folders
-* Delete Folders
-* Create Sub-folders
-* Folder Tree interface
-* Compatible with RTL admin panel
-* Live Search folder names
-
-= Post Type Order =
-* Drag and Drop Sortable JavaScript capability
-* Any post type support
-* Taxonomy support
-* Instant Autosave
-* Media library sorting for list layout
-* Select specific post type or taxonomy
-
-= Disable Admin Notices =
+ = 👉  Disable Admin Notices =
 * Hide Admin Notices
 * Remove Welcome Panel
 * Remove "PHP Update Required" Notice
@@ -127,21 +104,7 @@ This plugin gives you access to the following feature:
 * Remove "Try Gutenberg" Panel
 * Define specific user roles
 
-= Activity Logs For WordPress Website =
-* Check activity for a specific time
-* Search for a specific keyword
-* Post, Page, and Custom Post Type changes
-* Taxonomy changes like tags or category
-* Check specific user activity
-* Widgets and Menus changes
-* User creation and updates
-* Filter activity for specific user role
-* WordPress core and settings changes
-* Check what's created or updated
-* Plugins and Themes changes
-* Attachment, Comments, option add or modify activity
-
-= WordPress Login Customizer =
+ = 👉  WordPress Login Customizer =
 * Show or Hide login page logo
 * Custom logo for login page
 * Change logo width & height on the login page
@@ -171,7 +134,80 @@ This plugin gives you access to the following feature:
 * Disable lost password
 * Disable back to website
 
-= Notification Bar For WordPress =
+ = 👉  WordPress Dashboard Menu Editor =
+* Change menu titles, URLs, icons
+* Organize menu items via drag & drop (Upcoming)
+* Menu permissions by User Roles
+* Submenu customization
+* 2000+ Rich icons available
+* Interactive User interface
+
+ = 👉  Post type and Media Folder  =
+* Organized media files in folders
+* Keep Pages in Proper Order
+* Folder color variation
+* Create Unlimited Folders
+* Change order and hierarchy
+* Sort your folders
+* Rename folders
+* Delete Folders
+* Create Sub-folders
+* Folder Tree interface
+* Compatible with RTL admin panel
+* Live Search folder names
+
+ = 👉  WordPress Dashboard White Label =
+* Custom Login Page
+* Change WordPress Logo in Dashboard
+* Change Dashboard Footer Copyright Text
+* Rename Default WordPress Admin Menu
+* Remove Default Dashboard Widgets
+
+ = 👉  Insert Header & Footer Scripts in any post or page =
+* Simple to insert CSS and JS
+* Insert header code or footer code
+* Insert any tracking JS code like Google Analytics
+* Lightweight and fast
+* Dynamic Single Page Application
+* Intuitive interface
+* Target device based snippets
+* Select specific page, post, post type
+* Target archive or taxonomy pages
+
+ = 👉  Admin Pages Using any Page builder =
+* Add unlimited number of custom pages
+* Design Admin pages with any page builder
+* Block custom Admin Pages for certain user roles
+* Set Custom Admin page as top label menu
+* Define custom Admin page order
+* Create subpage under any existing menu
+* Custom Parent Admin Page Icon
+* Enable or disable Admin page title
+* Custom CSS and JS for admin pages
+
+ = 👉  Post Type Order =
+* Drag and Drop Sortable JavaScript capability
+* Any post type support
+* Taxonomy support
+* Instant Autosave
+* Media library sorting for list layout
+* Select specific post type or taxonomy
+
+ = 👉  Activity Logs For WordPress Website =
+* Check activity for a specific time
+* Search for a specific keyword
+* Post, Page, and Custom Post Type changes
+* Taxonomy changes like tags or category
+* Check specific user activity
+* Widgets and Menus changes
+* User creation and updates
+* Filter activity for specific user role
+* WordPress core and settings changes
+* Check what's created or updated
+* Plugins and Themes changes
+* Attachment, Comments, option add or modify activity
+
+ = 👉  Notification Bar For WordPress =
 * Display Notification Content with a button
 * Set button URL
 * Change close button (x) text
@@ -185,18 +221,7 @@ This plugin gives you access to the following feature:
 * Button Background Color
 * Button Text color
 
-= Admin Pages Using any Page builder =
-* Add unlimited number of custom pages
-* Design Admin pages with any page builder
-* Block custom Admin Pages for certain user roles
-* Set Custom Admin page as top label menu
-* Define custom Admin page order
-* Create subpage under any existing menu
-* Custom Parent Admin Page Icon
-* Enable or disable Admin page title
-* Custom CSS and JS for admin pages
-
-= WordPress Server Information =
+ = 👉  WordPress Server Information =
 * WordPress Debug error log
 * WordPress Site Information
 * Server information
@@ -210,7 +235,7 @@ This plugin gives you access to the following feature:
 * check robots.txt file
 * Clear and refresh error logs
 
-= Dashboard & Welcome Widget For WordPress Admin panel =
+ = 👉  Dashboard & Welcome Widget For WordPress Admin panel =
 * 5 Awesome Content-Type
 * Dashboard Widget using Shortcode
 * Video For Dashboard Widget
@@ -218,18 +243,7 @@ This plugin gives you access to the following feature:
 * Allow Dashboard widget for specific user role
 * Define Side or Normal as Widget Position
 
-= Insert Header & Footer Scripts in any post or page =
-* Simple to insert CSS and JS
-* Insert header code or footer code
-* Insert any tracking JS code like Google Analytics
-* Lightweight and fast
-* Dynamic Single Page Application
-* Intuitive interface
-* Target device based snippets
-* Select specific page, post, post type
-* Target archive or taxonomy pages
-
-= Google Pagespeed Insights For WordPress =
+ = 👉  Google Pagespeed Insights For WordPress =
 * Single Page Application (No loading)
 * Pagespeed History Page
 * Delete the previous history
@@ -237,15 +251,7 @@ This plugin gives you access to the following feature:
 * Analyze any webpage Speed
 * Prevent access for specific user role
 
-= WordPress Dashboard Menu Editor =
-* Change menu titles, URLs, icons
-* Organize menu items via drag & drop (Upcoming)
-* Menu permissions by User Roles
-* Submenu customization
-* 2000+ Rich icons available
-* Interactive User interface
-
-= Page, Post, Post type duplicator =
+ = 👉  Page, Post, Post type duplicator =
 * Create a clone of a particular page.
 * Create a clone of a particular post.
 * Any post type supports
@@ -253,7 +259,7 @@ This plugin gives you access to the following feature:
 * Enable or Disable for the specific post type
 * Define user role for who can duplicate
 
-= Custom Sidebar For WordPress =
+ = 👉  Custom Sidebar For WordPress =
 * Unlimited custom widget
 * Works with any well-coded Themes
 * Doesn’t slow down Website
@@ -262,6 +268,13 @@ This plugin gives you access to the following feature:
 * Drag and Drop sidebar position
 * Delete unnecessary sidebar
 * Rename existing Sidebar
+
+ = 👉  Menu Duplicator & Menu Item Duplicator =
+* Copy the original menu
+* Duplicate menu item
+* Change Custom Menu Title & URL
+
+
 
 
 [Upgrade to WP Adminify Pro]( https://wpadminify.com/pricing/ )
@@ -285,6 +298,27 @@ The plugin does not allow messy code or extra asset which slow down your interne
 We have an excellent and friendly support team for your assistance. Put your question in the [Support Forum](https://wpadminify.com/support/) or you can contact us directly [contact form](https://wpadminify.com/contact/).
 
 
+## 🏆 Customers' Feedback For WP Adminify ##
+
+[Very Good Plugin and a incredible Support Team](https://wordpress.org/support/topic/very-good-plugin-and-a-incredible-support-team/):
+> 'I bought the Premium Version of this Plugin. And had in the beginning some smaller issues, some of them were probably caused through a conflict with some other Plugins that I am using. The Support team helped me with every of my issues immediately. They were even on the Weekend available and worked on my Website. All in all after working one week with this Plugin, I am really happy. I can recommend this Plugin to everyone who is searching for a strong foundation for their WordPress Backend.'
+
+[Cool Admin UI and amazing support!](https://wordpress.org/support/topic/cool-admin-ui-and-amazing-support/):
+> 'We are going to choose WP Adminify as our admin theme for your users. I have looked into many similar tools. As far as my research, WP Adminify No1 cool UI to improve our UX. And more, they provide amazing support with quick response!'
+
+[More free features and better than others](https://wordpress.org/support/topic/more-free-features-and-better-than-others/):
+> 'Very glad I decided to try this plugin. I did have to adjust one setting to make it play well with my theme out of the box, but this free version is everything I need, and it’s fantastic. I will likely upgrade to pro soon as my site grows, but what I need is all right here. Greatly improved my workflow. Developer helped me fix some issues I was having very quickly. TY.'
+
+[Such a great plugin](https://wordpress.org/support/topic/such-a-great-plugin-39/):
+> 'I believe this is one of the most useful and beautiful plugins I’ve ever seen. Everything looks great, and it makes the wordpress experience so much better. Also, they have a great (and fast) support.'
+
+[Amazing plugin with a lot of useful features!](https://wordpress.org/support/topic/amazing-plugin-with-a-lot-of-useful-features/):
+> 'Always wanted a custom dashboard style and WP adminify not only pimps the look of the backend, it also comes with a lot of useful feature for example folders for medias, dark mode, etc. There is no longer the need for multiple plugins, this one has it all. And their support is very responsive, especially Roy. Highly recommended!'
+
+[great plugin, great support, great prospect](https://wordpress.org/support/topic/great-plugin-great-support-great-prospect/):
+> 'When I bought this plugin I knew it was quite ‘new’ so that there might be some bugs, but I still saw value in the broad scope (replacing various plugins at once) so I wanted to give it a try, maybe only as a future investment. But with their quick and custom support they are more than making up for the minor bugs! Small issues were fixed by their support for my site specifically, and multiple successive emails were are quickly resolved.'
+
+Many more features are coming so things can only get better. Keep up the good work!'
 
 ### Liked WP Adminify Plugins?
 Rate us on [WordPress Forum](https://wordpress.org/support/plugin/adminify/reviews/#new-post) 🙂
@@ -349,6 +383,27 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.5 (04-03-2022)=
+* Updated: Login Customizer - missing Templates styles for Lost Password and Register page issue fixed. Thanks a lot @Rogar for informing about the issue
+* Fixed: Folder Modules not working issue fixed
+* Updated: Folders - Font size issue on "Create New Folder" fixed
+* Fixed: Quick Menu not showing issue fixed
+* Fixed: Admin Pages Admin Bar issue
+* Fixed: Admin Pages footer quick menu issue
+* Fixed: Admin Pages Notice Issue
+* Fixed: Admin Pages Hieght Issue
+* Fixed: Every String can be translatable now, generated latest .pot file
+* Updated: WP Adminify Options Icons alignment issue fixed
+* Updated: Menu Editor Content overlap and Save Button Alignment issue fixed
+* Updated: Better visibility on Dark Mode Texts
+* Fixed: Admin Pages - Submenu page access denied issue fixed
+* Fixed: Admin Pages - Submenu under WooCommerce Analytics not working issue fixed.
+* Updated: Dismiss Admin Notices conflict issue with WooCommerce fixed
+* Updated: Admin Columns empty page issue fixed
+* Added: New Plugin supports on request of @Philip Levine - Simple Calendar and Smash Balloon Instagram Feed supports given
+* Updated: Post Box Category UI improvements. Previously there was no border, given bordered with better UX.
+* Update: Security fix for Freemius SDK
+
 = 2.0.4 (21-02-2022)=
 * Fixed: Folder Modules not working issue fixed
 * Fixed: Quick Menu not showing issue fixed

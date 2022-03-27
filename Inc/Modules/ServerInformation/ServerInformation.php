@@ -27,7 +27,7 @@ class ServerInformation
     public function __construct()
     {
 
-        if ( is_multisite() && ! is_network_admin() ) return; // only display to network admin if multisite is enbaled
+        if (is_multisite() && !is_network_admin()) return; // only display to network admin if multisite is enbaled
 
         $this->url = WP_ADMINIFY_URL . 'Inc/Modules/ServerInformation';
         add_action('adminify_loaded', [$this, 'jltwp_adminify_server_info_menu']);
@@ -87,9 +87,9 @@ class ServerInformation
         return array(
             'ajax_url'       => admin_url('admin-ajax.php'),
             'security_nonce' => wp_create_nonce('adminify-error-logs-security-nonce'),
-            'label_update'   => esc_html__('Will be updated...', WP_ADMINIFY_TD),
-            'label_clear'    => esc_html__('Will be cleared...', WP_ADMINIFY_TD),
-            'label_done'     => esc_html__('Done!', WP_ADMINIFY_TD)
+            'label_update'   => esc_html__('Will be updated...', 'adminify'),
+            'label_clear'    => esc_html__('Will be cleared...', 'adminify'),
+            'label_done'     => esc_html__('Done!', 'adminify')
         );
     }
 
@@ -422,7 +422,7 @@ class ServerInformation
         if ($mysqlinfo) {
             echo '<br class="clear" />' . "\n";
             echo '<table class="widefat" dir="ltr">' . "\n";
-            echo '<thead><tr><th>' . __('Variable Name', WP_ADMINIFY_TD) . '</th><th>' . __('Value', WP_ADMINIFY_TD) . '</th></tr></thead><tbody>' . "\n";
+            echo '<thead><tr><th>' . __('Variable Name', 'adminify') . '</th><th>' . __('Value', 'adminify') . '</th></tr></thead><tbody>' . "\n";
             foreach ($mysqlinfo as $info) {
                 echo '<tr class="" onmouseover="this.className=\'highlight\'" onmouseout="this.className=\'\'"><td>' . $info->Variable_name . '</td><td>' . htmlspecialchars($info->Value) . '</td></tr>' . "\n";
             }

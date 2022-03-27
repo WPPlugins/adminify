@@ -31,7 +31,7 @@ class Adminify_Memory_Usage
 	{
 		add_meta_box(
 			'jltwp_adminify_memory_usage',
-			__('WP Memory Usage - Adminify', WP_ADMINIFY_TD),
+			__('WP Memory Usage - Adminify', 'adminify'),
 			[$this, 'jltwp_adminify_memory_usage_widget_details'],
 			'dashboard',
 			'side',
@@ -90,8 +90,8 @@ class Adminify_Memory_Usage
 
 		// PHP version, memory, database size and entire site usage (may include not WP items)
 		$topitems = array(
-			'PHP Version' => $phpversion . ' ' . (PHP_INT_SIZE * 8) . ' ' . __('Bit OS', WP_ADMINIFY_TD),
-			'Memory'      => size_format($memory_usage, 2) . __(' of ', WP_ADMINIFY_TD) . $memory_limit,
+			'PHP Version' => $phpversion . ' ' . (PHP_INT_SIZE * 8) . ' ' . __('Bit OS', 'adminify'),
+			'Memory'      => size_format($memory_usage, 2) . __(' of ', 'adminify') . $memory_limit,
 			'Database'    => size_format($dbsize, 2)
 		);
 
@@ -109,7 +109,7 @@ class Adminify_Memory_Usage
 		}
 
 		echo '<div class="halfspace">
-	<p><span class="spacedark">' . __('Memory Used by ', WP_ADMINIFY_TD) . '</span></p>';
+	<p><span class="spacedark">' . __('Memory Used by ', 'adminify') . '</span></p>';
 
 		$uploads = wp_get_upload_dir(); 	// Get upload directory array without creating it
 
@@ -123,7 +123,7 @@ class Adminify_Memory_Usage
 
 		foreach ($contents as $name => $value) {
 
-			$name = __($name, WP_ADMINIFY_TD); // Make translatable
+			$name = __($name, 'adminify'); // Make translatable
 			if (false === (get_transient($value)))
 				echo '<span class="spacedark">' . $name . '</span>: ' . $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size($value)]) . '<br />';
 			else
@@ -147,7 +147,7 @@ class Adminify_Memory_Usage
 
 		foreach ($folders as $name => $value) {
 
-			$name = __($name, WP_ADMINIFY_TD); // Make translatable
+			$name = __($name, 'adminify'); // Make translatable
 
 			if (false === (get_transient($value)))
 				echo '<span class="spacedark">' . $name . '</span>: ' . $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size($value)]) . '<br />';
@@ -174,7 +174,7 @@ class Adminify_Memory_Usage
 
 		if (!empty($found_error)) {
 			if ($found_error == 'error_not_readable') {
-				return __('Failed to read', WP_ADMINIFY_TD);
+				return __('Failed to read', 'adminify');
 			}
 		}
 

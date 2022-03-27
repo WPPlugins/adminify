@@ -36,11 +36,11 @@ class Display extends Notification_Customize
         $display_settings[] = array(
             'id'      => 'display_devices',
             'type'    => 'select',
-            'title'   => __('Select devices want to display', WP_ADMINIFY_TD),
+            'title'   => __('Select devices want to display', 'adminify'),
             'options' => array(
-                'all'     => __('All Devices', WP_ADMINIFY_TD),
-                'desktop' => __('Desktop', WP_ADMINIFY_TD),
-                'mobile'  => __('Mobile', WP_ADMINIFY_TD),
+                'all'     => __('All Devices', 'adminify'),
+                'desktop' => __('Desktop', 'adminify'),
+                'mobile'  => __('Mobile', 'adminify'),
             ),
             'default'  => $this->get_default_field('display_devices'),
         );
@@ -48,11 +48,11 @@ class Display extends Notification_Customize
         $display_settings[] = array(
             'id'      => 'display_pages',
             'type'    => 'checkbox',
-            'title'   => __('Where to Display', WP_ADMINIFY_TD),
+            'title'   => __('Where to Display', 'adminify'),
             'options' => array(
-                'homepage' => __('Homepage', WP_ADMINIFY_TD),
-                'posts'    => __('Posts', WP_ADMINIFY_TD),
-                'pages'    => __('Pages', WP_ADMINIFY_TD),
+                'homepage' => __('Homepage', 'adminify'),
+                'posts'    => __('Posts', 'adminify'),
+                'pages'    => __('Pages', 'adminify'),
             ),
             'default'  => $this->get_default_field('display_pages'),
         );
@@ -76,7 +76,7 @@ class Display extends Notification_Customize
             $this->prefix,
             array(
                 'assign' => 'display_section',
-                'title'  => __('Display Settings', WP_ADMINIFY_TD),
+                'title'  => __('Display Settings', 'adminify'),
                 'fields' => $display_settings
             )
         );

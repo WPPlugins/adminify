@@ -460,19 +460,19 @@ class Folders
         $post_types = $this->get_post_types();
         foreach ( $post_types as $post_type ) {
             $labels = array(
-                'name'          => esc_html__( 'Folders', 'wp-adminify' ),
-                'singular_name' => esc_html__( 'Folder', 'wp-adminify' ),
-                'all_items'     => esc_html__( 'All Folders', 'wp-adminify' ),
-                'edit_item'     => esc_html__( 'Edit Folder', 'wp-adminify' ),
-                'update_item'   => esc_html__( 'Update Folder', 'wp-adminify' ),
-                'add_new_item'  => esc_html__( 'Add New Folder', 'wp-adminify' ),
-                'new_item_name' => esc_html__( 'Add folder name', 'wp-adminify' ),
-                'menu_name'     => esc_html__( 'Folders', 'wp-adminify' ),
-                'search_items'  => esc_html__( 'Search Folders', 'wp-adminify' ),
-                'parent_item'   => esc_html__( 'Parent Folder', 'wp-adminify' ),
+                'name'          => esc_html__( 'Folders', 'adminify' ),
+                'singular_name' => esc_html__( 'Folder', 'adminify' ),
+                'all_items'     => esc_html__( 'All Folders', 'adminify' ),
+                'edit_item'     => esc_html__( 'Edit Folder', 'adminify' ),
+                'update_item'   => esc_html__( 'Update Folder', 'adminify' ),
+                'add_new_item'  => esc_html__( 'Add New Folder', 'adminify' ),
+                'new_item_name' => esc_html__( 'Add folder name', 'adminify' ),
+                'menu_name'     => esc_html__( 'Folders', 'adminify' ),
+                'search_items'  => esc_html__( 'Search Folders', 'adminify' ),
+                'parent_item'   => esc_html__( 'Parent Folder', 'adminify' ),
             );
             $args = array(
-                'label'             => esc_html__( 'Folder', 'wp-adminify' ),
+                'label'             => esc_html__( 'Folder', 'adminify' ),
                 'labels'            => $labels,
                 'show_tagcloud'     => false,
                 'hierarchical'      => true,
@@ -570,7 +570,7 @@ class Folders
         }
         if ( $this->is_module_active( $post_type ) ) {
             return [
-                'adminify_move' => '<div class="adminify-move-multiple adminify-col" title="' . esc_attr__( 'Move selected items', 'wp-adminify' ) . '"><span class="dashicons dashicons-move"></span><div class="adminify-items"></div></div>',
+                'adminify_move' => '<div class="adminify-move-multiple adminify-col" title="' . esc_attr__( 'Move selected items', 'adminify' ) . '"><span class="dashicons dashicons-move"></span><div class="adminify-items"></div></div>',
             ] + $posts_columns;
         }
         return $posts_columns;
@@ -609,7 +609,7 @@ class Folders
     
     public function custom_bulk_action( $bulk_actions )
     {
-        $bulk_actions['move_to_folder'] = __( 'Move to Folder', 'wp-adminify' );
+        $bulk_actions['move_to_folder'] = __( 'Move to Folder', 'adminify' );
         return $bulk_actions;
     }
 

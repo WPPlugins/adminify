@@ -54,6 +54,10 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         public function jltwp_adminify_body_class( $classes )
         {
             $classes .= ' wp-adminify ';
+            $adminify_ui = AdminSettings::get_instance()->get( 'admin_ui' );
+            if ( !empty($adminify_ui) ) {
+                $classes .= ' adminify-ui';
+            }
             if ( is_rtl() ) {
                 $classes .= ' adminify-rtl ';
             }
@@ -69,8 +73,8 @@ if ( !class_exists( 'WP_Adminify' ) ) {
          */
         public function plugin_action_links( $links )
         {
-            $links[] = sprintf( '<a class="adminify-plugin-settings" href="%1$s">%2$s</a>', admin_url( 'admin.php?page=wp-adminify-settings' ), __( 'Settings', WP_ADMINIFY_TD ) );
-            $links[] = sprintf( '<a href="%1$s" class="adminify-upgrade-pro" target="_blank" style="color: orangered;font-weight: bold;">%2$s</a>', 'https://wpadminify.com/pricing', __( 'Go Pro', WP_ADMINIFY_TD ) );
+            $links[] = sprintf( '<a class="adminify-plugin-settings" href="%1$s">%2$s</a>', admin_url( 'admin.php?page=wp-adminify-settings' ), __( 'Settings', 'adminify' ) );
+            $links[] = sprintf( '<a href="%1$s" class="adminify-upgrade-pro" target="_blank" style="color: orangered;font-weight: bold;">%2$s</a>', 'https://wpadminify.com/pricing', __( 'Go Pro', 'adminify' ) );
             return $links;
         }
         
@@ -79,9 +83,9 @@ if ( !class_exists( 'WP_Adminify' ) ) {
             
             if ( WP_ADMINIFY_BASE === $plugin_file ) {
                 $row_meta = [
-                    'docs'       => sprintf( '<a href="%1$s" target="_blank">%2$s</a>', esc_url_raw( 'https://wpadminify.com/kb' ), __( 'Docs', WP_ADMINIFY_TD ) ),
-                    'changelogs' => sprintf( '<a href="%1$s" target="_blank">%2$s</a>', esc_url_raw( 'https://wpadminify.com/changelogs/' ), __( 'Changelogs', WP_ADMINIFY_TD ) ),
-                    'tutorials'  => '<a href="https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8" aria-label="' . esc_attr( __( 'View WP Adminify Video Tutorials', WP_ADMINIFY_TD ) ) . '" target="_blank">' . __( 'Video Tutorials', WP_ADMINIFY_TD ) . '</a>',
+                    'docs'       => sprintf( '<a href="%1$s" target="_blank">%2$s</a>', esc_url_raw( 'https://wpadminify.com/kb' ), __( 'Docs', 'adminify' ) ),
+                    'changelogs' => sprintf( '<a href="%1$s" target="_blank">%2$s</a>', esc_url_raw( 'https://wpadminify.com/changelogs/' ), __( 'Changelogs', 'adminify' ) ),
+                    'tutorials'  => '<a href="https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8" aria-label="' . esc_attr( __( 'View WP Adminify Video Tutorials', 'adminify' ) ) . '" target="_blank">' . __( 'Video Tutorials', 'adminify' ) . '</a>',
                 ];
                 $plugin_meta = array_merge( $plugin_meta, $row_meta );
             }
@@ -110,7 +114,7 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         // Text Domains
         public function jltwp_adminify_load_textdomain()
         {
-            $domain = 'wp-adminify';
+            $domain = 'adminify';
             $locale = apply_filters( 'plugin_locale', get_locale(), $domain );
             load_textdomain( $domain, WP_LANG_DIR . '/' . $domain . '/' . $domain . '-' . $locale . '.mo' );
             load_plugin_textdomain( $domain, false, dirname( WP_ADMINIFY_BASE ) . '/languages/' );

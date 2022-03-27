@@ -74,7 +74,7 @@ class CustomAdminColumns extends AdminSettingsModel
      */
     public function adminify_taxonomy_id_column_head($column)
     {
-        $column['tax_id'] = esc_html__('ID', WP_ADMINIFY_TD);
+        $column['tax_id'] = esc_html__('ID', 'adminify');
         return $column;
     }
 
@@ -111,8 +111,8 @@ class CustomAdminColumns extends AdminSettingsModel
     public function adminify_add_comments_columns($columns)
     {
         $comment_columns = array(
-            'adminify_comment_id' => __('ID', WP_ADMINIFY_TD),
-            'adminify_parent_id'  => __('Parent ID', WP_ADMINIFY_TD)
+            'adminify_comment_id' => __('ID', 'adminify'),
+            'adminify_parent_id'  => __('Parent ID', 'adminify')
         );
         $columns = array_slice($columns, 0, 3, true) + $comment_columns + array_slice($columns, 3, NULL, true);
         // return the result

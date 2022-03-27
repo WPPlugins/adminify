@@ -33,7 +33,7 @@ class Tweaks_HTTP_Response extends AdminSettingsModel
         $http_response_fields[] = array(
             'type'    => 'subheading',
             'content'   => Utils::adminfiy_help_urls(
-                __('Cleanup your server response HTTP headers.', WP_ADMINIFY_TD),
+                __('Cleanup your server response HTTP headers.', 'adminify'),
                 'https://wpadminify.com/kb/wp-adminify-tweaks/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -44,9 +44,9 @@ class Tweaks_HTTP_Response extends AdminSettingsModel
         $http_response_fields[] = array(
             'id'         => 'self_ping',
             'type'       => 'switcher',
-            'title'      => esc_html__('Disable Self Ping', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => esc_html__('Disable Self Ping', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('self_ping'),
         );
@@ -54,11 +54,11 @@ class Tweaks_HTTP_Response extends AdminSettingsModel
         $http_response_fields[] = array(
             'id'         => 'remove_http_shortlink',
             'type'       => 'switcher',
-            'title'      => esc_html__('Remove Shortlink from HTTP Headers', WP_ADMINIFY_TD),
-            'subtitle'   => esc_html__('Remove "Link:<...>; rel=shortlink" from server response HTTP headers', WP_ADMINIFY_TD),
-            'label'      => esc_html__('This response header contains link to posts short URLs. This information is not used anywhere and you can remove this.', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => esc_html__('Remove Shortlink from HTTP Headers', 'adminify'),
+            'subtitle'   => esc_html__('Remove "Link:<...>; rel=shortlink" from server response HTTP headers', 'adminify'),
+            'label'      => esc_html__('This response header contains link to posts short URLs. This information is not used anywhere and you can remove this.', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('remove_http_shortlink'),
         );
@@ -66,11 +66,11 @@ class Tweaks_HTTP_Response extends AdminSettingsModel
         $http_response_fields[] = array(
             'id'         => 'remove_pingback',
             'type'       => 'switcher',
-            'title'      => esc_html__('Remove X-Pingback from HTTP Headers', WP_ADMINIFY_TD),
-            'subtitle'   => esc_html__('Remove "X-Pingback:..." from server response HTTP headers (works only with PHP 5.3 and up)', WP_ADMINIFY_TD),
-            'label'      => esc_html__('This response header contains link to your pingback file. This information can be used by spammers and you can remove it.', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => esc_html__('Remove X-Pingback from HTTP Headers', 'adminify'),
+            'subtitle'   => esc_html__('Remove "X-Pingback:..." from server response HTTP headers (works only with PHP 5.3 and up)', 'adminify'),
+            'label'      => esc_html__('This response header contains link to your pingback file. This information can be used by spammers and you can remove it.', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('remove_pingback'),
         );
@@ -78,11 +78,11 @@ class Tweaks_HTTP_Response extends AdminSettingsModel
         $http_response_fields[] = array(
             'id'         => 'remove_powered',
             'type'       => 'switcher',
-            'title'      => esc_html__('Remove X-Powered-By from HTTP Headers', WP_ADMINIFY_TD),
-            'subtitle'   => esc_html__('Remove "X-Powered-By:..." from server response HTTP headers (works only with PHP 5.3 and up)', WP_ADMINIFY_TD),
-            'label'      => esc_html__('This response header contains information about PHP version on your server. This information is not used anywhere and you can remove this.', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => esc_html__('Remove X-Powered-By from HTTP Headers', 'adminify'),
+            'subtitle'   => esc_html__('Remove "X-Powered-By:..." from server response HTTP headers (works only with PHP 5.3 and up)', 'adminify'),
+            'label'      => esc_html__('This response header contains information about PHP version on your server. This information is not used anywhere and you can remove this.', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('remove_powered'),
         );
@@ -102,7 +102,7 @@ class Tweaks_HTTP_Response extends AdminSettingsModel
         \ADMINIFY::createSection(
             $this->prefix,
             array(
-                'title'       => __('HTTP Response', WP_ADMINIFY_TD),
+                'title'       => __('HTTP Response', 'adminify'),
                 'parent'      => 'tweaks_performance',
                 'icon'        => 'fas fa-shield-virus',
                 'fields'      => $http_response_fields

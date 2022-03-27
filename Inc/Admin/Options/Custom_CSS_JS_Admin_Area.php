@@ -34,7 +34,7 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
         $fields[] = array(
             'type'    => 'subheading',
             'content'   => Utils::adminfiy_help_urls(
-                __('Custom CSS/JS Settings', WP_ADMINIFY_TD),
+                __('Custom CSS/JS Settings', 'adminify'),
                 'https://wpadminify.com/kb/wp-adminify-options-panel/#custom-css-js',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -45,8 +45,8 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
         $fields[] = array(
             'id'    => 'custom_css',
             'type'  => 'code_editor',
-            'title' => __('Custom CSS (Admin Area)', WP_ADMINIFY_TD),
-            'desc'  => __('Write your own <strong>Custom CSS</strong> for WordPress Admin here', WP_ADMINIFY_TD),
+            'title' => __('Custom CSS (Admin Area)', 'adminify'),
+            'desc'  => __('Write your own <strong>Custom CSS</strong> for WordPress Admin here', 'adminify'),
             'settings' => array(
                 'theme' => 'mbo',
                 'mode'  => 'css',
@@ -58,7 +58,7 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
         $fields[] = array(
             'id'       => 'custom_js',
             'type'     => 'code_editor',
-            'title'    => __('Custom JavaScript  (Admin Area)', WP_ADMINIFY_TD),
+            'title'    => __('Custom JavaScript  (Admin Area)', 'adminify'),
             'desc'  => 'Write your own <strong>Custom Script</strong> for WordPress Admin here',
             'settings' => array(
                 'theme'  => 'dracula',
@@ -78,7 +78,7 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
 
         // Custom CSS Settings
         \ADMINIFY::createSection($this->prefix, array(
-            'title'       => __('Custom CSS/JS', WP_ADMINIFY_TD),
+            'title'       => __('Custom CSS/JS', 'adminify'),
             'icon'        => 'fas fa-code',
             'fields'      => $fields
         ));

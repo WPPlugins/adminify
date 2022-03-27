@@ -7,7 +7,7 @@ if (empty($this->options['jltwp_adminify_credits'])) {
 
 <div class="wp-adminify-badge <?php echo esc_attr($position_class) . ' ' . esc_attr($visibility); ?>">
     <div class="wp-adminify-badge__inner">
-        <span class="wp-adminify-badge__text"><?php _e('Powered by', WP_ADMINIFY_TD); ?></span>
+        <span class="wp-adminify-badge__text"><?php _e('Powered by', 'adminify'); ?></span>
         <svg class="icon icon-wp-adminify" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511.32 112.64">
             <defs>
                 <style>
@@ -38,7 +38,7 @@ if (empty($this->options['jltwp_adminify_credits'])) {
             </g>
         </svg>
 
-        <a class="wp-adminify-badge__link" href="https://wpadminify.com/" alt="<?php echo __('Get WP Adminify today', WP_ADMINIFY_TD); ?>" target="_blank"></a>
+        <a class="wp-adminify-badge__link" href="https://wpadminify.com/" alt="<?php echo __('Get WP Adminify today', 'adminify'); ?>" target="_blank"></a>
         <button class="wp-adminify-event-button customizer-event-overlay" data-wp-adminify-customizer-event="wp-adminify-edit-branding"></button>
     </div>
 </div>

@@ -35,7 +35,6 @@ class Adminify_Server_Uptime
         add_action('wp_dashboard_setup', [$this, 'jltwp_adminify_server_uptime']);
         add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_server_uptime_scripts']);
         add_action('wp_ajax_adminify_live_server_stats', [$this, 'adminify_live_server_stats']);
-
     }
 
 
@@ -48,7 +47,7 @@ class Adminify_Server_Uptime
     {
         wp_add_dashboard_widget(
             'jltwp_adminify_dash_server_uptime',
-            esc_html__('Real-time Server Details - Adminify', WP_ADMINIFY_TD),
+            esc_html__('Real-time Server Details - Adminify', 'adminify'),
             [$this, 'jltwp_adminify_server_uptime_details']
         );
     }
@@ -121,8 +120,7 @@ class Adminify_Server_Uptime
                     'refresh_interval'   => 200
                 );
 
-                wp_send_json_success( $output_json );
-                
+                wp_send_json_success($output_json);
             } else {
 
                 $memory_usage_MB = function_exists('memory_get_usage') ? round(memory_get_usage() / 1024 / 1024, 2) : 0;
@@ -136,11 +134,9 @@ class Adminify_Server_Uptime
                     'refresh_interval'   => 200
                 );
 
-                wp_send_json_success( $output_json );
+                wp_send_json_success($output_json);
             }
-            
         }
-
     }
 
     /**
@@ -150,7 +146,7 @@ class Adminify_Server_Uptime
      */
     public function jltwp_adminify_server_uptime_details()
     {
-        ?>
+?>
         <div class="adminify-server-right-now">
 
             <div class="columns mb-5">
@@ -158,7 +154,7 @@ class Adminify_Server_Uptime
                 <div class="column">
                     <div class="adminify-server-right-now has-text-centered mb-2">
                         <h4 class="adminify-title">
-                            <?php echo esc_html__('RAM Uses: ', WP_ADMINIFY_TD); ?>
+                            <?php echo esc_html__('RAM Uses: ', 'adminify'); ?>
                         </h4>
                         <div class="adminify-realtime-chart is-relative is-flex is-align-items-center is-justify-content-center" data-percent="86" id="adminify-ram-usage">
                             <svg class="adminify-progress-bar" width="120" height="120" viewport="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -172,7 +168,7 @@ class Adminify_Server_Uptime
                 <div class="column">
                     <div class="adminify-server-right-now has-text-centered mb-2">
                         <h4 class="adminify-title">
-                            <?php echo esc_html__('CPU Load: ', WP_ADMINIFY_TD); ?>
+                            <?php echo esc_html__('CPU Load: ', 'adminify'); ?>
                         </h4>
                         <div class="adminify-realtime-chart is-relative is-flex is-align-items-center is-justify-content-center" data-percent="24" id="adminify-cpu-load">
                             <svg class="adminify-progress-bar" width="120" height="120" viewport="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -190,7 +186,7 @@ class Adminify_Server_Uptime
                 <div class="column">
                     <div class="adminify-server-right-now has-text-centered mb-2">
                         <h4 class="adminify-title">
-                            <?php echo esc_html__('PHP Memory Uses: ', WP_ADMINIFY_TD); ?>
+                            <?php echo esc_html__('PHP Memory Uses: ', 'adminify'); ?>
                         </h4>
                         <div class="adminify-realtime-chart is-relative is-flex is-align-items-center is-justify-content-center" data-percent="50" id="adminify-php-memory-usage">
                             <svg class="adminify-progress-bar" width="120" height="120" viewport="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -203,7 +199,7 @@ class Adminify_Server_Uptime
 
                 <div class="column">
                     <div class="adminify-server-right-now has-text-centered mb-2">
-                        <h4 class="adminify-title"><?php echo esc_html__('WP Memory Uses: ', WP_ADMINIFY_TD); ?></h4>
+                        <h4 class="adminify-title"><?php echo esc_html__('WP Memory Uses: ', 'adminify'); ?></h4>
                         <div class="adminify-realtime-chart is-relative is-flex is-align-items-center is-justify-content-center" data-percent="36" id="adminify-wp-memory-usage">
                             <svg class="adminify-progress-bar" width="120" height="120" viewport="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
                                 <circle r="50" cx="59" cy="59" fill="transparent" stroke-dasharray="314" stroke-dashoffset="0"></circle>
@@ -218,7 +214,7 @@ class Adminify_Server_Uptime
             <div class="adminify-server-uptime has-text-centered" id="adminify-server-uptime">
 
                 <h4 class="adminify-title">
-                    <?php echo esc_html__('Server Uptime: ', WP_ADMINIFY_TD); ?>
+                    <?php echo esc_html__('Server Uptime: ', 'adminify'); ?>
                 </h4>
 
                 <div class="adminify-uptime-counter">
@@ -248,6 +244,6 @@ class Adminify_Server_Uptime
             </div>
 
         </div>
-        <?php
+<?php
     }
 }

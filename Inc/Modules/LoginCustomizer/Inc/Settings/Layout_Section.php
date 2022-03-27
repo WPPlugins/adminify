@@ -45,7 +45,7 @@ class Layout_Section extends Customize_Model
         $layout_fields[] = array(
             'id'      => 'alignment_login_width',
             'type'    => 'image_select',
-            'title'   => __( 'Layout', WP_ADMINIFY_TD ),
+            'title'   => __( 'Layout', 'adminify' ),
             'options' => array(
             'fullwidth'        => $url . 'width-full.png',
             'width_two_column' => $url . 'width-2column.png',
@@ -55,7 +55,7 @@ class Layout_Section extends Customize_Model
         $layout_fields[] = array(
             'id'         => 'alignment_login_column',
             'type'       => 'image_select',
-            'title'      => __( 'Column Alignment', WP_ADMINIFY_TD ),
+            'title'      => __( 'Column Alignment', 'adminify' ),
             'options'    => array(
             'top'    => $url . 'column-top.png',
             'right'  => $url . 'column-right.png',
@@ -68,7 +68,7 @@ class Layout_Section extends Customize_Model
         $layout_fields[] = array(
             'id'      => 'alignment_login_horizontal',
             'type'    => 'image_select',
-            'title'   => __( 'Horizontal Alignment', WP_ADMINIFY_TD ),
+            'title'   => __( 'Horizontal Alignment', 'adminify' ),
             'options' => array(
             'left_center'   => $url . 'form-left-center.png',
             'center_center' => $url . 'form-center.png',
@@ -79,7 +79,7 @@ class Layout_Section extends Customize_Model
         $layout_fields[] = array(
             'id'      => 'alignment_login_vertical',
             'type'    => 'image_select',
-            'title'   => __( 'Vertical Alignment', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical Alignment', 'adminify' ),
             'options' => array(
             'center_top'    => $url . 'form-center-top.png',
             'center_center' => $url . 'form-center-center.png',
@@ -90,10 +90,10 @@ class Layout_Section extends Customize_Model
         $layout_fields[] = array(
             'id'      => 'alignment_login_bg_type',
             'type'    => 'button_set',
-            'title'   => __( 'Side Background', WP_ADMINIFY_TD ),
+            'title'   => __( 'Side Background', 'adminify' ),
             'options' => array(
-            'color'    => __( 'Color ', WP_ADMINIFY_TD ),
-            'gradient' => __( 'Gradient', WP_ADMINIFY_TD ),
+            'color'    => __( 'Color ', 'adminify' ),
+            'gradient' => __( 'Gradient', 'adminify' ),
         ),
             'default' => $this->get_default_field( 'alignment_login_bg_type' ),
             'class'   => 'wp-adminify-cs',
@@ -122,7 +122,7 @@ class Layout_Section extends Customize_Model
         );
         $layout_fields[] = array(
             'type'       => 'notice',
-            'title'      => __( 'Skew', WP_ADMINIFY_TD ),
+            'title'      => __( 'Skew', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array(
@@ -146,7 +146,7 @@ class Layout_Section extends Customize_Model
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'jltwp_adminify_customizer_layout_section',
-            'title'  => __( 'Layout', WP_ADMINIFY_TD ),
+            'title'  => __( 'Layout', 'adminify' ),
             'fields' => $layout_fields,
         ) );
     }

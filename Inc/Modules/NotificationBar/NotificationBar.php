@@ -123,8 +123,8 @@ if (!class_exists('NotificationBar')) {
         {
             add_submenu_page(
                 'wp-adminify-settings',
-                esc_html__('Notification Bar by WP Adminify', WP_ADMINIFY_TD),
-                esc_html__('Notification Bar', WP_ADMINIFY_TD),
+                esc_html__('Notification Bar by WP Adminify', 'adminify'),
+                esc_html__('Notification Bar', 'adminify'),
                 apply_filters('jltwp_adminify_capability', 'manage_options'),
                 admin_url('customize.php?autofocus[panel]=jltwp_notification_bar_panel')
             );
@@ -139,8 +139,8 @@ if (!class_exists('NotificationBar')) {
             $wp_customize->add_panel(
                 'jltwp_notification_bar_panel',
                 array(
-                    'title'             => __('Notification Bar - WP Adminify', WP_ADMINIFY_TD),
-                    'description'       => __('Customize Notification Bar with WP Adminify :)', WP_ADMINIFY_TD),
+                    'title'             => __('Notification Bar - WP Adminify', 'adminify'),
+                    'description'       => __('Customize Notification Bar with WP Adminify :)', 'adminify'),
                     'capability'        => apply_filters('jltwp_adminify_capability', 'manage_options'),
                     'priority'          => 11,
                 )

@@ -33,7 +33,7 @@ class Adminify_Search_Engine_Visibility
     {
         wp_add_dashboard_widget(
             'jltwp_adminify_dash_search_engine_visibility',
-            esc_html__('Search Engine Visibility - Adminify', WP_ADMINIFY_TD),
+            esc_html__('Search Engine Visibility - Adminify', 'adminify'),
             [$this, 'jltwp_adminify_search_engine_visibility_details']
         );
     }
@@ -76,7 +76,7 @@ class Adminify_Search_Engine_Visibility
                     <div class="wp-adminify-seo-visibility-num">
                         <span class="dashicons dashicons-warning"></span>
                     </div>
-                    <div><?php esc_html_e('Your website is currently not visible to search engines!', WP_ADMINIFY_TD); ?></div>
+                    <div><?php esc_html_e('Your website is currently not visible to search engines!', 'adminify'); ?></div>
                 </div>
             </div>
         <?php
@@ -87,7 +87,7 @@ class Adminify_Search_Engine_Visibility
                     <div class="wp-adminify-seo-visibility-num">
                         <span class="dashicons dashicons-yes-alt"></span>
                     </div>
-                    <div><?php esc_html_e('Your website is currently visible to search engines', WP_ADMINIFY_TD); ?></div>
+                    <div><?php esc_html_e('Your website is currently visible to search engines', 'adminify'); ?></div>
                 </div>
             </div>
 <?php

@@ -52,47 +52,47 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
         $fields[] = array(
             'id'      => 'title',
             'type'    => 'text',
-            'title'   => __( 'Snippet Title', WP_ADMINIFY_TD ),
+            'title'   => __( 'Snippet Title', 'adminify' ),
             'default' => $this->get_default_field( 'custom_scripts' )['title'],
         );
         $fields[] = array(
             'id'          => 'display_on',
             'type'        => 'select',
-            'title'       => __( 'Display on', WP_ADMINIFY_TD ),
-            'placeholder' => __( 'Select an option', WP_ADMINIFY_TD ),
+            'title'       => __( 'Display on', 'adminify' ),
+            'placeholder' => __( 'Select an option', 'adminify' ),
             'options'     => array(
-            'full_site'        => __( 'Full Site', WP_ADMINIFY_TD ),
-            'posts_pro'        => __( 'Specific Posts (Pro)', WP_ADMINIFY_TD ),
-            'pages_pro'        => __( 'Specific Page (Pro)', WP_ADMINIFY_TD ),
-            'categories_pro'   => __( 'Specific Categories (Pro)', WP_ADMINIFY_TD ),
-            'custom_posts_pro' => __( 'Specific Post Types (Pro)', WP_ADMINIFY_TD ),
-            'tags_pro'         => __( 'Specific Tags (Pro)', WP_ADMINIFY_TD ),
+            'full_site'        => __( 'Full Site', 'adminify' ),
+            'posts_pro'        => __( 'Specific Posts (Pro)', 'adminify' ),
+            'pages_pro'        => __( 'Specific Page (Pro)', 'adminify' ),
+            'categories_pro'   => __( 'Specific Categories (Pro)', 'adminify' ),
+            'custom_posts_pro' => __( 'Specific Post Types (Pro)', 'adminify' ),
+            'tags_pro'         => __( 'Specific Tags (Pro)', 'adminify' ),
         ),
             'default'     => $this->get_default_field( 'custom_scripts' )['display_on'],
         );
         $fields[] = array(
             'id'      => 'location',
             'type'    => 'button_set',
-            'title'   => __( 'Location', WP_ADMINIFY_TD ),
+            'title'   => __( 'Location', 'adminify' ),
             'options' => array(
-            'header'             => __( 'Header', WP_ADMINIFY_TD ),
-            'footer'             => __( 'Footer', WP_ADMINIFY_TD ),
-            'content_before_pro' => __( 'Before Content (Pro)', WP_ADMINIFY_TD ),
-            'content_after_pro'  => __( 'After Content (Pro)', WP_ADMINIFY_TD ),
+            'header'             => __( 'Header', 'adminify' ),
+            'footer'             => __( 'Footer', 'adminify' ),
+            'content_before_pro' => __( 'Before Content (Pro)', 'adminify' ),
+            'content_after_pro'  => __( 'After Content (Pro)', 'adminify' ),
         ),
             'default' => $this->get_default_field( 'custom_scripts' )['location'],
         );
         $fields[] = array(
             'id'      => 'device_type_notice',
             'type'    => 'notice',
-            'title'   => __( 'Display Device', WP_ADMINIFY_TD ),
+            'title'   => __( 'Display Device', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $fields[] = array(
             'id'      => 'script_type',
             'type'    => 'button_set',
-            'title'   => __( 'Snippet Type', WP_ADMINIFY_TD ),
+            'title'   => __( 'Snippet Type', 'adminify' ),
             'options' => array(
             'css' => 'CSS',
             'js'  => 'JS',
@@ -102,8 +102,8 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
         $fields[] = array(
             'id'         => 'custom_js',
             'type'       => 'code_editor',
-            'title'      => __( 'Custom JavaScript', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Add your Custom Script here', WP_ADMINIFY_TD ),
+            'title'      => __( 'Custom JavaScript', 'adminify' ),
+            'subtitle'   => __( 'Add your Custom Script here', 'adminify' ),
             'settings'   => array(
             'theme' => 'dracula',
             'mode'  => 'javascript',
@@ -114,8 +114,8 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
         $fields[] = array(
             'id'         => 'custom_css',
             'type'       => 'code_editor',
-            'title'      => __( 'Custom CSS', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Add your Custom CSS here', WP_ADMINIFY_TD ),
+            'title'      => __( 'Custom CSS', 'adminify' ),
+            'subtitle'   => __( 'Add your Custom CSS here', 'adminify' ),
             'settings'   => array(
             'theme' => 'mbo',
             'mode'  => 'css',
@@ -173,12 +173,12 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
         $this->custom_header_footer_setting_fields( $fields );
         // Custom CSS/JS Settings
         \ADMINIFY::createSection( $this->prefix, array(
-            'title'  => __( 'Others', WP_ADMINIFY_TD ),
+            'title'  => __( 'Others', 'adminify' ),
             'icon'   => 'fas fa-bolt',
             'fields' => [ [
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
-            __( 'Header/Footer Snippets', WP_ADMINIFY_TD ),
+            __( 'Header/Footer Snippets', 'adminify' ),
             'https://wpadminify.com/kb/how-to-add-custom-css-or-js-in-full-site-or-specific-page/',
             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
             'https://www.facebook.com/groups/jeweltheme',
@@ -188,10 +188,10 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'id'                     => 'custom_scripts',
             'type'                   => 'group',
             'title'                  => '',
-            'accordion_title_prefix' => __( 'Snippet Name: ', WP_ADMINIFY_TD ),
+            'accordion_title_prefix' => __( 'Snippet Name: ', 'adminify' ),
             'accordion_title_number' => true,
             'accordion_title_auto'   => true,
-            'button_title'           => __( 'Add New Snippet', WP_ADMINIFY_TD ),
+            'button_title'           => __( 'Add New Snippet', 'adminify' ),
             'fields'                 => $fields,
         ] ],
         ) );

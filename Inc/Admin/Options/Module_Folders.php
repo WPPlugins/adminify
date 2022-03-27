@@ -33,7 +33,7 @@ if ( !class_exists( 'Module_Folders' ) ) {
             $fields[] = array(
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
-                __( 'Folders Settings', WP_ADMINIFY_TD ),
+                __( 'Folders Settings', 'adminify' ),
                 'https://wpadminify.com/kb/organize-media-library-pages-posts-post-type-using-folder/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -43,8 +43,8 @@ if ( !class_exists( 'Module_Folders' ) ) {
             $fields[] = array(
                 'id'          => 'folders_user_roles',
                 'type'        => 'select',
-                'title'       => __( 'Disable for', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select User roles you want to show', WP_ADMINIFY_TD ),
+                'title'       => __( 'Disable for', 'adminify' ),
+                'placeholder' => __( 'Select User roles you want to show', 'adminify' ),
                 'options'     => 'roles',
                 'multiple'    => true,
                 'chosen'      => true,
@@ -53,8 +53,8 @@ if ( !class_exists( 'Module_Folders' ) ) {
             $fields[] = array(
                 'id'         => 'folders_enable_for',
                 'type'       => 'checkbox',
-                'title'      => __( 'Enable Folders for', WP_ADMINIFY_TD ),
-                'subtitle'   => __( 'Select Post Types for enabling Folders Module', WP_ADMINIFY_TD ),
+                'title'      => __( 'Enable Folders for', 'adminify' ),
+                'subtitle'   => __( 'Select Post Types for enabling Folders Module', 'adminify' ),
                 'options'    => 'post_types',
                 'query_args' => array(
                 'orderby' => 'post_title',
@@ -90,9 +90,9 @@ if ( !class_exists( 'Module_Folders' ) ) {
             $fields[] = array(
                 'id'         => 'folders_media',
                 'type'       => 'switcher',
-                'title'      => __( 'Enable for Media', WP_ADMINIFY_TD ),
-                'text_on'    => __( 'Enabled', WP_ADMINIFY_TD ),
-                'text_off'   => __( 'Disabled', WP_ADMINIFY_TD ),
+                'title'      => __( 'Enable for Media', 'adminify' ),
+                'text_on'    => __( 'Enabled', 'adminify' ),
+                'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'folders_media' ),
             );
@@ -113,7 +113,7 @@ if ( !class_exists( 'Module_Folders' ) ) {
             $this->folders_for_media( $fields );
             // Folders Order Section
             \ADMINIFY::createSection( $this->prefix, array(
-                'title'  => __( 'Folders', WP_ADMINIFY_TD ),
+                'title'  => __( 'Folders', 'adminify' ),
                 'id'     => 'module_folders_section',
                 'parent' => 'module_settings',
                 'icon'   => 'far fa-folder-open',

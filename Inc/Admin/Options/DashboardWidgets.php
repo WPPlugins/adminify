@@ -35,7 +35,7 @@ class DashboardWidgets extends AdminSettingsModel
 
         // Dashboard Widgets Section
         \ADMINIFY::createSection($this->prefix, array(
-            'title'  => __('Dashboard Widgets', WP_ADMINIFY_TD),
+            'title'  => __('Dashboard Widgets', 'adminify'),
             'icon'   => 'dashicons dashicons-dashboard',
             'parent' => 'widget_settings',
             'id'     => 'dashboard_widgets',
@@ -43,7 +43,7 @@ class DashboardWidgets extends AdminSettingsModel
                 array(
                     'type'    => 'subheading',
                     'content'   => Utils::adminfiy_help_urls(
-                        __('Dashboard Widgets Settings', WP_ADMINIFY_TD),
+                        __('Dashboard Widgets Settings', 'adminify'),
                         'https://wpadminify.com/kb/wp-widget-settings/',
                         'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                         'https://www.facebook.com/groups/jeweltheme',
@@ -53,8 +53,8 @@ class DashboardWidgets extends AdminSettingsModel
                 array(
                     'id'          => 'dashboard_widgets_user_roles',
                     'type'        => 'select',
-                    'title'       => __('Visible for', WP_ADMINIFY_TD),
-                    'placeholder' => __('Select User roles you want to show', WP_ADMINIFY_TD),
+                    'title'       => __('Visible for', 'adminify'),
+                    'placeholder' => __('Select User roles you want to show', 'adminify'),
                     'options'     => 'roles',
                     'multiple'    => true,
                     'chosen'      => true,
@@ -63,7 +63,7 @@ class DashboardWidgets extends AdminSettingsModel
                 array(
                     'id'      => 'dashboard_widgets_list',
                     'type'    => 'checkbox',
-                    'title'   => __('Remove unwanted Widgets', WP_ADMINIFY_TD),
+                    'title'   => __('Remove unwanted Widgets', 'adminify'),
                     'options' => '\WPAdminify\Inc\Classes\DashboardWidgets::render_dashboard_checkboxes',
                     'default' => $this->get_default_field('dashboard_widgets')['dashboard_widgets_list'],
                 )

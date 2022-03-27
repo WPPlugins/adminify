@@ -41,7 +41,7 @@ class Module_Post_Color extends AdminSettingsModel
         $fields[] = array(
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
-            __( 'Post Status Background Settings', WP_ADMINIFY_TD ),
+            __( 'Post Status Background Settings', 'adminify' ),
             'https://wpadminify.com/kb/post-status-background-color/',
             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
             'https://www.facebook.com/groups/jeweltheme',
@@ -50,7 +50,7 @@ class Module_Post_Color extends AdminSettingsModel
         );
         $fields[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Post Status Background', WP_ADMINIFY_TD ),
+            'title'   => __( 'Post Status Background', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
@@ -63,35 +63,35 @@ class Module_Post_Color extends AdminSettingsModel
     {
         $fields[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Custom Columns', WP_ADMINIFY_TD ),
+            'content' => __( 'Custom Columns', 'adminify' ),
         );
         $fields[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Show Thumbnail Column', WP_ADMINIFY_TD ),
+            'title'   => __( 'Show Thumbnail Column', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $fields[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Show Post/Page ID Column', WP_ADMINIFY_TD ),
+            'title'   => __( 'Show Post/Page ID Column', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $fields[] = array(
             'id'         => 'taxonomy_id_column',
             'type'       => 'switcher',
-            'title'      => __( 'Show "Taxonomy ID" Column', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Taxonomy ID show on all possible types of taxonomies', WP_ADMINIFY_TD ),
-            'text_on'    => __( 'Show', WP_ADMINIFY_TD ),
-            'text_off'   => __( 'Hide', WP_ADMINIFY_TD ),
+            'title'      => __( 'Show "Taxonomy ID" Column', 'adminify' ),
+            'subtitle'   => __( 'Taxonomy ID show on all possible types of taxonomies', 'adminify' ),
+            'text_on'    => __( 'Show', 'adminify' ),
+            'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => 100,
             'default'    => $this->get_default_field( 'taxonomy_id_column' ),
         );
         $fields[] = array(
             'id'         => 'comment_id_column',
             'type'       => 'switcher',
-            'title'      => __( 'Show "Comment ID" Column', WP_ADMINIFY_TD ),
-            'subtitle'   => __( 'Show Comment ID and Parent Comment ID Column', WP_ADMINIFY_TD ),
+            'title'      => __( 'Show "Comment ID" Column', 'adminify' ),
+            'subtitle'   => __( 'Show Comment ID and Parent Comment ID Column', 'adminify' ),
             'text_on'    => 'Show',
             'text_off'   => 'Hide',
             'text_width' => 100,
@@ -108,7 +108,7 @@ class Module_Post_Color extends AdminSettingsModel
         $this->post_status_bg_colors( $fields );
         $this->post_status_columns( $fields );
         \ADMINIFY::createSection( $this->prefix, array(
-            'title'  => __( 'Post Status Colors', WP_ADMINIFY_TD ),
+            'title'  => __( 'Post Status Colors', 'adminify' ),
             'parent' => 'module_settings',
             'icon'   => 'fas fa-paint-roller',
             'fields' => $fields,

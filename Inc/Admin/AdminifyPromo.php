@@ -55,19 +55,19 @@ class AdminifyPromo
             return;
         }
         $jltwp_adminify_changelog_message = sprintf(
-            __( '%3$s %4$s %5$s %6$s %7$s %8$s <br> <strong>Check Changelogs for </strong> <a href="%1$s" target="__blank">%2$s</a>', WP_ADMINIFY_TD ),
+            __( '%3$s %4$s %5$s %6$s %7$s %8$s <br> <strong>Check Changelogs for </strong> <a href="%1$s" target="__blank">%2$s</a>', 'adminify' ),
             esc_url_raw( 'https://wpadminify.com/changelogs/' ),
-            __( 'More Details', WP_ADMINIFY_TD ),
+            __( 'More Details', 'adminify' ),
             /** Changelog Items
              * Starts from: %3$s
              */
-            '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', WP_ADMINIFY_TD ) . '</span></h3><br>',
+            '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor Not working issue fixed </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Folders Module not showing issue fixed </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Quick Menu Not showing issue fixed </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WooCommerce Product Page, Menu Editor Icon Picker script loading issue fixed. Compatability given with jQuery </span><br>', WP_ADMINIFY_TD ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Bar Logo grayscale issue fixed. Requested by @Philip </span><br>', WP_ADMINIFY_TD )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Login Customizer - missing Templates styles for Lost Password and Register page issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Columns & Folder Modules not working issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Quick Menu Not showing issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Bar - Admin Pages, WooCommerce issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Simple Calendar and Smash Balloon Instagram Feed supports given. Requested by @Philip </span><br>', 'adminify' )
         );
         printf( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>', $jltwp_adminify_changelog_message );
     }
@@ -84,10 +84,10 @@ class AdminifyPromo
                 <li><a href="%2$s" target="_blank" class="button adminify-sure-do-btn is-warning mt-4 upgrade-btn pt-1 pb-1 pr-4 pl-4" style="background-color: transparent; color: #fff;"><span class="dashicons dashicons-external" style="line-height:inherit"></span>Sure! I\'d love to!</a></li>
                 <li><a href="#" target="_blank" class="adminify-notice-dismiss button upgrade-btn mt-4 pt-1 pb-1 pr-4 pl-4"><span class="dashicons dashicons-smiley" style="line-height:inherit"></span>I\'ve already left a review</a></li>
                 <li><a href="#" target="_blank" class="adminify-notice-dismiss button is-danger upgrade-btn mt-4 pt-1 pb-1 pr-4 pl-4" style="background-color: #f14668 !important; color:#fff !important; border:1px solid #f14668;"><span class="dashicons dashicons-dismiss" style="line-height:inherit"></span>Never show again</a></li>
-            </ul>', WP_ADMINIFY_TD ),
+            </ul>', 'adminify' ),
             WP_ADMINIFY,
             esc_url_raw( 'https://wordpress.org/support/plugin/adminify/reviews/?filter=5' ),
-            __( "WordPress.org", WP_ADMINIFY_TD )
+            __( "WordPress.org", 'adminify' )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -99,10 +99,10 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>', WP_ADMINIFY_TD ),
-            __( "Unlock all possiblities - Schedule Dark Mode, hide all admin Notices, Pagespeed Insights, unlock Folders etc.. <br>", WP_ADMINIFY_TD ),
-            __( '20% Discount on all pricing, enjoy the freedom.<br>', WP_ADMINIFY_TD ),
-            __( "Coupon Code: <strong style='background:yellow; padding:1px 5px; color: #0347FF;'>ENJOY25</strong>", WP_ADMINIFY_TD )
+            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>', 'adminify' ),
+            __( "Unlock all possiblities - Schedule Dark Mode, hide all admin Notices, Pagespeed Insights, unlock Folders etc.. <br>", 'adminify' ),
+            __( '20% Discount on all pricing, enjoy the freedom.<br>', 'adminify' ),
+            __( "Coupon Code: <strong style='background:yellow; padding:1px 5px; color: #0347FF;'>ENJOY25</strong>", 'adminify' )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -115,10 +115,10 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>', WP_ADMINIFY_TD ),
-            __( "Unlock all possiblities - Schedule Dark Mode, hide all Admin Notices, Pagespeed Insights, unlock Folders etc.. <br>", WP_ADMINIFY_TD ),
-            __( '50% Huge Discount for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>', WP_ADMINIFY_TD ),
-            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM50</strong>", WP_ADMINIFY_TD )
+            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>', 'adminify' ),
+            __( "Unlock all possiblities - Schedule Dark Mode, hide all Admin Notices, Pagespeed Insights, unlock Folders etc.. <br>", 'adminify' ),
+            __( '50% Huge Discount for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>', 'adminify' ),
+            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM50</strong>", 'adminify' )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -139,7 +139,7 @@ class AdminifyPromo
                                 <a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/kb">
                                     <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-book"></i>
                                     <?php 
-        echo  __( 'Docs', WP_ADMINIFY_TD ) ;
+        echo  __( 'Docs', 'adminify' ) ;
         ?>
                                 </a>
                             </li>
@@ -147,7 +147,7 @@ class AdminifyPromo
                                 <a class="is-flex is-align-items-center" target="_blank" href="https://demo.wpadminify.com/">
                                     <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-fullscreen-alt"></i>
                                     <?php 
-        echo  __( 'Live Demo', WP_ADMINIFY_TD ) ;
+        echo  __( 'Live Demo', 'adminify' ) ;
         ?>
                                 </a>
                             </li>
@@ -155,7 +155,7 @@ class AdminifyPromo
                                 <a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/faqs/">
                                     <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-editor-help"></i>
                                     <?php 
-        echo  __( 'F.A.Q.', WP_ADMINIFY_TD ) ;
+        echo  __( 'F.A.Q.', 'adminify' ) ;
         ?>
                                 </a>
                             </li>
@@ -163,7 +163,7 @@ class AdminifyPromo
                                 <a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/contact/">
                                     <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-phone"></i>
                                     <?php 
-        echo  __( 'Contact Us', WP_ADMINIFY_TD ) ;
+        echo  __( 'Contact Us', 'adminify' ) ;
         ?>
                                 </a>
                             </li>

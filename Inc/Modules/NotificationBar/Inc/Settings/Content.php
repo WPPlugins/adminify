@@ -24,11 +24,11 @@ class Content extends Notification_Customize
             'notif_btn'                     => 'Learn More',
             'notif_btn_url'                 => array(
             'url'    => 'https://wpadminify.com/',
-            'text'   => __( 'WP Adminify', WP_ADMINIFY_TD ),
+            'text'   => __( 'WP Adminify', 'adminify' ),
             'target' => '_blank',
         ),
             'mobile_show_notif_bar_content' => false,
-            'mobile_notif_bar_content'      => __( 'This is your default message which you can use to announce a sale or discount.', WP_ADMINIFY_TD ),
+            'mobile_notif_bar_content'      => __( 'This is your default message which you can use to announce a sale or discount.', 'adminify' ),
             'mobile_show_notif_bar_btn'     => false,
             'mobile_notif_btn'              => '',
             'mobile_notif_btn_url'          => '',
@@ -57,13 +57,13 @@ class Content extends Notification_Customize
             'id'   => 'notif_bar_content_section',
             'type' => 'tabbed',
             'tabs' => array( array(
-            'title'  => __( 'Content', WP_ADMINIFY_TD ),
+            'title'  => __( 'Content', 'adminify' ),
             'fields' => $desktop_fields,
         ) ),
         );
         $content_notif_settings[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Font Settings', WP_ADMINIFY_TD ),
+            'title'   => __( 'Font Settings', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
@@ -74,14 +74,14 @@ class Content extends Notification_Customize
         $desktop_fields[] = array(
             'id'      => 'notif_bar_content',
             'type'    => 'textarea',
-            'title'   => __( 'Content', WP_ADMINIFY_TD ),
-            'help'    => __( 'Notification Bar contents here', WP_ADMINIFY_TD ),
+            'title'   => __( 'Content', 'adminify' ),
+            'help'    => __( 'Notification Bar contents here', 'adminify' ),
             'default' => $this->get_default_field( 'notif_bar_content_section' )['notif_bar_content'],
         );
         $desktop_fields[] = array(
             'id'       => 'show_notif_bar_btn',
             'type'     => 'switcher',
-            'title'    => __( 'Show "Learn More" Button?', WP_ADMINIFY_TD ),
+            'title'    => __( 'Show "Learn More" Button?', 'adminify' ),
             'text_on'  => 'Yes',
             'text_off' => 'No',
             'class'    => 'wp-adminify-cs',
@@ -90,7 +90,7 @@ class Content extends Notification_Customize
         $desktop_fields[] = array(
             'id'         => 'notif_btn',
             'type'       => 'text',
-            'title'      => __( 'Button Text', WP_ADMINIFY_TD ),
+            'title'      => __( 'Button Text', 'adminify' ),
             'default'    => $this->get_default_field( 'notif_bar_content_section' )['notif_btn'],
             'dependency' => array(
             'show_notif_bar_btn',
@@ -102,9 +102,9 @@ class Content extends Notification_Customize
         $desktop_fields[] = array(
             'id'         => 'notif_btn_url',
             'type'       => 'link',
-            'title'      => __( 'Button URL', WP_ADMINIFY_TD ),
+            'title'      => __( 'Button URL', 'adminify' ),
             'default'    => $this->get_default_field( 'notif_bar_content_section' )['notif_btn_url'],
-            'add_title'  => __( 'Button Link', WP_ADMINIFY_TD ),
+            'add_title'  => __( 'Button Link', 'adminify' ),
             'dependency' => array(
             'show_notif_bar_btn',
             '==',
@@ -119,7 +119,7 @@ class Content extends Notification_Customize
         $mobile_fields[] = array(
             'id'       => 'mobile_show_notif_bar_content',
             'type'     => 'switcher',
-            'title'    => __( 'Show Different Content on Mobile?', WP_ADMINIFY_TD ),
+            'title'    => __( 'Show Different Content on Mobile?', 'adminify' ),
             'text_on'  => 'Yes',
             'text_off' => 'No',
             'class'    => 'wp-adminify-cs',
@@ -128,8 +128,8 @@ class Content extends Notification_Customize
         $mobile_fields[] = array(
             'id'         => 'mobile_notif_bar_content',
             'type'       => 'textarea',
-            'title'      => __( 'Content', WP_ADMINIFY_TD ),
-            'help'       => __( 'Notification Bar contents here', WP_ADMINIFY_TD ),
+            'title'      => __( 'Content', 'adminify' ),
+            'help'       => __( 'Notification Bar contents here', 'adminify' ),
             'default'    => $this->get_default_field( 'notif_bar_content_section' )['mobile_notif_bar_content'],
             'dependency' => array(
             'mobile_show_notif_bar_content',
@@ -141,7 +141,7 @@ class Content extends Notification_Customize
         $mobile_fields[] = array(
             'id'         => 'mobile_show_notif_bar_btn',
             'type'       => 'switcher',
-            'title'      => __( 'Show Button?', WP_ADMINIFY_TD ),
+            'title'      => __( 'Show Button?', 'adminify' ),
             'text_on'    => 'Yes',
             'text_off'   => 'No',
             'class'      => 'wp-adminify-cs',
@@ -156,7 +156,7 @@ class Content extends Notification_Customize
         $mobile_fields[] = array(
             'id'         => 'mobile_notif_btn',
             'type'       => 'text',
-            'title'      => __( 'Button Text', WP_ADMINIFY_TD ),
+            'title'      => __( 'Button Text', 'adminify' ),
             'default'    => $this->get_default_field( 'notif_bar_content_section' )['mobile_notif_btn'],
             'dependency' => array(
             'mobile_show_notif_bar_btn|mobile_show_notif_bar_content',
@@ -168,7 +168,7 @@ class Content extends Notification_Customize
         $mobile_fields[] = array(
             'id'         => 'mobile_notif_btn_url',
             'type'       => 'link',
-            'title'      => __( 'Button URL', WP_ADMINIFY_TD ),
+            'title'      => __( 'Button URL', 'adminify' ),
             'default'    => $this->get_default_field( 'notif_bar_content_section' )['mobile_notif_btn_url'],
             'dependency' => array(
             'mobile_show_notif_bar_btn|mobile_show_notif_bar_content',
@@ -180,7 +180,7 @@ class Content extends Notification_Customize
         $mobile_fields[] = array(
             'id'       => 'mobile_show_btn_close',
             'type'     => 'switcher',
-            'title'    => __( 'Show Close Button?', WP_ADMINIFY_TD ),
+            'title'    => __( 'Show Close Button?', 'adminify' ),
             'text_on'  => 'Yes',
             'text_off' => 'No',
             'class'    => 'wp-adminify-cs',
@@ -202,7 +202,7 @@ class Content extends Notification_Customize
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'content_section',
-            'title'  => __( 'Content Section', WP_ADMINIFY_TD ),
+            'title'  => __( 'Content Section', 'adminify' ),
             'fields' => $content_notif_settings,
         ) );
     }

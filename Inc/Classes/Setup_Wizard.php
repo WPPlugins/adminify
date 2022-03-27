@@ -26,8 +26,8 @@ class Setup_Wizard
     {
         add_submenu_page(
             'wp-adminify-settings',
-            esc_html__('Setup Wizard by WP Adminify', WP_ADMINIFY_TD),
-            esc_html__('Setup Wizard', WP_ADMINIFY_TD),
+            esc_html__('Setup Wizard by WP Adminify', 'adminify'),
+            esc_html__('Setup Wizard', 'adminify'),
             apply_filters('jltwp_adminify_capability', 'manage_options'),
             'wp-adminify-setup-wizard'
         );

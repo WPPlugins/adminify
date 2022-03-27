@@ -15,7 +15,7 @@ class RollbackVersion
     public function __construct()
     {
 
-        if ( is_multisite() && ! is_network_admin() ) return; // only display to network admin if multisite is enbaled
+        if (is_multisite() && !is_network_admin()) return; // only display to network admin if multisite is enbaled
 
         $this->prefix = '_adminify_rollback';
         $this->jltwp_adminify_rollback_options();
@@ -63,7 +63,7 @@ class RollbackVersion
 
         <div class="border border-muted">
 
-            <h3><?php echo __('Rollback Version', WP_ADMINIFY_TD); ?></h3>
+            <h3><?php echo __('Rollback Version', 'adminify'); ?></h3>
 
 
             <?php
@@ -79,7 +79,7 @@ class RollbackVersion
             echo sprintf('<a data-placeholder-text="' . esc_html__('Reinstall', WP_ADMINIFY_VER) . ' v{VERSION}" href="#" data-placeholder-url="%s" class="button button-primary wp-adminify-btn wp-adminify-rollback-button dashicons dashicons-update-alt ml-2">%s</a>', wp_nonce_url(admin_url('admin-post.php?action=wp_adminify_rollback_version&version=VERSION'), 'wp_adminify_rollback_version'), __('Reinstall', WP_ADMINIFY_VER));
             ?>
             <p class="wp-adminify-roll-desc pt-2 has-text-danger">
-                <?php echo __('Warning: Please backup your database before making the rollback.', WP_ADMINIFY_TD); ?>
+                <?php echo __('Warning: Please backup your database before making the rollback.', 'adminify'); ?>
             </p>
         </div>
 
@@ -88,17 +88,17 @@ class RollbackVersion
             <div class="wp-adminify--popup-container has-text-centered">
                 <div class="wp-adminify--popup-container_inner pt-6 pb-6">
                     <div class="wp-adminify-popup-header">
-                        <?php echo __('Rollback to Previous Version', WP_ADMINIFY_TD); ?>
+                        <?php echo __('Rollback to Previous Version', 'adminify'); ?>
                     </div>
                     <div class="wp-adminify-dialog-message wp-adminify-dialog-confirm-message slow">
-                        <?php echo __('Are you sure you want to reinstall previous version?', WP_ADMINIFY_TD); ?>
+                        <?php echo __('Are you sure you want to reinstall previous version?', 'adminify'); ?>
                     </div>
                     <div class="wp-adminify-dialog-buttons-wrapper wp-adminify-dialog-confirm-buttons-wrapper mt-5">
                         <button class="wp-adminify-dialog-button button-secondary wp-adminify-dialog-cancel wp-adminify-dialog-confirm-cancel">
-                            <?php echo __('Cancel', WP_ADMINIFY_TD); ?>
+                            <?php echo __('Cancel', 'adminify'); ?>
                         </button>
                         <button class="wp-adminify-dialog-button button-primary wp-adminify-dialog-ok wp-adminify-dialog-confirm-ok">
-                            <?php echo __('Continue', WP_ADMINIFY_TD); ?>
+                            <?php echo __('Continue', 'adminify'); ?>
                         </button>
                     </div>
                 </div>
@@ -116,7 +116,7 @@ class RollbackVersion
         $fields[] = array(
             'type'    => 'subheading',
             'content'   => Utils::adminfiy_help_urls(
-                __('Rollback to Previous Version', WP_ADMINIFY_TD),
+                __('Rollback to Previous Version', 'adminify'),
                 'https://wpadminify.com/kb/version-rollback/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -127,7 +127,7 @@ class RollbackVersion
         $fields[] = array(
             'type'    => 'submessage',
             'style'   => 'info',
-            'content' => sprintf(__('<strong>Experiencing an issue with %1$s <em>v%2$s</em>? Rollback to a previous version before the issue appeared.</strong>', WP_ADMINIFY_TD), WP_ADMINIFY, WP_ADMINIFY_VER),
+            'content' => sprintf(__('<strong>Experiencing an issue with %1$s <em>v%2$s</em>? Rollback to a previous version before the issue appeared.</strong>', 'adminify'), WP_ADMINIFY, WP_ADMINIFY_VER),
         );
 
         $fields[] = array(
@@ -213,7 +213,7 @@ class RollbackVersion
 
         // Rollback Section
         \ADMINIFY::createSection($this->prefix, array(
-            'title'  => __('Rollback Version', WP_ADMINIFY_TD),
+            'title'  => __('Rollback Version', 'adminify'),
             'icon'   => 'fas fa-layer-group',
             'fields' => $fields
         ));

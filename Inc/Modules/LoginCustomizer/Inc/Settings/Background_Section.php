@@ -61,9 +61,9 @@ class Background_Section extends Customize_Model
             'id'      => 'jltwp_adminify_login_bg_type',
             'type'    => 'button_set',
             'options' => array(
-            'color_image' => __( 'Color/Image', WP_ADMINIFY_TD ),
-            'video'       => __( 'Video', WP_ADMINIFY_TD ),
-            'slideshow'   => __( 'Slideshow', WP_ADMINIFY_TD ),
+            'color_image' => __( 'Color/Image', 'adminify' ),
+            'video'       => __( 'Video', 'adminify' ),
+            'slideshow'   => __( 'Slideshow', 'adminify' ),
         ),
             'default' => $this->get_default_field( 'jltwp_adminify_login_bg_type' ),
         );
@@ -71,8 +71,8 @@ class Background_Section extends Customize_Model
             'id'         => 'jltwp_adminify_login_bg_color_opt',
             'type'       => 'button_set',
             'options'    => array(
-            'color'    => __( 'Color ', WP_ADMINIFY_TD ),
-            'gradient' => __( 'Gradient', WP_ADMINIFY_TD ),
+            'color'    => __( 'Color ', 'adminify' ),
+            'gradient' => __( 'Gradient', 'adminify' ),
         ),
             'default'    => $this->get_default_field( 'jltwp_adminify_login_bg_color_opt' ),
             'dependency' => array(
@@ -96,7 +96,7 @@ class Background_Section extends Customize_Model
         );
         $bg_fields[] = array(
             'type'       => 'notice',
-            'title'      => __( 'Background', WP_ADMINIFY_TD ),
+            'title'      => __( 'Background', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array(
@@ -115,10 +115,10 @@ class Background_Section extends Customize_Model
         $bg_fields[] = array(
             'id'      => 'jltwp_adminify_login_bg_overlay_type',
             'type'    => 'button_set',
-            'title'   => __( 'Overlay', WP_ADMINIFY_TD ),
+            'title'   => __( 'Overlay', 'adminify' ),
             'options' => array(
-            'color'    => __( 'Color ', WP_ADMINIFY_TD ),
-            'gradient' => __( 'Gradient', WP_ADMINIFY_TD ),
+            'color'    => __( 'Color ', 'adminify' ),
+            'gradient' => __( 'Gradient', 'adminify' ),
         ),
             'default' => $this->get_default_field( 'jltwp_adminify_login_bg_overlay_type' ),
         );
@@ -147,7 +147,7 @@ class Background_Section extends Customize_Model
         $bg_fields[] = array(
             'id'         => 'jltwp_adminify_login_overlay_opacity',
             'type'       => 'slider',
-            'title'      => __( 'Overlay Opacity', WP_ADMINIFY_TD ),
+            'title'      => __( 'Overlay Opacity', 'adminify' ),
             'dependency' => array(
             'jltwp_adminify_login_bg_overlay_type',
             '!=',
@@ -170,7 +170,7 @@ class Background_Section extends Customize_Model
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'jltwp_adminify_customizer_bg_section',
-            'title'  => __( 'Background', WP_ADMINIFY_TD ),
+            'title'  => __( 'Background', 'adminify' ),
             'fields' => $bg_fields,
         ) );
     }

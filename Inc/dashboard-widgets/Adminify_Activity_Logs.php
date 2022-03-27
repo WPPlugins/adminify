@@ -33,7 +33,7 @@ class Adminify_Activity_Logs
     {
         wp_add_dashboard_widget(
             'jltwp_adminify_dash_activity_logs',
-            esc_html__('Activity Logs - Adminify', WP_ADMINIFY_TD),
+            esc_html__('Activity Logs - Adminify', 'adminify'),
             [$this, 'jltwp_adminify_activity_logs_details']
         );
     }
@@ -56,10 +56,10 @@ class Adminify_Activity_Logs
             <div class="wp-adminify-user-activity-logs-table">
                 <table class="wp-adminify-user-activity-table">
                     <tr>
-                        <th><?php echo esc_html__('User', WP_ADMINIFY_TD); ?></th>
-                        <th><?php echo esc_html__('Type', WP_ADMINIFY_TD); ?></th>
-                        <th><?php echo esc_html__('Action', WP_ADMINIFY_TD); ?></th>
-                        <th><?php echo esc_html__('Description', WP_ADMINIFY_TD); ?></th>
+                        <th><?php echo esc_html__('User', 'adminify'); ?></th>
+                        <th><?php echo esc_html__('Type', 'adminify'); ?></th>
+                        <th><?php echo esc_html__('Action', 'adminify'); ?></th>
+                        <th><?php echo esc_html__('Description', 'adminify'); ?></th>
                     </tr>
 
                     <?php
@@ -84,7 +84,7 @@ class Adminify_Activity_Logs
 
                                     <div class="wp-adminify-user-details mt-2">
                                         <span class="wp-adminify-user-last-login">
-                                            <?php echo sprintf('<strong>' . __('%s ago', WP_ADMINIFY_TD) . '</strong>', human_time_diff($log_data->log_time, current_time('timestamp'))); ?>
+                                            <?php echo sprintf('<strong>' . __('%s ago', 'adminify') . '</strong>', human_time_diff($log_data->log_time, current_time('timestamp'))); ?>
                                         </span>
 
                                         <span class="wp-adminify-user-last-logout">

@@ -91,7 +91,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
             'per_page',
             [
                 'default' => 50,
-                'label'   => __('Activities', WP_ADMINIFY_TD),
+                'label'   => __('Activities', 'adminify'),
                 'option'  => 'edit_adminify_activity_logs_per_page',
             ]
         );
@@ -103,14 +103,14 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
     public function get_columns()
     {
         $columns = [
-            'date'        => __('Date', WP_ADMINIFY_TD),
-            'author'      => __('Author', WP_ADMINIFY_TD),
-            'ip'          => __('IP Address', WP_ADMINIFY_TD),
-            'type'        => __('Type', WP_ADMINIFY_TD),
-            'label'       => __('Label', WP_ADMINIFY_TD),
-            'action'      => __('Action', WP_ADMINIFY_TD),
-            'description' => __('Description', WP_ADMINIFY_TD),
-            'delete'      => __('Delete', WP_ADMINIFY_TD),
+            'date'        => __('Date', 'adminify'),
+            'author'      => __('Author', 'adminify'),
+            'ip'          => __('IP Address', 'adminify'),
+            'type'        => __('Type', 'adminify'),
+            'label'       => __('Label', 'adminify'),
+            'action'      => __('Action', 'adminify'),
+            'description' => __('Description', 'adminify'),
+            'delete'      => __('Delete', 'adminify'),
         ];
 
         return $columns;
@@ -126,7 +126,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
     public function get_action_label($action)
     {
-        return ucwords(str_replace('_', ' ', __($action, WP_ADMINIFY_TD)));
+        return ucwords(str_replace('_', ' ', __($action, 'adminify')));
     }
 
     protected function _get_where_by_role()
@@ -198,7 +198,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
                 $return = $this->get_action_label($item->action);
                 break;
             case 'date':
-                $return  = sprintf('<strong>' . __('%s ago', WP_ADMINIFY_TD) . '</strong>', human_time_diff($item->log_time, current_time('timestamp')));
+                $return  = sprintf('<strong>' . __('%s ago', 'adminify') . '</strong>', human_time_diff($item->log_time, current_time('timestamp')));
                 $return .= '<br />' . date('d/m/Y', $item->log_time);
                 $return .= '<br />' . date('H:i:s', $item->log_time);
                 break;
@@ -227,20 +227,20 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
                     get_edit_user_link($user->ID),
                     get_avatar($user->ID, 40),
                     $user->display_name,
-                    isset($user->roles[0]) && isset($wp_roles->role_names[$user->roles[0]]) ? $wp_roles->role_names[$user->roles[0]] : __('Unknown', WP_ADMINIFY_TD)
+                    isset($user->roles[0]) && isset($wp_roles->role_names[$user->roles[0]]) ? $wp_roles->role_names[$user->roles[0]] : __('Unknown', 'adminify')
                 );
             }
         }
 
         return sprintf(
             '<span class="wp-adminify-author-name">%s</span>',
-            __('N/A', WP_ADMINIFY_TD)
+            __('N/A', 'adminify')
         );
     }
 
     public function column_type($item)
     {
-        $return = __($item->object_type, WP_ADMINIFY_TD);
+        $return = __($item->object_type, 'adminify');
 
         $return = apply_filters('adminify_activity_logs_table_list_column_type', $return, $item);
         return $return;
@@ -281,7 +281,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
             case 'Export':
                 if ('all' === $item->object_name) {
-                    $return = __('All', WP_ADMINIFY_TD);
+                    $return = __('All', 'adminify');
                 } else {
                     $pt = get_post_type_object($item->object_name);
                     $return = !empty($pt->label) ? $pt->label : $item->object_name;
@@ -290,7 +290,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
             case 'Options':
             case 'Core':
-                $return = __($item->object_name, WP_ADMINIFY_TD);
+                $return = __($item->object_name, 'adminify');
                 break;
         }
 
@@ -303,19 +303,19 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
     {
 
         $url = admin_url(wp_nonce_url("admin.php?page=adminify-activity-logs&action=delete&log_id=$item->log_id", 'delete-log_' . $item->log_id));
-        return sprintf('<a href="%s" class="button button-small">%s</button>', $url, __('Delete', WP_ADMINIFY_TD));
+        return sprintf('<a href="%s" class="button button-small">%s</button>', $url, __('Delete', 'adminify'));
     }
 
     public function display_tablenav($which)
     {
         if ('top' == $which) {
-            $this->search_box(__('Search', WP_ADMINIFY_TD), 'wp-adminify-search');
+            $this->search_box(__('Search', 'adminify'), 'wp-adminify-search');
         }
 ?>
         <p>
             <?php
             echo sprintf(
-                __('<h3>You can set how many days to store Activity Logs Data <strong><em><small>Default: 30 days</small></em></strong></h3><p>Settings: <a href="%1$s">%1$s</a></p>', WP_ADMINIFY_TD),
+                __('<h3>You can set how many days to store Activity Logs Data <strong><em><small>Default: 30 days</small></em></strong></h3><p>Settings: <a href="%1$s">%1$s</a></p>', 'adminify'),
                 admin_url('admin.php?page=wp-adminify-settings#tab=module-settings/activity-logs')
             );
             ?>
@@ -363,11 +363,11 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
                 $_REQUEST['dateshow'] = '';
 
             $date_options = [
-                ''          => __('All Time', WP_ADMINIFY_TD),
-                'today'     => __('Today', WP_ADMINIFY_TD),
-                'yesterday' => __('Yesterday', WP_ADMINIFY_TD),
-                'week'      => __('Week', WP_ADMINIFY_TD),
-                'month'     => __('Month', WP_ADMINIFY_TD),
+                ''          => __('All Time', 'adminify'),
+                'today'     => __('Today', 'adminify'),
+                'yesterday' => __('Yesterday', 'adminify'),
+                'week'      => __('Week', 'adminify'),
+                'month'     => __('Month', 'adminify'),
             ];
 
             echo '<select name="dateshow" id="hs-filter-date">';
@@ -375,7 +375,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
                 printf('<option value="%s"%s>%s</option>', $key, selected($_REQUEST['dateshow'], $key, false), $value);
             echo '</select>';
 
-            submit_button(__('Filter', WP_ADMINIFY_TD), 'button', 'adminify-activity-logs-filter', false, array('id' => 'activity-query-submit'));
+            submit_button(__('Filter', 'adminify'), 'button', 'adminify-activity-logs-filter', false, array('id' => 'activity-query-submit'));
         }
 
         if ($users) {
@@ -384,12 +384,12 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
             $output = array();
             foreach ($this->_get_allow_caps() as $cap) {
-                $output[$cap] = __(ucwords($cap), WP_ADMINIFY_TD);
+                $output[$cap] = __(ucwords($cap), 'adminify');
             }
 
             if (!empty($output)) {
                 echo '<select name="capshow" id="hs-filter-capshow">';
-                printf('<option value="">%s</option>', __('All Roles', WP_ADMINIFY_TD));
+                printf('<option value="">%s</option>', __('All Roles', 'adminify'));
                 foreach ($output as $key => $value) {
                     printf('<option value="%s"%s>%s</option>', $key, selected($_REQUEST['capshow'], $key, false), $value);
                 }
@@ -402,7 +402,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
             $output = array();
             foreach ($users as $_user) {
                 if (0 === (int) $_user->user_id) {
-                    $output[0] = __('N/A', WP_ADMINIFY_TD);
+                    $output[0] = __('N/A', 'adminify');
                     continue;
                 }
 
@@ -413,7 +413,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
             if (!empty($output)) {
                 echo '<select name="usershow" id="hs-filter-usershow">';
-                printf('<option value="">%s</option>', __('All Users', WP_ADMINIFY_TD));
+                printf('<option value="">%s</option>', __('All Users', 'adminify'));
                 foreach ($output as $key => $value) {
                     printf('<option value="%s"%s>%s</option>', $key, selected($_REQUEST['usershow'], $key, false), $value);
                 }
@@ -427,10 +427,10 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
 
             $output = array();
             foreach ($types as $type)
-                $output[] = sprintf('<option value="%s"%s>%s</option>', $type->object_type, selected($_REQUEST['typeshow'], $type->object_type, false), __($type->object_type, WP_ADMINIFY_TD));
+                $output[] = sprintf('<option value="%s"%s>%s</option>', $type->object_type, selected($_REQUEST['typeshow'], $type->object_type, false), __($type->object_type, 'adminify'));
 
             echo '<select name="typeshow" id="hs-filter-typeshow">';
-            printf('<option value="">%s</option>', __('All Types', WP_ADMINIFY_TD));
+            printf('<option value="">%s</option>', __('All Types', 'adminify'));
             echo implode('', $output);
             echo '</select>';
         }
@@ -454,7 +454,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
                 $output[] = sprintf('<option value="%s"%s>%s</option>', $type->action, selected($_REQUEST['showaction'], $type->action, false), $this->get_action_label($type->action));
 
             echo '<select name="showaction" id="hs-filter-showaction">';
-            printf('<option value="">%s</option>', __('All Actions', WP_ADMINIFY_TD));
+            printf('<option value="">%s</option>', __('All Actions', 'adminify'));
             echo implode('', $output);
             echo '</select>';
         }

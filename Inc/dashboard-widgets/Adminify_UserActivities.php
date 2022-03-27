@@ -35,7 +35,7 @@ class Adminify_UserActivities
     {
         wp_add_dashboard_widget(
             'jltwp_adminify_dash_user_activities',
-            esc_html__('User Activities - Adminify', WP_ADMINIFY_TD),
+            esc_html__('User Activities - Adminify', 'adminify'),
             [$this, 'jltwp_adminify_user_activities_details']
         );
     }
@@ -192,7 +192,7 @@ class Adminify_UserActivities
 
             $last_user_login = $getLastLogin;
             if (empty($getLastLogin)) {
-                $last_user_login = esc_html__('N/A', WP_ADMINIFY_TD);
+                $last_user_login = esc_html__('N/A', 'adminify');
             }
 
             // check last logout date/time is false
@@ -200,7 +200,7 @@ class Adminify_UserActivities
 
             $last_user_logout = $getLastLogout;
             if (empty($getLastLogout)) {
-                $last_user_logout = esc_html__('N/A', WP_ADMINIFY_TD);
+                $last_user_logout = esc_html__('N/A', 'adminify');
             }
 
             // check if user login status is false
@@ -213,14 +213,14 @@ class Adminify_UserActivities
 
             // get logged in status
             if ($is_logged_in != '1') {
-                $login_status = '<span class="user-status-text logged-out">' . esc_html__('logged out', WP_ADMINIFY_TD) . '</span>';
+                $login_status = '<span class="user-status-text logged-out">' . esc_html__('logged out', 'adminify') . '</span>';
                 if (is_rtl()) {
-                    $login_status = '<span class="user-status-text logged-out">' . esc_html__('logged out', WP_ADMINIFY_TD) . '</span>' . esc_html__('is', WP_ADMINIFY_TD);
+                    $login_status = '<span class="user-status-text logged-out">' . esc_html__('logged out', 'adminify') . '</span>' . esc_html__('is', 'adminify');
                 }
             } else {
-                $login_status = '<span class="user-status-text logged-in">' . esc_html__('logged in', WP_ADMINIFY_TD) . '</span>';
+                $login_status = '<span class="user-status-text logged-in">' . esc_html__('logged in', 'adminify') . '</span>';
                 if (is_rtl()) {
-                    $login_status = '<span class="user-status-text logged-in">' . esc_html__('logged in', WP_ADMINIFY_TD) . '</span>' . esc_html__('is', WP_ADMINIFY_TD);
+                    $login_status = '<span class="user-status-text logged-in">' . esc_html__('logged in', 'adminify') . '</span>' . esc_html__('is', 'adminify');
                 }
             }
 
@@ -324,9 +324,9 @@ class Adminify_UserActivities
         <div class="wp-adminify-dash-users-activity">
             <table class="wp-adminify-dash-user-activity-table">
                 <tr>
-                    <th><?php echo esc_html__('User', WP_ADMINIFY_TD); ?></th>
-                    <th><?php echo esc_html__('Last Login', WP_ADMINIFY_TD); ?></th>
-                    <th><?php echo esc_html__('Last Logout', WP_ADMINIFY_TD); ?></th>
+                    <th><?php echo esc_html__('User', 'adminify'); ?></th>
+                    <th><?php echo esc_html__('Last Login', 'adminify'); ?></th>
+                    <th><?php echo esc_html__('Last Logout', 'adminify'); ?></th>
                 </tr>
                 <?php
                 $users = isset($this->jltwp_adminify_get_logged_in_users()['users']) ? $this->jltwp_adminify_get_logged_in_users()['users'] : false;

@@ -62,37 +62,37 @@ class Form_Section extends Customize_Model
     {
         $login_form_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Color', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Horizontal', WP_ADMINIFY_TD ),
+            'title'   => __( 'Horizontal', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Vertical', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Blur', WP_ADMINIFY_TD ),
+            'title'   => __( 'Blur', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Spread', WP_ADMINIFY_TD ),
+            'title'   => __( 'Spread', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Position', WP_ADMINIFY_TD ),
+            'title'   => __( 'Position', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
@@ -107,21 +107,21 @@ class Form_Section extends Customize_Model
         $this->login_form_box_shadow_settings( $login_form_box_shadow );
         $login_form_settings[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Background', WP_ADMINIFY_TD ),
+            'content' => __( 'Background', 'adminify' ),
         );
         $login_form_settings[] = array(
             'id'      => 'login_form_bg_type',
             'type'    => 'button_set',
             'options' => array(
-            'color'    => __( 'Color & Image', WP_ADMINIFY_TD ),
-            'gradient' => __( 'Gradient', WP_ADMINIFY_TD ),
+            'color'    => __( 'Color & Image', 'adminify' ),
+            'gradient' => __( 'Gradient', 'adminify' ),
         ),
             'default' => $this->get_default_field( 'login_form_bg_type' ),
         );
         $login_form_settings[] = array(
             'id'         => 'login_form_bg_color',
             'type'       => 'background',
-            'title'      => __( 'Background', WP_ADMINIFY_TD ),
+            'title'      => __( 'Background', 'adminify' ),
             'default'    => $this->get_default_field( 'login_form_bg_color' ),
             'dependency' => array(
             'login_form_bg_type',
@@ -132,7 +132,7 @@ class Form_Section extends Customize_Model
         );
         $login_form_settings[] = array(
             'type'       => 'notice',
-            'title'      => __( 'Background Option with Gradient Color', WP_ADMINIFY_TD ),
+            'title'      => __( 'Background Option with Gradient Color', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array(
@@ -144,45 +144,45 @@ class Form_Section extends Customize_Model
         );
         $login_form_settings[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Form Width & Height', WP_ADMINIFY_TD ),
+            'content' => __( 'Form Width & Height', 'adminify' ),
         );
         $login_form_settings[] = array(
             'id'      => 'login_form_height_width',
             'type'    => 'dimensions',
-            'title'   => __( 'Width & Height', WP_ADMINIFY_TD ),
+            'title'   => __( 'Width & Height', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_height_width' ),
         );
         $login_form_settings[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Margin', WP_ADMINIFY_TD ),
+            'title'   => __( 'Margin', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_settings[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Padding', WP_ADMINIFY_TD ),
+            'title'   => __( 'Padding', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_settings[] = array(
             'type'  => 'subheading',
-            'title' => __( 'Border', WP_ADMINIFY_TD ),
+            'title' => __( 'Border', 'adminify' ),
         );
         $login_form_settings[] = array(
             'id'      => 'login_form_border',
             'type'    => 'border',
             'default' => $this->get_default_field( 'login_form_border' ),
-            'title'   => __( 'Border', WP_ADMINIFY_TD ),
+            'title'   => __( 'Border', 'adminify' ),
         );
         $login_form_settings[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Border Radius', WP_ADMINIFY_TD ),
+            'title'   => __( 'Border Radius', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_settings[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Box Shadow', WP_ADMINIFY_TD ),
+            'content' => __( 'Box Shadow', 'adminify' ),
         );
         $login_form_settings[] = array(
             'id'     => 'login_form_box_shadow',
@@ -203,7 +203,7 @@ class Form_Section extends Customize_Model
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'jltwp_adminify_customizer_login_form_section',
-            'title'  => __( 'Login Form', WP_ADMINIFY_TD ),
+            'title'  => __( 'Login Form', 'adminify' ),
             'fields' => $login_form_settings,
         ) );
     }

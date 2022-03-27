@@ -37,7 +37,7 @@ class Custom_CSS_JS extends Customize_Model
             'id'       => 'jltwp_adminify_customizer_custom_css',
             'type'     => 'code_editor',
             'title'    => 'CSS Editor',
-            'subtitle' => sprintf(__('Custom CSS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', WP_ADMINIFY_TD), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
+            'subtitle' => sprintf(__('Custom CSS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', 'adminify'), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
             'settings' => array(
                 'theme' => 'dracula',
                 'mode'  => 'css',
@@ -48,7 +48,7 @@ class Custom_CSS_JS extends Customize_Model
             'id'       => 'jltwp_adminify_customizer_custom_js',
             'type'     => 'code_editor',
             'title'    => 'JS Editor',
-            'subtitle' => sprintf(__('Custom JS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', WP_ADMINIFY_TD), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
+            'subtitle' => sprintf(__('Custom JS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', 'adminify'), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
             'settings' => array(
                 'theme' => 'dracula',
                 'mode'  => 'javascript',
@@ -73,7 +73,7 @@ class Custom_CSS_JS extends Customize_Model
             $this->prefix,
             array(
                 'assign' => 'jltwp_adminify_customizer_custom_css_js_section',
-                'title'  => __('Custom CSS & JS', WP_ADMINIFY_TD),
+                'title'  => __('Custom CSS & JS', 'adminify'),
                 'fields' => $custom_css_js_fields
             )
         );

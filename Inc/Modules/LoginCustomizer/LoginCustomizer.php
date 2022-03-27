@@ -75,7 +75,7 @@ if (!class_exists('LoginCustomizer')) {
         // Template Include
         public function jltwp_adminify_template_include($template)
         {
-            if ( is_customize_preview() && isset($_REQUEST['wp-adminify-login-customizer']) && is_user_logged_in() ) {
+            if (is_customize_preview() && isset($_REQUEST['wp-adminify-login-customizer']) && is_user_logged_in()) {
                 return plugin_dir_path(__FILE__) . 'Inc/wp-adminify-login-template.php';
             }
 
@@ -204,8 +204,8 @@ if (!class_exists('LoginCustomizer')) {
         {
             add_submenu_page(
                 'wp-adminify-settings',
-                esc_html__('Login Customizer', WP_ADMINIFY_TD),
-                esc_html__('Login Customizer', WP_ADMINIFY_TD),
+                esc_html__('Login Customizer', 'adminify'),
+                esc_html__('Login Customizer', 'adminify'),
                 apply_filters('jltwp_adminify_capability', 'manage_options'),
                 admin_url('customize.php?autofocus[panel]=jltwp_adminify_panel')
             );
@@ -220,8 +220,8 @@ if (!class_exists('LoginCustomizer')) {
             $wp_customize->add_panel(
                 'jltwp_adminify_panel',
                 array(
-                    'title'             => __('Login Customizer - WP Adminify', WP_ADMINIFY_TD),
-                    'description'       => __('Customize Your WordPress Login Page with WP Adminify :)', WP_ADMINIFY_TD),
+                    'title'             => __('Login Customizer - WP Adminify', 'adminify'),
+                    'description'       => __('Customize Your WordPress Login Page with WP Adminify :)', 'adminify'),
                     'capability'        => apply_filters('jltwp_adminify_capability', 'manage_options'),
                     'priority'          => 10,
                 )

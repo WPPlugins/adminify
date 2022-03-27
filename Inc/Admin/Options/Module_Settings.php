@@ -24,7 +24,7 @@ class Module_Settings extends AdminSettingsModel
         }
 
         \ADMINIFY::createSection($this->prefix, array(
-            'title' => __('Module Settings', WP_ADMINIFY_TD),
+            'title' => __('Module Settings', 'adminify'),
             'id'    => 'module_settings',
             'icon'  => 'fas fa-toolbox'
         ));

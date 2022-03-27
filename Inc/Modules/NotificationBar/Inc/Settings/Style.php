@@ -37,7 +37,7 @@ class Style extends Notification_Customize
         // $style_fields[] = array(
         //     'id'      => 'presets',
         //     'type'    => 'palette',
-        //     'title'   => __('Presets', WP_ADMINIFY_TD),
+        //     'title'   => __('Presets', 'adminify'),
         //     'options' => array(
         //         'set-1' => array('#f36e27', '#f3d430'),
         //         'set-2' => array('#4153ab', '#6e86c7'),
@@ -54,7 +54,7 @@ class Style extends Notification_Customize
         $style_fields[] = array(
             'id'      => 'bg_color',
             'type'    => 'color',
-            'title'   => __('Background Color', WP_ADMINIFY_TD),
+            'title'   => __('Background Color', 'adminify'),
             'class'   => 'wp-adminify-cs',
             'default' => $this->get_default_field('bg_color'),
         );
@@ -62,7 +62,7 @@ class Style extends Notification_Customize
         $style_fields[] = array(
             'id'      => 'text_color',
             'type'    => 'color',
-            'title'   => __('Text Color', WP_ADMINIFY_TD),
+            'title'   => __('Text Color', 'adminify'),
             'class'   => 'wp-adminify-cs',
             'default' => $this->get_default_field('text_color'),
         );
@@ -70,7 +70,7 @@ class Style extends Notification_Customize
         $style_fields[] = array(
             'id'      => 'btn_color',
             'type'    => 'color',
-            'title'   => __('Close Button Background', WP_ADMINIFY_TD),
+            'title'   => __('Close Button Background', 'adminify'),
             'class'   => 'wp-adminify-cs',
             'default' => $this->get_default_field('btn_color'),
         );
@@ -78,7 +78,7 @@ class Style extends Notification_Customize
         $style_fields[] = array(
             'id'      => 'btn_text_color',
             'type'    => 'color',
-            'title'   => __('Close Btn Text Color', WP_ADMINIFY_TD),
+            'title'   => __('Close Btn Text Color', 'adminify'),
             'class'   => 'wp-adminify-cs',
             'default' => $this->get_default_field('btn_text_color'),
         );
@@ -86,7 +86,7 @@ class Style extends Notification_Customize
         $style_fields[] = array(
             'id'      => 'link_bg_color',
             'type'    => 'color',
-            'title'   => __('Learn More BG Color', WP_ADMINIFY_TD),
+            'title'   => __('Learn More BG Color', 'adminify'),
             'class'   => 'wp-adminify-cs',
             'default' => $this->get_default_field('link_color'),
         );
@@ -94,7 +94,7 @@ class Style extends Notification_Customize
         $style_fields[] = array(
             'id'      => 'link_color',
             'type'    => 'color',
-            'title'   => __('Learn More Color', WP_ADMINIFY_TD),
+            'title'   => __('Learn More Color', 'adminify'),
             'class'   => 'wp-adminify-cs',
             'default' => $this->get_default_field('link_color'),
         );
@@ -117,7 +117,7 @@ class Style extends Notification_Customize
             $this->prefix,
             array(
                 'assign' => 'style_section',
-                'title'  => __('Style Settings', WP_ADMINIFY_TD),
+                'title'  => __('Style Settings', 'adminify'),
                 'fields' => $style_fields
             )
         );

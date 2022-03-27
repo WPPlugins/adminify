@@ -34,7 +34,7 @@ class AdminColumns
 
         if (is_admin()) {
             add_action('admin_menu', [$this, 'jltwp_adminify_admin_columns_menu'], 51);
-            add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_admin_columns_enqueue_scripts'], 99);
+            add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_admin_columns_enqueue_scripts'], 100);
             add_action('current_screen', [$this, 'manage_admin_columns']);
             add_filter('admin_body_class', [$this, 'jltwp_adminify_admin_columns_body_class']);
         }
@@ -93,9 +93,9 @@ class AdminColumns
     public function manage_post_type_admin_columns($post_type)
     {
 
-        $columns                = adminify__get_post_type_all_columns( $post_type );
+        $columns                = adminify__get_post_type_all_columns($post_type);
         $columns_keys           = array_keys($columns);
-        $display_columns        = adminify_prepare_post_type_column_meta( $post_type );
+        $display_columns        = adminify_prepare_post_type_column_meta($post_type);
         $display_column_keys    = wp_list_pluck($display_columns, 'name');
         $columns_manager        = Carbon_Admin_Columns_Manager::modify_columns('post', $post_type);
 
@@ -200,8 +200,8 @@ class AdminColumns
     {
         add_submenu_page(
             'wp-adminify-settings',
-            esc_html__('Admin Columns by WP Adminify', WP_ADMINIFY_TD),
-            esc_html__('Admin Columns', WP_ADMINIFY_TD),
+            esc_html__('Admin Columns by WP Adminify', 'adminify'),
+            esc_html__('Admin Columns', 'adminify'),
             apply_filters('jltwp_adminify_capability', 'manage_options'),
             'adminify-admin-columns', // Page slug, will be displayed in URL
             [$this, 'jltwp_adminify_admin_columns_contents']

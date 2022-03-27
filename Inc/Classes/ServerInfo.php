@@ -150,11 +150,11 @@ class ServerInfo
 
         $memory_limit = (int)@ini_get('memory_limit') . ' MB' . ' (' . (int)WP_MEMORY_LIMIT . ' MB)';
         if (@ini_get('memory_limit') == '-1') {
-            $memory_limit = '-1 / ' . esc_html__('Unlimited', WP_ADMINIFY_TD) . ' (' . (int)WP_MEMORY_LIMIT . ' MB)';
+            $memory_limit = '-1 / ' . esc_html__('Unlimited', 'adminify') . ' (' . (int)WP_MEMORY_LIMIT . ' MB)';
         }
 
         if ((int)WP_MEMORY_LIMIT < (int)@ini_get('memory_limit') && WP_MEMORY_LIMIT != '-1' || (int)WP_MEMORY_LIMIT < (int)@ini_get('memory_limit') && @ini_get('memory_limit') != '-1') {
-            $memory_limit .= ' <span class="warning"><span class="dashicons dashicons-warning"></span> ' . sprintf(__('The WP PHP Memory Limit is less than the %s Server PHP Memory Limit', WP_ADMINIFY_TD), (int)@ini_get('memory_limit') . ' MB') . '!</span>';
+            $memory_limit .= ' <span class="warning"><span class="dashicons dashicons-warning"></span> ' . sprintf(__('The WP PHP Memory Limit is less than the %s Server PHP Memory Limit', 'adminify'), (int)@ini_get('memory_limit') . ' MB') . '!</span>';
         }
 
         return $memory_limit;
@@ -177,7 +177,7 @@ class ServerInfo
         }
 
         if ($php_version != 'N/A' && version_compare($php_version, '7.3', '<')) {
-            $php_version = '<span class="warning"><span class="dashicons dashicons-warning"></span> ' . sprintf(__('%s - Recommend  PHP version of 7.3. See: %s', WP_ADMINIFY_TD), esc_html($php_version), '<a href="https://wordpress.org/about/requirements/" target="_blank" rel="noopener">' . __('WordPress Requirements', WP_ADMINIFY_TD) . '</a>') . '</span>';
+            $php_version = '<span class="warning"><span class="dashicons dashicons-warning"></span> ' . sprintf(__('%s - Recommend  PHP version of 7.3. See: %s', 'adminify'), esc_html($php_version), '<a href="https://wordpress.org/about/requirements/" target="_blank" rel="noopener">' . __('WordPress Requirements', 'adminify') . '</a>') . '</span>';
         }
 
         return $php_version;
@@ -236,7 +236,7 @@ class ServerInfo
         if (preg_match('/\d+(?:\.\d+)+/', $db_version_dump, $matches)) {
             $db_version = $matches[0]; //returning the first match
         } else {
-            $db_version = __('N/A', WP_ADMINIFY_TD);
+            $db_version = __('N/A', 'adminify');
         }
         return $db_version;
     }
@@ -257,7 +257,7 @@ class ServerInfo
             $db_soft_array = explode(" ", trim($db_software_dump));
             $db_software = $db_soft_array[0];
         } else {
-            $db_software = __('N/A', WP_ADMINIFY_TD);
+            $db_software = __('N/A', 'adminify');
         }
 
         return $db_software;
@@ -303,56 +303,52 @@ class ServerInfo
      */
     public function get_server_uptime()
     {
-        
+
         error_reporting(0);
-        
+
         if (ini_get('disable_functions')) {
-            $disabled_funcs = array_map('trim',explode(',',ini_get('disable_functions')));
+            $disabled_funcs = array_map('trim', explode(',', ini_get('disable_functions')));
         }
-    
-        if (strpos(strtolower(PHP_OS),'win') !== FALSE) {
-    
+
+        if (strpos(strtolower(PHP_OS), 'win') !== FALSE) {
+
             // For Windaz
-            if (!in_array('exec',$disabled_funcs)) {
-        
+            if (!in_array('exec', $disabled_funcs)) {
+
                 set_time_limit(150); // 'systeminfo' command can take a while...
-        
+
                 $uptime = exec('systeminfo | find "System Up"');
-                $parts = explode(':',$uptime);
+                $parts = explode(':', $uptime);
                 $parts = array_pop($parts);
-                $parts = explode(',',trim($parts));
-                
-                foreach (array('days','hours','mins','secs') as $k => $v) {
-                    $parts[$k] = explode(' ',trim($parts[$k]));
-                    $$v = ($k) ? str_pad(array_shift($parts[$k]),2,'0',STR_PAD_LEFT) : array_shift($parts[$k]);
+                $parts = explode(',', trim($parts));
+
+                foreach (array('days', 'hours', 'mins', 'secs') as $k => $v) {
+                    $parts[$k] = explode(' ', trim($parts[$k]));
+                    $$v = ($k) ? str_pad(array_shift($parts[$k]), 2, '0', STR_PAD_LEFT) : array_shift($parts[$k]);
                 }
 
-                return ( $days * DAY_IN_SECONDS ) + ( $hours * HOUR_IN_SECONDS ) + ( $mins * MINUTE_IN_SECONDS ) + $secs;
-        
+                return ($days * DAY_IN_SECONDS) + ($hours * HOUR_IN_SECONDS) + ($mins * MINUTE_IN_SECONDS) + $secs;
             }
-    
         } else {
-    
+
             // For *nix
-            
-            if (in_array('shell_exec',$disabled_funcs)) {
+
+            if (in_array('shell_exec', $disabled_funcs)) {
                 $uptime_text = file_get_contents("/proc/uptime");
-                $uptime = substr($uptime_text,0,strpos($uptime_text," "));
+                $uptime = substr($uptime_text, 0, strpos($uptime_text, " "));
             } else {
                 $uptime = shell_exec("cut -d. -f1 /proc/uptime");
             }
 
-            $days   = floor($uptime/60/60/24);
-            $hours  = str_pad($uptime/60/60%24,2,"0",STR_PAD_LEFT);
-            $mins   = str_pad($uptime/60%60,2,"0",STR_PAD_LEFT);
-            $secs   = str_pad($uptime%60,2,"0",STR_PAD_LEFT);
+            $days   = floor($uptime / 60 / 60 / 24);
+            $hours  = str_pad($uptime / 60 / 60 % 24, 2, "0", STR_PAD_LEFT);
+            $mins   = str_pad($uptime / 60 % 60, 2, "0", STR_PAD_LEFT);
+            $secs   = str_pad($uptime % 60, 2, "0", STR_PAD_LEFT);
 
-            return ( $days * DAY_IN_SECONDS ) + ( $hours * HOUR_IN_SECONDS ) + ( $mins * MINUTE_IN_SECONDS ) + $secs;
-    
+            return ($days * DAY_IN_SECONDS) + ($hours * HOUR_IN_SECONDS) + ($mins * MINUTE_IN_SECONDS) + $secs;
         }
 
         return false;
-
     }
 
 
@@ -781,36 +777,36 @@ class ServerInfo
     public function format_filesize($bytes)
     {
         if (($bytes / pow(1024, 5)) > 1) {
-            return number_format_i18n(($bytes / pow(1024, 5)), 0) . ' ' . __('PB', WP_ADMINIFY_TD);
+            return number_format_i18n(($bytes / pow(1024, 5)), 0) . ' ' . __('PB', 'adminify');
         } elseif (($bytes / pow(1024, 4)) > 1) {
-            return number_format_i18n(($bytes / pow(1024, 4)), 0) . ' ' . __('TB', WP_ADMINIFY_TD);
+            return number_format_i18n(($bytes / pow(1024, 4)), 0) . ' ' . __('TB', 'adminify');
         } elseif (($bytes / pow(1024, 3)) > 1) {
-            return number_format_i18n(($bytes / pow(1024, 3)), 0) . ' ' . __('GB', WP_ADMINIFY_TD);
+            return number_format_i18n(($bytes / pow(1024, 3)), 0) . ' ' . __('GB', 'adminify');
         } elseif (($bytes / pow(1024, 2)) > 1) {
-            return number_format_i18n(($bytes / pow(1024, 2)), 0) . ' ' . __('MB', WP_ADMINIFY_TD);
+            return number_format_i18n(($bytes / pow(1024, 2)), 0) . ' ' . __('MB', 'adminify');
         } elseif ($bytes / 1024 > 1) {
-            return number_format_i18n($bytes / 1024, 0) . ' ' . __('KB', WP_ADMINIFY_TD);
+            return number_format_i18n($bytes / 1024, 0) . ' ' . __('KB', 'adminify');
         } elseif ($bytes >= 0) {
-            return number_format_i18n($bytes, 0) . ' ' . __('bytes', WP_ADMINIFY_TD);
+            return number_format_i18n($bytes, 0) . ' ' . __('bytes', 'adminify');
         } else {
-            return __('Unknown', WP_ADMINIFY_TD);
+            return __('Unknown', 'adminify');
         }
     }
 
     public function format_filesize_kB($kiloBytes)
     {
         if (($kiloBytes / pow(1024, 4)) > 1) {
-            return number_format_i18n(($kiloBytes / pow(1024, 4)), 0) . ' ' . __('PB', WP_ADMINIFY_TD);
+            return number_format_i18n(($kiloBytes / pow(1024, 4)), 0) . ' ' . __('PB', 'adminify');
         } elseif (($kiloBytes / pow(1024, 3)) > 1) {
-            return number_format_i18n(($kiloBytes / pow(1024, 3)), 0) . ' ' . __('TB', WP_ADMINIFY_TD);
+            return number_format_i18n(($kiloBytes / pow(1024, 3)), 0) . ' ' . __('TB', 'adminify');
         } elseif (($kiloBytes / pow(1024, 2)) > 1) {
-            return number_format_i18n(($kiloBytes / pow(1024, 2)), 0) . ' ' . __('GB', WP_ADMINIFY_TD);
+            return number_format_i18n(($kiloBytes / pow(1024, 2)), 0) . ' ' . __('GB', 'adminify');
         } elseif (($kiloBytes / 1024) > 1) {
-            return number_format_i18n($kiloBytes / 1024, 0) . ' ' . __('MB', WP_ADMINIFY_TD);
+            return number_format_i18n($kiloBytes / 1024, 0) . ' ' . __('MB', 'adminify');
         } elseif ($kiloBytes >= 0) {
-            return number_format_i18n($kiloBytes / 1, 0) . ' ' . __('KB', WP_ADMINIFY_TD);
+            return number_format_i18n($kiloBytes / 1, 0) . ' ' . __('KB', 'adminify');
         } else {
-            return __('Unknown', WP_ADMINIFY_TD);
+            return __('Unknown', 'adminify');
         }
     }
 

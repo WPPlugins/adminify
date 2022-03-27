@@ -38,7 +38,7 @@ class Adminify_Rollback
         $rollback_versions = $this->get_rollback_versions();
 
         if (empty($_GET['version']) || !in_array($_GET['version'], $rollback_versions)) {
-            wp_die(esc_html__('Error occurred, The version selected is invalid. Try selecting different version.', WP_ADMINIFY_TD));
+            wp_die(esc_html__('Error occurred, The version selected is invalid. Try selecting different version.', 'adminify'));
         }
 
         $plugin_slug = basename(WP_ADMINIFY_BASE, '.php');
@@ -182,7 +182,7 @@ class Adminify_Rollback
             'url' => 'update.php?action=upgrade-plugin&plugin=' . rawurlencode($this->plugin_name),
             'plugin' => $this->plugin_name,
             'nonce' => 'upgrade-plugin_' . $this->plugin_name,
-            'title' => '<img src="' . $logo_url . '" alt="WP Adminify Version Rollback">' . __('Rollback to Previous Version ', WP_ADMINIFY_TD),
+            'title' => '<img src="' . $logo_url . '" alt="WP Adminify Version Rollback">' . __('Rollback to Previous Version ', 'adminify'),
         ];
 
         $this->print_inline_style();

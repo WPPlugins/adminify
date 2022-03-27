@@ -38,7 +38,7 @@ if ( !class_exists( 'DismissNotices' ) ) {
             $fields[] = array(
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
-                __( 'Admin Notices Settings', WP_ADMINIFY_TD ),
+                __( 'Admin Notices Settings', 'adminify' ),
                 'https://wpadminify.com/kb/disable-admin-notice-in-wordpress-dashboard/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -48,8 +48,8 @@ if ( !class_exists( 'DismissNotices' ) ) {
             $fields[] = array(
                 'id'          => 'admin_notice_user_roles',
                 'type'        => 'select',
-                'title'       => __( 'Visible for', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select User roles you want to show', WP_ADMINIFY_TD ),
+                'title'       => __( 'Visible for', 'adminify' ),
+                'placeholder' => __( 'Select User roles you want to show', 'adminify' ),
                 'options'     => 'roles',
                 'multiple'    => true,
                 'chosen'      => true,
@@ -64,16 +64,16 @@ if ( !class_exists( 'DismissNotices' ) ) {
         {
             $fields[] = array(
                 'type'     => 'notice',
-                'title'    => __( 'Hide All "Admin Notices"?', WP_ADMINIFY_TD ),
-                'subtitle' => sprintf( __( 'Move all Admin Notices to <a href="%s">Dashboard->Notices</a>.', WP_ADMINIFY_TD ), esc_url( admin_url( 'index.php?page=wp-adminify-notices' ) ) ),
+                'title'    => __( 'Hide All "Admin Notices"?', 'adminify' ),
+                'subtitle' => sprintf( __( 'Move all Admin Notices to <a href="%s">Dashboard->Notices</a>.', 'adminify' ), esc_url( admin_url( 'index.php?page=wp-adminify-notices' ) ) ),
                 'style'    => 'warning',
                 'content'  => Utils::adminify_upgrade_pro(),
             );
             $fields[] = array(
                 'id'         => 'remove_welcome_panel',
                 'type'       => 'switcher',
-                'title'      => __( 'Remove Welcome Panel', WP_ADMINIFY_TD ),
-                'label'      => __( 'Show/Remove Dashboard Welcome Panel', WP_ADMINIFY_TD ),
+                'title'      => __( 'Remove Welcome Panel', 'adminify' ),
+                'label'      => __( 'Show/Remove Dashboard Welcome Panel', 'adminify' ),
                 'text_on'    => 'Yes',
                 'text_off'   => 'No',
                 'text_width' => 80,
@@ -81,16 +81,16 @@ if ( !class_exists( 'DismissNotices' ) ) {
             );
             $fields[] = array(
                 'type'    => 'notice',
-                'title'   => __( 'Remove "PHP Update Required" Notice', WP_ADMINIFY_TD ),
-                'label'   => __( 'Show/Remove "PHP Update Required" Notice', WP_ADMINIFY_TD ),
+                'title'   => __( 'Remove "PHP Update Required" Notice', 'adminify' ),
+                'label'   => __( 'Show/Remove "PHP Update Required" Notice', 'adminify' ),
                 'style'   => 'warning',
                 'content' => Utils::adminify_upgrade_pro(),
             );
             $fields[] = array(
                 'id'         => 'remove_try_gutenberg_panel',
                 'type'       => 'switcher',
-                'title'      => __( 'Remove "Try Gutenberg" Panel', WP_ADMINIFY_TD ),
-                'label'      => __( 'Show/Remove "Try Gutenberg" Panel', WP_ADMINIFY_TD ),
+                'title'      => __( 'Remove "Try Gutenberg" Panel', 'adminify' ),
+                'label'      => __( 'Show/Remove "Try Gutenberg" Panel', 'adminify' ),
                 'text_on'    => 'Yes',
                 'text_off'   => 'No',
                 'text_width' => 80,
@@ -98,26 +98,26 @@ if ( !class_exists( 'DismissNotices' ) ) {
             );
             $fields[] = array(
                 'type'    => 'subheading',
-                'content' => __( 'WordPress Core/Theme/Plugin Notices', WP_ADMINIFY_TD ),
+                'content' => __( 'WordPress Core/Theme/Plugin Notices', 'adminify' ),
             );
             $fields[] = array(
                 'type'    => 'notice',
-                'title'   => __( 'Hide Core Update Notice', WP_ADMINIFY_TD ),
-                'label'   => __( 'Show/Hide Core Update Notice', WP_ADMINIFY_TD ),
+                'title'   => __( 'Hide Core Update Notice', 'adminify' ),
+                'label'   => __( 'Show/Hide Core Update Notice', 'adminify' ),
                 'style'   => 'warning',
                 'content' => Utils::adminify_upgrade_pro(),
             );
             $fields[] = array(
                 'type'    => 'notice',
-                'title'   => __( 'Hide Plugin Update Notice', WP_ADMINIFY_TD ),
-                'label'   => __( 'Show/Hide Plugin Update Notice', WP_ADMINIFY_TD ),
+                'title'   => __( 'Hide Plugin Update Notice', 'adminify' ),
+                'label'   => __( 'Show/Hide Plugin Update Notice', 'adminify' ),
                 'style'   => 'warning',
                 'content' => Utils::adminify_upgrade_pro(),
             );
             $fields[] = array(
                 'type'    => 'notice',
-                'title'   => __( 'Hide Theme Update Notice', WP_ADMINIFY_TD ),
-                'label'   => __( 'Show/Hide Theme Update Notice', WP_ADMINIFY_TD ),
+                'title'   => __( 'Hide Theme Update Notice', 'adminify' ),
+                'label'   => __( 'Show/Hide Theme Update Notice', 'adminify' ),
                 'style'   => 'warning',
                 'content' => Utils::adminify_upgrade_pro(),
             );
@@ -133,7 +133,7 @@ if ( !class_exists( 'DismissNotices' ) ) {
             $this->admin_notices_settings( $fields );
             // Admin Notices Section
             \ADMINIFY::createSection( $this->prefix, array(
-                'title'  => __( 'Admin Notices', WP_ADMINIFY_TD ),
+                'title'  => __( 'Admin Notices', 'adminify' ),
                 'icon'   => 'fas fa-exclamation-circle',
                 'id'     => 'adminify-admin-notices',
                 'fields' => $fields,

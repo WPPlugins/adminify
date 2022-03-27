@@ -57,7 +57,7 @@ class Logo_Section extends Customize_Model
         $logo_settings[] = array(
             'id'       => 'show_logo',
             'type'     => 'switcher',
-            'title'    => __( 'Display Logo?', WP_ADMINIFY_TD ),
+            'title'    => __( 'Display Logo?', 'adminify' ),
             'default'  => $this->get_default_field( 'show_logo' ),
             'text_on'  => 'Yes',
             'text_off' => 'No',
@@ -66,13 +66,13 @@ class Logo_Section extends Customize_Model
         $logo_settings[] = array(
             'id'         => 'logo_settings',
             'type'       => 'button_set',
-            'title'      => __( 'Logo Type', WP_ADMINIFY_TD ),
-            'help'       => __( 'Select the way you want to display Logo', WP_ADMINIFY_TD ),
+            'title'      => __( 'Logo Type', 'adminify' ),
+            'help'       => __( 'Select the way you want to display Logo', 'adminify' ),
             'options'    => array(
-            'text-only'  => __( 'Text', WP_ADMINIFY_TD ),
-            'image-only' => __( 'Image', WP_ADMINIFY_TD ),
-            'both'       => __( 'Image & Text', WP_ADMINIFY_TD ),
-            'none'       => __( 'None', WP_ADMINIFY_TD ),
+            'text-only'  => __( 'Text', 'adminify' ),
+            'image-only' => __( 'Image', 'adminify' ),
+            'both'       => __( 'Image & Text', 'adminify' ),
+            'none'       => __( 'None', 'adminify' ),
         ),
             'default'    => $this->get_default_field( 'logo_settings' ),
             'dependency' => array( 'show_logo', '==', 'true' ),
@@ -80,7 +80,7 @@ class Logo_Section extends Customize_Model
         $logo_settings[] = array(
             'id'           => 'logo_image',
             'type'         => 'media',
-            'title'        => __( 'Logo Image', WP_ADMINIFY_TD ),
+            'title'        => __( 'Logo Image', 'adminify' ),
             'library'      => 'image',
             'preview'      => true,
             'preview_size' => 'full',
@@ -89,9 +89,9 @@ class Logo_Section extends Customize_Model
         $logo_settings[] = array(
             'id'          => 'logo_text',
             'type'        => 'text',
-            'title'       => __( 'Text Logo', WP_ADMINIFY_TD ),
+            'title'       => __( 'Text Logo', 'adminify' ),
             'default'     => $this->get_default_field( 'logo_text' ),
-            'placeholder' => __( 'Enter Logo Text here', WP_ADMINIFY_TD ),
+            'placeholder' => __( 'Enter Logo Text here', 'adminify' ),
             'dependency'  => array( array(
             'show_logo|logo_settings|logo_settings',
             '==|!=|!=',
@@ -109,12 +109,12 @@ class Logo_Section extends Customize_Model
         $logo_settings[] = array(
             'id'          => 'login_page_title',
             'type'        => 'text',
-            'title'       => __( 'Login Page Title', WP_ADMINIFY_TD ),
-            'placeholder' => __( 'Enter Login Page Title here', WP_ADMINIFY_TD ),
+            'title'       => __( 'Login Page Title', 'adminify' ),
+            'placeholder' => __( 'Enter Login Page Title here', 'adminify' ),
         );
         $logo_settings[] = array(
             'type'       => 'heading',
-            'content'    => __( 'Logo Style', WP_ADMINIFY_TD ),
+            'content'    => __( 'Logo Style', 'adminify' ),
             'dependency' => array( array( 'show_logo', '==', 'true' ) ),
         );
         $logo_settings[] = array(
@@ -143,7 +143,7 @@ class Logo_Section extends Customize_Model
         );
         $login_title_style[] = array(
             'type'       => 'notice',
-            'title'      => __( 'Title Typography', WP_ADMINIFY_TD ),
+            'title'      => __( 'Title Typography', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array( array(
@@ -155,7 +155,7 @@ class Logo_Section extends Customize_Model
         );
         $login_title_style[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Padding', WP_ADMINIFY_TD ),
+            'title'   => __( 'Padding', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
@@ -173,7 +173,7 @@ class Logo_Section extends Customize_Model
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'jltwp_adminify_customizer_logo_section',
-            'title'  => __( 'Logo', WP_ADMINIFY_TD ),
+            'title'  => __( 'Logo', 'adminify' ),
             'fields' => $logo_settings,
         ) );
     }

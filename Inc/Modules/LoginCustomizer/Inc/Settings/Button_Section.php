@@ -67,14 +67,14 @@ class Button_Section extends Customize_Model
         $button_fields_normal[] = array(
             'id'      => 'button_bg',
             'type'    => 'color',
-            'title'   => __( 'Background', WP_ADMINIFY_TD ),
+            'title'   => __( 'Background', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_bg'],
             'class'   => 'wp-adminify-cs',
         );
         $button_fields_normal[] = array(
             'id'      => 'button_text_color',
             'type'    => 'color',
-            'title'   => __( 'Text Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Text Color', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_text_color'],
             'class'   => 'wp-adminify-cs',
         );
@@ -90,7 +90,7 @@ class Button_Section extends Customize_Model
         // ),
         $button_fields_normal[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Text Shadow', WP_ADMINIFY_TD ),
+            'content' => __( 'Text Shadow', 'adminify' ),
         );
         $button_fields_normal[] = array(
             'id'     => 'button_text_shadow',
@@ -153,28 +153,28 @@ class Button_Section extends Customize_Model
     {
         $normal_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Color', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $normal_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Blur', WP_ADMINIFY_TD ),
+            'title'   => __( 'Blur', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $normal_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Horizontal', WP_ADMINIFY_TD ),
+            'title'   => __( 'Horizontal', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $normal_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Vertical', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
@@ -195,14 +195,14 @@ class Button_Section extends Customize_Model
         $button_fields_hover[] = array(
             'id'      => 'button_bg_hover',
             'type'    => 'color',
-            'title'   => __( 'Background', WP_ADMINIFY_TD ),
+            'title'   => __( 'Background', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_bg_hover'],
             'class'   => 'wp-adminify-cs',
         );
         $button_fields_hover[] = array(
             'id'      => 'button_text_hover',
             'type'    => 'color',
-            'title'   => __( 'Text Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Text Color', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_text_hover'],
             'class'   => 'wp-adminify-cs',
         );
@@ -218,7 +218,7 @@ class Button_Section extends Customize_Model
         // ),
         $button_fields_hover[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Text Shadow', WP_ADMINIFY_TD ),
+            'content' => __( 'Text Shadow', 'adminify' ),
         );
         $button_fields_hover[] = array(
             'id'     => 'button_text_shadow_hover',
@@ -282,28 +282,28 @@ class Button_Section extends Customize_Model
     {
         $hover_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Color', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $hover_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Blur', WP_ADMINIFY_TD ),
+            'title'   => __( 'Blur', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $hover_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Horizontal', WP_ADMINIFY_TD ),
+            'title'   => __( 'Horizontal', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $hover_text_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Vertical', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical', 'adminify' ),
             'style'   => 'warning',
             'class'   => 'wp-adminify-cs',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
@@ -324,34 +324,34 @@ class Button_Section extends Customize_Model
         $button_fields_advance[] = array(
             'id'      => 'button_margin',
             'type'    => 'spacing',
-            'title'   => __( 'Margin', WP_ADMINIFY_TD ),
+            'title'   => __( 'Margin', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_margin'],
         );
         $button_fields_advance[] = array(
             'id'      => 'button_padding',
             'type'    => 'spacing',
-            'title'   => __( 'Padding', WP_ADMINIFY_TD ),
+            'title'   => __( 'Padding', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_padding'],
         );
         $button_fields_advance[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Border', WP_ADMINIFY_TD ),
+            'content' => __( 'Border', 'adminify' ),
         );
         $button_fields_advance[] = array(
             'id'      => 'button_border',
             'type'    => 'border',
-            'title'   => __( 'Border', WP_ADMINIFY_TD ),
+            'title'   => __( 'Border', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_button_settings' )['button_border'],
         );
         $button_fields_advance[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Border Radius', WP_ADMINIFY_TD ),
+            'title'   => __( 'Border Radius', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $button_fields_advance[] = array(
             'type'    => 'subheading',
-            'content' => __( 'Box Shadow', WP_ADMINIFY_TD ),
+            'content' => __( 'Box Shadow', 'adminify' ),
         );
         $button_fields_advance[] = array(
             'id'     => 'button_box_shadow',
@@ -367,37 +367,37 @@ class Button_Section extends Customize_Model
     {
         $advance_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Color', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $advance_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Horizontal', WP_ADMINIFY_TD ),
+            'title'   => __( 'Horizontal', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $advance_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Vertical', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $advance_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Vertical', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $advance_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Spread', WP_ADMINIFY_TD ),
+            'title'   => __( 'Spread', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
         $advance_box_shadow[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Position', WP_ADMINIFY_TD ),
+            'title'   => __( 'Position', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
@@ -413,11 +413,11 @@ class Button_Section extends Customize_Model
         $this->button_fields_advance_settings( $button_fields_advance );
         $button_customizer_settings[] = array(
             'type'    => 'subheading',
-            'content' => __( 'General Settings', WP_ADMINIFY_TD ),
+            'content' => __( 'General Settings', 'adminify' ),
         );
         $button_customizer_settings[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Button Width & Height', WP_ADMINIFY_TD ),
+            'title'   => __( 'Button Width & Height', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro( ' ' ),
         );
@@ -425,21 +425,21 @@ class Button_Section extends Customize_Model
             'id'      => 'button_font_size',
             'type'    => 'slider',
             'unit'    => 'px',
-            'title'   => __( 'Font Size', WP_ADMINIFY_TD ),
+            'title'   => __( 'Font Size', 'adminify' ),
             'default' => $this->get_default_field( 'button_font_size' ),
         );
         $button_customizer_settings[] = array(
             'id'    => 'login_form_button_settings',
             'type'  => 'tabbed',
-            'title' => __( 'Button', WP_ADMINIFY_TD ),
+            'title' => __( 'Button', 'adminify' ),
             'tabs'  => array( array(
-            'title'  => __( 'Normal', WP_ADMINIFY_TD ),
+            'title'  => __( 'Normal', 'adminify' ),
             'fields' => $button_fields_normal,
         ), array(
-            'title'  => __( 'Hover', WP_ADMINIFY_TD ),
+            'title'  => __( 'Hover', 'adminify' ),
             'fields' => $button_fields_hover,
         ), array(
-            'title'  => __( 'Advanced', WP_ADMINIFY_TD ),
+            'title'  => __( 'Advanced', 'adminify' ),
             'fields' => $button_fields_advance,
         ) ),
         );
@@ -457,7 +457,7 @@ class Button_Section extends Customize_Model
          */
         \ADMINIFY::createSection( $this->prefix, array(
             'assign' => 'jltwp_adminify_customizer_login_form_button_section',
-            'title'  => __( 'Button', WP_ADMINIFY_TD ),
+            'title'  => __( 'Button', 'adminify' ),
             'fields' => $button_customizer_settings,
         ) );
     }

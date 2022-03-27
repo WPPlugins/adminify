@@ -40,7 +40,7 @@ class Assets_Manager extends AdminSettingsModel
         $fields[] = array(
             'type'    => 'subheading',
             'content'   => Utils::adminfiy_help_urls(
-                __('Assets Manager Settings', WP_ADMINIFY_TD),
+                __('Assets Manager Settings', 'adminify'),
                 'https://wpadminify.com/kb/wp-adminify-options-panel/#assets-manager',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -51,21 +51,21 @@ class Assets_Manager extends AdminSettingsModel
         $icon_style1 = [];
         if (Utils::is_plugin_active('elementor/elementor.php')) {
             $icon_style1 = [
-                'elementor-icons'               => __('Elementor Icons', WP_ADMINIFY_TD),
+                'elementor-icons'               => __('Elementor Icons', 'adminify'),
             ];
         }
         $icon_style2 = [
-            'wp-adminify-simple-line-icons' => __('Simple Line Icons', WP_ADMINIFY_TD),
-            'wp-adminify-icomoon'           => __('Icomoon', WP_ADMINIFY_TD),
-            'wp-adminify-themify-icons'     => __('Themify Icons', WP_ADMINIFY_TD),
+            'wp-adminify-simple-line-icons' => __('Simple Line Icons', 'adminify'),
+            'wp-adminify-icomoon'           => __('Icomoon', 'adminify'),
+            'wp-adminify-themify-icons'     => __('Themify Icons', 'adminify'),
         ];
         $icon_library_styles = $icon_style1 + $icon_style2;
 
         $script_options = [
             'Styles' => $icon_library_styles,
             'Scripts' => array(
-                'wp-adminify-circle-menu'     => __('Quick Circle Menu', WP_ADMINIFY_TD),
-                'wp-adminify-realtime-server' => __('Realtime Server', WP_ADMINIFY_TD),
+                'wp-adminify-circle-menu'     => __('Quick Circle Menu', 'adminify'),
+                'wp-adminify-realtime-server' => __('Realtime Server', 'adminify'),
             ),
         ];
 
@@ -73,7 +73,7 @@ class Assets_Manager extends AdminSettingsModel
         $fields[] =     array(
             'id'      => 'adminify_assets',
             'type'    => 'checkbox',
-            'title'   => __('Remove Scripts/Styles', WP_ADMINIFY_TD),
+            'title'   => __('Remove Scripts/Styles', 'adminify'),
             'options' => $script_options
         );
     }
@@ -94,7 +94,7 @@ class Assets_Manager extends AdminSettingsModel
 
         // Folders Order Section
         \ADMINIFY::createSection($this->prefix, array(
-            'title'  => __('Assets Manager', WP_ADMINIFY_TD),
+            'title'  => __('Assets Manager', 'adminify'),
             'id'     => 'assets_manager_section',
             'icon'   => 'far fa-folder-open',
             'fields' => $fields

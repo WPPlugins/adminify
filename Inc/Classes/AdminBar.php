@@ -190,7 +190,7 @@ class AdminBar extends AdminSettingsModel
             $value = Utils::clean_ajax_input( $_POST['value'] );
             
             if ( $key == "" ) {
-                $message = __( "No Color Mode supplied to save", WP_ADMINIFY_TD );
+                $message = __( "No Color Mode supplied to save", 'adminify' );
                 echo  Utils::ajax_error_message( $message ) ;
                 die;
             }
@@ -222,10 +222,10 @@ class AdminBar extends AdminSettingsModel
                 if ( $state ) {
                     $returndata = array();
                     $returndata['success'] = true;
-                    $returndata['message'] = __( 'Preferences saved', WP_ADMINIFY_TD );
+                    $returndata['message'] = __( 'Preferences saved', 'adminify' );
                     echo  json_encode( $returndata ) ;
                 } else {
-                    $message = __( "Unable to save user preferences", WP_ADMINIFY_TD );
+                    $message = __( "Unable to save user preferences", 'adminify' );
                     echo  Utils::ajax_error_message( $message ) ;
                     die;
                 }
@@ -295,22 +295,22 @@ class AdminBar extends AdminSettingsModel
             ?>
 
             <p><span class="count"></span><?php 
-            echo  count( $foundposts ) . __( ' item<span>s</span> found', WP_ADMINIFY_TD ) ;
+            echo  count( $foundposts ) . __( ' item<span>s</span> found', 'adminify' ) ;
             ?></p>
             <table class="top-header-result-table" style="height:500px;">
                 <thead>
                     <tr class="has-text-left">
                         <th><?php 
-            _e( 'Title', WP_ADMINIFY_TD );
+            _e( 'Title', 'adminify' );
             ?></th>
                         <th><?php 
-            _e( 'Type', WP_ADMINIFY_TD );
+            _e( 'Type', 'adminify' );
             ?></th>
                         <th><?php 
-            _e( 'User', WP_ADMINIFY_TD );
+            _e( 'User', 'adminify' );
             ?></th>
                         <th><?php 
-            _e( 'Date', WP_ADMINIFY_TD );
+            _e( 'Date', 'adminify' );
             ?></th>
                     </tr>
                 </thead>
@@ -459,7 +459,7 @@ class AdminBar extends AdminSettingsModel
                             <td>
                                 <span class="type">
                                     <?php 
-                _e( "User", WP_ADMINIFY_TD );
+                _e( "User", 'adminify' );
                 ?>
                                 </span>
                             </td>
@@ -506,7 +506,7 @@ class AdminBar extends AdminSettingsModel
                             <td>
                                 <span class="type">
                                     <?php 
-                _e( "Plugin", WP_ADMINIFY_TD );
+                _e( "Plugin", 'adminify' );
                 ?>
                                 </span>
                             </td>
@@ -906,7 +906,7 @@ class AdminBar extends AdminSettingsModel
         echo  wp_logout_url() ;
         ?>" class="logout button">
                                     <?php 
-        echo  esc_html__( 'Log Out', WP_ADMINIFY_TD ) ;
+        echo  esc_html__( 'Log Out', 'adminify' ) ;
         ?>
                                 </a>
                             </div>
@@ -917,7 +917,7 @@ class AdminBar extends AdminSettingsModel
                     <div class="user-wrapper-content">
                         <div class="panel-insider">
                             <h4 class="title"><?php 
-        _e( 'Overview', WP_ADMINIFY_TD );
+        esc_html__( 'Overview', 'adminify' );
         ?></h4>
                             <ul>
                                 <li>
@@ -926,9 +926,11 @@ class AdminBar extends AdminSettingsModel
         ?>" target="_blank">
                                         <img class="user-panel-icon" src="<?php 
         echo  WP_ADMINIFY_ASSETS ;
-        ?>images/header/panel/building.svg" alt="View Website Icon">
+        ?>images/header/panel/building.svg" alt="<?php 
+        echo  esc_html__( 'View Website Icon', 'adminify' ) ;
+        ?>">
                                         <?php 
-        _e( 'View Website', WP_ADMINIFY_TD );
+        echo  _e( 'View Website', 'adminify' ) ;
         ?>
                                     </a>
                                 </li>
@@ -938,9 +940,11 @@ class AdminBar extends AdminSettingsModel
         ?>">
                                         <img class="user-panel-icon" src="<?php 
         echo  WP_ADMINIFY_ASSETS ;
-        ?>images/header/panel/users.svg" alt="Profile Icon">
+        ?>images/header/panel/users.svg" alt="<?php 
+        echo  esc_html__( 'Profile Icon', 'adminify' ) ;
+        ?>">
                                         <?php 
-        _e( 'View Profile', WP_ADMINIFY_TD );
+        _e( 'View Profile', 'adminify' );
         ?>
                                     </a>
                                 </li>
@@ -958,7 +962,7 @@ class AdminBar extends AdminSettingsModel
 
                         <div class="panel-insider">
                             <h4 class="title"><?php 
-        _e( 'Updates', WP_ADMINIFY_TD );
+        _e( 'Updates', 'adminify' );
         ?></h4>
                             <?php 
         
@@ -966,7 +970,7 @@ class AdminBar extends AdminSettingsModel
             ?>
                                 <p class="adminify-meta">
                                     <?php 
-            _e( 'Everything is up to date', WP_ADMINIFY_TD );
+            _e( 'Everything is up to date', 'adminify' );
             ?>
                                 </p>
                             <?php 
@@ -980,7 +984,7 @@ class AdminBar extends AdminSettingsModel
             ?>">
                                             <span class="icon-reload"></span>
                                             <?php 
-            _e( 'All Updates', WP_ADMINIFY_TD );
+            _e( 'All Updates', 'adminify' );
             ?>
                                             <span class="count tag is-rounded">
                                                 <?php 
@@ -995,7 +999,7 @@ class AdminBar extends AdminSettingsModel
             ?>">
                                             <span class="dashicons dashicons-wordpress"></span>
                                             <?php 
-            _e( ' WordPress Core', WP_ADMINIFY_TD );
+            _e( ' WordPress Core', 'adminify' );
             ?>
                                             <span class="count tag is-rounded">
                                                 <?php 
@@ -1010,7 +1014,7 @@ class AdminBar extends AdminSettingsModel
             ?>">
                                             <span class="icon-energy"></span>
                                             <?php 
-            _e( ' Plugins', WP_ADMINIFY_TD );
+            _e( ' Plugins', 'adminify' );
             ?>
                                             <span class="count tag is-rounded"><?php 
             echo  esc_html( count( $plugin_updates ) ) ;
@@ -1025,7 +1029,7 @@ class AdminBar extends AdminSettingsModel
             echo  WP_ADMINIFY_ASSETS ;
             ?>images/header/panel/plugins.svg" />
                                             <?php 
-            _e( ' Themes', WP_ADMINIFY_TD );
+            _e( ' Themes', 'adminify' );
             ?>
                                             <span class="count tag is-rounded"><?php 
             echo  esc_html( count( $theme_updates ) ) ;
@@ -1041,12 +1045,12 @@ class AdminBar extends AdminSettingsModel
 
                         <div class="panel-insider">
                             <h4 class="title"><?php 
-        _e( 'Preferences', WP_ADMINIFY_TD );
+        _e( 'Preferences', 'adminify' );
         ?></h4>
                             <ul>
                                 <li>
                                     <?php 
-        _e( 'Screen Tab Hide', WP_ADMINIFY_TD );
+        _e( 'Screen Tab Hide', 'adminify' );
         ?>
                                     <label class="admnify-switcher is-pulled-right">
                                         <input type="checkbox" id="screen-option-switcher-btn" <?php 
@@ -1057,7 +1061,7 @@ class AdminBar extends AdminSettingsModel
                                 </li>
                                 <li>
                                     <?php 
-        _e( 'Help Tab Hide ', WP_ADMINIFY_TD );
+        _e( 'Help Tab Hide ', 'adminify' );
         ?>
                                     <label class="admnify-switcher is-pulled-right">
                                         <input type="checkbox" id="help-option-switcher-btn" <?php 
@@ -1068,7 +1072,7 @@ class AdminBar extends AdminSettingsModel
                                 </li>
                                 <li>
                                     <?php 
-        _e( 'Hide WP Links', WP_ADMINIFY_TD );
+        _e( 'Hide WP Links', 'adminify' );
         ?>
                                     <label class="admnify-switcher is-pulled-right">
                                         <input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
@@ -1083,7 +1087,7 @@ class AdminBar extends AdminSettingsModel
 
                     <!-- <div class="user-notification-area pb-5">
                         <h4><?php 
-        //_e('All Notifications', WP_ADMINIFY_TD);
+        //_e('All Notifications', 'adminify');
         ?></h4>
                         <ul class="m-0 p-0">
                             <li>

@@ -29,7 +29,7 @@ class WidgetSettings extends AdminSettingsModel
         }
 
         \ADMINIFY::createSection($this->prefix, array(
-            'title' => __('Widget Settings', WP_ADMINIFY_TD),
+            'title' => __('Widget Settings', 'adminify'),
             'id'    => 'widget_settings',
             'icon'  => 'dashicons dashicons-admin-appearance',
         ));

@@ -28,29 +28,29 @@ class ServerInfo_Htaccess_Details
         $server_info = new ServerInfo();
 
         $help = '<span class="dashicons dashicons-editor-help"></span>';
-        $enabled = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Enabled', WP_ADMINIFY_TD) . '</span>';
-        $disabled = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Disabled', WP_ADMINIFY_TD) . '</span>';
-        $yes = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Yes', WP_ADMINIFY_TD) . '</span>';
-        $no = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('No', WP_ADMINIFY_TD) . '</span>';
-        $entered = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Defined', WP_ADMINIFY_TD) . '</span>';
-        $not_entered = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Not defined', WP_ADMINIFY_TD) . '</span>';
-        $sec_key = '<span class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('Please enter this security key in the wp-confiq.php file', WP_ADMINIFY_TD) . '!</span>';
+        $enabled = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Enabled', 'adminify') . '</span>';
+        $disabled = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Disabled', 'adminify') . '</span>';
+        $yes = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Yes', 'adminify') . '</span>';
+        $no = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('No', 'adminify') . '</span>';
+        $entered = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Defined', 'adminify') . '</span>';
+        $not_entered = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Not defined', 'adminify') . '</span>';
+        $sec_key = '<span class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('Please enter this security key in the wp-confiq.php file', 'adminify') . '!</span>';
 ?>
         <div class="wrap">
             <h1>
-                <?php echo Utils::admin_page_title(esc_html__('.htaccess file', WP_ADMINIFY_TD)); ?>
+                <?php echo Utils::admin_page_title(esc_html__('.htaccess file', 'adminify')); ?>
             </h1>
         </div>
 
         <p style="color: #ce2754; font-weight: bold">
             <?php $name = '.htaccess';
-            printf(wp_kses_post(__('For security reasons you can only read the %1$s file! Please connect to your server and modify the file in a file editor.', WP_ADMINIFY_TD)), $name); ?>
+            printf(wp_kses_post(__('For security reasons you can only read the %1$s file! Please connect to your server and modify the file in a file editor.', 'adminify')), $name); ?>
         </p>
 
         <p>
-            <?php esc_html_e('The .htaccess is a distributed configuration file, and is how Apache server handles configuration changes on a per-directory basis.', WP_ADMINIFY_TD); ?>
+            <?php esc_html_e('The .htaccess is a distributed configuration file, and is how Apache server handles configuration changes on a per-directory basis.', 'adminify'); ?>
             <br>
-            <a href="https://wordpress.org/support/article/htaccess/" target="_blank" rel="noopener"><?php esc_html_e('Learn more about the .htaccess file in WordPress.', WP_ADMINIFY_TD); ?></a>
+            <a href="https://wordpress.org/support/article/htaccess/" target="_blank" rel="noopener"><?php esc_html_e('Learn more about the .htaccess file in WordPress.', 'adminify'); ?></a>
         </p>
 
         <?php
@@ -63,7 +63,7 @@ class ServerInfo_Htaccess_Details
 
         if ($file) { ?>
             <p>
-                <?php echo esc_html__('.htaccess file was found at:', WP_ADMINIFY_TD) . ' <strong>' . esc_html($file) . '</strong>'; ?>
+                <?php echo esc_html__('.htaccess file was found at:', 'adminify') . ' <strong>' . esc_html($file) . '</strong>'; ?>
                 <br>
             </p>
         <?php } ?>

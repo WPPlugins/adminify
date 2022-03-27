@@ -46,7 +46,7 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
             $fields[] = array(
                 'type'    => 'notice',
                 'style'   => 'warning',
-                'title'   => __( 'Sortable Taxonomies', WP_ADMINIFY_TD ),
+                'title'   => __( 'Sortable Taxonomies', 'adminify' ),
                 'content' => Utils::adminify_upgrade_pro(),
             );
         }
@@ -69,8 +69,8 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
             $fields[] = array(
                 'id'          => 'pto_user_roles',
                 'type'        => 'select',
-                'title'       => __( 'Disable for', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select User roles you want to show', WP_ADMINIFY_TD ),
+                'title'       => __( 'Disable for', 'adminify' ),
+                'placeholder' => __( 'Select User roles you want to show', 'adminify' ),
                 'options'     => 'roles',
                 'multiple'    => true,
                 'chosen'      => true,
@@ -79,8 +79,8 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
             $fields[] = array(
                 'id'         => 'pto_posts',
                 'type'       => 'checkbox',
-                'title'      => __( 'Sortable Post Types', WP_ADMINIFY_TD ),
-                'subtitle'   => __( 'Select Post Types for sorting', WP_ADMINIFY_TD ),
+                'title'      => __( 'Sortable Post Types', 'adminify' ),
+                'subtitle'   => __( 'Select Post Types for sorting', 'adminify' ),
                 'options'    => 'post_types',
                 'query_args' => array(
                 'orderby' => 'post_title',
@@ -116,7 +116,7 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
             $fields[] = array(
                 'id'         => 'pto_media',
                 'type'       => 'switcher',
-                'title'      => __( 'Media Sortable', WP_ADMINIFY_TD ),
+                'title'      => __( 'Media Sortable', 'adminify' ),
                 'text_on'    => 'Enabled',
                 'text_off'   => 'Disabled',
                 'text_width' => 100,
@@ -135,7 +135,7 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
             $this->post_types_order_media( $fields );
             // Post Types Order Section
             \ADMINIFY::createSection( $this->prefix, array(
-                'title'  => __( 'Post Types Order', WP_ADMINIFY_TD ),
+                'title'  => __( 'Post Types Order', 'adminify' ),
                 'id'     => 'post_types_order_section',
                 'parent' => 'module_settings',
                 'icon'   => 'fas fa-sort-amount-up-alt',

@@ -38,7 +38,7 @@ if (!class_exists('GooglePageSpeed')) {
 
             add_action('admin_menu', [$this, 'GooglePageSpeed'], 47);
 
-            add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts']);
+            add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts'], 100);
 
             add_action('wp_ajax_adminify_page_speed', [$this, 'handle_adminify_page_speed']);
 
@@ -67,8 +67,8 @@ if (!class_exists('GooglePageSpeed')) {
 
             add_submenu_page(
                 'wp-adminify-settings',
-                esc_html__('Google Pagespeed Insights by WP Adminify', WP_ADMINIFY_TD),
-                esc_html__('Pagespeed Insights', WP_ADMINIFY_TD),
+                esc_html__('Google Pagespeed Insights by WP Adminify', 'adminify'),
+                esc_html__('Pagespeed Insights', 'adminify'),
                 apply_filters('jltwp_adminify_capability', 'manage_options'),
                 'adminify-pagespeed-insights', // Page slug, will be displayed in URL
                 [$this, 'jltwp_adminify_menu_editor_contents']

@@ -33,7 +33,7 @@ class Others_Section extends Customize_Model
         $login_form_others[] = array(
             'id'       => 'login_form_button_remember_me',
             'type'     => 'switcher',
-            'title'    => __('Hide Remember Me?', WP_ADMINIFY_TD),
+            'title'    => __('Hide Remember Me?', 'adminify'),
             'text_on'  => 'Show',
             'text_off' => 'Hide',
             'default'  => $this->get_default_field('login_form_button_remember_me'),
@@ -43,7 +43,7 @@ class Others_Section extends Customize_Model
         $login_form_others[] = array(
             'id'       => 'login_form_disable_login_shake',
             'type'     => 'switcher',
-            'title'    => __('Disable Login shake?', WP_ADMINIFY_TD),
+            'title'    => __('Disable Login shake?', 'adminify'),
             'default'  => $this->get_default_field('login_form_disable_login_shake'),
             'text_on'  => 'Yes',
             'text_off' => 'No',
@@ -53,7 +53,7 @@ class Others_Section extends Customize_Model
         $login_form_others[] = array(
             'id'       => 'login_form_disable_lost_pass',
             'type'     => 'switcher',
-            'title'    => __('Disable Lost Password?', WP_ADMINIFY_TD),
+            'title'    => __('Disable Lost Password?', 'adminify'),
             'default'  => $this->get_default_field('login_form_disable_lost_pass'),
             'text_on'  => 'Yes',
             'text_off' => 'No',
@@ -63,7 +63,7 @@ class Others_Section extends Customize_Model
         $login_form_others[] = array(
             'id'       => 'login_form_disable_back_to_site',
             'type'     => 'switcher',
-            'title'    => __('Disable "Back to Website" ?', WP_ADMINIFY_TD),
+            'title'    => __('Disable "Back to Website" ?', 'adminify'),
             'default'  => $this->get_default_field('login_form_disable_back_to_site'),
             'text_on'  => 'Yes',
             'text_off' => 'No',
@@ -88,7 +88,7 @@ class Others_Section extends Customize_Model
             $this->prefix,
             array(
                 'assign' => 'jltwp_adminify_customizer_login_others_section',
-                'title'  => __('Others', WP_ADMINIFY_TD),
+                'title'  => __('Others', 'adminify'),
                 'fields' => $login_form_others
             )
         );

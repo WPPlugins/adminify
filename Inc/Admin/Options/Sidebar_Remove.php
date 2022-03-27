@@ -97,7 +97,7 @@ class Sidebar_Remove extends AdminSettingsModel
 
         // Sidebar Widgets Section
         \ADMINIFY::createSection($this->prefix, array(
-            'title'  => __('Sidebar Widgets', WP_ADMINIFY_TD),
+            'title'  => __('Sidebar Widgets', 'adminify'),
             'id'     => 'sidebar_widgets',
             'parent' => 'widget_settings',
             'icon'   => 'dashicons dashicons-align-pull-right',
@@ -105,7 +105,7 @@ class Sidebar_Remove extends AdminSettingsModel
                 array(
                     'type'    => 'subheading',
                     'content'   => Utils::adminfiy_help_urls(
-                        __('Sidebar Widgets Settings', WP_ADMINIFY_TD),
+                        __('Sidebar Widgets Settings', 'adminify'),
                         'https://wpadminify.com/kb/wp-widget-settings/',
                         'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                         'https://www.facebook.com/groups/jeweltheme',
@@ -115,7 +115,7 @@ class Sidebar_Remove extends AdminSettingsModel
                 array(
                     'id'       => 'sidebar_widgets_disable_gutenberg_editor',
                     'type'     => 'switcher',
-                    'title'    => __('Disable Gutenberg editor in sidebar widgets', WP_ADMINIFY_TD),
+                    'title'    => __('Disable Gutenberg editor in sidebar widgets', 'adminify'),
                     'text_on'  => 'Yes',
                     'text_off' => 'No',
                     'default'  => $this->get_default_field('widget_settings')['sidebar_widgets_disable_gutenberg_editor'],

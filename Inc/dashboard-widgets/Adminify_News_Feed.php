@@ -33,7 +33,7 @@ class Adminify_News_Feed
     {
         wp_add_dashboard_widget(
             'jltwp_adminify_dash_news_feed',
-            esc_html__('News Feed - Jewel Theme', WP_ADMINIFY_TD),
+            esc_html__('News Feed - Jewel Theme', 'adminify'),
             [$this, 'jltwp_adminify_news_feed_details']
         );
     }
@@ -51,18 +51,18 @@ class Adminify_News_Feed
     {
         $base_actions = [
             'blog' => [
-                'title' => esc_html__('Blog', WP_ADMINIFY_TD),
+                'title' => esc_html__('Blog', 'adminify'),
                 'link' => 'https://master-addons.com/blog/',
             ],
             'help' => [
-                'title' => esc_html__('Help', WP_ADMINIFY_TD),
+                'title' => esc_html__('Help', 'adminify'),
                 'link' => 'https://master-addons.com/docs/',
             ],
         ];
 
         $additions_actions = [
             'go-pro' => [
-                'title' => esc_html__('Go Pro', WP_ADMINIFY_TD),
+                'title' => esc_html__('Go Pro', 'adminify'),
                 'link' => 'https://bit.ly/2ly5eaQ#utm_source=dashboard&utm_medium=dashboard&utm_campaign=Dashboard&utm_term=dashboard&utm_content=dashboard',
             ],
         ];
@@ -89,7 +89,7 @@ class Adminify_News_Feed
         echo '<div class="wp-adminify-news-feed-posts">';
         wp_widget_rss_output(array(
             'url'          => 'https://jeweltheme.com/feed',
-            'title'        => esc_html__('Jewel Theme News & Updates', WP_ADMINIFY_TD),
+            'title'        => esc_html__('Jewel Theme News & Updates', 'adminify'),
             'items'        => 5,
             'show_summary' => 0,
             'show_author'  => 0,
@@ -106,7 +106,7 @@ class Adminify_News_Feed
                         <a href="<?php echo esc_attr($action['link']); ?>" target="_blank">
                             <?php echo esc_html($action['title']); ?>
                             <span class="screen-reader-text">
-                                <?php echo __('(opens in a new window)', WP_ADMINIFY_TD); ?>
+                                <?php echo __('(opens in a new window)', 'adminify'); ?>
                             </span>
                             <span aria-hidden="true" class="dashicons dashicons-external">
                             </span>

@@ -28,35 +28,35 @@ class ServerInfo_PHP_INI_Details
         $server_info = new ServerInfo();
 
         $help = '<span class="dashicons dashicons-editor-help"></span>';
-        $enabled = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Enabled', WP_ADMINIFY_TD) . '</span>';
-        $disabled = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Disabled', WP_ADMINIFY_TD) . '</span>';
-        $yes = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Yes', WP_ADMINIFY_TD) . '</span>';
-        $no = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('No', WP_ADMINIFY_TD) . '</span>';
-        $entered = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Defined', WP_ADMINIFY_TD) . '</span>';
-        $not_entered = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Not defined', WP_ADMINIFY_TD) . '</span>';
-        $sec_key = '<span class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('Please enter this security key in the wp-confiq.php file', WP_ADMINIFY_TD) . '!</span>';
+        $enabled = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Enabled', 'adminify') . '</span>';
+        $disabled = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Disabled', 'adminify') . '</span>';
+        $yes = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Yes', 'adminify') . '</span>';
+        $no = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('No', 'adminify') . '</span>';
+        $entered = '<span class="adminify-compability enable"><span class="dashicons dashicons-yes"></span> ' . esc_html__('Defined', 'adminify') . '</span>';
+        $not_entered = '<span class="adminify-compability disable"><span class="dashicons dashicons-no"></span> ' . esc_html__('Not defined', 'adminify') . '</span>';
+        $sec_key = '<span class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('Please enter this security key in the wp-confiq.php file', 'adminify') . '!</span>';
 ?>
-    <div class="wrap">
+        <div class="wrap">
 
-        <h1>
-            <?php echo Utils::admin_page_title(esc_html__('PHP_INI_Details File', WP_ADMINIFY_TD)); ?>
-        </h1>
+            <h1>
+                <?php echo Utils::admin_page_title(esc_html__('PHP_INI_Details File', 'adminify')); ?>
+            </h1>
 
-        <p style="color: #ce2754; font-weight: bold">
-            <?php $name = 'php.ini';
-            printf(wp_kses_post(__('For security reasons you can only read the %1$s file! Please connect to your server and modify the file in a file editor.', WP_ADMINIFY_TD)), $name); ?>
-        </p>
+            <p style="color: #ce2754; font-weight: bold">
+                <?php $name = 'php.ini';
+                printf(wp_kses_post(__('For security reasons you can only read the %1$s file! Please connect to your server and modify the file in a file editor.', 'adminify')), $name); ?>
+            </p>
 
-        <p>
-            <strong><?php esc_html_e('To affect your custom configuration in the php.ini file, you have to save the file in the "../wp-admin" folder.', WP_ADMINIFY_TD); ?></strong>
-        </p>
+            <p>
+                <strong><?php esc_html_e('To affect your custom configuration in the php.ini file, you have to save the file in the "../wp-admin" folder.', 'adminify'); ?></strong>
+            </p>
 
-        <p>
-            <?php esc_html_e("The PHP configuration file, php.ini, is the final and most immediate way to affect PHP's functionality. The php.ini file is read each time PHP is initialized.", WP_ADMINIFY_TD); ?>
-            <br>
-            <a href="https://www.php.net/manual/en/ini.core.php" target="_blank" rel="noopener"><?php esc_html_e('Learn more about the php.ini file.', WP_ADMINIFY_TD); ?></a>
-        </p>
-    </div>
+            <p>
+                <?php esc_html_e("The PHP configuration file, php.ini, is the final and most immediate way to affect PHP's functionality. The php.ini file is read each time PHP is initialized.", 'adminify'); ?>
+                <br>
+                <a href="https://www.php.net/manual/en/ini.core.php" target="_blank" rel="noopener"><?php esc_html_e('Learn more about the php.ini file.', 'adminify'); ?></a>
+            </p>
+        </div>
 
         <?php
 
@@ -68,7 +68,7 @@ class ServerInfo_PHP_INI_Details
 
         if ($file) { ?>
             <p>
-                <?php echo esc_html__('php.ini file was found at:', WP_ADMINIFY_TD) . ' <strong>' . esc_html($file) . '</strong>'; ?>
+                <?php echo esc_html__('php.ini file was found at:', 'adminify') . ' <strong>' . esc_html($file) . '</strong>'; ?>
                 <br>
             </p>
         <?php } ?>
@@ -122,7 +122,7 @@ class ServerInfo_PHP_INI_Details
         WP_Filesystem();
 
         // Show this notice, if no file exist
-        $content = esc_html__('php.ini file not found!', WP_ADMINIFY_TD);
+        $content = esc_html__('php.ini file not found!', 'adminify');
 
         // Check if "php.ini" file exist
         if (
@@ -132,7 +132,7 @@ class ServerInfo_PHP_INI_Details
 
             // Check if the file content is empty
             if ($wp_filesystem->get_contents($file) == '') {
-                $content = esc_html__('File content is empty.', WP_ADMINIFY_TD);
+                $content = esc_html__('File content is empty.', 'adminify');
             }
         }
 

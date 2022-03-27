@@ -33,7 +33,7 @@ class Tweaks_Attachments extends AdminSettingsModel
         $attachment_fields[] = array(
             'type'    => 'subheading',
             'content'   => Utils::adminfiy_help_urls(
-                __('Redirect attachment single page URLs to parent post URL to avoid indexing these pages.', WP_ADMINIFY_TD),
+                __('Redirect attachment single page URLs to parent post URL to avoid indexing these pages.', 'adminify'),
                 'https://wpadminify.com/kb/wp-adminify-tweaks/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -44,10 +44,10 @@ class Tweaks_Attachments extends AdminSettingsModel
         $attachment_fields[] = array(
             'id'         => 'thumbnails_rss_feed',
             'type'       => 'switcher',
-            'title'      => __('Show Thumbnails on RSS Feed', WP_ADMINIFY_TD),
-            'subtitle'   => __('Show Post Thumbnails on RSS excerpt and Content Feed', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => __('Show Thumbnails on RSS Feed', 'adminify'),
+            'subtitle'   => __('Show Post Thumbnails on RSS excerpt and Content Feed', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('thumbnails_rss_feed'),
         );
@@ -55,10 +55,10 @@ class Tweaks_Attachments extends AdminSettingsModel
         $attachment_fields[] = array(
             'id'         => 'remove_image_link',
             'type'       => 'switcher',
-            'title'      => __('Remove Image Link', WP_ADMINIFY_TD),
-            'subtitle'   => __('Remove Default Image Link', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => __('Remove Image Link', 'adminify'),
+            'subtitle'   => __('Remove Default Image Link', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('remove_image_link'),
         );
@@ -66,11 +66,11 @@ class Tweaks_Attachments extends AdminSettingsModel
         $attachment_fields[] = array(
             'id'         => 'remove_attachment',
             'type'       => 'switcher',
-            'title'      => __('Disable Attachments', WP_ADMINIFY_TD),
-            'subtitle'   => __('Redirect attachment pages archives to parent post URL', WP_ADMINIFY_TD),
-            'label'      => __('Every image or other file attached to post has it\'s own URL and sometimes it can hurt your SEO if these URLs will be indexed by search engines.', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => __('Disable Attachments', 'adminify'),
+            'subtitle'   => __('Redirect attachment pages archives to parent post URL', 'adminify'),
+            'label'      => __('Every image or other file attached to post has it\'s own URL and sometimes it can hurt your SEO if these URLs will be indexed by search engines.', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('remove_attachment'),
         );
@@ -78,9 +78,9 @@ class Tweaks_Attachments extends AdminSettingsModel
         $attachment_fields[] = array(
             'id'         => 'disable_pdf_thumbnail',
             'type'       => 'switcher',
-            'title'      => __('Disable PDF Thumbnails Preview', WP_ADMINIFY_TD),
-            'text_on'    => __('Yes', WP_ADMINIFY_TD),
-            'text_off'   => __('No', WP_ADMINIFY_TD),
+            'title'      => __('Disable PDF Thumbnails Preview', 'adminify'),
+            'text_on'    => __('Yes', 'adminify'),
+            'text_off'   => __('No', 'adminify'),
             'text_width' => 80,
             'default'    => $this->get_default_field('disable_pdf_thumbnail'),
         );
@@ -100,7 +100,7 @@ class Tweaks_Attachments extends AdminSettingsModel
         \ADMINIFY::createSection(
             $this->prefix,
             array(
-                'title'       => __('Attachments', WP_ADMINIFY_TD),
+                'title'       => __('Attachments', 'adminify'),
                 'parent'      => 'tweaks_performance',
                 'icon'        => 'far fa-file-alt',
                 'fields'      => $attachment_fields

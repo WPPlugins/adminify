@@ -40,7 +40,7 @@ class Icons_Library
         // Add Dashicons to Icon Picker Library
 
         $icons[]  = array(
-            'title' => __('Dashicons', WP_ADMINIFY_TD),
+            'title' => __('Dashicons', 'adminify'),
             'icons' => [
                 "dashicons dashicons-menu",
                 "dashicons dashicons-admin-site",
@@ -280,7 +280,7 @@ class Icons_Library
 
 
         $icons[]  = array(
-            'title' => __('Simple Line Icons', WP_ADMINIFY_TD),
+            'title' => __('Simple Line Icons', 'adminify'),
             'icons' => [
                 "icon-user",
                 "icon-people",

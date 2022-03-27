@@ -32,17 +32,17 @@ class Credits_Section extends Customize_Model
     {
         $credit_fields[] = array(
             'type'    => 'heading',
-            'content' => __('Show Some Love', WP_ADMINIFY_TD),
+            'content' => __('Show Some Love', 'adminify'),
         );
         $credit_fields[] = array(
             'type'    => 'notice',
             'style'   => 'normal',
-            'content' => __('Show some love and help others to learn about this free plugin by adding a Powered by WP Adminify Logo to your login page', WP_ADMINIFY_TD),
+            'content' => __('Show some love and help others to learn about this free plugin by adding a Powered by WP Adminify Logo to your login page', 'adminify'),
         );
         $credit_fields[] = array(
             'id'       => 'jltwp_adminify_credits',
             'type'     => 'switcher',
-            'title'    => __('Enable Credits?', WP_ADMINIFY_TD),
+            'title'    => __('Enable Credits?', 'adminify'),
             'text_on'  => 'Yes',
             'text_off' => 'No',
             'default'  => $this->get_default_field('jltwp_adminify_credits'),
@@ -51,7 +51,7 @@ class Credits_Section extends Customize_Model
         $credit_fields[] = array(
             'id'         => 'credits_text_color',
             'type'       => 'color',
-            'title'      => __('Text Color', WP_ADMINIFY_TD),
+            'title'      => __('Text Color', 'adminify'),
             'class'      => 'wp-adminify-cs',
             'dependency' => array('jltwp_adminify_credits', '==', 'true'),
         );
@@ -64,7 +64,7 @@ class Credits_Section extends Customize_Model
         $credit_fields[] = array(
             'id'                    => 'credits_logo_position',
             'type'                  => 'background',
-            'title'                 => __('Position', WP_ADMINIFY_TD),
+            'title'                 => __('Position', 'adminify'),
             'background_color'      => false,
             'background_image'      => false,
             'background_position'   => true,
@@ -98,7 +98,7 @@ class Credits_Section extends Customize_Model
             $this->prefix,
             array(
                 'assign' => 'jltwp_adminify_customizer_credits_section',
-                'title'  => __('Credits', WP_ADMINIFY_TD),
+                'title'  => __('Credits', 'adminify'),
                 'fields' => $credit_fields
             )
         );

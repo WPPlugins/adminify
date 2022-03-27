@@ -19,15 +19,15 @@ class Login_Form_Fields extends Customize_Model
     {
         return [
             'login_form_fields' => array(
-            'label_username'          => __( 'Username or Email Address', WP_ADMINIFY_TD ),
-            'fields_user_placeholder' => __( 'Username/Email', WP_ADMINIFY_TD ),
-            'fields_pass_placeholder' => __( 'Password', WP_ADMINIFY_TD ),
-            'label_password'          => __( 'Password', WP_ADMINIFY_TD ),
-            'label_remember_me'       => __( 'Remember Me', WP_ADMINIFY_TD ),
-            'input_login'             => __( 'Log In', WP_ADMINIFY_TD ),
-            'label_lost_password'     => __( 'Lost your password?', WP_ADMINIFY_TD ),
-            'label_back_to_site'      => __( 'Back to ', WP_ADMINIFY_TD ),
-            'label_register'          => __( 'Register', WP_ADMINIFY_TD ),
+            'label_username'          => __( 'Username or Email Address', 'adminify' ),
+            'fields_user_placeholder' => __( 'Username/Email', 'adminify' ),
+            'fields_pass_placeholder' => __( 'Password', 'adminify' ),
+            'label_password'          => __( 'Password', 'adminify' ),
+            'label_remember_me'       => __( 'Remember Me', 'adminify' ),
+            'input_login'             => __( 'Log In', 'adminify' ),
+            'label_lost_password'     => __( 'Lost your password?', 'adminify' ),
+            'label_back_to_site'      => __( 'Back to ', 'adminify' ),
+            'label_register'          => __( 'Register', 'adminify' ),
             'style_label_font_size'   => 16,
             'style_fields_height'     => 50,
             'style_fields_font_size'  => 16,
@@ -59,30 +59,30 @@ class Login_Form_Fields extends Customize_Model
     {
         $login_form_fields[] = array(
             'id'      => 'label_username',
-            'title'   => __( 'Username', WP_ADMINIFY_TD ),
+            'title'   => __( 'Username', 'adminify' ),
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['label_username'],
         );
         $login_form_fields[] = array(
             'id'      => 'label_password',
             'type'    => 'text',
-            'title'   => __( 'Password', WP_ADMINIFY_TD ),
+            'title'   => __( 'Password', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_fields' )['label_password'],
         );
         $login_form_fields[] = array(
             'id'      => 'label_remember_me',
             'type'    => 'text',
-            'title'   => __( 'Remember Me', WP_ADMINIFY_TD ),
+            'title'   => __( 'Remember Me', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_fields' )['label_remember_me'],
         );
         $login_form_fields[] = array(
             'id'      => 'input_login',
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['input_login'],
-            'title'   => __( 'Login', WP_ADMINIFY_TD ),
+            'title'   => __( 'Login', 'adminify' ),
         );
         $login_form_fields[] = array(
-            'title'   => __( 'Register', WP_ADMINIFY_TD ),
+            'title'   => __( 'Register', 'adminify' ),
             'id'      => 'label_register',
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['label_register'],
@@ -90,13 +90,13 @@ class Login_Form_Fields extends Customize_Model
         $login_form_fields[] = array(
             'id'      => 'label_lost_password',
             'type'    => 'text',
-            'title'   => __( 'Lost Password', WP_ADMINIFY_TD ),
+            'title'   => __( 'Lost Password', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_fields' )['label_lost_password'],
         );
         $login_form_fields[] = array(
             'id'      => 'label_back_to_site',
             'type'    => 'text',
-            'title'   => __( 'Back to site', WP_ADMINIFY_TD ),
+            'title'   => __( 'Back to site', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_fields' )['label_back_to_site'],
         );
     }
@@ -114,13 +114,13 @@ class Login_Form_Fields extends Customize_Model
             'id'      => 'fields_user_placeholder',
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['fields_user_placeholder'],
-            'title'   => __( 'Username', WP_ADMINIFY_TD ),
+            'title'   => __( 'Username', 'adminify' ),
         );
         $login_form_placeholder[] = array(
             'id'      => 'fields_pass_placeholder',
             'type'    => 'text',
             'default' => $this->get_default_field( 'login_form_fields' )['fields_pass_placeholder'],
-            'title'   => __( 'Password', WP_ADMINIFY_TD ),
+            'title'   => __( 'Password', 'adminify' ),
         );
     }
     
@@ -136,7 +136,7 @@ class Login_Form_Fields extends Customize_Model
         $login_form_style[] = array(
             'id'      => 'style_label_font_size',
             'type'    => 'slider',
-            'title'   => __( 'Label Font Size', WP_ADMINIFY_TD ),
+            'title'   => __( 'Label Font Size', 'adminify' ),
             'unit'    => 'px',
             'min'     => 8,
             'max'     => 100,
@@ -146,7 +146,7 @@ class Login_Form_Fields extends Customize_Model
         $login_form_style[] = array(
             'id'      => 'style_fields_height',
             'type'    => 'slider',
-            'title'   => __( 'Field Height', WP_ADMINIFY_TD ),
+            'title'   => __( 'Field Height', 'adminify' ),
             'unit'    => 'px',
             'min'     => 8,
             'max'     => 100,
@@ -156,7 +156,7 @@ class Login_Form_Fields extends Customize_Model
         $login_form_style[] = array(
             'id'      => 'style_fields_font_size',
             'type'    => 'slider',
-            'title'   => __( 'Field Font Size', WP_ADMINIFY_TD ),
+            'title'   => __( 'Field Font Size', 'adminify' ),
             'unit'    => 'px',
             'min'     => 8,
             'max'     => 100,
@@ -165,20 +165,20 @@ class Login_Form_Fields extends Customize_Model
         );
         $login_form_style[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Field Background', WP_ADMINIFY_TD ),
+            'title'   => __( 'Field Background', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_style[] = array(
             'id'      => 'style_label_color',
             'type'    => 'color',
-            'title'   => __( 'Label Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Label Color', 'adminify' ),
             'default' => $this->get_default_field( 'login_form_fields' )['style_label_color'],
         );
         $login_form_style[] = array(
             'id'      => 'style_fields_color',
             'type'    => 'link_color',
-            'title'   => __( 'Input Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Input Color', 'adminify' ),
             'color'   => true,
             'hover'   => false,
             'visited' => false,
@@ -188,13 +188,13 @@ class Login_Form_Fields extends Customize_Model
         );
         $login_form_style[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Border', WP_ADMINIFY_TD ),
+            'title'   => __( 'Border', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_style[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Border Radius', WP_ADMINIFY_TD ),
+            'title'   => __( 'Border Radius', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
@@ -211,53 +211,53 @@ class Login_Form_Fields extends Customize_Model
     {
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Margin', WP_ADMINIFY_TD ),
+            'title'   => __( 'Margin', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Field Padding', WP_ADMINIFY_TD ),
+            'title'   => __( 'Field Padding', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'  => 'subheading',
-            'title' => __( 'Box Shadow', WP_ADMINIFY_TD ),
+            'title' => __( 'Box Shadow', 'adminify' ),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Color', WP_ADMINIFY_TD ),
+            'title'   => __( 'Color', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Horizontal', WP_ADMINIFY_TD ),
+            'title'   => __( 'Horizontal', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Vertical', WP_ADMINIFY_TD ),
+            'title'   => __( 'Vertical', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Blur', WP_ADMINIFY_TD ),
+            'title'   => __( 'Blur', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Spread', WP_ADMINIFY_TD ),
+            'title'   => __( 'Spread', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
         $login_form_advanced[] = array(
             'type'    => 'notice',
-            'title'   => __( 'Position', WP_ADMINIFY_TD ),
+            'title'   => __( 'Position', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
         );
@@ -286,19 +286,19 @@ class Login_Form_Fields extends Customize_Model
             'type' => 'tabbed',
             'tabs' => array(
             array(
-            'title'  => __( 'Label', WP_ADMINIFY_TD ),
+            'title'  => __( 'Label', 'adminify' ),
             'fields' => $login_form_fields,
         ),
             array(
-            'title'  => __( 'Placeholder', WP_ADMINIFY_TD ),
+            'title'  => __( 'Placeholder', 'adminify' ),
             'fields' => $login_form_placeholder,
         ),
             array(
-            'title'  => __( 'Style', WP_ADMINIFY_TD ),
+            'title'  => __( 'Style', 'adminify' ),
             'fields' => $login_form_style,
         ),
             array(
-            'title'  => __( 'Advance', WP_ADMINIFY_TD ),
+            'title'  => __( 'Advance', 'adminify' ),
             'fields' => $login_form_advanced,
         )
         ),

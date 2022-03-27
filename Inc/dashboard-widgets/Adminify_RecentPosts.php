@@ -24,7 +24,7 @@ class Adminify_RecentPosts
     {
         wp_add_dashboard_widget(
             'jltwp_adminify_dash_recent_posts',
-            esc_html__('Recent Posts - Adminify', WP_ADMINIFY_TD),
+            esc_html__('Recent Posts - Adminify', 'adminify'),
             [$this, 'jltwp_adminify_recent_posts_widget']
         );
     }
@@ -48,9 +48,9 @@ class Adminify_RecentPosts
                 <div class="wp-adminify-recent-posts">
                     <table class="adminify-recent-posts-table">
                         <tr>
-                            <th><?php echo esc_html__('Post Title', WP_ADMINIFY_TD); ?></th>
-                            <th><?php echo esc_html__('Author', WP_ADMINIFY_TD); ?></th>
-                            <th><?php echo esc_html__('Category', WP_ADMINIFY_TD); ?></th>
+                            <th><?php echo esc_html__('Post Title', 'adminify'); ?></th>
+                            <th><?php echo esc_html__('Author', 'adminify'); ?></th>
+                            <th><?php echo esc_html__('Category', 'adminify'); ?></th>
                             <th>
                                 <img src="<?php echo WP_ADMINIFY_ASSETS_IMAGE; ?>widgets/comment.svg" alt="Icon">
                             </th>
@@ -95,11 +95,11 @@ class Adminify_RecentPosts
                                 </td>
                                 <td>
                                     <?php
-                                    $categories_list = get_the_category_list(__(', ', WP_ADMINIFY_TD));
+                                    $categories_list = get_the_category_list(__(', ', 'adminify'));
                                     if ($categories_list) {
                                         printf(
                                             /* translators: %s: List of categories. */
-                                            '<div class="adminify-post-category">' . esc_html__('%s', WP_ADMINIFY_TD) . ' </div>',
+                                            '<div class="adminify-post-category">' . esc_html__('%s', 'adminify') . ' </div>',
                                             $categories_list // phpcs:ignore WordPress.Security.EscapeOutput
                                         );
                                     }
@@ -108,7 +108,7 @@ class Adminify_RecentPosts
                                 <td>
                                     <div class="adminify-post-comments">
                                         <span class="adminify-post-counter">
-                                            <?php comments_number(esc_html__('0', WP_ADMINIFY_TD), esc_html__('1', WP_ADMINIFY_TD), esc_html__('%', WP_ADMINIFY_TD)); ?>
+                                            <?php comments_number(esc_html__('0', 'adminify'), esc_html__('1', 'adminify'), esc_html__('%', 'adminify')); ?>
                                         </span>
                                     </div>
                                 </td>

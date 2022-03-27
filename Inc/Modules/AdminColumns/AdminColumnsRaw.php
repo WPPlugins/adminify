@@ -47,8 +47,8 @@ class AdminColumnsRaw
     {
         add_submenu_page(
             'wp-adminify-settings',
-            esc_html__('Admin Columns by WP Adminify', WP_ADMINIFY_TD),
-            esc_html__('Admin Columns', WP_ADMINIFY_TD),
+            esc_html__('Admin Columns by WP Adminify', 'adminify'),
+            esc_html__('Admin Columns', 'adminify'),
             apply_filters('jltwp_adminify_capability', 'manage_options'),
             'adminify-admin-columns', // Page slug, will be displayed in URL
             [$this, 'jltwp_adminify_admin_columns_contents']
@@ -79,11 +79,11 @@ class AdminColumnsRaw
         <div class="wrap">
             <div class="wp-adminify--admin-columns--editor--container">
                 <h1 class="wp-heading-inline">
-                    <?php _e('Admin Columns Editor', WP_ADMINIFY_TD); ?>
+                    <?php _e('Admin Columns Editor', 'adminify'); ?>
                 </h1>
                 <div class="wp-adminify--page--title--actions mt-4 is-pulled-right">
                     <button class="page-title-action mr-3">
-                        <?php _e('Save Settings', WP_ADMINIFY_TD); ?>
+                        <?php _e('Save Settings', 'adminify'); ?>
                     </button>
                 </div>
 
@@ -98,7 +98,7 @@ class AdminColumnsRaw
                                         <span class="icon is-small">
                                             <i class="dashicons dashicons-edit-page"></i>
                                         </span>
-                                        <span> <?php _e('Post Types', WP_ADMINIFY_TD); ?> </span>
+                                        <span> <?php _e('Post Types', 'adminify'); ?> </span>
                                     </a>
                                 </li>
                                 <li>
@@ -106,7 +106,7 @@ class AdminColumnsRaw
                                         <span class="icon is-small">
                                             <i class="dashicons dashicons-category"></i>
                                         </span>
-                                        <span> <?php _e('Taxonomies', WP_ADMINIFY_TD); ?> </span>
+                                        <span> <?php _e('Taxonomies', 'adminify'); ?> </span>
                                     </a>
                                 </li>
                             </ul>

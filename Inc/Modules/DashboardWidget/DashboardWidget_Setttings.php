@@ -100,23 +100,23 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $welcome_widget_fields[] = array(
                 'id'         => 'enable_custom_welcome_dash_widget',
                 'type'       => 'switcher',
-                'title'      => __( 'Enable Custom Welcome Panel?', WP_ADMINIFY_TD ),
-                'subtitle'   => __( 'Enable if you want to show any Elementor Template/Page on Welcome Panel', WP_ADMINIFY_TD ),
-                'text_on'    => __( 'Enable', WP_ADMINIFY_TD ),
-                'text_off'   => __( 'Disable', WP_ADMINIFY_TD ),
+                'title'      => __( 'Enable Custom Welcome Panel?', 'adminify' ),
+                'subtitle'   => __( 'Enable if you want to show any Elementor Template/Page on Welcome Panel', 'adminify' ),
+                'text_on'    => __( 'Enable', 'adminify' ),
+                'text_off'   => __( 'Disable', 'adminify' ),
                 'default'    => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['enable_custom_welcome_dash_widget'],
                 'text_width' => 100,
             );
             // Default Page
             $page_type_options = [
-                'specific_page' => __( 'Page', WP_ADMINIFY_TD ),
+                'specific_page' => __( 'Page', 'adminify' ),
             ];
             // Oxygen Builder Support
             
             if ( Utils::is_plugin_active( 'oxygen/functions.php' ) ) {
                 $page_oxygen_options = [];
                 $page_oxygen_options = [
-                    'oxygen_template' => __( 'Oxygen Template', WP_ADMINIFY_TD ),
+                    'oxygen_template' => __( 'Oxygen Template', 'adminify' ),
                 ];
                 $page_type_options = array_merge( $page_type_options, $page_oxygen_options );
             }
@@ -126,7 +126,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             if ( Utils::is_plugin_active( 'elementor/elementor.php' ) ) {
                 $page_elementory_options = [];
                 $page_elementory_options = [
-                    'elementor_template' => __( 'Elementor Template', WP_ADMINIFY_TD ),
+                    'elementor_template' => __( 'Elementor Template', 'adminify' ),
                 ];
                 $page_type_options = array_merge( $page_type_options, $page_elementory_options );
             }
@@ -134,8 +134,8 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $welcome_widget_fields[] = array(
                 'id'          => 'widget_template_type',
                 'type'        => 'button_set',
-                'title'       => __( 'Select Page/Template', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select an option', WP_ADMINIFY_TD ),
+                'title'       => __( 'Select Page/Template', 'adminify' ),
+                'placeholder' => __( 'Select an option', 'adminify' ),
                 'options'     => $page_type_options,
                 'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['widget_template_type'],
                 'dependency'  => array(
@@ -149,8 +149,8 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $welcome_widget_fields[] = array(
                 'id'          => 'custom_page',
                 'type'        => 'select',
-                'title'       => __( 'Select Page', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select a Page', WP_ADMINIFY_TD ),
+                'title'       => __( 'Select Page', 'adminify' ),
+                'placeholder' => __( 'Select a Page', 'adminify' ),
                 'options'     => 'pages',
                 'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['custom_page'],
                 'dependency'  => array(
@@ -165,8 +165,8 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 $welcome_widget_fields[] = array(
                     'id'          => 'oxygen_template_id',
                     'type'        => 'select',
-                    'title'       => __( 'Select Template', WP_ADMINIFY_TD ),
-                    'placeholder' => __( 'Select a Template', WP_ADMINIFY_TD ),
+                    'title'       => __( 'Select Template', 'adminify' ),
+                    'placeholder' => __( 'Select a Template', 'adminify' ),
                     'options'     => 'posts',
                     'query_args'  => array(
                     'post_type' => 'ct_template',
@@ -185,8 +185,8 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 $welcome_widget_fields[] = array(
                     'id'          => 'elementor_template_id',
                     'type'        => 'select',
-                    'title'       => __( 'Select Template', WP_ADMINIFY_TD ),
-                    'placeholder' => __( 'Select a Template', WP_ADMINIFY_TD ),
+                    'title'       => __( 'Select Template', 'adminify' ),
+                    'placeholder' => __( 'Select a Template', 'adminify' ),
                     'options'     => 'posts',
                     'query_args'  => array(
                     'post_type' => 'elementor_library',
@@ -202,7 +202,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             }
             $welcome_widget_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Dismissible', WP_ADMINIFY_TD ),
+                'title'      => __( 'Dismissible', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array(
@@ -215,9 +215,9 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $welcome_widget_fields[] = array(
                 'id'          => 'user_roles',
                 'type'        => 'select',
-                'title'       => __( 'Allowed User Roles', WP_ADMINIFY_TD ),
-                'subtitle'    => __( 'Allow users to access this section', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select a role', WP_ADMINIFY_TD ),
+                'title'       => __( 'Allowed User Roles', 'adminify' ),
+                'subtitle'    => __( 'Allow users to access this section', 'adminify' ),
+                'placeholder' => __( 'Select a role', 'adminify' ),
                 'chosen'      => true,
                 'multiple'    => true,
                 'options'     => 'roles',
@@ -247,7 +247,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $dash_widgets_setting[] = array(
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
-                __( 'Custom Dashboard & Welcome Widgets', WP_ADMINIFY_TD ),
+                __( 'Custom Dashboard & Welcome Widgets', 'adminify' ),
                 'https://wpadminify.com/kb/wordpress-custom-dashboard-widget',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
@@ -259,10 +259,10 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'type'  => 'tabbed',
                 'title' => '',
                 'tabs'  => array( array(
-                'title'  => __( 'Dashboard Widgets', WP_ADMINIFY_TD ),
+                'title'  => __( 'Dashboard Widgets', 'adminify' ),
                 'fields' => $dash_widgets,
             ), array(
-                'title'  => __( 'Welcome Widget', WP_ADMINIFY_TD ),
+                'title'  => __( 'Welcome Widget', 'adminify' ),
                 'fields' => $welcome_widgets,
             ) ),
             );
@@ -284,12 +284,12 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'type'                   => 'group',
                 'title'                  => '',
                 'max'                    => 2,
-                'max_text'               => __( 'Get <strong>Pro Version</strong> to Unlock this feature. <a href="https://wpadminify.com/pricing" target="_blank">Upgrade to Pro Now!</a>', WP_ADMINIFY_TD ),
-                'accordion_title_title'  => __( 'Dashboard Widget Name:', WP_ADMINIFY_TD ),
-                'accordion_title_prefix' => __( 'Dashboard Widget Name: ', WP_ADMINIFY_TD ),
+                'max_text'               => __( 'Get <strong>Pro Version</strong> to Unlock this feature. <a href="https://wpadminify.com/pricing" target="_blank">Upgrade to Pro Now!</a>', 'adminify' ),
+                'accordion_title_title'  => __( 'Dashboard Widget Name:', 'adminify' ),
+                'accordion_title_prefix' => __( 'Dashboard Widget Name: ', 'adminify' ),
                 'accordion_title_number' => true,
                 'accordion_title_auto'   => true,
-                'button_title'           => __( 'Add New Widget', WP_ADMINIFY_TD ),
+                'button_title'           => __( 'Add New Widget', 'adminify' ),
                 'fields'                 => $dashboard_group_fields,
             );
         }
@@ -301,43 +301,43 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $dashboard_group_fields[] = array(
                 'id'      => 'title',
                 'type'    => 'text',
-                'title'   => __( 'Widget Title', WP_ADMINIFY_TD ),
+                'title'   => __( 'Widget Title', 'adminify' ),
                 'default' => $this->get_default_field( 'dashboard_widget_types' )['dashboard_widgets']['title'],
             );
             $dashboard_group_fields[] = array(
                 'id'      => 'widget_pos',
                 'type'    => 'button_set',
-                'title'   => __( 'Widget Position', WP_ADMINIFY_TD ),
+                'title'   => __( 'Widget Position', 'adminify' ),
                 'options' => array(
-                'side'   => __( 'Side', WP_ADMINIFY_TD ),
-                'normal' => __( 'Normal', WP_ADMINIFY_TD ),
+                'side'   => __( 'Side', 'adminify' ),
+                'normal' => __( 'Normal', 'adminify' ),
             ),
                 'default' => $this->get_default_field( 'dashboard_widget_types' )['dashboard_widgets']['widget_pos'],
             );
             $dashboard_group_fields[] = array(
                 'id'      => 'widget_type',
                 'type'    => 'button_set',
-                'title'   => __( 'Content Type', WP_ADMINIFY_TD ),
+                'title'   => __( 'Content Type', 'adminify' ),
                 'options' => array(
-                'editor'    => __( 'Editor', WP_ADMINIFY_TD ),
-                'icon'      => __( 'Icon', WP_ADMINIFY_TD ),
-                'video'     => __( 'Video', WP_ADMINIFY_TD ),
-                'shortcode' => __( 'Shortcode', WP_ADMINIFY_TD ),
-                'rss_feed'  => __( 'RSS Feed', WP_ADMINIFY_TD ),
+                'editor'    => __( 'Editor', 'adminify' ),
+                'icon'      => __( 'Icon', 'adminify' ),
+                'video'     => __( 'Video', 'adminify' ),
+                'shortcode' => __( 'Shortcode', 'adminify' ),
+                'rss_feed'  => __( 'RSS Feed', 'adminify' ),
             ),
                 'default' => $this->get_default_field( 'dashboard_widget_types' )['dashboard_widgets']['widget_type'],
             );
             $dashboard_group_fields[] = array(
                 'id'         => 'dashw_video',
                 'type'       => 'fieldset',
-                'title'      => __( 'Video', WP_ADMINIFY_TD ),
+                'title'      => __( 'Video', 'adminify' ),
                 'fields'     => $dashboard_widget_video,
                 'dependency' => array( 'widget_type', '==', 'video' ),
             );
             $dashboard_group_fields[] = array(
                 'id'         => 'dashw_type_editor',
                 'type'       => 'wp_editor',
-                'title'      => __( 'Content', WP_ADMINIFY_TD ),
+                'title'      => __( 'Content', 'adminify' ),
                 'subtitle'   => 'Contents with Editor and HTML mode',
                 'height'     => '100px',
                 'dependency' => array( 'widget_type', '==', 'editor' ),
@@ -345,63 +345,63 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Icon', WP_ADMINIFY_TD ),
+                'title'      => __( 'Icon', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'icon' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Tooltip Text', WP_ADMINIFY_TD ),
+                'title'      => __( 'Tooltip Text', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'icon' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Link', WP_ADMINIFY_TD ),
+                'title'      => __( 'Link', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'icon' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Shortcode', WP_ADMINIFY_TD ),
+                'title'      => __( 'Shortcode', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'shortcode' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'RSS Feed URL', WP_ADMINIFY_TD ),
+                'title'      => __( 'RSS Feed URL', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'rss_feed' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'No. of Feed Posts', WP_ADMINIFY_TD ),
+                'title'      => __( 'No. of Feed Posts', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'rss_feed' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Show Excerpt?', WP_ADMINIFY_TD ),
+                'title'      => __( 'Show Excerpt?', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'rss_feed' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Show Date?', WP_ADMINIFY_TD ),
+                'title'      => __( 'Show Date?', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'rss_feed' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Show Author?', WP_ADMINIFY_TD ),
+                'title'      => __( 'Show Author?', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'rss_feed' ),
@@ -409,9 +409,9 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $dashboard_group_fields[] = array(
                 'id'          => 'user_roles',
                 'type'        => 'select',
-                'title'       => __( 'Allowed User Roles', WP_ADMINIFY_TD ),
-                'subtitle'    => __( 'Allow users to access this section', WP_ADMINIFY_TD ),
-                'placeholder' => __( 'Select a role', WP_ADMINIFY_TD ),
+                'title'       => __( 'Allowed User Roles', 'adminify' ),
+                'subtitle'    => __( 'Allow users to access this section', 'adminify' ),
+                'placeholder' => __( 'Select a role', 'adminify' ),
                 'chosen'      => true,
                 'multiple'    => true,
                 'options'     => 'roles',
@@ -424,37 +424,37 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $dashboard_widget_video[] = array(
                 'id'      => 'dashw_type_video_type',
                 'type'    => 'button_set',
-                'title'   => __( 'Video Type', WP_ADMINIFY_TD ),
+                'title'   => __( 'Video Type', 'adminify' ),
                 'options' => array(
-                'self_hosted' => __( 'Self Hosted ', WP_ADMINIFY_TD ),
-                'youtube'     => __( 'Youtube', WP_ADMINIFY_TD ),
-                'vimeo'       => __( 'Vimeo', WP_ADMINIFY_TD ),
+                'self_hosted' => __( 'Self Hosted ', 'adminify' ),
+                'youtube'     => __( 'Youtube', 'adminify' ),
+                'vimeo'       => __( 'Vimeo', 'adminify' ),
             ),
                 'default' => $this->get_default_field( 'dashboard_widget_types' )['dashboard_widgets']['dashw_video']['dashw_type_video_type'],
             );
             $dashboard_widget_video[] = array(
                 'type'    => 'notice',
-                'title'   => __( 'Text', WP_ADMINIFY_TD ),
+                'title'   => __( 'Text', 'adminify' ),
                 'style'   => 'warning',
                 'content' => Utils::adminify_upgrade_pro(),
             );
             $dashboard_widget_video[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Upload Video', WP_ADMINIFY_TD ),
+                'title'      => __( 'Upload Video', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'dashw_type_video_type', '==', 'self_hosted' ),
             );
             $dashboard_widget_video[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Youtube URL', WP_ADMINIFY_TD ),
+                'title'      => __( 'Youtube URL', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'dashw_type_video_type', '==', 'youtube' ),
             );
             $dashboard_widget_video[] = array(
                 'type'       => 'notice',
-                'title'      => __( 'Vimeo URL', WP_ADMINIFY_TD ),
+                'title'      => __( 'Vimeo URL', 'adminify' ),
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'dashw_type_video_type', '==', 'vimeo' ),
@@ -508,7 +508,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             $dash_widgets_setting = [];
             $this->dash_widget_setting_setup( $dash_widgets_setting );
             \ADMINIFY::createSection( $this->prefix, array(
-                'title'  => __( 'Dashboard Widget', WP_ADMINIFY_TD ),
+                'title'  => __( 'Dashboard Widget', 'adminify' ),
                 'icon'   => 'fas fa-bolt',
                 'fields' => $dash_widgets_setting,
             ) );
