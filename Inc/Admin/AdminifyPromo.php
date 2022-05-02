@@ -63,7 +63,7 @@ class AdminifyPromo
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Adminify Clone updated to protect SQL Query </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Background Color Changed issue fixed</span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Frontend content blank issue fixed </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Linux Server Dashboard broken issue fixed </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Ronded Menu Style background issue fixed </span><br>', 'adminify' ),

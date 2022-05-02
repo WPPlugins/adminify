@@ -2,7 +2,7 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 5.9.1
+Tested up to: 5.9.3
 Requires PHP: 5.3
 Stable tag: trunk
 License: GPLv2
@@ -383,6 +383,9 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.7 (27-03-2022)=
+* Fixed: Background color changed issue fixed
+
 = 2.0.6 (27-03-2022)=
 * Fixed: Adminify Clone updated to protect SQL Query
 * Fixed: After Installing WP Adminify, frontend content blank issue fixed
