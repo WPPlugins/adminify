@@ -1,1 +1,2049 @@
-"use strict";(self.webpackChunkadminify=self.webpackChunkadminify||[]).push([[1102],{9908:(e,t,r)=>{var a=r(538);a.Z.component("folder-app",r(4896).Z),a.Z.component("folders",r(450).Z),jQuery((function(e){e("#wp-adminify--folder-app").length&&new a.Z({el:"#wp-adminify--folder-app",template:"<folder-app></folder-app>"})}))},450:(e,t,r)=>{r.d(t,{Z:()=>o});const a={props:{folders:{type:Array,required:!0},folder_select_toggle:{type:Boolean,required:!0}},methods:{is_folder:function(e){return this.$parent.is_folder(e)},get_folder_url:function(e){return this.$parent.get_folder_url(e)},folderActions:function(e,t){this.$parent.folderActions(e,t)},showRenameFolderPopup:function(e){this.$parent.showRenameFolderPopup(e)},showDeleteFolderPopup:function(e){this.$parent.showDeleteFolderPopup(e)},showNewSubFolderPopup:function(e){this.$parent.showNewSubFolderPopup(e)}}};const o=(0,r(1900).Z)(a,(function(){var e=this,t=e.$createElement,r=e._self._c||t;return r("ul",e._l(e.folders,(function(t){return r("li",{key:t.term_id,staticClass:"folder--single-root has--sub-menu",class:e.is_folder(t)?"active":"",attrs:{"data-folder":t.term_id}},[r("a",{style:{color:t.color},attrs:{href:e.get_folder_url(t)},on:{contextmenu:function(r){return e.folderActions(r,t)}}},[r("span",{staticClass:"wp-adminify--folder-left"},[r("span",{staticClass:"wp-adminify--icon-control"},[e.folder_select_toggle?e._e():r("span",{staticClass:"wp-adminify--icon dashicons dashicons-open-folder"}),e._v(" "),e.folder_select_toggle?r("input",{directives:[{name:"model",rawName:"v-model",value:t.selected,expression:"_folder.selected"}],staticClass:"wp-adminify--control",attrs:{type:"checkbox"},domProps:{checked:Array.isArray(t.selected)?e._i(t.selected,null)>-1:t.selected},on:{"!click":function(e){e.stopPropagation()},change:function(r){var a=t.selected,o=r.target,i=!!o.checked;if(Array.isArray(a)){var n=e._i(a,null);o.checked?n<0&&e.$set(t,"selected",a.concat([null])):n>-1&&e.$set(t,"selected",a.slice(0,n).concat(a.slice(n+1)))}else e.$set(t,"selected",i)}}}):e._e()]),e._v(" "),r("span",{staticClass:"wp-adminify--name"},[e._v(e._s(t.name))])]),e._v(" "),r("span",{staticClass:"wp-adminify--count"},[e._v(e._s(t.count))])]),e._v(" "),t.children.length?r("folders",{staticClass:"folder--sub-lists",attrs:{folders:t.children,folder_select_toggle:e.folder_select_toggle}}):e._e(),e._v(" "),r("ul",{staticClass:"adminify--sub-menu"},[r("li",[r("a",{attrs:{href:"#"},on:{click:function(r){return r.preventDefault(),r.stopPropagation(),e.showNewSubFolderPopup(t)}}},[e._v("New Sub-folder")])]),e._v(" "),r("li",[r("a",{attrs:{href:"#"},on:{click:function(r){return r.preventDefault(),r.stopPropagation(),e.showRenameFolderPopup(t)}}},[e._v("Rename")])]),e._v(" "),r("li",[r("a",{attrs:{href:"#"},on:{click:function(r){return r.preventDefault(),r.stopPropagation(),e.showDeleteFolderPopup(t)}}},[e._v("Delete")])])])],1)})),0)}),[],!1,null,null,null).exports},4896:(e,t,r)=>{r.d(t,{Z:()=>d});var a=r(1955);function o(e,t){var r="undefined"!=typeof Symbol&&e[Symbol.iterator]||e["@@iterator"];if(!r){if(Array.isArray(e)||(r=function(e,t){if(!e)return;if("string"==typeof e)return i(e,t);var r=Object.prototype.toString.call(e).slice(8,-1);"Object"===r&&e.constructor&&(r=e.constructor.name);if("Map"===r||"Set"===r)return Array.from(e);if("Arguments"===r||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r))return i(e,t)}(e))||t&&e&&"number"==typeof e.length){r&&(e=r);var a=0,o=function(){};return{s:o,n:function(){return a>=e.length?{done:!0}:{done:!1,value:e[a++]}},e:function(e){throw e},f:o}}throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.")}var n,l=!0,s=!1;return{s:function(){r=r.call(e)},n:function(){var e=r.next();return l=e.done,e},e:function(e){s=!0,n=e},f:function(){try{l||null==r.return||r.return()}finally{if(s)throw n}}}}function i(e,t){(null==t||t>e.length)&&(t=e.length);for(var r=0,a=new Array(t);r<t;r++)a[r]=e[r];return a}function n(e,t,r){return t in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}var l=jQuery;const s={data:function(){var e;return n(e={post_type:"",post_type_tax:"",folders:[],filter_folder:"",total_uncat_posts:""},"total_uncat_posts",""),n(e,"folder_select_toggle",!1),n(e,"create_folder_popup",!1),n(e,"new_folder_name",null),n(e,"create_folder_error",null),n(e,"rename_folder_popup",!1),n(e,"rename_folder_name",null),n(e,"rename_folder_error",null),n(e,"delete_folder_popup",!1),n(e,"delete_folder_error",null),n(e,"color_tags",["#7B61FF","#0347FF","#F24AE1","#ED2E7E","#FFC804","#00BA88"]),n(e,"active_color_tag","#7B61FF"),n(e,"currentView","all"),n(e,"sort","a-z"),n(e,"is_pro",!!wp_adminify__folder_data.is_pro),n(e,"pro_notice",wp_adminify__folder_data.pro_notice),n(e,"total_posts",{"auto-draft":0,draft:0,future:0,inherit:0,pending:0,private:0,publish:0,"request-completed":0,"request-confirmed":0,"request-failed":0,"request-pending":0,trash:0}),e},mounted:function(){this.post_type=wp_adminify__folder_data.post_type,this.post_type_tax=wp_adminify__folder_data.post_type_tax,this.folders=wp_adminify__folder_data.folders,this.total_posts=wp_adminify__folder_data.total_posts,this.total_uncat_posts=wp_adminify__folder_data.total_uncat_posts,this._active_color_tag=this.active_color_tag,this.adminurl=wp_adminify__folder_data.adminurl,this.folder_hierarchy=wp_adminify__folder_data.folder_hierarchy,this.folders_to_edit=[];var e=a.Z.get(this.post_type_tax+"__sort");e&&(this.sort=e),this.init_folder_events(),l(function(){this.init_draggable_events(),this.init_droppable_events(),this.reset_on_other_ajax_events(),this.init_submenu_events()}.bind(this))},methods:{init_submenu_events:function(){l(".folder--actions .has--sub-menu > a").on("click",(function(e){e.preventDefault(),e.stopImmediatePropagation(),l(this).parent().toggleClass("sub-menu--open")})),l("body").on("click",(function(){l(".has--sub-menu.sub-menu--open").removeClass("sub-menu--open")}))},reset_on_other_ajax_events:function(){var e=this;l(document).ajaxComplete(function(e,t,r){var a=this;if("html"==r.dataType)return this.init_draggable_events();["inline-save","query-attachments","delete-post"].some((function(e){return-1!=r.data.indexOf("action=".concat(e))}))&&setTimeout((function(){a.init_draggable_events(),a.refresh_folders_data_ajax()}),100)}.bind(this)),wp.Uploader&&wp.Uploader.queue&&wp.Uploader.queue.on("reset",(function(){e.init_draggable_events(),e.refresh_folders_data_ajax()}))},init_folder_events:function(){var e=this;if(wp.media){var t=wp.media.view.Attachments;wp.media.view.Attachments=t.extend({initialize:function(){var r=this;t.prototype.initialize.apply(this,arguments),l(".folder--lists, .folder--stats").on("click","li a",(function(t){t.preventDefault();var a=l(this).attr("href");if(l(".attachments-browser .attachments").length){r.model.get("library").props.set("media_folder",e.getUrlParameter(a,"media_folder"));var o=e.getUrlParameter(a);window.history.pushState(o,"",a)}}))}})}else l(".folder--lists, .folder--stats").on("click","li a",(function(t){t.preventDefault();var r=l(this).attr("href");if(l(".folder--lists, .folder--stats").find("li").removeClass("active"),l(this).closest("li").addClass("active"),l("#the-list").length){l("#the-list").load("".concat(r," #the-list > tr"));var a=e.getUrlParameter(r);window.history.pushState(a,"",r)}}))},folderActions:function(e,t){e.preventDefault(),this.folders.forEach((function(e){e.contexted=!1})),t.contexted=!0,l(".folder--lists li").removeClass("sub-menu--open"),l(e.target).closest("li").addClass("sub-menu--open")},get_active_folder:function(){return l(".folder--lists li.active").toArray().map((function(e){return l(e).data("folder")}))},is_folder:function(e){var t=location.href;return!("all"==e&&t.indexOf(wp_adminify__folder_data.post_type_tax)>-1)&&t==this.get_folder_url(e)},getUrlParameter:function(e,t){e=e.substring(e.indexOf("?")+1);var r,a=new URLSearchParams(e),i={},n=o(a.keys());try{for(n.s();!(r=n.n()).done;){var l=r.value;a.getAll(l).length>1?i[l]=a.getAll(l):i[l]=a.get(l)}}catch(e){n.e(e)}finally{n.f()}return t?t in i?i[t]:"":i},get_folder_url:function(e){if("all"==e)return"attachment"==this.post_type?"upload.php":"post"==this.post_type?this.adminurl+"edit.php":this.adminurl+"edit.php?post_type=".concat(this.post_type);var t="uncategorized"==e?"-1":e.slug;return"attachment"==this.post_type?this.adminurl+"upload.php?".concat(this.post_type_tax,"=").concat(t):"post"==this.post_type?this.adminurl+"edit.php?".concat(this.post_type_tax,"=").concat(t):this.adminurl+"edit.php?post_type=".concat(this.post_type,"&").concat(this.post_type_tax,"=").concat(t)},showPopupOverlay:function(){l("body").addClass("wp-adminify--popup-show")},hidePopupOverlay:function(){l("body").removeClass("wp-adminify--popup-show")},showNewFolderPopup:function(){this.showPopupOverlay(),this.create_folder_popup=!0,this.parent_folder=null,this.active_color_tag=this.color_tags[0],this._active_color_tag=this.active_color_tag},showNewSubFolderPopup:function(e){this.showPopupOverlay(),this.create_folder_popup=!0,this.parent_folder=e.term_id,this.active_color_tag=this.color_tags[0],this._active_color_tag=this.active_color_tag},showRenameFolderPopup:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]&&arguments[0];t&&t.term_id?this.folders_to_edit=[t]:this.get_active_folder().length?this.folders_to_edit=[this.folders.find((function(t){return t.term_id==e.get_active_folder()[0]}))]:this.folders_to_edit=null,this.folders_to_edit&&this.folders_to_edit.length&&(t=this.folders_to_edit[0],this._rename_folder_name=t.name,this.rename_folder_name=t.name,this.active_color_tag=t.color,this._active_color_tag=this.active_color_tag,this.showPopupOverlay(),this.rename_folder_popup=!0)},showDeleteFolderPopup:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]&&arguments[0];t&&t.term_id?this.folders_to_edit=[t]:this.folder_select_toggle?this.folders_to_edit=this.folders.filter((function(e){return e.selected})):this.get_active_folder().length?this.folders_to_edit=[this.folders.find((function(t){return t.term_id==e.get_active_folder()[0]}))]:this.folders_to_edit=null,this.folders_to_edit&&this.folders_to_edit.length&&(this.showPopupOverlay(),this.delete_folder_popup=!0)},hide_rename_folder_popup:function(){this.hidePopupOverlay(),this.rename_folder_popup=!1,this.rename_folder_error=null},hide_delete_folder_popup:function(){this.hidePopupOverlay(),this.delete_folder_popup=!1,this.delete_folder_error=null},hide_create_folder_popup:function(){this.hidePopupOverlay(),this.create_folder_popup=!1,this.new_folder_name=null,this.create_folder_error=null,this.active_color_tag=this._active_color_tag},saveNewFolder:function(){var e=this,t={post_type:wp_adminify__folder_data.post_type,post_type_tax:wp_adminify__folder_data.post_type_tax,new_folder_name:this.new_folder_name,folder_color_tag:this.active_color_tag,parent_folder:this.parent_folder,action:"adminify_folder",route:"create_new_folder",_ajax_nonce:wp_adminify__folder_data.nonce};this.is_pro&&(t.parent_folder=this.parent_folder),l.ajax({url:wp_adminify__folder_data.ajaxurl,method:"post",data:t}).done((function(t,r,a){t.success&&200==a.status?(e.refresh_folders_data(t.data),e.hide_create_folder_popup()):e.create_folder_error=t.data.message}))},renameFolder:function(){var e=this,t=!1;if(this.active_color_tag!=this._active_color_tag&&(t=!0),t||this._rename_folder_name.trim()==this.rename_folder_name.trim()||(t=!0),!t)return this.hide_rename_folder_popup();l.ajax({url:wp_adminify__folder_data.ajaxurl,method:"post",data:{post_type:wp_adminify__folder_data.post_type,post_type_tax:wp_adminify__folder_data.post_type_tax,term_id:e.folders_to_edit[0].term_id,folder_name:e.rename_folder_name,folder_color_tag:e.active_color_tag,action:"adminify_folder",route:"rename_folder",_ajax_nonce:wp_adminify__folder_data.nonce}}).done((function(t,r,a){t.success&&200==a.status?(e.refresh_folders_data(t.data),e.hide_rename_folder_popup(),l(".folder--lists li.active > a").trigger("click")):e.rename_folder_error=t.data.message}))},init_draggable_events:function(){l(".adminify-move-file:not(.ui-draggable), .adminify-move-multiple:not(.ui-draggable)").draggable({revert:"invalid",containment:"document",helper:"clone",cursor:"move",start:function(e,t){l(this).closest("td").addClass("adminify-draggable"),l("body").addClass("adminify--items-dragging")},stop:function(e,t){l(this).closest("td").removeClass("adminify-draggable"),l("body").removeClass("adminify--items-dragging")}}),l(".attachments-browser li.attachment:not(.ui-draggable)").draggable({revert:"invalid",containment:"document",cursor:"move",cursorAt:{left:0,top:0},start:function(e,t){l("body").addClass("adminify--items-dragging")},stop:function(e,t){l(".adminify--selected-items").remove(),l("body").removeClass("adminify--items-dragging")},helper:function(e,t){l(".adminify--selected-items").remove();var r=l(".attachments-browser li.attachment.selected").length;return r=r<2?"1 Item":"".concat(r," Items"),l("<div class='adminify--selected-items'><span class='total-post-count'>".concat(r," Selected</span></div>"))}})},init_droppable_events:function(){var e=this;l(".folder--lists li a:not(.ui-droppable), .folder--stats li.folder--single-uncategorized a:not(.ui-droppable)").droppable({accept:".adminify-move-file, .adminify-move-multiple, .attachments-browser li.attachment",hoverClass:"adminify-drop-hover",classes:{"ui-droppable-active":"ui-state-highlight"},tolerance:"pointer",drop:function(t,r){var a=l(this).parent("li").data("folder");if(a){var o=[];if(r.draggable.hasClass("adminify-move-multiple")?(o=l("#the-list .check-column input[type=checkbox]:checked").toArray().map((function(e){return e.value})),l(".wp-list-table .manage-column.check-column input").prop("checked",!1)):r.draggable.hasClass("adminify-move-file")?o=[r.draggable[0].attributes["data-id"].nodeValue]:r.draggable.hasClass("attachment")&&(o=l(".media-toolbar.wp-filter").hasClass("media-toolbar-mode-select")?l(".attachments-browser li.attachment.selected").toArray().map((function(e){return e.dataset.id})):[r.draggable[0].attributes["data-id"].nodeValue]),o.length){if(!r.draggable.hasClass("attachment")){var i=l("input[name=post_view]").first().val()||"list";l.ajax({url:wp_adminify__folder_data.ajaxurl,method:"post",data:{post_ids:o,folder_id:a,post_type:wp_adminify__folder_data.post_type,post_type_tax:wp_adminify__folder_data.post_type_tax,action:"adminify_folder",route:"move_to_folder",screen:pagenow,mode:i,_ajax_nonce:wp_adminify__folder_data.nonce}}).done((function(t,r){t.success&&(e.refresh_rows(),e.refresh_folders_data(t.data))}))}r.draggable.hasClass("attachment")&&l.ajax({url:wp_adminify__folder_data.ajaxurl,method:"post",data:{post_ids:o,folder_id:a,post_type:wp_adminify__folder_data.post_type,post_type_tax:wp_adminify__folder_data.post_type_tax,action:"adminify_folder",route:"move_to_folder",screen:pagenow,mode:"grid",_ajax_nonce:wp_adminify__folder_data.nonce}}).done((function(t,r){t.success&&(e.refresh_rows(),e.refresh_folders_data(t.data))}))}}}})},refresh_rows:function(){var e=l(".folder--lists li.active, .folder--stats li.active").first();e.length||(e=l(".folder--stats li").first()),e.children("a").trigger("click")},get_allowed_status:function(){return["pending","draft","future","private","publish","inherit"]},refresh_folders_data:function(){var e=this,t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};this.folders=t.folders,this.total_posts=t.total_posts,this.total_uncat_posts=t.total_uncat_posts,this.folder_hierarchy=t.folder_hierarchy,setTimeout((function(){e.init_droppable_events(),e.init_draggable_events()}),200)},refresh_folders_data_ajax:function(){var e=this;l.ajax({url:wp_adminify__folder_data.ajaxurl,method:"post",data:{post_type:wp_adminify__folder_data.post_type,post_type_tax:wp_adminify__folder_data.post_type_tax,action:"adminify_folder",route:"refresh_folders",_ajax_nonce:wp_adminify__folder_data.nonce}}).done((function(t,r){t.success&&e.refresh_folders_data(t.data)}))},get_color_tags:function(){if(this.folders_to_edit||this.folders_to_edit.length){var e=this.folders_to_edit[0],t="";return e&&e.color&&(t=e.color),!t||this.color_tags.includes(t)?this.color_tags:this.color_tags.concat([t])}},deleteFolders:function(){var e=this,t=this.folders_to_edit;if(!t.length)return this.hide_delete_folder_popup();t=t.map((function(e){return e.term_id})),l.ajax({url:wp_adminify__folder_data.ajaxurl,method:"post",data:{post_type:wp_adminify__folder_data.post_type,post_type_tax:wp_adminify__folder_data.post_type_tax,term_ids:t,action:"adminify_folder",route:"delete_folders",_ajax_nonce:wp_adminify__folder_data.nonce}}).done((function(t,r,a){t.success&&200==a.status&&(e.refresh_folders_data(t.data),e.hide_delete_folder_popup(),l(".folder--lists, .folder--stats").find("li.active > a").trigger("click"))}))},sortFolders:function(e){var t=l(e.currentTarget).data("sort");t&&(a.Z.set(this.post_type_tax+"__sort",t),this.sort=t)}},computed:{_filter_folder:function(){return this.filter_folder.trim().toLowerCase()},filtered_folders:function(){var e=this,t=this,r=this.folders.map((function(e){return e.selected=!1,e.contexted=!1,e.children=[],e}));function a(e,o){t.folder_hierarchy[e.term_id].forEach((function(i){var n=r.find((function(e){return e.term_id==i})),l=r.findIndex((function(e){return e.term_id==i}));n&&l>-1&&(e.children.find((function(e){return e.term_id==n.term_id}))||(e.children.push(n),n=e.children.find((function(e){return e.term_id==i})),i in t.folder_hierarchy&&a(n,o)))}))}if(r=r.sort((function(t,r){if("a-z"==e.sort){if(t.name<r.name)return-1;if(t.name>r.name)return 1}if("z-a"==e.sort){if(t.name<r.name)return 1;if(t.name>r.name)return-1}return 0})),this._filter_folder){var o=r.filter((function(t){return t.name.toLowerCase().search(e._filter_folder.toLowerCase())>-1}));if(o.length)return o}for(var i in r.forEach((function(e){e.term_id in t.folder_hierarchy&&a(e,r)})),t.folder_hierarchy)t.folder_hierarchy[i].forEach((function(e){var t=r.findIndex((function(t){return t.term_id==e}));r.splice(t,1)}));return r},total_posts_count:function(){var e=this,t=0;return this.get_allowed_status().forEach((function(r){t+=Number(e.total_posts[r])})),t},is_reached_limit:function(){return!this.is_pro&&(!(!this.folders||!this.folders.length)&&this.folders.length>=3)}},watch:{filter_folder:function(){var e=this;setTimeout((function(){e.init_draggable_events(),e.init_droppable_events()}),50)}}};const d=(0,r(1900).Z)(s,(function(){var e=this,t=e.$createElement,r=e._self._c||t;return r("div",{attrs:{id:"wp-adminify--folder-app"}},[r("div",{staticClass:"wp-adminify--folder-widget"},[r("div",{staticClass:"wp-adminify--folder-app"},[r("div",{staticClass:"wp-adminify--folder-app--inner"},[r("div",{staticClass:"folder--header"},[r("span",[e._v("Folders")]),e._v(" -\n                    "),r("a",{attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.showNewFolderPopup.apply(null,arguments)}}},[e._v("Create New Folder")])]),e._v(" "),r("div",{staticClass:"folder--actions"},[r("span",[r("input",{directives:[{name:"model",rawName:"v-model",value:e.folder_select_toggle,expression:"folder_select_toggle"}],attrs:{type:"checkbox"},domProps:{checked:Array.isArray(e.folder_select_toggle)?e._i(e.folder_select_toggle,null)>-1:e.folder_select_toggle},on:{change:function(t){var r=e.folder_select_toggle,a=t.target,o=!!a.checked;if(Array.isArray(r)){var i=e._i(r,null);a.checked?i<0&&(e.folder_select_toggle=r.concat([null])):i>-1&&(e.folder_select_toggle=r.slice(0,i).concat(r.slice(i+1)))}else e.folder_select_toggle=o}}})]),e._v(" "),r("a",{staticClass:"btn--folder-rename",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),t.stopPropagation(),e.showRenameFolderPopup.apply(null,arguments)}}},[e._v("Rename")]),e._v(" "),r("a",{staticClass:"btn--folder-delete",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),t.stopPropagation(),e.showDeleteFolderPopup.apply(null,arguments)}}},[e._v("Delete")]),e._v(" "),r("ul",{staticClass:"folder-sort--list"},[e._m(0),e._v(" "),r("li",{staticClass:"folder--sort has--sub-menu"},[e._m(1),e._v(" "),r("ul",{staticClass:"adminify--sub-menu"},[r("li",[r("a",{attrs:{"data-sort":"a-z",href:"#"},on:{click:function(t){return t.preventDefault(),e.sortFolders(t)}}},[e._v("A → Z")])]),e._v(" "),r("li",[r("a",{attrs:{"data-sort":"z-a",href:"#"},on:{click:function(t){return t.preventDefault(),e.sortFolders(t)}}},[e._v("Z → A")])])])])])]),e._v(" "),r("div",{staticClass:"folder--search"},[r("input",{directives:[{name:"model",rawName:"v-model",value:e.filter_folder,expression:"filter_folder"}],attrs:{type:"text",placeholder:"Search folder"},domProps:{value:e.filter_folder},on:{input:function(t){t.target.composing||(e.filter_folder=t.target.value)}}})]),e._v(" "),r("ul",{staticClass:"folder--stats"},[r("li",{staticClass:"folder--single-all",class:e.is_folder("all")?"active":"",attrs:{"data-folder":"all"}},[r("a",{attrs:{href:e.get_folder_url("all")}},[r("span",[e._v("All")]),r("span",{staticClass:"wp-adminify--count"},[e._v(e._s(e.total_posts_count))])])]),e._v(" "),r("li",{staticClass:"folder--single-uncategorized",class:e.is_folder("uncategorized")?"active":"",attrs:{"data-folder":"uncategorized"}},[r("a",{attrs:{href:e.get_folder_url("uncategorized")}},[r("span",[e._v("Uncategorized")]),r("span",{staticClass:"wp-adminify--count"},[e._v(e._s(e.total_uncat_posts))])])])]),e._v(" "),e.folders?r("folders",{staticClass:"folder--lists",attrs:{folders:e.filtered_folders,folder_select_toggle:e.folder_select_toggle}}):e._e()],1)])]),e._v(" "),r("div",{staticClass:"wp-adminify--popup-area"},[r("div",{staticClass:"wp-adminify--popup-container"},[r("div",{staticClass:"wp-adminify--popup-container_inner"},[e.create_folder_popup?r("div",{staticClass:"popup--create-new-folder"},[r("a",{staticClass:"wp-adminify--popup-close",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.hide_create_folder_popup.apply(null,arguments)}}},[r("span",{staticClass:"dashicons dashicons-no-alt"})]),e._v(" "),e.parent_folder?[r("h3",[e._v("New Sub Folder")]),e._v(" "),e.is_pro?[r("div",{staticClass:"popup--new-folder__name"},[r("div",[e._v("Sub Folder Name")]),e._v(" "),r("div",[r("input",{directives:[{name:"model",rawName:"v-model",value:e.new_folder_name,expression:"new_folder_name"}],attrs:{type:"text",placeholder:"Write here"},domProps:{value:e.new_folder_name},on:{input:[function(t){t.target.composing||(e.new_folder_name=t.target.value)},function(t){e.create_folder_error=null}]}})])]),e._v(" "),r("br"),e._v(" "),r("div",{staticClass:"popup--new-folder__color"},[r("div",[e._v("Colour Tag")]),e._v(" "),r("div",[r("ul",{staticClass:"wp-adminify--colors"},e._l(e.color_tags,(function(t){return r("li",{key:t,class:t==e.active_color_tag?"active":""},[r("a",{style:"background: "+t+";",attrs:{href:"#"},on:{click:function(r){r.preventDefault(),e.active_color_tag=t}}})])})),0)])]),e._v(" "),r("a",{staticClass:"button button-primary",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.saveNewFolder.apply(null,arguments)}}},[e._v("Save Folder")]),e._v(" "),e.create_folder_error?r("div",{staticClass:"popup--new-folder-error"},[e._v(e._s(e.create_folder_error))]):e._e()]:[r("div",{staticClass:"wp-adminify-folder--pro-notice",domProps:{innerHTML:e._s(e.pro_notice)}})]]:[r("h3",[e._v("New Folder")]),e._v(" "),e.is_reached_limit?[r("div",{staticClass:"wp-adminify-folder--pro-notice",domProps:{innerHTML:e._s(e.pro_notice)}})]:[r("div",{staticClass:"popup--new-folder__name"},[r("div",[e._v("Folder Name")]),e._v(" "),r("div",[r("input",{directives:[{name:"model",rawName:"v-model",value:e.new_folder_name,expression:"new_folder_name"}],attrs:{type:"text",placeholder:"Write here"},domProps:{value:e.new_folder_name},on:{input:[function(t){t.target.composing||(e.new_folder_name=t.target.value)},function(t){e.create_folder_error=null}]}})])]),e._v(" "),r("br"),e._v(" "),r("div",{staticClass:"popup--new-folder__color"},[r("div",[e._v("Colour Tag")]),e._v(" "),r("div",[r("ul",{staticClass:"wp-adminify--colors"},e._l(e.color_tags,(function(t){return r("li",{key:t,class:t==e.active_color_tag?"active":""},[r("a",{style:"background: "+t+";",attrs:{href:"#"},on:{click:function(r){r.preventDefault(),e.active_color_tag=t}}})])})),0)])]),e._v(" "),r("a",{staticClass:"button button-primary",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.saveNewFolder.apply(null,arguments)}}},[e._v("Save Folder")]),e._v(" "),e.create_folder_error?r("div",{staticClass:"popup--new-folder-error"},[e._v(e._s(e.create_folder_error))]):e._e()]]],2):e._e(),e._v(" "),e.rename_folder_popup?r("div",{staticClass:"popup--rename-folder"},[r("a",{staticClass:"wp-adminify--popup-close",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.hide_rename_folder_popup.apply(null,arguments)}}},[r("span",{staticClass:"dashicons dashicons-no-alt"})]),e._v(" "),r("h3",[e._v("Rename Folder")]),e._v(" "),r("div",{staticClass:"popup--new-folder__name"},[r("div",[e._v("Rename Folder")]),e._v(" "),r("div",[r("input",{directives:[{name:"model",rawName:"v-model",value:e.rename_folder_name,expression:"rename_folder_name"}],attrs:{type:"text",placeholder:"Write here"},domProps:{value:e.rename_folder_name},on:{input:[function(t){t.target.composing||(e.rename_folder_name=t.target.value)},function(t){e.rename_folder_error=null}]}})])]),e._v(" "),r("br"),e._v(" "),r("div",{staticClass:"popup--new-folder__color"},[r("div",[e._v("Change Color")]),e._v(" "),r("div",[r("ul",{staticClass:"wp-adminify--colors"},e._l(e.get_color_tags(),(function(t){return r("li",{key:t,class:t==e.active_color_tag?"active":""},[r("a",{style:"background: "+t+";",attrs:{href:"#"},on:{click:function(r){r.preventDefault(),e.active_color_tag=t}}})])})),0)])]),e._v(" "),r("a",{staticClass:"button button-primary",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.renameFolder.apply(null,arguments)}}},[e._v("Save Folder")]),e._v(" "),e.rename_folder_error?r("div",{staticClass:"popup--new-folder-error"},[e._v(e._s(e.rename_folder_error))]):e._e()]):e._e(),e._v(" "),e.delete_folder_popup?r("div",{staticClass:"popup--delete-folder"},[r("a",{staticClass:"wp-adminify--popup-close",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.hide_delete_folder_popup.apply(null,arguments)}}},[r("span",{staticClass:"dashicons dashicons-no-alt"})]),e._v(" "),r("h3",[e._v("Are you sure you want to delete the selected folder?")]),e._v(" "),r("p",[e._v("Items in the folder will not be deleted.")]),e._v(" "),r("div",[r("a",{staticClass:"button",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.hide_delete_folder_popup.apply(null,arguments)}}},[e._v("No, Keep it")]),e._v(" "),r("a",{staticClass:"button button-primary",attrs:{href:"#"},on:{click:function(t){return t.preventDefault(),e.deleteFolders.apply(null,arguments)}}},[e._v("Yes, Delete it!")])])]):e._e()])])])])}),[function(){var e=this.$createElement,t=this._self._c||e;return t("li",{staticClass:"folder--expand"},[t("a",{staticClass:"btn--folder-expand",attrs:{href:"#"}},[t("span",{staticClass:"dashicons dashicons-arrow-down-alt2"})])])},function(){var e=this.$createElement,t=this._self._c||e;return t("a",{staticClass:"btn--folder-sort",attrs:{href:"#"}},[t("span",{staticClass:"dashicons dashicons-sort"})])}],!1,null,null,null).exports}},e=>{e.O(0,[2564],(()=>{return t=9908,e(e.s=t);var t}));e.O()}]);
+"use strict";
+(self["webpackChunkadminify"] = self["webpackChunkadminify"] || []).push([["/assets/admin/js/wp-adminify--folder"],{
+
+/***/ "./dev/admin/modules/folder/folder.js":
+/*!********************************************!*\
+  !*** ./dev/admin/modules/folder/folder.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js");
+
+vue__WEBPACK_IMPORTED_MODULE_0__["default"].component('folder-app', (__webpack_require__(/*! ./folder-app.vue */ "./dev/admin/modules/folder/folder-app.vue")["default"]));
+vue__WEBPACK_IMPORTED_MODULE_0__["default"].component('folders', (__webpack_require__(/*! ./components/folders.vue */ "./dev/admin/modules/folder/components/folders.vue")["default"]));
+jQuery(function ($) {
+  if ($('#wp-adminify--folder-app').length) {
+    new vue__WEBPACK_IMPORTED_MODULE_0__["default"]({
+      el: '#wp-adminify--folder-app',
+      template: '<folder-app></folder-app>'
+    });
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/components/folders.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/components/folders.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  props: {
+    folders: {
+      type: Array,
+      required: true
+    },
+    folder_select_toggle: {
+      type: Boolean,
+      required: true
+    }
+  },
+  methods: {
+    is_folder: function is_folder(_folder) {
+      return this.$parent.is_folder(_folder);
+    },
+    get_folder_url: function get_folder_url(_folder) {
+      return this.$parent.get_folder_url(_folder);
+    },
+    folderActions: function folderActions($event, _folder) {
+      this.$parent.folderActions($event, _folder);
+    },
+    showRenameFolderPopup: function showRenameFolderPopup(_folder) {
+      this.$parent.showRenameFolderPopup(_folder);
+    },
+    showDeleteFolderPopup: function showDeleteFolderPopup(_folder) {
+      this.$parent.showDeleteFolderPopup(_folder);
+    },
+    showNewSubFolderPopup: function showNewSubFolderPopup(_folder) {
+      this.$parent.showNewSubFolderPopup(_folder);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/folder-app.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/folder-app.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var js_cookie__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! js-cookie */ "./node_modules/js-cookie/dist/js.cookie.mjs");
+function _createForOfIteratorHelper(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (!it) { if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; var F = function F() {}; return { s: F, n: function n() { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }, e: function e(_e) { throw _e; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var normalCompletion = true, didErr = false, err; return { s: function s() { it = it.call(o); }, n: function n() { var step = it.next(); normalCompletion = step.done; return step; }, e: function e(_e2) { didErr = true; err = _e2; }, f: function f() { try { if (!normalCompletion && it["return"] != null) it["return"](); } finally { if (didErr) throw err; } } }; }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+var $ = jQuery;
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  data: function data() {
+    var _ref;
+
+    return _ref = {
+      post_type: '',
+      post_type_tax: '',
+      folders: [],
+      filter_folder: '',
+      total_uncat_posts: ''
+    }, _defineProperty(_ref, "total_uncat_posts", ''), _defineProperty(_ref, "folder_select_toggle", false), _defineProperty(_ref, "create_folder_popup", false), _defineProperty(_ref, "new_folder_name", null), _defineProperty(_ref, "create_folder_error", null), _defineProperty(_ref, "rename_folder_popup", false), _defineProperty(_ref, "rename_folder_name", null), _defineProperty(_ref, "rename_folder_error", null), _defineProperty(_ref, "delete_folder_popup", false), _defineProperty(_ref, "delete_folder_error", null), _defineProperty(_ref, "color_tags", ['#7B61FF', '#0347FF', '#F24AE1', '#ED2E7E', '#FFC804', '#00BA88']), _defineProperty(_ref, "active_color_tag", '#7B61FF'), _defineProperty(_ref, "currentView", 'all'), _defineProperty(_ref, "sort", 'a-z'), _defineProperty(_ref, "is_pro", !!wp_adminify__folder_data.is_pro), _defineProperty(_ref, "pro_notice", wp_adminify__folder_data.pro_notice), _defineProperty(_ref, "total_posts", {
+      'auto-draft': 0,
+      'draft': 0,
+      'future': 0,
+      'inherit': 0,
+      'pending': 0,
+      'private': 0,
+      'publish': 0,
+      'request-completed': 0,
+      'request-confirmed': 0,
+      'request-failed': 0,
+      'request-pending': 0,
+      'trash': 0
+    }), _ref;
+  },
+  mounted: function mounted() {
+    this.post_type = wp_adminify__folder_data.post_type;
+    this.post_type_tax = wp_adminify__folder_data.post_type_tax;
+    this.folders = wp_adminify__folder_data.folders;
+    this.total_posts = wp_adminify__folder_data.total_posts;
+    this.total_uncat_posts = wp_adminify__folder_data.total_uncat_posts;
+    this._active_color_tag = this.active_color_tag;
+    this.adminurl = wp_adminify__folder_data.adminurl;
+    this.folder_hierarchy = wp_adminify__folder_data.folder_hierarchy;
+    this.folders_to_edit = [];
+    var sort = js_cookie__WEBPACK_IMPORTED_MODULE_0__["default"].get(this.post_type_tax + '__sort');
+    if (sort) this.sort = sort;
+    this.init_folder_events();
+    $(function () {
+      this.init_draggable_events();
+      this.init_droppable_events();
+      this.reset_on_other_ajax_events();
+      this.init_submenu_events();
+    }.bind(this));
+  },
+  methods: {
+    init_submenu_events: function init_submenu_events() {
+      $('.folder--actions .has--sub-menu > a').on('click', function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        $(this).parent().toggleClass('sub-menu--open');
+      });
+      $('body').on('click', function () {
+        $('.has--sub-menu.sub-menu--open').removeClass('sub-menu--open');
+      });
+    },
+    reset_on_other_ajax_events: function reset_on_other_ajax_events() {
+      var _this3 = this;
+
+      $(document).ajaxComplete(function (event, xhr, settings) {
+        var _this2 = this;
+
+        if (settings.dataType == 'html') {
+          return this.init_draggable_events();
+        }
+
+        var accepted = ['inline-save', 'query-attachments', 'delete-post'].some(function (_action) {
+          return settings.data.indexOf("action=".concat(_action)) != -1;
+        });
+
+        if (accepted) {
+          setTimeout(function () {
+            _this2.init_draggable_events();
+
+            _this2.refresh_folders_data_ajax();
+          }, 100);
+        }
+      }.bind(this));
+
+      if (wp.Uploader && wp.Uploader.queue) {
+        wp.Uploader.queue.on('reset', function () {
+          _this3.init_draggable_events();
+
+          _this3.refresh_folders_data_ajax();
+        });
+      }
+    },
+    init_folder_events: function init_folder_events() {
+      var that = this;
+
+      if (wp.media) {
+        var AttachmentsView = wp.media.view.Attachments;
+        wp.media.view.Attachments = AttachmentsView.extend({
+          initialize: function initialize() {
+            var _this = this;
+
+            AttachmentsView.prototype.initialize.apply(this, arguments);
+            $('.folder--lists, .folder--stats').on('click', 'li a', function (event) {
+              event.preventDefault();
+              var url = $(this).attr('href');
+
+              if ($('.attachments-browser .attachments').length) {
+                _this.model.get('library').props.set('media_folder', that.getUrlParameter(url, 'media_folder'));
+
+                var state = that.getUrlParameter(url);
+                window.history.pushState(state, '', url);
+              }
+            });
+          }
+        });
+      } else {
+        $('.folder--lists, .folder--stats').on('click', 'li a', function (event) {
+          event.preventDefault();
+          var url = $(this).attr('href');
+          $('.folder--lists, .folder--stats').find('li').removeClass('active');
+          $(this).closest('li').addClass('active');
+
+          if ($('#the-list').length) {
+            $('#the-list').load("".concat(url, " #the-list > tr"));
+            var state = that.getUrlParameter(url);
+            window.history.pushState(state, '', url);
+          }
+        });
+      }
+    },
+    folderActions: function folderActions(event, folder) {
+      event.preventDefault();
+      this.folders.forEach(function (_folder) {
+        _folder.contexted = false;
+      });
+      folder.contexted = true;
+      $('.folder--lists li').removeClass('sub-menu--open');
+      $(event.target).closest('li').addClass('sub-menu--open');
+    },
+    get_active_folder: function get_active_folder() {
+      return $('.folder--lists li.active').toArray().map(function (_folder_dom) {
+        return $(_folder_dom).data('folder');
+      });
+    },
+    is_folder: function is_folder(folder) {
+      var currenturl = location.href;
+      if (folder == 'all' && currenturl.indexOf(wp_adminify__folder_data.post_type_tax) > -1) return false;
+      return currenturl == this.get_folder_url(folder);
+    },
+    getUrlParameter: function getUrlParameter(querystring, sParam) {
+      querystring = querystring.substring(querystring.indexOf('?') + 1);
+      var params = new URLSearchParams(querystring);
+      var obj = {};
+
+      var _iterator = _createForOfIteratorHelper(params.keys()),
+          _step;
+
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var key = _step.value;
+
+          if (params.getAll(key).length > 1) {
+            obj[key] = params.getAll(key);
+          } else {
+            obj[key] = params.get(key);
+          }
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+
+      if (sParam) {
+        if (sParam in obj) return obj[sParam];
+        return '';
+      }
+
+      return obj;
+    },
+    get_folder_url: function get_folder_url(folder) {
+      if (folder == 'all') {
+        if (this.post_type == 'attachment') return 'upload.php';
+        if (this.post_type == 'post') return this.adminurl + 'edit.php';
+        return this.adminurl + "edit.php?post_type=".concat(this.post_type);
+      }
+
+      var folderSlug = folder == 'uncategorized' ? '-1' : folder.slug;
+      if (this.post_type == 'attachment') return this.adminurl + "upload.php?".concat(this.post_type_tax, "=").concat(folderSlug);
+      if (this.post_type == 'post') return this.adminurl + "edit.php?".concat(this.post_type_tax, "=").concat(folderSlug);
+      return this.adminurl + "edit.php?post_type=".concat(this.post_type, "&").concat(this.post_type_tax, "=").concat(folderSlug);
+    },
+    showPopupOverlay: function showPopupOverlay() {
+      $('body').addClass('wp-adminify--popup-show');
+    },
+    hidePopupOverlay: function hidePopupOverlay() {
+      $('body').removeClass('wp-adminify--popup-show');
+    },
+    showNewFolderPopup: function showNewFolderPopup() {
+      this.showPopupOverlay();
+      this.create_folder_popup = true;
+      this.parent_folder = null;
+      this.active_color_tag = this.color_tags[0];
+      this._active_color_tag = this.active_color_tag;
+    },
+    showNewSubFolderPopup: function showNewSubFolderPopup(folder) {
+      this.showPopupOverlay();
+      this.create_folder_popup = true;
+      this.parent_folder = folder.term_id;
+      this.active_color_tag = this.color_tags[0];
+      this._active_color_tag = this.active_color_tag;
+    },
+    showRenameFolderPopup: function showRenameFolderPopup() {
+      var _this4 = this;
+
+      var folder = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+
+      // Set Editable Folders
+      if (folder && folder.term_id) {
+        this.folders_to_edit = [folder];
+      } else if (this.get_active_folder().length) {
+        this.folders_to_edit = [this.folders.find(function (_folder) {
+          return _folder.term_id == _this4.get_active_folder()[0];
+        })];
+      } else {
+        this.folders_to_edit = null;
+      }
+
+      if (!this.folders_to_edit || !this.folders_to_edit.length) return;
+      folder = this.folders_to_edit[0];
+      this._rename_folder_name = folder.name;
+      this.rename_folder_name = folder.name;
+      this.active_color_tag = folder.color;
+      this._active_color_tag = this.active_color_tag;
+      this.showPopupOverlay();
+      this.rename_folder_popup = true;
+    },
+    showDeleteFolderPopup: function showDeleteFolderPopup() {
+      var _this5 = this;
+
+      var folder = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+
+      // Set Editable Folders
+      if (folder && folder.term_id) {
+        this.folders_to_edit = [folder];
+      } else if (this.folder_select_toggle) {
+        this.folders_to_edit = this.folders.filter(function (_folder) {
+          return _folder.selected;
+        });
+      } else if (this.get_active_folder().length) {
+        this.folders_to_edit = [this.folders.find(function (_folder) {
+          return _folder.term_id == _this5.get_active_folder()[0];
+        })];
+      } else {
+        this.folders_to_edit = null;
+      }
+
+      if (!this.folders_to_edit || !this.folders_to_edit.length) return;
+      this.showPopupOverlay();
+      this.delete_folder_popup = true;
+    },
+    hide_rename_folder_popup: function hide_rename_folder_popup() {
+      this.hidePopupOverlay();
+      this.rename_folder_popup = false;
+      this.rename_folder_error = null;
+    },
+    hide_delete_folder_popup: function hide_delete_folder_popup() {
+      this.hidePopupOverlay();
+      this.delete_folder_popup = false;
+      this.delete_folder_error = null;
+    },
+    hide_create_folder_popup: function hide_create_folder_popup() {
+      this.hidePopupOverlay();
+      this.create_folder_popup = false;
+      this.new_folder_name = null;
+      this.create_folder_error = null;
+      this.active_color_tag = this._active_color_tag;
+    },
+    saveNewFolder: function saveNewFolder() {
+      var _this = this;
+
+      var data = {
+        post_type: wp_adminify__folder_data.post_type,
+        post_type_tax: wp_adminify__folder_data.post_type_tax,
+        new_folder_name: this.new_folder_name,
+        folder_color_tag: this.active_color_tag,
+        parent_folder: this.parent_folder,
+        action: 'adminify_folder',
+        route: 'create_new_folder',
+        _ajax_nonce: wp_adminify__folder_data.nonce
+      };
+
+      if (this.is_pro) {
+        data.parent_folder = this.parent_folder;
+      }
+
+      $.ajax({
+        url: wp_adminify__folder_data.ajaxurl,
+        method: 'post',
+        data: data
+      }).done(function (response, status, xhr) {
+        if (response.success && xhr.status == 200) {
+          _this.refresh_folders_data(response.data);
+
+          _this.hide_create_folder_popup();
+        } else {
+          _this.create_folder_error = response.data.message;
+        }
+      });
+    },
+    renameFolder: function renameFolder() {
+      var folder = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+
+      var _this = this;
+
+      var changes = false;
+      if (this.active_color_tag != this._active_color_tag) changes = true;
+      if (!changes && this._rename_folder_name.trim() != this.rename_folder_name.trim()) changes = true;
+      if (!changes) return this.hide_rename_folder_popup();
+      $.ajax({
+        url: wp_adminify__folder_data.ajaxurl,
+        method: 'post',
+        data: {
+          post_type: wp_adminify__folder_data.post_type,
+          post_type_tax: wp_adminify__folder_data.post_type_tax,
+          term_id: _this.folders_to_edit[0].term_id,
+          folder_name: _this.rename_folder_name,
+          folder_color_tag: _this.active_color_tag,
+          action: 'adminify_folder',
+          route: 'rename_folder',
+          _ajax_nonce: wp_adminify__folder_data.nonce
+        }
+      }).done(function (response, status, xhr) {
+        if (response.success && xhr.status == 200) {
+          _this.refresh_folders_data(response.data);
+
+          _this.hide_rename_folder_popup();
+
+          $('.folder--lists li.active > a').trigger('click');
+        } else {
+          _this.rename_folder_error = response.data.message;
+        }
+      });
+    },
+    init_draggable_events: function init_draggable_events() {
+      $('.adminify-move-file:not(.ui-draggable), .adminify-move-multiple:not(.ui-draggable)').draggable({
+        revert: "invalid",
+        containment: "document",
+        helper: "clone",
+        cursor: "move",
+        start: function start(event, ui) {
+          $(this).closest('td').addClass('adminify-draggable');
+          $('body').addClass('adminify--items-dragging');
+        },
+        stop: function stop(event, ui) {
+          $(this).closest('td').removeClass('adminify-draggable');
+          $('body').removeClass('adminify--items-dragging');
+        }
+      });
+      $('.attachments-browser li.attachment:not(.ui-draggable)').draggable({
+        revert: "invalid",
+        containment: "document",
+        cursor: "move",
+        cursorAt: {
+          left: 0,
+          top: 0
+        },
+        start: function start(event, ui) {
+          $('body').addClass('adminify--items-dragging');
+        },
+        stop: function stop(event, ui) {
+          $('.adminify--selected-items').remove();
+          $('body').removeClass('adminify--items-dragging');
+        },
+        helper: function helper(event, ui) {
+          $('.adminify--selected-items').remove();
+          var selectedItems = $('.attachments-browser li.attachment.selected').length;
+          selectedItems = selectedItems < 2 ? '1 Item' : "".concat(selectedItems, " Items");
+          return $("<div class='adminify--selected-items'><span class='total-post-count'>".concat(selectedItems, " Selected</span></div>"));
+        }
+      });
+    },
+    init_droppable_events: function init_droppable_events() {
+      var _this = this;
+
+      $('.folder--lists li a:not(.ui-droppable), .folder--stats li.folder--single-uncategorized a:not(.ui-droppable)').droppable({
+        accept: '.adminify-move-file, .adminify-move-multiple, .attachments-browser li.attachment',
+        hoverClass: 'adminify-drop-hover',
+        classes: {
+          'ui-droppable-active': 'ui-state-highlight'
+        },
+        tolerance: 'pointer',
+        drop: function drop(event, ui) {
+          var folderID = $(this).parent("li").data('folder');
+          if (!folderID) return;
+          var postIDs = [];
+
+          if (ui.draggable.hasClass('adminify-move-multiple')) {
+            postIDs = $('#the-list .check-column input[type=checkbox]:checked').toArray().map(function (_input) {
+              return _input.value;
+            });
+            $('.wp-list-table .manage-column.check-column input').prop('checked', false);
+          } else if (ui.draggable.hasClass('adminify-move-file')) {
+            postIDs = [ui.draggable[0].attributes['data-id'].nodeValue];
+          } else if (ui.draggable.hasClass('attachment')) {
+            if ($('.media-toolbar.wp-filter').hasClass('media-toolbar-mode-select')) {
+              postIDs = $('.attachments-browser li.attachment.selected').toArray().map(function (_media) {
+                return _media.dataset.id;
+              });
+            } else {
+              postIDs = [ui.draggable[0].attributes['data-id'].nodeValue];
+            }
+          }
+
+          if (!postIDs.length) return;
+
+          if (!ui.draggable.hasClass('attachment')) {
+            var mode = $('input[name=post_view]').first().val() || 'list';
+            $.ajax({
+              url: wp_adminify__folder_data.ajaxurl,
+              method: 'post',
+              data: {
+                post_ids: postIDs,
+                folder_id: folderID,
+                post_type: wp_adminify__folder_data.post_type,
+                post_type_tax: wp_adminify__folder_data.post_type_tax,
+                action: 'adminify_folder',
+                route: 'move_to_folder',
+                screen: pagenow,
+                mode: mode,
+                _ajax_nonce: wp_adminify__folder_data.nonce
+              }
+            }).done(function (response, status) {
+              if (response.success) {
+                _this.refresh_rows();
+
+                _this.refresh_folders_data(response.data);
+              }
+            });
+          }
+
+          if (ui.draggable.hasClass('attachment')) {
+            $.ajax({
+              url: wp_adminify__folder_data.ajaxurl,
+              method: 'post',
+              data: {
+                post_ids: postIDs,
+                folder_id: folderID,
+                post_type: wp_adminify__folder_data.post_type,
+                post_type_tax: wp_adminify__folder_data.post_type_tax,
+                action: 'adminify_folder',
+                route: 'move_to_folder',
+                screen: pagenow,
+                mode: 'grid',
+                _ajax_nonce: wp_adminify__folder_data.nonce
+              }
+            }).done(function (response, status) {
+              if (response.success) {
+                _this.refresh_rows();
+
+                _this.refresh_folders_data(response.data);
+              }
+            });
+          }
+        }
+      });
+    },
+    refresh_rows: function refresh_rows() {
+      var $currentItem = $('.folder--lists li.active, .folder--stats li.active').first();
+      if (!$currentItem.length) $currentItem = $('.folder--stats li').first();
+      $currentItem.children('a').trigger('click');
+    },
+    get_allowed_status: function get_allowed_status() {
+      return ['pending', 'draft', 'future', 'private', 'publish', 'inherit'];
+    },
+    refresh_folders_data: function refresh_folders_data() {
+      var _this6 = this;
+
+      var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+      this.folders = data.folders;
+      this.total_posts = data.total_posts;
+      this.total_uncat_posts = data.total_uncat_posts;
+      this.folder_hierarchy = data.folder_hierarchy;
+      setTimeout(function () {
+        _this6.init_droppable_events();
+
+        _this6.init_draggable_events();
+      }, 200);
+    },
+    refresh_folders_data_ajax: function refresh_folders_data_ajax() {
+      var _this = this;
+
+      $.ajax({
+        url: wp_adminify__folder_data.ajaxurl,
+        method: 'post',
+        data: {
+          post_type: wp_adminify__folder_data.post_type,
+          post_type_tax: wp_adminify__folder_data.post_type_tax,
+          action: 'adminify_folder',
+          route: 'refresh_folders',
+          _ajax_nonce: wp_adminify__folder_data.nonce
+        }
+      }).done(function (response, status) {
+        if (response.success) {
+          _this.refresh_folders_data(response.data);
+        }
+      });
+    },
+    get_color_tags: function get_color_tags() {
+      if (!this.folders_to_edit && !this.folders_to_edit.length) return;
+      var folder = this.folders_to_edit[0];
+      var active_color = '';
+
+      if (folder && folder.color) {
+        active_color = folder.color;
+      }
+
+      if (!active_color || this.color_tags.includes(active_color)) return this.color_tags;
+      return this.color_tags.concat([active_color]);
+    },
+    deleteFolders: function deleteFolders() {
+      var _this = this;
+
+      var folders = this.folders_to_edit;
+      if (!folders.length) return this.hide_delete_folder_popup();
+      folders = folders.map(function (_folder) {
+        return _folder.term_id;
+      });
+      $.ajax({
+        url: wp_adminify__folder_data.ajaxurl,
+        method: 'post',
+        data: {
+          post_type: wp_adminify__folder_data.post_type,
+          post_type_tax: wp_adminify__folder_data.post_type_tax,
+          term_ids: folders,
+          action: 'adminify_folder',
+          route: 'delete_folders',
+          _ajax_nonce: wp_adminify__folder_data.nonce
+        }
+      }).done(function (response, status, xhr) {
+        if (response.success && xhr.status == 200) {
+          _this.refresh_folders_data(response.data);
+
+          _this.hide_delete_folder_popup();
+
+          $('.folder--lists, .folder--stats').find('li.active > a').trigger('click');
+        }
+      });
+    },
+    sortFolders: function sortFolders(event) {
+      var sort = $(event.currentTarget).data('sort');
+
+      if (sort) {
+        js_cookie__WEBPACK_IMPORTED_MODULE_0__["default"].set(this.post_type_tax + '__sort', sort);
+        this.sort = sort;
+      }
+    }
+  },
+  computed: {
+    _filter_folder: function _filter_folder() {
+      return this.filter_folder.trim().toLowerCase();
+    },
+    filtered_folders: function filtered_folders() {
+      var _this7 = this;
+
+      var that = this; // Set Default Options
+
+      var folders = this.folders.map(function (_folder) {
+        _folder.selected = false;
+        _folder.contexted = false;
+        _folder.children = [];
+        return _folder;
+      }); // Sort for Folders
+
+      folders = folders.sort(function (a, b) {
+        if (_this7.sort == 'a-z') {
+          if (a.name < b.name) {
+            return -1;
+          }
+
+          if (a.name > b.name) {
+            return 1;
+          }
+        }
+
+        if (_this7.sort == 'z-a') {
+          if (a.name < b.name) {
+            return 1;
+          }
+
+          if (a.name > b.name) {
+            return -1;
+          }
+        }
+
+        return 0;
+      });
+
+      function addChild(folder, _folders) {
+        that.folder_hierarchy[folder.term_id].forEach(function (child_id) {
+          var child_folder = folders.find(function (_folder) {
+            return _folder.term_id == child_id;
+          });
+          var child_folder_index = folders.findIndex(function (_folder) {
+            return _folder.term_id == child_id;
+          });
+
+          if (child_folder && child_folder_index > -1) {
+            if (!folder.children.find(function (_fol_ch) {
+              return _fol_ch.term_id == child_folder.term_id;
+            })) {
+              folder.children.push(child_folder);
+              child_folder = folder.children.find(function (_folder) {
+                return _folder.term_id == child_id;
+              });
+              if (child_id in that.folder_hierarchy) addChild(child_folder, _folders);
+            }
+          }
+        });
+      } // Search Filter
+
+
+      if (this._filter_folder) {
+        var _folders = folders.filter(function (_folder) {
+          return _folder.name.toLowerCase().search(_this7._filter_folder.toLowerCase()) > -1;
+        });
+
+        if (_folders.length) return _folders;
+      } // Set Sub Folders
+
+
+      folders.forEach(function (folder) {
+        if (folder.term_id in that.folder_hierarchy) {
+          addChild(folder, folders);
+        }
+      }); // Cleanup Extra Sub Folders
+
+      for (var parent_item in that.folder_hierarchy) {
+        that.folder_hierarchy[parent_item].forEach(function (child_id) {
+          var index = folders.findIndex(function (_folder) {
+            return _folder.term_id == child_id;
+          });
+          folders.splice(index, 1);
+        });
+      }
+
+      return folders;
+    },
+    total_posts_count: function total_posts_count() {
+      var _this8 = this;
+
+      var total = 0;
+      this.get_allowed_status().forEach(function (status) {
+        total += Number(_this8.total_posts[status]);
+      });
+      return total;
+    },
+    is_reached_limit: function is_reached_limit() {
+      if (this.is_pro) return false; // go unlimited
+
+      if (this.folders && this.folders.length) {
+        return this.folders.length >= 3;
+      }
+
+      return false;
+    }
+  },
+  watch: {
+    filter_folder: function filter_folder() {
+      var _this9 = this;
+
+      setTimeout(function () {
+        _this9.init_draggable_events();
+
+        _this9.init_droppable_events();
+      }, 50);
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./dev/admin/modules/folder/components/folders.vue":
+/*!*********************************************************!*\
+  !*** ./dev/admin/modules/folder/components/folders.vue ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _folders_vue_vue_type_template_id_b43c4ba6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./folders.vue?vue&type=template&id=b43c4ba6& */ "./dev/admin/modules/folder/components/folders.vue?vue&type=template&id=b43c4ba6&");
+/* harmony import */ var _folders_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./folders.vue?vue&type=script&lang=js& */ "./dev/admin/modules/folder/components/folders.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _folders_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _folders_vue_vue_type_template_id_b43c4ba6___WEBPACK_IMPORTED_MODULE_0__.render,
+  _folders_vue_vue_type_template_id_b43c4ba6___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "dev/admin/modules/folder/components/folders.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
+/***/ "./dev/admin/modules/folder/folder-app.vue":
+/*!*************************************************!*\
+  !*** ./dev/admin/modules/folder/folder-app.vue ***!
+  \*************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _folder_app_vue_vue_type_template_id_4bcdf0a3___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./folder-app.vue?vue&type=template&id=4bcdf0a3& */ "./dev/admin/modules/folder/folder-app.vue?vue&type=template&id=4bcdf0a3&");
+/* harmony import */ var _folder_app_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./folder-app.vue?vue&type=script&lang=js& */ "./dev/admin/modules/folder/folder-app.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _folder_app_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _folder_app_vue_vue_type_template_id_4bcdf0a3___WEBPACK_IMPORTED_MODULE_0__.render,
+  _folder_app_vue_vue_type_template_id_4bcdf0a3___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "dev/admin/modules/folder/folder-app.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
+/***/ "./dev/admin/modules/folder/components/folders.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************!*\
+  !*** ./dev/admin/modules/folder/components/folders.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_folders_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./folders.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/components/folders.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_folders_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./dev/admin/modules/folder/folder-app.vue?vue&type=script&lang=js&":
+/*!**************************************************************************!*\
+  !*** ./dev/admin/modules/folder/folder-app.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_folder_app_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./folder-app.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/folder-app.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_folder_app_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./dev/admin/modules/folder/components/folders.vue?vue&type=template&id=b43c4ba6&":
+/*!****************************************************************************************!*\
+  !*** ./dev/admin/modules/folder/components/folders.vue?vue&type=template&id=b43c4ba6& ***!
+  \****************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_folders_vue_vue_type_template_id_b43c4ba6___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_folders_vue_vue_type_template_id_b43c4ba6___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_folders_vue_vue_type_template_id_b43c4ba6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./folders.vue?vue&type=template&id=b43c4ba6& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/components/folders.vue?vue&type=template&id=b43c4ba6&");
+
+
+/***/ }),
+
+/***/ "./dev/admin/modules/folder/folder-app.vue?vue&type=template&id=4bcdf0a3&":
+/*!********************************************************************************!*\
+  !*** ./dev/admin/modules/folder/folder-app.vue?vue&type=template&id=4bcdf0a3& ***!
+  \********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_folder_app_vue_vue_type_template_id_4bcdf0a3___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_folder_app_vue_vue_type_template_id_4bcdf0a3___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_folder_app_vue_vue_type_template_id_4bcdf0a3___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./folder-app.vue?vue&type=template&id=4bcdf0a3& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/folder-app.vue?vue&type=template&id=4bcdf0a3&");
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/components/folders.vue?vue&type=template&id=b43c4ba6&":
+/*!*******************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/components/folders.vue?vue&type=template&id=b43c4ba6& ***!
+  \*******************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "ul",
+    _vm._l(_vm.folders, function(_folder) {
+      return _c(
+        "li",
+        {
+          key: _folder.term_id,
+          staticClass: "folder--single-root has--sub-menu",
+          class: _vm.is_folder(_folder) ? "active" : "",
+          attrs: { "data-folder": _folder.term_id }
+        },
+        [
+          _c(
+            "a",
+            {
+              style: { color: _folder.color },
+              attrs: { href: _vm.get_folder_url(_folder) },
+              on: {
+                contextmenu: function($event) {
+                  return _vm.folderActions($event, _folder)
+                }
+              }
+            },
+            [
+              _c("span", { staticClass: "wp-adminify--folder-left" }, [
+                _c("span", { staticClass: "wp-adminify--icon-control" }, [
+                  !_vm.folder_select_toggle
+                    ? _c("span", {
+                        staticClass:
+                          "wp-adminify--icon dashicons dashicons-open-folder"
+                      })
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _vm.folder_select_toggle
+                    ? _c("input", {
+                        directives: [
+                          {
+                            name: "model",
+                            rawName: "v-model",
+                            value: _folder.selected,
+                            expression: "_folder.selected"
+                          }
+                        ],
+                        staticClass: "wp-adminify--control",
+                        attrs: { type: "checkbox" },
+                        domProps: {
+                          checked: Array.isArray(_folder.selected)
+                            ? _vm._i(_folder.selected, null) > -1
+                            : _folder.selected
+                        },
+                        on: {
+                          "!click": function($event) {
+                            $event.stopPropagation()
+                          },
+                          change: function($event) {
+                            var $$a = _folder.selected,
+                              $$el = $event.target,
+                              $$c = $$el.checked ? true : false
+                            if (Array.isArray($$a)) {
+                              var $$v = null,
+                                $$i = _vm._i($$a, $$v)
+                              if ($$el.checked) {
+                                $$i < 0 &&
+                                  _vm.$set(
+                                    _folder,
+                                    "selected",
+                                    $$a.concat([$$v])
+                                  )
+                              } else {
+                                $$i > -1 &&
+                                  _vm.$set(
+                                    _folder,
+                                    "selected",
+                                    $$a.slice(0, $$i).concat($$a.slice($$i + 1))
+                                  )
+                              }
+                            } else {
+                              _vm.$set(_folder, "selected", $$c)
+                            }
+                          }
+                        }
+                      })
+                    : _vm._e()
+                ]),
+                _vm._v(" "),
+                _c("span", { staticClass: "wp-adminify--name" }, [
+                  _vm._v(_vm._s(_folder.name))
+                ])
+              ]),
+              _vm._v(" "),
+              _c("span", { staticClass: "wp-adminify--count" }, [
+                _vm._v(_vm._s(_folder.count))
+              ])
+            ]
+          ),
+          _vm._v(" "),
+          _folder.children.length
+            ? _c("folders", {
+                staticClass: "folder--sub-lists",
+                attrs: {
+                  folders: _folder.children,
+                  folder_select_toggle: _vm.folder_select_toggle
+                }
+              })
+            : _vm._e(),
+          _vm._v(" "),
+          _c("ul", { staticClass: "adminify--sub-menu" }, [
+            _c("li", [
+              _c(
+                "a",
+                {
+                  attrs: { href: "#" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.showNewSubFolderPopup(_folder)
+                    }
+                  }
+                },
+                [_vm._v("New Sub-folder")]
+              )
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c(
+                "a",
+                {
+                  attrs: { href: "#" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.showRenameFolderPopup(_folder)
+                    }
+                  }
+                },
+                [_vm._v("Rename")]
+              )
+            ]),
+            _vm._v(" "),
+            _c("li", [
+              _c(
+                "a",
+                {
+                  attrs: { href: "#" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.showDeleteFolderPopup(_folder)
+                    }
+                  }
+                },
+                [_vm._v("Delete")]
+              )
+            ])
+          ])
+        ],
+        1
+      )
+    }),
+    0
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/folder-app.vue?vue&type=template&id=4bcdf0a3&":
+/*!***********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./dev/admin/modules/folder/folder-app.vue?vue&type=template&id=4bcdf0a3& ***!
+  \***********************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { attrs: { id: "wp-adminify--folder-app" } }, [
+    _c("div", { staticClass: "wp-adminify--folder-widget" }, [
+      _c("div", { staticClass: "wp-adminify--folder-app" }, [
+        _c(
+          "div",
+          { staticClass: "wp-adminify--folder-app--inner" },
+          [
+            _c("div", { staticClass: "folder--header" }, [
+              _c("span", [_vm._v("Folders")]),
+              _vm._v(" -\n                    "),
+              _c(
+                "a",
+                {
+                  attrs: { href: "#" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      return _vm.showNewFolderPopup.apply(null, arguments)
+                    }
+                  }
+                },
+                [_vm._v("Create New Folder")]
+              )
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "folder--actions" }, [
+              _c("span", [
+                _c("input", {
+                  directives: [
+                    {
+                      name: "model",
+                      rawName: "v-model",
+                      value: _vm.folder_select_toggle,
+                      expression: "folder_select_toggle"
+                    }
+                  ],
+                  attrs: { type: "checkbox" },
+                  domProps: {
+                    checked: Array.isArray(_vm.folder_select_toggle)
+                      ? _vm._i(_vm.folder_select_toggle, null) > -1
+                      : _vm.folder_select_toggle
+                  },
+                  on: {
+                    change: function($event) {
+                      var $$a = _vm.folder_select_toggle,
+                        $$el = $event.target,
+                        $$c = $$el.checked ? true : false
+                      if (Array.isArray($$a)) {
+                        var $$v = null,
+                          $$i = _vm._i($$a, $$v)
+                        if ($$el.checked) {
+                          $$i < 0 &&
+                            (_vm.folder_select_toggle = $$a.concat([$$v]))
+                        } else {
+                          $$i > -1 &&
+                            (_vm.folder_select_toggle = $$a
+                              .slice(0, $$i)
+                              .concat($$a.slice($$i + 1)))
+                        }
+                      } else {
+                        _vm.folder_select_toggle = $$c
+                      }
+                    }
+                  }
+                })
+              ]),
+              _vm._v(" "),
+              _c(
+                "a",
+                {
+                  staticClass: "btn--folder-rename",
+                  attrs: { href: "#" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.showRenameFolderPopup.apply(null, arguments)
+                    }
+                  }
+                },
+                [_vm._v("Rename")]
+              ),
+              _vm._v(" "),
+              _c(
+                "a",
+                {
+                  staticClass: "btn--folder-delete",
+                  attrs: { href: "#" },
+                  on: {
+                    click: function($event) {
+                      $event.preventDefault()
+                      $event.stopPropagation()
+                      return _vm.showDeleteFolderPopup.apply(null, arguments)
+                    }
+                  }
+                },
+                [_vm._v("Delete")]
+              ),
+              _vm._v(" "),
+              _c("ul", { staticClass: "folder-sort--list" }, [
+                _vm._m(0),
+                _vm._v(" "),
+                _c("li", { staticClass: "folder--sort has--sub-menu" }, [
+                  _vm._m(1),
+                  _vm._v(" "),
+                  _c("ul", { staticClass: "adminify--sub-menu" }, [
+                    _c("li", [
+                      _c(
+                        "a",
+                        {
+                          attrs: { "data-sort": "a-z", href: "#" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.sortFolders($event)
+                            }
+                          }
+                        },
+                        [_vm._v("A → Z")]
+                      )
+                    ]),
+                    _vm._v(" "),
+                    _c("li", [
+                      _c(
+                        "a",
+                        {
+                          attrs: { "data-sort": "z-a", href: "#" },
+                          on: {
+                            click: function($event) {
+                              $event.preventDefault()
+                              return _vm.sortFolders($event)
+                            }
+                          }
+                        },
+                        [_vm._v("Z → A")]
+                      )
+                    ])
+                  ])
+                ])
+              ])
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "folder--search" }, [
+              _c("input", {
+                directives: [
+                  {
+                    name: "model",
+                    rawName: "v-model",
+                    value: _vm.filter_folder,
+                    expression: "filter_folder"
+                  }
+                ],
+                attrs: { type: "text", placeholder: "Search folder" },
+                domProps: { value: _vm.filter_folder },
+                on: {
+                  input: function($event) {
+                    if ($event.target.composing) {
+                      return
+                    }
+                    _vm.filter_folder = $event.target.value
+                  }
+                }
+              })
+            ]),
+            _vm._v(" "),
+            _c("ul", { staticClass: "folder--stats" }, [
+              _c(
+                "li",
+                {
+                  staticClass: "folder--single-all",
+                  class: _vm.is_folder("all") ? "active" : "",
+                  attrs: { "data-folder": "all" }
+                },
+                [
+                  _c("a", { attrs: { href: _vm.get_folder_url("all") } }, [
+                    _c("span", [_vm._v("All")]),
+                    _c("span", { staticClass: "wp-adminify--count" }, [
+                      _vm._v(_vm._s(_vm.total_posts_count))
+                    ])
+                  ])
+                ]
+              ),
+              _vm._v(" "),
+              _c(
+                "li",
+                {
+                  staticClass: "folder--single-uncategorized",
+                  class: _vm.is_folder("uncategorized") ? "active" : "",
+                  attrs: { "data-folder": "uncategorized" }
+                },
+                [
+                  _c(
+                    "a",
+                    { attrs: { href: _vm.get_folder_url("uncategorized") } },
+                    [
+                      _c("span", [_vm._v("Uncategorized")]),
+                      _c("span", { staticClass: "wp-adminify--count" }, [
+                        _vm._v(_vm._s(_vm.total_uncat_posts))
+                      ])
+                    ]
+                  )
+                ]
+              )
+            ]),
+            _vm._v(" "),
+            _vm.folders
+              ? _c("folders", {
+                  staticClass: "folder--lists",
+                  attrs: {
+                    folders: _vm.filtered_folders,
+                    folder_select_toggle: _vm.folder_select_toggle
+                  }
+                })
+              : _vm._e()
+          ],
+          1
+        )
+      ])
+    ]),
+    _vm._v(" "),
+    _c("div", { staticClass: "wp-adminify--popup-area" }, [
+      _c("div", { staticClass: "wp-adminify--popup-container" }, [
+        _c("div", { staticClass: "wp-adminify--popup-container_inner" }, [
+          _vm.create_folder_popup
+            ? _c(
+                "div",
+                { staticClass: "popup--create-new-folder" },
+                [
+                  _c(
+                    "a",
+                    {
+                      staticClass: "wp-adminify--popup-close",
+                      attrs: { href: "#" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.hide_create_folder_popup.apply(
+                            null,
+                            arguments
+                          )
+                        }
+                      }
+                    },
+                    [_c("span", { staticClass: "dashicons dashicons-no-alt" })]
+                  ),
+                  _vm._v(" "),
+                  _vm.parent_folder
+                    ? [
+                        _c("h3", [_vm._v("New Sub Folder")]),
+                        _vm._v(" "),
+                        _vm.is_pro
+                          ? [
+                              _c(
+                                "div",
+                                { staticClass: "popup--new-folder__name" },
+                                [
+                                  _c("div", [_vm._v("Sub Folder Name")]),
+                                  _vm._v(" "),
+                                  _c("div", [
+                                    _c("input", {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value: _vm.new_folder_name,
+                                          expression: "new_folder_name"
+                                        }
+                                      ],
+                                      attrs: {
+                                        type: "text",
+                                        placeholder: "Write here"
+                                      },
+                                      domProps: { value: _vm.new_folder_name },
+                                      on: {
+                                        input: [
+                                          function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.new_folder_name =
+                                              $event.target.value
+                                          },
+                                          function($event) {
+                                            _vm.create_folder_error = null
+                                          }
+                                        ]
+                                      }
+                                    })
+                                  ])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c("br"),
+                              _vm._v(" "),
+                              _c(
+                                "div",
+                                { staticClass: "popup--new-folder__color" },
+                                [
+                                  _c("div", [_vm._v("Colour Tag")]),
+                                  _vm._v(" "),
+                                  _c("div", [
+                                    _c(
+                                      "ul",
+                                      { staticClass: "wp-adminify--colors" },
+                                      _vm._l(_vm.color_tags, function(
+                                        color_tag
+                                      ) {
+                                        return _c(
+                                          "li",
+                                          {
+                                            key: color_tag,
+                                            class:
+                                              color_tag == _vm.active_color_tag
+                                                ? "active"
+                                                : ""
+                                          },
+                                          [
+                                            _c("a", {
+                                              style:
+                                                "background: " +
+                                                color_tag +
+                                                ";",
+                                              attrs: { href: "#" },
+                                              on: {
+                                                click: function($event) {
+                                                  $event.preventDefault()
+                                                  _vm.active_color_tag = color_tag
+                                                }
+                                              }
+                                            })
+                                          ]
+                                        )
+                                      }),
+                                      0
+                                    )
+                                  ])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "a",
+                                {
+                                  staticClass: "button button-primary",
+                                  attrs: { href: "#" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      return _vm.saveNewFolder.apply(
+                                        null,
+                                        arguments
+                                      )
+                                    }
+                                  }
+                                },
+                                [_vm._v("Save Folder")]
+                              ),
+                              _vm._v(" "),
+                              _vm.create_folder_error
+                                ? _c(
+                                    "div",
+                                    { staticClass: "popup--new-folder-error" },
+                                    [_vm._v(_vm._s(_vm.create_folder_error))]
+                                  )
+                                : _vm._e()
+                            ]
+                          : [
+                              _c("div", {
+                                staticClass: "wp-adminify-folder--pro-notice",
+                                domProps: { innerHTML: _vm._s(_vm.pro_notice) }
+                              })
+                            ]
+                      ]
+                    : [
+                        _c("h3", [_vm._v("New Folder")]),
+                        _vm._v(" "),
+                        _vm.is_reached_limit
+                          ? [
+                              _c("div", {
+                                staticClass: "wp-adminify-folder--pro-notice",
+                                domProps: { innerHTML: _vm._s(_vm.pro_notice) }
+                              })
+                            ]
+                          : [
+                              _c(
+                                "div",
+                                { staticClass: "popup--new-folder__name" },
+                                [
+                                  _c("div", [_vm._v("Folder Name")]),
+                                  _vm._v(" "),
+                                  _c("div", [
+                                    _c("input", {
+                                      directives: [
+                                        {
+                                          name: "model",
+                                          rawName: "v-model",
+                                          value: _vm.new_folder_name,
+                                          expression: "new_folder_name"
+                                        }
+                                      ],
+                                      attrs: {
+                                        type: "text",
+                                        placeholder: "Write here"
+                                      },
+                                      domProps: { value: _vm.new_folder_name },
+                                      on: {
+                                        input: [
+                                          function($event) {
+                                            if ($event.target.composing) {
+                                              return
+                                            }
+                                            _vm.new_folder_name =
+                                              $event.target.value
+                                          },
+                                          function($event) {
+                                            _vm.create_folder_error = null
+                                          }
+                                        ]
+                                      }
+                                    })
+                                  ])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c("br"),
+                              _vm._v(" "),
+                              _c(
+                                "div",
+                                { staticClass: "popup--new-folder__color" },
+                                [
+                                  _c("div", [_vm._v("Colour Tag")]),
+                                  _vm._v(" "),
+                                  _c("div", [
+                                    _c(
+                                      "ul",
+                                      { staticClass: "wp-adminify--colors" },
+                                      _vm._l(_vm.color_tags, function(
+                                        color_tag
+                                      ) {
+                                        return _c(
+                                          "li",
+                                          {
+                                            key: color_tag,
+                                            class:
+                                              color_tag == _vm.active_color_tag
+                                                ? "active"
+                                                : ""
+                                          },
+                                          [
+                                            _c("a", {
+                                              style:
+                                                "background: " +
+                                                color_tag +
+                                                ";",
+                                              attrs: { href: "#" },
+                                              on: {
+                                                click: function($event) {
+                                                  $event.preventDefault()
+                                                  _vm.active_color_tag = color_tag
+                                                }
+                                              }
+                                            })
+                                          ]
+                                        )
+                                      }),
+                                      0
+                                    )
+                                  ])
+                                ]
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "a",
+                                {
+                                  staticClass: "button button-primary",
+                                  attrs: { href: "#" },
+                                  on: {
+                                    click: function($event) {
+                                      $event.preventDefault()
+                                      return _vm.saveNewFolder.apply(
+                                        null,
+                                        arguments
+                                      )
+                                    }
+                                  }
+                                },
+                                [_vm._v("Save Folder")]
+                              ),
+                              _vm._v(" "),
+                              _vm.create_folder_error
+                                ? _c(
+                                    "div",
+                                    { staticClass: "popup--new-folder-error" },
+                                    [_vm._v(_vm._s(_vm.create_folder_error))]
+                                  )
+                                : _vm._e()
+                            ]
+                      ]
+                ],
+                2
+              )
+            : _vm._e(),
+          _vm._v(" "),
+          _vm.rename_folder_popup
+            ? _c("div", { staticClass: "popup--rename-folder" }, [
+                _c(
+                  "a",
+                  {
+                    staticClass: "wp-adminify--popup-close",
+                    attrs: { href: "#" },
+                    on: {
+                      click: function($event) {
+                        $event.preventDefault()
+                        return _vm.hide_rename_folder_popup.apply(
+                          null,
+                          arguments
+                        )
+                      }
+                    }
+                  },
+                  [_c("span", { staticClass: "dashicons dashicons-no-alt" })]
+                ),
+                _vm._v(" "),
+                _c("h3", [_vm._v("Rename Folder")]),
+                _vm._v(" "),
+                _c("div", { staticClass: "popup--new-folder__name" }, [
+                  _c("div", [_vm._v("Rename Folder")]),
+                  _vm._v(" "),
+                  _c("div", [
+                    _c("input", {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.rename_folder_name,
+                          expression: "rename_folder_name"
+                        }
+                      ],
+                      attrs: { type: "text", placeholder: "Write here" },
+                      domProps: { value: _vm.rename_folder_name },
+                      on: {
+                        input: [
+                          function($event) {
+                            if ($event.target.composing) {
+                              return
+                            }
+                            _vm.rename_folder_name = $event.target.value
+                          },
+                          function($event) {
+                            _vm.rename_folder_error = null
+                          }
+                        ]
+                      }
+                    })
+                  ])
+                ]),
+                _vm._v(" "),
+                _c("br"),
+                _vm._v(" "),
+                _c("div", { staticClass: "popup--new-folder__color" }, [
+                  _c("div", [_vm._v("Change Color")]),
+                  _vm._v(" "),
+                  _c("div", [
+                    _c(
+                      "ul",
+                      { staticClass: "wp-adminify--colors" },
+                      _vm._l(_vm.get_color_tags(), function(color_tag) {
+                        return _c(
+                          "li",
+                          {
+                            key: color_tag,
+                            class:
+                              color_tag == _vm.active_color_tag ? "active" : ""
+                          },
+                          [
+                            _c("a", {
+                              style: "background: " + color_tag + ";",
+                              attrs: { href: "#" },
+                              on: {
+                                click: function($event) {
+                                  $event.preventDefault()
+                                  _vm.active_color_tag = color_tag
+                                }
+                              }
+                            })
+                          ]
+                        )
+                      }),
+                      0
+                    )
+                  ])
+                ]),
+                _vm._v(" "),
+                _c(
+                  "a",
+                  {
+                    staticClass: "button button-primary",
+                    attrs: { href: "#" },
+                    on: {
+                      click: function($event) {
+                        $event.preventDefault()
+                        return _vm.renameFolder.apply(null, arguments)
+                      }
+                    }
+                  },
+                  [_vm._v("Save Folder")]
+                ),
+                _vm._v(" "),
+                _vm.rename_folder_error
+                  ? _c("div", { staticClass: "popup--new-folder-error" }, [
+                      _vm._v(_vm._s(_vm.rename_folder_error))
+                    ])
+                  : _vm._e()
+              ])
+            : _vm._e(),
+          _vm._v(" "),
+          _vm.delete_folder_popup
+            ? _c("div", { staticClass: "popup--delete-folder" }, [
+                _c(
+                  "a",
+                  {
+                    staticClass: "wp-adminify--popup-close",
+                    attrs: { href: "#" },
+                    on: {
+                      click: function($event) {
+                        $event.preventDefault()
+                        return _vm.hide_delete_folder_popup.apply(
+                          null,
+                          arguments
+                        )
+                      }
+                    }
+                  },
+                  [_c("span", { staticClass: "dashicons dashicons-no-alt" })]
+                ),
+                _vm._v(" "),
+                _c("h3", [
+                  _vm._v("Are you sure you want to delete the selected folder?")
+                ]),
+                _vm._v(" "),
+                _c("p", [_vm._v("Items in the folder will not be deleted.")]),
+                _vm._v(" "),
+                _c("div", [
+                  _c(
+                    "a",
+                    {
+                      staticClass: "button",
+                      attrs: { href: "#" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.hide_delete_folder_popup.apply(
+                            null,
+                            arguments
+                          )
+                        }
+                      }
+                    },
+                    [_vm._v("No, Keep it")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "a",
+                    {
+                      staticClass: "button button-primary",
+                      attrs: { href: "#" },
+                      on: {
+                        click: function($event) {
+                          $event.preventDefault()
+                          return _vm.deleteFolders.apply(null, arguments)
+                        }
+                      }
+                    },
+                    [_vm._v("Yes, Delete it!")]
+                  )
+                ])
+              ])
+            : _vm._e()
+        ])
+      ])
+    ])
+  ])
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("li", { staticClass: "folder--expand" }, [
+      _c("a", { staticClass: "btn--folder-expand", attrs: { href: "#" } }, [
+        _c("span", { staticClass: "dashicons dashicons-arrow-down-alt2" })
+      ])
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("a", { staticClass: "btn--folder-sort", attrs: { href: "#" } }, [
+      _c("span", { staticClass: "dashicons dashicons-sort" })
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ })
+
+},
+/******/ __webpack_require__ => { // webpackRuntimeModules
+/******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(__webpack_require__.s = moduleId))
+/******/ __webpack_require__.O(0, ["/assets/admin/js/vendor"], () => (__webpack_exec__("./dev/admin/modules/folder/folder.js")));
+/******/ var __webpack_exports__ = __webpack_require__.O();
+/******/ }
+]);

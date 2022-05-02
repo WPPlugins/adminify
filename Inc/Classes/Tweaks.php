@@ -151,7 +151,7 @@ class Tweaks extends AdminSettingsModel
     */
     public function jltma_adminify_change_howdy_text($wp_admin_bar)
     {
-        $admin_bar_howdy_text = $this->options['admin_bar_settings']['admin_bar_howdy_text'];
+        $admin_bar_howdy_text = !empty($this->options['admin_bar_settings']['admin_bar_howdy_text']) ? $this->options['admin_bar_settings']['admin_bar_howdy_text'] : '';
         if (!empty($admin_bar_howdy_text)) {
             $my_account = $wp_admin_bar->get_node('my-account');
             $changed_howdy_text   = str_replace('Howdy,', $admin_bar_howdy_text, $my_account->title);
@@ -252,8 +252,8 @@ class Tweaks extends AdminSettingsModel
                 $avatar_url = esc_url_raw($value['avatar_image']['url']);
                 $avatar_defaults[$avatar_url] = $value['avatar_name'];
             }
-            return $avatar_defaults;
         }
+        return $avatar_defaults;
     }
 
 
@@ -725,15 +725,16 @@ class Tweaks extends AdminSettingsModel
     //Display Last Updated Date of Your Posts
     public function jltwp_adminify_last_updated_date($content)
     {
-        if ( !is_single() ) {
+        if (!is_single()) {
             return $content;
         }
 
         $u_time = get_the_time('U');
         $u_modified_time = get_the_modified_time('U');
 
-        if ( $u_modified_time >= $u_time + 86400 ) {
-            $custom_content = sprintf( '<div class="wp-adminify-last-updated"><p>%s</p><p>%s %s</p></div>',
+        if ($u_modified_time >= $u_time + 86400) {
+            $custom_content = sprintf(
+                '<div class="wp-adminify-last-updated"><p>%s</p><p>%s %s</p></div>',
                 esc_html__('Last Updated on', 'adminify'),
                 get_the_modified_time('F jS, Y'),
                 get_the_modified_time('h:i a')

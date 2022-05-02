@@ -199,31 +199,40 @@
 			if ( bg_color_opt == 'color' ) {
 				bg_color = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_color]').get();
 			} else {
-				gradient_bg = wp.customize('jltwp_adminify_login[jltwp_adminify_login_gradient_bg]').get();
+				gradient_bg = wp.customize('jltwp_adminify_login[jltwp_adminify_login_gradient_bg]');
+				if ( gradient_bg ) gradient_bg = gradient_bg.get();
 			}
 			
 		} else if ( bg_type == 'video' ) {
 
 			bg_video_type = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_video_type]').get();
+			if ( bg_video_type ) bg_video_type = bg_video_type.get();
 			
 			if ( bg_video_type == 'self_hosted' ) {
 				bg_video_self_hosted = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_video_self_hosted]').get();
+				if ( bg_video_self_hosted ) bg_video_self_hosted = bg_video_self_hosted.get();
 			} else {
 				bg_video_youtube = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_video_youtube]').get();
+				if ( bg_video_youtube ) bg_video_youtube = bg_video_youtube.get();
 			}
 
 			bg_video_loop = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_video_loop]').get();
+			if ( bg_video_loop ) bg_video_loop = bg_video_loop.get();
+			
 			bg_video_poster = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_video_poster]').get();
+			if ( bg_video_poster ) bg_video_poster = bg_video_poster.get();
 
 		} else {
 
 			bg_slideshow = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_slideshow]').get();
+			if ( bg_slideshow ) bg_slideshow = bg_slideshow.get();
 
 		}
 
 		bg_overlay_type = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_overlay_type]').get();
 		bg_overlay_color = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_overlay_color]').get();
-		bg_overlay_gradient_color = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_overlay_gradient_color]').get();
+		bg_overlay_gradient_color = wp.customize('jltwp_adminify_login[jltwp_adminify_login_bg_overlay_gradient_color]');
+		if ( bg_overlay_gradient_color ) bg_overlay_gradient_color = bg_overlay_gradient_color.get();
 		overlay_opacity = wp.customize('jltwp_adminify_login[jltwp_adminify_login_overlay_opacity]').get();
 
 		if ( bg_type == 'color_image' ) {
@@ -361,8 +370,11 @@
 		login_vertical 		= wp.customize( 'jltwp_adminify_login[alignment_login_vertical]' ).get();
 		login_bg_type 		= wp.customize( 'jltwp_adminify_login[alignment_login_bg_type]' ).get();
 		login_bg_color 		= wp.customize( 'jltwp_adminify_login[alignment_login_bg_color]' ).get();
-		login_bg_g_color 	= wp.customize( 'jltwp_adminify_login[alignment_login_bg_gradient_color]' ).get();
-		login_bg_skew 		= wp.customize( 'jltwp_adminify_login[alignment_login_bg_skew]' ).get();
+		login_bg_g_color 	= wp.customize( 'jltwp_adminify_login[alignment_login_bg_gradient_color]' );
+		login_bg_skew 		= wp.customize( 'jltwp_adminify_login[alignment_login_bg_skew]' );
+
+		if ( login_bg_g_color ) login_bg_g_color = login_bg_g_color.get();
+		if ( login_bg_skew ) login_bg_skew = login_bg_skew.get();
 
 		$body.removeClass( 'wp-adminify-half-screen wp-adminify-fullwidth jltwp-adminify-login-top jltwp-adminify-login-right jltwp-adminify-login-bottom jltwp-adminify-login-left wp-adminify-horizontal-align-center_center wp-adminify-horizontal-align-left_center wp-adminify-horizontal-align-right_center wp-adminify-vertical-align-center_top wp-adminify-vertical-align-center_center wp-adminify-vertical-align-center_bottom' );
 
@@ -427,13 +439,18 @@
 		template 					= wp.customize( 'jltwp_adminify_login[templates]' ).get();
 		login_form_bg_type 			= wp.customize( 'jltwp_adminify_login[login_form_bg_type]' ).get();
 		login_form_bg_color 		= wp.customize( 'jltwp_adminify_login[login_form_bg_color]' ).get();
-		login_form_bg_gradient 		= wp.customize( 'jltwp_adminify_login[login_form_bg_gradient]' ).get();
+		login_form_bg_gradient 		= wp.customize( 'jltwp_adminify_login[login_form_bg_gradient]' );
 		login_form_height_width 	= wp.customize( 'jltwp_adminify_login[login_form_height_width]' ).get();
-		login_form_margin 			= wp.customize( 'jltwp_adminify_login[login_form_margin]' ).get();
-		login_form_padding 			= wp.customize( 'jltwp_adminify_login[login_form_padding]' ).get();
+		login_form_margin 			= wp.customize( 'jltwp_adminify_login[login_form_margin]' );
+		login_form_padding 			= wp.customize( 'jltwp_adminify_login[login_form_padding]' );
 		login_form_border 			= wp.customize( 'jltwp_adminify_login[login_form_border]' ).get();
-		login_form_border_radius 	= wp.customize( 'jltwp_adminify_login[login_form_border_radius]' ).get();
+		login_form_border_radius 	= wp.customize( 'jltwp_adminify_login[login_form_border_radius]' );
 		login_form_box_shadow 		= wp.customize( 'jltwp_adminify_login[login_form_box_shadow]' ).get();
+
+		if ( login_form_bg_gradient ) login_form_bg_gradient = login_form_bg_gradient.get();
+		if ( login_form_margin ) login_form_margin = login_form_margin.get();
+		if ( login_form_padding ) login_form_padding = login_form_padding.get();
+		if ( login_form_border_radius ) login_form_border_radius = login_form_border_radius.get();
 
 		selector_login = 'body.wp-adminify-login-customizer #login';
 		selector_login_form = 'body.wp-adminify-login-customizer #loginform';
@@ -708,10 +725,12 @@
 
 	function updateFormButton() {
 
-		let button_size 		= wp.customize( 'jltwp_adminify_login[button_size]' ).get(),
+		let button_size 		= wp.customize( 'jltwp_adminify_login[button_size]' ),
 			button_font_size 	= wp.customize( 'jltwp_adminify_login[button_font_size]' ).get(),
 			button_settings 	= wp.customize( 'jltwp_adminify_login[login_form_button_settings]' ).get(),
 			selector 			= 'body.wp-adminify-login-customizer #loginform #wp-submit';
+		
+		if ( button_size ) button_size = button_size.get();
 		
 		customizer_css.removeCSS( selector, ['background', 'color', 'text-shadow', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-radius', 'box-shadow'] );
 

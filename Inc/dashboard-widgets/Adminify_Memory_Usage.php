@@ -98,10 +98,19 @@ class Adminify_Memory_Usage
 		// Check if WP_CONTENT_DIR outside of base path (ABSPATH)
 		if (strpos(WP_CONTENT_DIR, ABSPATH) !== false) {
 			// WP_CONTENT_DIR in ABSPATH
-			$topitems['Entire Site'] = $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size(ABSPATH)]);
+			$entire_site_size = $this->jltwp_adminify_memory_usage_dir_size(ABSPATH);
+			if ( $entire_site_size > 0 ) {
+				$topitems['Entire Site'] = $this->jltwp_adminify_memory_usage_dir_size_display([ $entire_site_size ]);
+			}
 		} else {
 			// WP_CONTENT_DIR outside ABSPATH
-			$topitems['Entire Site'] = $this->jltwp_adminify_memory_usage_dir_size_display([$this->jltwp_adminify_memory_usage_dir_size(ABSPATH), $this->jltwp_adminify_memory_usage_dir_size(WP_CONTENT_DIR)]);
+			$entire_abs_size = $this->jltwp_adminify_memory_usage_dir_size(ABSPATH);
+			$entire_content_size = $this->jltwp_adminify_memory_usage_dir_size(WP_CONTENT_DIR);
+
+			if ( $entire_abs_size > 0 && $entire_content_size > 0 ) {
+				$topitems['Entire Site'] = $this->jltwp_adminify_memory_usage_dir_size_display([ $entire_abs_size, $entire_content_size ]);
+			}
+
 		}
 
 		foreach ($topitems as $name => $value) {
@@ -109,7 +118,7 @@ class Adminify_Memory_Usage
 		}
 
 		echo '<div class="halfspace">
-	<p><span class="spacedark">' . __('Memory Used by ', 'adminify') . '</span></p>';
+		<p><span class="spacedark">' . __('Memory Used by ', 'adminify') . '</span></p>';
 
 		$uploads = wp_get_upload_dir(); 	// Get upload directory array without creating it
 
@@ -195,7 +204,9 @@ class Adminify_Memory_Usage
 
 				$total_size = 0;
 				foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path, \FilesystemIterator::FOLLOW_SYMLINKS)) as $file) {
-					$total_size += $file->getSize();
+					if ( @is_readable($file) ) {
+						$total_size += $file->getSize();
+					}
 				}
 
 				// Set transient, expires in 1 hour

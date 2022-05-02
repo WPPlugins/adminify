@@ -24,76 +24,32 @@ class Adminify_Setup_Wizard
     
     public function validate_before_save( $settings )
     {
-        // Module
-        $boolean_settings = [
-            'admin_ui',
-            'folders',
-            'login_customizer',
-            'admin_columns',
-            'menu_editor',
-            'dashboard_widgets',
-            'pagespeed_insights',
-            'custom_css_js',
-            'quick_menu',
-            'menu_duplicator',
-            'notification_bar',
-            'activity_logs',
-            'post_duplicator',
-            'admin_pages',
-            'sidebar_generator',
-            'post_types_order',
-            'server_info',
-            'disable_comments'
-        ];
-        foreach ( $boolean_settings as $b_setting ) {
-            $settings[$b_setting] = ( wp_validate_boolean( $settings[$b_setting] ) ? 'on' : '' );
-        }
         // Customize
-        $settings['admin_bar_mode'] = ( wp_validate_boolean( $settings['admin_bar_mode'] ) ? 'light' : '' );
+        $settings['admin_bar_mode'] = ( wp_validate_boolean( $settings['admin_bar_mode'] ) ? '' : 'dark' );
         // Admin Bar
-        $admin_bar_settings = [
-            'admin_bar_menu',
-            'admin_bar_search',
-            'admin_bar_comments',
-            'admin_bar_view_website',
-            'admin_bar_dark_light_btn'
-        ];
-        foreach ( $admin_bar_settings as $admin_bar_setting ) {
-            $settings['admin_bar_settings'][$admin_bar_setting] = ( wp_validate_boolean( $settings['admin_bar_settings'][$admin_bar_setting] ) ? 'on' : '' );
-        }
         if ( empty($settings['admin_bar_settings']['admin_bar_position']) ) {
             $settings['admin_bar_settings']['admin_bar_position'] = 'top';
         }
-        // Tweaks
-        $tweaks = [
-            'generator_wp_version',
-            'remove_version_strings',
-            'remove_dashicons',
-            'remove_shortlink',
-            'remove_canonical',
-            'remove_emoji',
-            'disable_xmlrpc',
-            'remove_feed',
-            'remove_pingback',
-            'remove_powered',
-            'gravatar_query_strings'
-        ];
-        foreach ( $tweaks as $tweak ) {
-            $settings[$tweak] = ( wp_validate_boolean( $settings[$tweak] ) ? 'on' : '' );
-        }
-        $admin_notices = [
-            'hide_notices',
-            'remove_welcome_panel',
-            'remove_php_update_required_nag',
-            'remove_try_gutenberg_panel',
-            'core_update_notice',
-            'plugin_update_notice',
-            'theme_update_notice'
-        ];
-        foreach ( $admin_notices as $admin_notice ) {
-            $settings[$admin_notice] = ( wp_validate_boolean( $settings[$admin_notice] ) ? 'on' : '' );
+        foreach ( $settings as $key => $setting ) {
+            $settings[$key] = $this->maybe_convert_to_boolean( $setting );
         }
         return $settings;
+    }
+    
+    public function maybe_convert_to_boolean( &$setting )
+    {
+        
+        if ( gettype( $setting ) == 'string' && ($setting === 'true' || $setting === 'false') ) {
+            $setting = wp_validate_boolean( $setting );
+        } else {
+            if ( gettype( $setting ) == 'array' ) {
+                foreach ( $setting as $key => $_setting ) {
+                    $setting[$key] = $this->maybe_convert_to_boolean( $_setting );
+                }
+            }
+        }
+        
+        return $setting;
     }
     
     public function wpadminify_save_wizard_data()

@@ -206,11 +206,11 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 return;
             }
             $saved_data = get_option( $this->prefix );
-            $admin_bar_mode = ( !empty($saved_data['admin_bar_mode']) ? $saved_data['admin_bar_mode'] : 'light' );
+            $admin_bar_mode = ( empty($saved_data['admin_bar_mode']) ? 'light' : $saved_data['admin_bar_mode'] );
             
-            if ( !empty($admin_bar_mode) == 'light' ) {
+            if ( $admin_bar_mode == 'light' ) {
                 $logo_image_url = WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-light.svg';
-            } elseif ( isset( $admin_bar_mode ) && $admin_bar_mode == 'dark' ) {
+            } else {
                 $logo_image_url = WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-dark.svg';
             }
             

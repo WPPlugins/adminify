@@ -698,8 +698,9 @@ class AdminBar extends AdminSettingsModel
     
     public function jltwp_adminify_add_admin_bar()
     {
-        // on backend area
-        add_action( 'admin_head', [ $this, 'jltwp_adminify_render_admin_bar' ] );
+        // For Testing Admin Bar on Setup Wizard
+        // add_action('admin_head', [$this, 'jltwp_adminify_render_admin_bar']);
+        add_action( 'in_admin_header', [ $this, 'jltwp_adminify_render_admin_bar' ], -999999999 );
         // on frontend area
         add_action( 'wp_head', [ $this, 'jltwp_adminify_render_admin_bar' ] );
     }
@@ -718,7 +719,7 @@ class AdminBar extends AdminSettingsModel
             return false;
         }
         $admin_bar_mode = AdminSettings::get_instance()->get();
-        $admin_bar_mode = ( !empty($admin_bar_mode['admin_bar_mode']) ? $admin_bar_mode['admin_bar_mode'] : '' );
+        $admin_bar_mode = ( empty($admin_bar_mode['admin_bar_mode']) ? 'light' : $admin_bar_mode['admin_bar_mode'] );
         // Light/Dark Mode
         $enable_dark_mode = $admin_bar_mode != 'light';
         // Screen Option && Hide WP Links

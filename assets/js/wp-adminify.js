@@ -117,7 +117,7 @@
 
         // Adminbar Loader
         $(".wp-adminify-topbar-loader").delay(100).fadeOut("fast");
-        setTimeout(function () { $('.wp-adminify.adminify-top_bar').fast(); }, 100);
+        setTimeout(function () { $('.wp-adminify.adminify-top_bar').fadeIn('fast'); }, 100);
 
         // Menu Editor Preloader
         setTimeout(function () { $('.wp-adminify-menu-editor-loader').css({ 'display': 'none' }); }, 700)

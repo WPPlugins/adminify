@@ -1,10 +1,10 @@
 === WP Adminify - WordPress Admin Dashboard Customization Toolkit ===
-Contributors: jwthemeltd, litonice13, masteraddons
+Contributors: jwthemeltd, litonice13, masteraddons, freemius
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
 Tested up to: 5.9.3
 Requires PHP: 5.3
-Stable tag: trunk
+Stable tag: 2.0.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -383,6 +383,14 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.8 (01-05-2022)=
+* Updated: Admin Bar updated
+* Updated: Tweaks updated - Avatar Defaults return value error issue fixed
+* Support: Quill Forms support given
+* Fixed: Rounded Menu style issue fixed on Dark Mode
+* Updated: Welcome Widget text color issue fixed
+
+
 = 2.0.7 (27-03-2022)=
 * Fixed: Background color changed issue fixed
 
