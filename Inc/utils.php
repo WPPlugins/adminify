@@ -74,15 +74,13 @@ class Utils
         
         }
         // Normal Super Admin
-        if ( $current_user->ID === 1 ) {
-            
-            if ( in_array( 'Super Admin', $restrict_for ) ) {
-                return true;
-            } else {
-                return false;
-            }
-        
-        }
+        // if ($current_user->ID === 1) {
+        //     if (in_array('Super Admin', $restrict_for)) {
+        //         return true;
+        //     } else {
+        //         return false;
+        //     }
+        // }
         foreach ( $current_roles as $role ) {
             $role_name = $all_roles[$role];
             if ( in_array( strtolower( $role_name ), $restrict_for ) ) {
@@ -614,11 +612,46 @@ class Utils
         _e( 'Upgrade Now', 'adminify' );
         ?></a>
         </div>
-<?php 
+        <?php 
     }
     
-    public static function get_page_template_options( $type = '' )
+    public static function get_widget_template_options()
     {
+        $type = 'widget';
+        $page_templates = self::jltwp_adminify_get_page_templates( $type );
+        $options[-1] = __( 'Select', 'adminify' );
+        
+        if ( count( $page_templates ) ) {
+            foreach ( $page_templates as $id => $name ) {
+                $options[$id] = $name;
+            }
+        } else {
+            $options['no_template'] = __( 'No saved templates found!', 'adminify' );
+        }
+        
+        return $options;
+    }
+    
+    public static function get_section_template_options()
+    {
+        $type = 'section';
+        $page_templates = self::jltwp_adminify_get_page_templates( $type );
+        $options[-1] = __( 'Select', 'adminify' );
+        
+        if ( count( $page_templates ) ) {
+            foreach ( $page_templates as $id => $name ) {
+                $options[$id] = $name;
+            }
+        } else {
+            $options['no_template'] = __( 'No saved templates found!', 'adminify' );
+        }
+        
+        return $options;
+    }
+    
+    public static function get_page_template_options()
+    {
+        $type = 'page';
         $page_templates = self::jltwp_adminify_get_page_templates( $type );
         $options[-1] = __( 'Select', 'adminify' );
         

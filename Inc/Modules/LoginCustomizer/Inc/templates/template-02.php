@@ -124,4 +124,25 @@
         padding: 8px 10px;
         position: fixed;
     }
+
+    @media only screen and (max-width: 600px) {
+        body.wp-adminify-login-customizer .wp-adminify-container {
+            height: auto;
+        }
+        body.wp-adminify-login-customizer:not(.wp-adminify-half-screen):not(.wp-adminify-fullwidth) .wp-adminify-container .wp-adminify-form-container {
+            width: 100%;
+            padding: 20px;
+        }
+        #login {
+            max-width: 100%;
+            margin-top: 70px;
+        }
+        .login h1 {
+            /* margin-top: 40px; */
+        }
+        .wp-adminify-form-container .columns.all-centered {
+            width: 100%;
+            padding-bottom: 30px;
+        }
+    }
 </style>

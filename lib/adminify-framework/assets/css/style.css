@@ -491,9 +491,9 @@
 .adminify-theme-dark .adminify-header-inner {
   background-color: #050505;
 }
-.adminify-theme-dark .adminify-header-inner h1 {
+/* .adminify-theme-dark .adminify-header-inner h1 {
   color: #fff;
-}
+} */
 .adminify-theme-dark .adminify-header-inner h1 small {
   color: #555;
 }

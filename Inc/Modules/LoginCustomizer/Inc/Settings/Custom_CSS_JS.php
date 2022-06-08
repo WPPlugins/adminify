@@ -19,13 +19,17 @@ class Custom_CSS_JS extends Customize_Model
     public function get_defaults()
     {
         return [
-            'jltwp_adminify_customizer_custom_css' => '',
-            'jltwp_adminify_customizer_custom_js'  => ';(function( $, window, document, undefined ) {
-  "use strict";
-  $(document).ready( function() {
-    // Your JS code here
-  });
-})( jQuery, window, document );'
+            'jltwp_adminify_customizer_custom_css' => '<style>
+    /* Write CSS code here */
+</style>',
+            'jltwp_adminify_customizer_custom_js'  => '<script>
+    ;(function($) {
+        "use strict";
+        $(document).ready( function() {
+            // Write your JS code here
+        });
+    })( jQuery );
+</script>',
 
         ];
     }
@@ -37,22 +41,25 @@ class Custom_CSS_JS extends Customize_Model
             'id'       => 'jltwp_adminify_customizer_custom_css',
             'type'     => 'code_editor',
             'title'    => 'CSS Editor',
-            'subtitle' => sprintf(__('Custom CSS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', 'adminify'), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
+            'subtitle' => sprintf(__('Write CSS code inside <strong>&lt;style&gt;&lt;/style&gt;</strong> tag. Custom CSS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', 'adminify'), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
             'settings' => array(
-                'theme' => 'dracula',
-                'mode'  => 'css',
+                'theme' => 'monokai',
+                'mode'  => 'htmlmixed',
             ),
+            'sanitize' => false,
+            'default'  => $this->get_default_field('jltwp_adminify_customizer_custom_css'),
         );
 
         $custom_css_js_fields[] = array(
             'id'       => 'jltwp_adminify_customizer_custom_js',
             'type'     => 'code_editor',
             'title'    => 'JS Editor',
-            'subtitle' => sprintf(__('Custom JS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', 'adminify'), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
+            'subtitle' => sprintf(__('Add Custom script inside <strong>&lt;script&gt;&lt;/script&gt;</strong> tag. Custom JS doesn\'t work on live. Save Settings and Preview %1$s login%2$s page or hit refresh after save Customer.', 'adminify'), '<a href="' . wp_login_url() . '"title="Login" target="_blank">', '</a>'),
             'settings' => array(
                 'theme' => 'dracula',
-                'mode'  => 'javascript',
+                'mode'  => 'htmlmixed',
             ),
+            'sanitize' => false,
             'default'  => $this->get_default_field('jltwp_adminify_customizer_custom_js'),
         );
     }

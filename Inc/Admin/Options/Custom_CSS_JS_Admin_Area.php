@@ -19,8 +19,17 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
     public function get_defaults()
     {
         return [
-            'custom_css'   => '',
-            'custom_js'   => ''
+            'custom_css'   => '<style>
+    /* Write Admin Area CSS code here */
+</style>',
+            'custom_js'   => '<script>
+    ;(function($) {
+        "use strict";
+        $(document).ready( function() {
+            // Write your Admin Area JS code here
+        });
+    })( jQuery );
+</script>'
         ];
     }
 
@@ -46,24 +55,28 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel
             'id'    => 'custom_css',
             'type'  => 'code_editor',
             'title' => __('Custom CSS (Admin Area)', 'adminify'),
-            'desc'  => __('Write your own <strong>Custom CSS</strong> for WordPress Admin here', 'adminify'),
+            'subtitle' => __('Place cusotm css inside <strong>&lt;style&gt;&lt;/style&gt;</strong> tag.', 'adminify'),
+            'desc'  => __('Write your own <strong>Custom CSS</strong> for WordPress Admin.', 'adminify'),
             'settings' => array(
-                'theme' => 'mbo',
-                'mode'  => 'css',
+                'theme' => 'monokai',
+                'mode'  => 'htmlmixed',
             ),
-            'default' => '
-/* Your Custom CSS Code here */'
+            'sanitize' => false,
+            'default' => $this->get_default_field('custom_css')
         );
 
         $fields[] = array(
             'id'       => 'custom_js',
             'type'     => 'code_editor',
             'title'    => __('Custom JavaScript  (Admin Area)', 'adminify'),
-            'desc'  => 'Write your own <strong>Custom Script</strong> for WordPress Admin here',
+            'subtitle'    => __('Place custom script inside <strong>&lt;script&gt;&lt;/script&gt;</strong> tag.', 'adminify'),
+            'desc'  => 'Write your own <strong>Custom Script</strong> for WordPress Admin.',
             'settings' => array(
-                'theme'  => 'dracula',
-                'mode'   => 'javascript',
-            )
+                'theme' => 'dracula',
+                'mode'  => 'htmlmixed',
+            ),
+            'sanitize' => false,
+            'default' => $this->get_default_field('custom_js')
         );
     }
 

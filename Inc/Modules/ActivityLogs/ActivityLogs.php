@@ -33,6 +33,12 @@ class ActivityLogs
         return self::$instance;
     }
 
+    public static function get_log_table()
+    {
+        global $wpdb;
+        return $wpdb->prefix . 'adminify_activity_logs';
+    }
+
     public function __construct()
     {
         global $wpdb;
@@ -40,13 +46,13 @@ class ActivityLogs
         if (is_admin()) {
             add_action('admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);
             add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_enqueue_scripts']);
+            $wpdb->adminify_activity_logs = self::get_log_table();
 
             new DB_Table();
 
             $this->api = new Api();
             $this->hooks = Hooks::get_instance();
 
-            $wpdb->adminify_activity_logs = $wpdb->prefix . 'adminify_activity_logs';
         }
 
         add_action('admin_init', [$this, 'init_actions']);

@@ -4,6 +4,7 @@ namespace WPAdminify\Inc\Classes;
 
 use  WPAdminify\Inc\Utils ;
 use  WPAdminify\Inc\Admin\AdminSettings ;
+use  WPAdminify\Inc\Modules\MenuEditor\MenuEditorOptions ;
 // no direct access allowed
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -18,6 +19,7 @@ class ThirdPartyCompatibility
 {
     public function __construct()
     {
+        $this->menu_settings = ( new MenuEditorOptions() )->get();
         add_action( 'init', [ $this, 'register_actions_on_init' ], 0 );
         add_action( 'admin_init', [ $this, 'register_actions_on_admin_init' ], 0 );
         $this->enqueue_scripts();
@@ -50,6 +52,71 @@ class ThirdPartyCompatibility
         // } else {
         //     wp_add_inline_style('wp-adminify-default-ui', wp_strip_all_tags($jltwp_adminify_plugin_conflict_css));
         // }
+        if ( Utils::is_plugin_active( 'tinymce-templates/tinymce-templates.php' ) ) {
+            echo  '<style>#tinymce-templates-wrap #tinymce-templates-preview { height: 500px !important; }</style>' ;
+        }
+        if ( Utils::is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
+            echo  '<style>
+                #ed_toolbar{
+                    width: 100% !important;
+                }
+                #ed_toolbar #qt_content_dfw{
+                    line-height: inherit;
+                    padding: 0;
+                }
+            </style>' ;
+        }
+        if ( Utils::is_plugin_active( 'tinymce-advanced/tinymce-advanced.php' ) ) {
+            echo  '<style>
+                .wp-editor-container .mce-container-body .mce-menubar.mce-toolbar{
+                    position: initial !important;
+                }
+                .wp-editor-container .mce-container-body .mce-toolbar-grp .mce-container-body{
+                    position: relative !important;
+                }
+                .wp-editor-container .mce-container-body .mce-toolbar-grp .mce-toolbar.mce-first {
+                    padding-right: 0 !important;
+                }
+                #ed_toolbar{
+                    width: 100% !important;
+                }
+                #ed_toolbar #qt_content_dfw{
+                    line-height: inherit;
+                    padding: 0;
+                }
+            </style>' ;
+        }
+        // Third Party localize script
+        wp_localize_script( 'wp-adminify-admin', 'WPAdminify_ThirdParty', $this->thirdparty_create_js_object() );
+    }
+    
+    public function thirdparty_create_js_object()
+    {
+        // betterlinks menu settings
+        $betterlinks = [
+            'active' => false,
+        ];
+        if ( Utils::is_plugin_active( 'betterlinks/betterlinks.php' ) ) {
+            
+            if ( is_array( $this->menu_settings ) && array_key_exists( 'betterlinks', $this->menu_settings ) ) {
+                $menu_name = ( !empty($this->menu_settings['betterlinks']['name']) ? $this->menu_settings['betterlinks']['name'] : '' );
+                $submenu_manage = ( !empty($this->menu_settings['betterlinks']['submenu']['betterlinks']['name']) ? $this->menu_settings['betterlinks']['submenu']['betterlinks']['name'] : '' );
+                $submenu_name = ( !empty($this->menu_settings['betterlinks']['submenu']['betterlinks-analytics']['name']) ? $this->menu_settings['betterlinks']['submenu']['betterlinks-analytics']['name'] : '' );
+                $submenu_settings = ( !empty($this->menu_settings['betterlinks']['submenu']['betterlinks-settings']['name']) ? $this->menu_settings['betterlinks']['submenu']['betterlinks-settings']['name'] : '' );
+                $betterlinks = [
+                    'active'           => true,
+                    'menu_name'        => $menu_name,
+                    'submenu_manage'   => $submenu_manage,
+                    'submenu_name'     => $submenu_name,
+                    'submenu_settings' => $submenu_settings,
+                ];
+            }
+        
+        }
+        return array(
+            'ajax_url'     => admin_url( 'admin-ajax.php' ),
+            'better_links' => $betterlinks,
+        );
     }
     
     public function register_actions_on_init()

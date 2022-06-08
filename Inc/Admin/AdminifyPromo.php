@@ -33,7 +33,7 @@ class AdminifyPromo
         $this->timenow = strtotime( "now" );
         // Admin Notices
         add_action( 'admin_init', [ $this, 'jltwp_adminify_admin_notice_init' ] );
-        //Notices
+        // Notices
         add_action( 'admin_notices', [ $this, 'jltwp_adminify_latest_update_details' ], 10 );
         add_action( 'network_admin_notices', [ $this, 'jltwp_adminify_latest_update_details' ], 10 );
         add_action( 'admin_notices', [ $this, 'jltwp_adminify_review_notice_generator' ], 10 );
@@ -56,18 +56,18 @@ class AdminifyPromo
         }
         $jltwp_adminify_changelog_message = sprintf(
             __( '%3$s %4$s %5$s %6$s %7$s %8$s <br> <strong>Check Changelogs for </strong> <a href="%1$s" target="__blank">%2$s</a>', 'adminify' ),
-            esc_url_raw( 'https://wpadminify.com/changelogs/' ),
+            esc_url_raw( 'https://wpadminify.com/updates-209/' ),
             __( 'More Details', 'adminify' ),
             /** Changelog Items
              * Starts from: %3$s
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Background Color Changed issue fixed</span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Frontend content blank issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Linux Server Dashboard broken issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Ronded Menu Style background issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Simple Calendar and Smash Balloon Instagram Feed supports given. Requested by @Philip </span><br>', 'adminify' )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> New Module "Redirect URLs" added</span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Horizontal Menu not working issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> White Label options bugs fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Typography options updated </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor, Folders, Admin Columns Updated </span><br>', 'adminify' )
         );
         printf( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>', $jltwp_adminify_changelog_message );
     }
@@ -226,7 +226,6 @@ class AdminifyPromo
                 </div>
             </div>
         </div>
-
 <?php 
     }
     
@@ -257,6 +256,7 @@ class AdminifyPromo
     {
         $array = explode( '-', $arg );
         $length = array_pop( $array );
+        // do not delete it
         $option_name = implode( '-', $array );
         $db_record = self::get_admin_notice_cache( $option_name );
         
@@ -300,128 +300,26 @@ class AdminifyPromo
     
     }
     
-    public function jltwp_adminify_get_total_interval( $interval, $type )
+    public function get_diff_days( $datetime )
     {
-        switch ( $type ) {
-            case 'years':
-                return $interval->format( '%Y' );
-                break;
-            case 'months':
-                $years = $interval->format( '%Y' );
-                $months = 0;
-                if ( $years ) {
-                    $months += $years * 12;
-                }
-                $months += $interval->format( '%m' );
-                return $months;
-                break;
-            case 'days':
-                return $interval->format( '%a' );
-                break;
-            case 'hours':
-                $days = $interval->format( '%a' );
-                $hours = 0;
-                if ( $days ) {
-                    $hours += 24 * $days;
-                }
-                $hours += $interval->format( '%H' );
-                return $hours;
-                break;
-            case 'minutes':
-                $days = $interval->format( '%a' );
-                $minutes = 0;
-                if ( $days ) {
-                    $minutes += 24 * 60 * $days;
-                }
-                $hours = $interval->format( '%H' );
-                if ( $hours ) {
-                    $minutes += 60 * $hours;
-                }
-                $minutes += $interval->format( '%i' );
-                return $minutes;
-                break;
-            case 'seconds':
-                $days = $interval->format( '%a' );
-                $seconds = 0;
-                if ( $days ) {
-                    $seconds += 24 * 60 * 60 * $days;
-                }
-                $hours = $interval->format( '%H' );
-                if ( $hours ) {
-                    $seconds += 60 * 60 * $hours;
-                }
-                $minutes = $interval->format( '%i' );
-                if ( $minutes ) {
-                    $seconds += 60 * $minutes;
-                }
-                $seconds += $interval->format( '%s' );
-                return $seconds;
-                break;
-            case 'milliseconds':
-                $days = $interval->format( '%a' );
-                $seconds = 0;
-                if ( $days ) {
-                    $seconds += 24 * 60 * 60 * $days;
-                }
-                $hours = $interval->format( '%H' );
-                if ( $hours ) {
-                    $seconds += 60 * 60 * $hours;
-                }
-                $minutes = $interval->format( '%i' );
-                if ( $minutes ) {
-                    $seconds += 60 * $minutes;
-                }
-                $seconds += $interval->format( '%s' );
-                $milliseconds = $seconds * 1000;
-                return $milliseconds;
-                break;
-            default:
-                return NULL;
-        }
-    }
-    
-    public function jltwp_adminify_days_differences()
-    {
-        $install_date = get_option( 'jltwp_adminify_activation_time' );
-        // $install_date = strtotime('2021-02-11 14:39:05'); // Testing datetime
-        $jltwp_adminify_datetime1 = \DateTime::createFromFormat( 'U', $install_date );
-        $jltwp_adminify_datetime2 = \DateTime::createFromFormat( 'U', strtotime( "now" ) );
-        $interval = $jltwp_adminify_datetime2->diff( $jltwp_adminify_datetime1 );
-        $jltwp_adminify_days_diff = $this->jltwp_adminify_get_total_interval( $interval, 'days' );
-        return $jltwp_adminify_days_diff;
+        $date_first = date_create( date( "d-m-Y", $datetime ) );
+        $date_second = date_create( date( "d-m-Y" ) );
+        $different = date_diff( $date_first, $date_second );
+        return $different->format( '%R%a' );
     }
     
     public function jltwp_adminify_review_notice_generator()
     {
-        $jltwp_adminify_seven_day_notice = $this->jltwp_adminify_days_differences();
-        $diff_modulas = $jltwp_adminify_seven_day_notice % 15;
-        if ( $jltwp_adminify_seven_day_notice <= 7 ) {
-            return;
+        $jltwp_adminify_activation_time = get_option( 'jltwp_adminify_activation_time' );
+        $diff_days = $this->get_diff_days( $jltwp_adminify_activation_time );
+        if ( $diff_days >= 15 ) {
+            $this->jltwp_adminify_admin_notice_ask_for_review( 'wp-adminify-review-15' );
         }
-        
-        if ( $jltwp_adminify_seven_day_notice < 15 && ($diff_modulas >= 8 && $diff_modulas <= 12) ) {
-            $this->jltwp_adminify_admin_notice_ask_for_review( 'jltma-nine-to-twelve' );
-            return;
-        }
-    
     }
     
     public function jltwp_adminify_upgrade_pro_notice_generator()
     {
-        $jltwp_adminify_seven_day_notice = $this->jltwp_adminify_days_differences();
-        $diff_modulas = $jltwp_adminify_seven_day_notice % 15;
-        if ( $jltwp_adminify_seven_day_notice <= 7 ) {
-            return;
-        }
-        
-        if ( $jltwp_adminify_seven_day_notice < 15 && $diff_modulas >= 13 ) {
-            $this->jltwp_adminify_admin_upgrade_pro_notice( 'jltma-after-thirteen' );
-            return;
-        }
-        
-        if ( $jltwp_adminify_seven_day_notice >= 15 && $diff_modulas >= 5 && $diff_modulas < 11 ) {
-            $this->jltwp_adminify_admin_upgrade_pro_notice( 'jltma-five-to-eleventh' );
-        }
+        $this->jltwp_adminify_admin_upgrade_pro_notice( 'wp-adminify-review-20' );
     }
     
     public function jltwp_adminify_black_friday_cyber_monday_deals()

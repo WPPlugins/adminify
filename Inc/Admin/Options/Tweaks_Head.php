@@ -72,56 +72,66 @@ class Tweaks_Head extends AdminSettingsModel
             'default'    => $this->get_default_field('generator_wp_version'),
         );
 
-        $head_fields[] = array(
-            'id'         => 'remove_wc_generator',
-            'type'       => 'switcher',
-            'title'      => __('Remove WooCommerce Generator Meta', 'adminify'),
-            'subtitle'   => __('Remove "<meta name="generator" content="WooCommerce x.x.x" />" from head section', 'adminify'),
-            'text_on'    => __('Yes', 'adminify'),
-            'text_off'   => __('No', 'adminify'),
-            'text_width' => 80,
-        );
+        if(Utils::is_plugin_active('woocommerce/woocommerce.php')){
+            $head_fields[] = array(
+                'id'         => 'remove_wc_generator',
+                'type'       => 'switcher',
+                'title'      => __('Remove WooCommerce Generator Meta', 'adminify'),
+                'subtitle'   => __('Remove &lt;meta name=&quot;generator&quot; content=&quot;WooCommerce x.x.x&quot; /&gt; from head section', 'adminify'),
+                'text_on'    => __('Yes', 'adminify'),
+                'text_off'   => __('No', 'adminify'),
+                'text_width' => 80,
+            );
+        }
+        
+        if(Utils::is_plugin_active('revslider/revslider.php')){
+            $head_fields[] = array(
+                'id'         => 'remove_revslider_generator',
+                'type'       => 'switcher',
+                'title'      => __('Remove Revolution Slider Generator Meta', 'adminify'),
+                'subtitle'   => __('Remove &lt;meta name=&quot;generator&quot; content=&quot;Revolution Slider x.x.x&quot; /&gt; from head section', 'adminify'),
+                'text_on'    => __('Yes', 'adminify'),
+                'text_off'   => __('No', 'adminify'),
+                'text_width' => 80,
+            );
+        }
 
-        $head_fields[] = array(
-            'id'         => 'remove_revslider_generator',
-            'type'       => 'switcher',
-            'title'      => __('Remove Revolution Slider Generator Meta', 'adminify'),
-            'subtitle'   => __('Remove "<meta name="generator" content="Revolution Slider x.x.x" />" from head section', 'adminify'),
-            'text_on'    => __('Yes', 'adminify'),
-            'text_off'   => __('No', 'adminify'),
-            'text_width' => 80,
-        );
+        if(Utils::is_plugin_active('js_composer/js_composer.php')){
+            $head_fields[] = array(
+                'id'         => 'remove_visual_composer_generator',
+                'type'       => 'switcher',
+                'title'      => __('Remove Visual Composer Generator Meta', 'adminify'),
+                'subtitle'   => __('Remove &lt;meta name=&quot;generator&quot; content=&quot;Visual Composer x.x.x&quot; /&gt; from head section', 'adminify'),
+                'text_on'    => __('Yes', 'adminify'),
+                'text_off'   => __('No', 'adminify'),
+                'text_width' => 80,
+            );
+        }
 
-        $head_fields[] = array(
-            'id'         => 'remove_visual_composer_generator',
-            'type'       => 'switcher',
-            'title'      => __('Remove Visual Composer Generator Meta', 'adminify'),
-            'subtitle'   => __('Remove "<meta name="generator" content="Visual Composer x.x.x" />" from head section', 'adminify'),
-            'text_on'    => __('Yes', 'adminify'),
-            'text_off'   => __('No', 'adminify'),
-            'text_width' => 80,
-        );
+        if(Utils::is_plugin_active('sitepress-multilingual-cms/sitepress.php')){
+            $head_fields[] = array(
+                'id'         => 'remove_wpml_generator',
+                'type'       => 'switcher',
+                'title'      => __('Remove WPML Generator Meta', 'adminify'),
+                'subtitle'   => __('Remove &lt;meta name=&quot;generator&quot; content=&quot;Visual Composer x.x.x&quot; /&gt; from head section', 'adminify'),
+                'text_on'    => __('Yes', 'adminify'),
+                'text_off'   => __('No', 'adminify'),
+                'text_width' => 80,
+            );
+        }
 
-        $head_fields[] = array(
-            'id'         => 'remove_wpml_generator',
-            'type'       => 'switcher',
-            'title'      => __('Remove WPML Generator Meta', 'adminify'),
-            'subtitle'   => __('Remove "<meta name="generator" content="Visual Composer x.x.x" />" from head section', 'adminify'),
-            'text_on'    => __('Yes', 'adminify'),
-            'text_off'   => __('No', 'adminify'),
-            'text_width' => 80,
-        );
-
-        $head_fields[] = array(
-            'id'         => 'remove_yoast_generator',
-            'type'       => 'switcher',
-            'title'      => __('Remove All Yoast HTML Comments', 'adminify'),
-            'subtitle'   => __('Remove Yoast HTML Comments', 'adminify'),
-            'label'      => __('Remove message - "This site is optimized with the Yoast WordPress SEO plugin" generated by Yoast', 'adminify'),
-            'text_on'    => __('Yes', 'adminify'),
-            'text_off'   => __('No', 'adminify'),
-            'text_width' => 80,
-        );
+        if(Utils::is_plugin_active('wordpress-seo/wp-seo.php')){
+            $head_fields[] = array(
+                'id'         => 'remove_yoast_generator',
+                'type'       => 'switcher',
+                'title'      => __('Remove All Yoast HTML Comments', 'adminify'),
+                'subtitle'   => __('Remove Yoast HTML Comments', 'adminify'),
+                'label'      => __('Remove message - "This site is optimized with the Yoast WordPress SEO plugin" generated by Yoast', 'adminify'),
+                'text_on'    => __('Yes', 'adminify'),
+                'text_off'   => __('No', 'adminify'),
+                'text_width' => 80,
+            );
+        }
 
         $head_fields[] = array(
             'id'         => 'remove_version_strings',

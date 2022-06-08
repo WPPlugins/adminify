@@ -80,14 +80,31 @@ jQuery(function( $ ) {
             security: WPAdminifyMenuEditor.security,
             },
             success: function (response) {
-            if (response) {
-                var data = JSON.parse(response);
-                if (data.error) {
-                    // console.log("Menu Reset Error", data.error_message);
-                } else {
-                    // console.log("Menu Reset Success", data.message);
+                if (response) {
+                    var data = JSON.parse(response);
+                    if (data.error) {
+                        $('#adminify-data-saved-message').addClass('notification is-warning');
+                        $('#adminify-data-saved-message').css('display','block');
+                        $('#adminify-data-saved-message').text(data.message);
+
+                        setTimeout(function () {
+                            $('#adminify-data-saved-message').fadeOut('fast');
+                            $('#adminify-data-saved-message').removeClass('notification is-warning');
+                            $('#adminify-data-saved-message').css('display','none');
+                        }, 1500);
+                    } else {
+                        $('#adminify-data-saved-message').addClass('notification is-primary');
+                        $('#adminify-data-saved-message').css('display','block');
+                        $('#adminify-data-saved-message').text(data.message);
+
+                        setTimeout(function () {
+                            $('#adminify-data-saved-message').fadeOut('fast');
+                            $('#adminify-data-saved-message').removeClass('notification is-primary');
+                            $('#adminify-data-saved-message').css('display','none');
+                            location.reload();
+                        }, 1500);
+                    }
                 }
-            }
             },
         });
     });
@@ -121,6 +138,10 @@ jQuery(function( $ ) {
         });
     });
 
+    $(".adminify_import_menu_settings").on('click', function(e){
+        e.preventDefault();
+        $("#adminify_import_menu").trigger('click');
+    });
 
     // Import Menu Settings
     $('#adminify_import_menu').on('change', function(e){
@@ -157,8 +178,32 @@ jQuery(function( $ ) {
                 },
                 success: function (response) {
                     // var message = response;
-                    // console.log(message, "success");
-                    location.reload();
+                    // console.log(response);
+                    if (response) {
+                        var data = JSON.parse(response);
+                        if (data.error) {
+                            $('#adminify-data-saved-message').addClass('notification is-warning');
+                            $('#adminify-data-saved-message').css('display','block');
+                            $('#adminify-data-saved-message').text(data.message);
+
+                            setTimeout(function () {
+                                $('#adminify-data-saved-message').fadeOut('fast');
+                                $('#adminify-data-saved-message').removeClass('notification is-warning');
+                                $('#adminify-data-saved-message').css('display','none');
+                            }, 1500);
+                        } else {
+                            $('#adminify-data-saved-message').addClass('notification is-primary');
+                            $('#adminify-data-saved-message').css('display','block');
+                            $('#adminify-data-saved-message').text(data.message);
+
+                            setTimeout(function () {
+                                $('#adminify-data-saved-message').fadeOut('fast');
+                                $('#adminify-data-saved-message').removeClass('notification is-primary');
+                                $('#adminify-data-saved-message').css('display','none');
+                                location.reload();
+                            }, 1500);
+                        }
+                    }
                 },
             });
             }

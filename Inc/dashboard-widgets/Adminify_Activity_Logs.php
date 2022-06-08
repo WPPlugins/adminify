@@ -1,6 +1,7 @@
 <?php
 
 namespace WPAdminify\Inc\DashboardWidgets;
+use WPAdminify\Inc\Modules\ActivityLogs\ActivityLogs;
 
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
@@ -49,8 +50,7 @@ class Adminify_Activity_Logs
     {
         global $wpdb;
 
-?>
-
+        ?>
 
         <div class="wp-adminify-users-activity-logs">
             <div class="wp-adminify-user-activity-logs-table">
@@ -64,7 +64,7 @@ class Adminify_Activity_Logs
 
                     <?php
 
-                    $jltma_activity_logs_data = $wpdb->get_results('SELECT * FROM `' . $wpdb->adminify_activity_logs . '` ORDER BY `log_id` DESC LIMIT 5');
+                    $jltma_activity_logs_data = $wpdb->get_results('SELECT * FROM `' . ActivityLogs::get_log_table() . '` ORDER BY `log_id` DESC LIMIT 5');
 
                     if ($jltma_activity_logs_data) {
                         foreach ($jltma_activity_logs_data as $log_data) {
@@ -104,7 +104,8 @@ class Adminify_Activity_Logs
                 </table>
             </div>
         </div>
-<?php
+        
+        <?php
 
     }
 }

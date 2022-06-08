@@ -56,6 +56,14 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'target' => '_blank',
             ),
                 'dashw_type_shortcode'    => '',
+                'dashw_type_script'       => '<script>
+    ;(function($) {
+        "use strict";
+        $(document).ready( function() {
+            // Write your JS code here
+        });
+    })( jQuery );
+</script>',
                 'dashw_type_rss_feed'     => '',
                 'dashw_type_rss_count'    => 5,
                 'dashw_type_rss_excerpt'  => true,
@@ -67,6 +75,8 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'enable_custom_welcome_dash_widget' => false,
                 'widget_template_type'              => 'specific_page',
                 'custom_page'                       => '',
+                'elementor_section_id'              => '',
+                'elementor_widget_id'               => '',
                 'elementor_template_id'             => '',
                 'oxygen_template_id'                => '',
                 'dismissible'                       => true,
@@ -126,14 +136,16 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
             if ( Utils::is_plugin_active( 'elementor/elementor.php' ) ) {
                 $page_elementory_options = [];
                 $page_elementory_options = [
-                    'elementor_template' => __( 'Elementor Template', 'adminify' ),
+                    'elementor_template' => __( 'Elementor Page Template', 'adminify' ),
+                    'elementor_section'  => __( 'Elementor Saved Section', 'adminify' ),
+                    'elementor_widget'   => __( 'Elementor Saved Widget', 'adminify' ),
                 ];
                 $page_type_options = array_merge( $page_type_options, $page_elementory_options );
             }
             
             $welcome_widget_fields[] = array(
                 'id'          => 'widget_template_type',
-                'type'        => 'button_set',
+                'type'        => 'select',
                 'title'       => __( 'Select Page/Template', 'adminify' ),
                 'placeholder' => __( 'Select an option', 'adminify' ),
                 'options'     => $page_type_options,
@@ -181,18 +193,41 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 );
             }
             // Elementor Builder
+            
             if ( Utils::is_plugin_active( 'elementor/elementor.php' ) ) {
                 $welcome_widget_fields[] = array(
-                    'id'          => 'elementor_template_id',
-                    'type'        => 'select',
-                    'title'       => __( 'Select Template', 'adminify' ),
-                    'placeholder' => __( 'Select a Template', 'adminify' ),
-                    'options'     => 'posts',
-                    'query_args'  => array(
-                    'post_type' => 'elementor_library',
+                    'id'         => 'elementor_section_id',
+                    'type'       => 'select',
+                    'title'      => __( 'Saved Section', 'adminify' ),
+                    'options'    => 'WPAdminify\\Inc\\Utils::get_section_template_options',
+                    'default'    => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['elementor_section_id'],
+                    'dependency' => array(
+                    'widget_template_type|enable_custom_welcome_dash_widget',
+                    '==|==',
+                    'elementor_section|true',
+                    true
                 ),
-                    'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['elementor_template_id'],
-                    'dependency'  => array(
+                );
+                $welcome_widget_fields[] = array(
+                    'id'         => 'elementor_widget_id',
+                    'type'       => 'select',
+                    'title'      => __( 'Saved Widget', 'adminify' ),
+                    'options'    => 'WPAdminify\\Inc\\Utils::get_widget_template_options',
+                    'default'    => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['elementor_widget_id'],
+                    'dependency' => array(
+                    'widget_template_type|enable_custom_welcome_dash_widget',
+                    '==|==',
+                    'elementor_widget|true',
+                    true
+                ),
+                );
+                $welcome_widget_fields[] = array(
+                    'id'         => 'elementor_template_id',
+                    'type'       => 'select',
+                    'title'      => __( 'Saved Template', 'adminify' ),
+                    'options'    => 'WPAdminify\\Inc\\Utils::get_page_template_options',
+                    'default'    => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['elementor_template_id'],
+                    'dependency' => array(
                     'widget_template_type|enable_custom_welcome_dash_widget',
                     '==|==',
                     'elementor_template|true',
@@ -200,6 +235,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 ),
                 );
             }
+            
             $welcome_widget_fields[] = array(
                 'type'       => 'notice',
                 'title'      => __( 'Dismissible', 'adminify' ),
@@ -324,6 +360,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'video'     => __( 'Video', 'adminify' ),
                 'shortcode' => __( 'Shortcode', 'adminify' ),
                 'rss_feed'  => __( 'RSS Feed', 'adminify' ),
+                'script'    => __( 'Script', 'adminify' ),
             ),
                 'default' => $this->get_default_field( 'dashboard_widget_types' )['dashboard_widgets']['widget_type'],
             );
@@ -370,6 +407,13 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
                 'dependency' => array( 'widget_type', '==', 'shortcode' ),
+            );
+            $dashboard_group_fields[] = array(
+                'type'       => 'notice',
+                'title'      => __( 'Script', 'adminify' ),
+                'style'      => 'warning',
+                'content'    => Utils::adminify_upgrade_pro(),
+                'dependency' => array( 'widget_type', '==', 'script' ),
             );
             $dashboard_group_fields[] = array(
                 'type'       => 'notice',

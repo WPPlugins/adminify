@@ -334,7 +334,7 @@
 		this.$pickerDom.find('.aim-insert-icon-button').on('click', function (e) {
 			if ( _this.selected_icon ) {
 				_this.$currentPicker.find( _this.config.valueSelector ).val( _this.selected_icon );
-				_this.$currentPicker.find( _this.config.iconSelector ).removeAttr('class').addClass( _this.selected_icon );
+				_this.$currentPicker.find( _this.config.iconSelector ).empty().removeAttr('class').addClass( _this.selected_icon );
 			}
 			_this.hidePicker();
 		});
@@ -351,8 +351,9 @@
 		this.$picker.find('.icon-none').on('click', function(e) {
 			e.stopPropagation();
 			_this.selected_icon = '';
+			console.log(_this.config.iconSelector);
 			$(this).parent().find( _this.config.valueSelector ).val('');
-			$(this).parent().find( _this.config.iconSelector ).removeAttr('class');
+			$(this).parent().find( _this.config.iconSelector ).removeAttr('class').text('Select Icon');
 		});
 
 	}

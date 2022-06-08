@@ -27,9 +27,9 @@ class Module_Post_Color extends AdminSettingsModel
             'trash'   => '#EFF4E1',
         ],
             'post_thumb_column'     => '',
-            'post_page_id_column'   => true,
-            'taxonomy_id_column'    => true,
-            'comment_id_column'     => true,
+            'post_page_id_column'   => false,
+            'taxonomy_id_column'    => false,
+            'comment_id_column'     => false,
         ];
     }
     
@@ -108,7 +108,7 @@ class Module_Post_Color extends AdminSettingsModel
         $this->post_status_bg_colors( $fields );
         $this->post_status_columns( $fields );
         \ADMINIFY::createSection( $this->prefix, array(
-            'title'  => __( 'Post Status Colors', 'adminify' ),
+            'title'  => __( 'Post Status/Column', 'adminify' ),
             'parent' => 'module_settings',
             'icon'   => 'fas fa-paint-roller',
             'fields' => $fields,

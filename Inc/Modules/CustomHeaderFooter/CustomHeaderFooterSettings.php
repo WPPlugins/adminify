@@ -36,8 +36,17 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'location'          => 'header',
             'device_type'       => 'all_devices',
             'script_type'       => 'css',
-            'custom_js'         => '',
-            'custom_css'        => '',
+            'custom_js'         => '<script>
+    ;(function($) {
+        "use strict";
+        $(document).ready( function() {
+            // Write your Dashboard Widget JS code here
+        });
+    })( jQuery );
+</script>',
+            'custom_css'        => '<style>
+    /* Write your Dashboard Widget CSS code here */
+</style>',
         ),
         ];
     }
@@ -103,11 +112,12 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'id'         => 'custom_js',
             'type'       => 'code_editor',
             'title'      => __( 'Custom JavaScript', 'adminify' ),
-            'subtitle'   => __( 'Add your Custom Script here', 'adminify' ),
+            'subtitle'   => __( 'Add Custom script inside <strong>&lt;script&gt;&lt;/script&gt;</strong> tag.', 'adminify' ),
             'settings'   => array(
             'theme' => 'dracula',
-            'mode'  => 'javascript',
+            'mode'  => 'htmlmixed',
         ),
+            'sanitize'   => false,
             'dependency' => array( 'script_type', '==', 'js' ),
             'default'    => $this->get_default_field( 'custom_scripts' )['custom_js'],
         );
@@ -115,11 +125,12 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'id'         => 'custom_css',
             'type'       => 'code_editor',
             'title'      => __( 'Custom CSS', 'adminify' ),
-            'subtitle'   => __( 'Add your Custom CSS here', 'adminify' ),
+            'subtitle'   => __( 'Write CSS code inside <strong>&lt;style&gt;&lt;/style&gt;</strong> tag.', 'adminify' ),
             'settings'   => array(
-            'theme' => 'mbo',
-            'mode'  => 'css',
+            'theme' => 'monokai',
+            'mode'  => 'htmlmixed',
         ),
+            'sanitize'   => false,
             'dependency' => array( 'script_type', '==', 'css' ),
             'default'    => $this->get_default_field( 'custom_scripts' )['custom_css'],
         );

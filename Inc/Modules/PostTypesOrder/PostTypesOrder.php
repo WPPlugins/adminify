@@ -265,7 +265,7 @@ class PostTypesOrder extends AdminSettingsModel
     public function adminify_pto_update_order()
     {
         global $wpdb;
-
+        $data = [];
         parse_str($_POST['order'], $data);
 
         if (!is_array($data)) return false;

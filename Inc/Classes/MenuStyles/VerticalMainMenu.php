@@ -305,13 +305,18 @@ class VerticalMainMenu extends MenuStyleBase
                 $class = $this->check_if_single_active($sub_item);
 
                 $parent_menu_id = preg_replace("/[^A-Za-z0-9 ]/", '', $sub_menu_link);
+
+                // hide pricing menu when user is using pro version
+                if ( ($sub_menu_link === 'wp-adminify-settings-pricing') && jltwp_adminify()->can_use_premium_code__premium_only() ) {
+                    // Do not display the menu item
+                }else{
             ?>
-                <li class="<?php echo $class ?>">
-                    <a class="<?php echo $class ?>" href="<?php echo $link ?>" id="adminify-main-submenu-<?php echo esc_attr($parent_menu_id); ?>">
+                <li class="<?php echo $class; ?>">
+                    <a class="<?php echo $class; ?>" href="<?php echo $link; ?>" id="adminify-main-submenu-<?php echo esc_attr($parent_menu_id); ?>">
                         <?php echo $sub_menu_name ?>
                     </a>
                 </li>
-            <?php
+            <?php }
 
             }
             ?>

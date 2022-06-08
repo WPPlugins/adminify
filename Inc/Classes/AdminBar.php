@@ -16,9 +16,9 @@ class AdminBar extends AdminSettingsModel
     {
         $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
         $admin_bar_user_roles = ( !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '' );
-        if ( Utils::restricted_for( $admin_bar_user_roles ) ) {
-            return;
-        }
+        // if (Utils::restricted_for($admin_bar_user_roles)) {
+        //     return;
+        // }
         $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
         // Disable the default admin bar
         // add_filter('show_admin_bar', '__return_false');
@@ -604,11 +604,11 @@ class AdminBar extends AdminSettingsModel
             $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item:hover .ab-label, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content .ab-item:hover .ab-icon:before{ color:' . $new_btn_colors['hover_color'] . ' }';
         }
         if ( !empty($new_btn_colors['bg_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content:hover > .ab-item { background-color:' . $new_btn_colors['bg_color'] . '; border: 1px solid ' . $new_btn_colors['bg_color'] . ';}';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content:hover > .ab-item { background:' . $new_btn_colors['bg_color'] . ';}';
         }
         // "New" Button Hover Colors
         $new_btn_dropwon = ( !empty($this->options['admin_bar_link_dropdown_color']) ? $this->options['admin_bar_link_dropdown_color'] : '' );
-        if ( !empty($new_btn_dropwon['bg_color']) ) {
+        if ( !empty($new_btn_dropwon['wrapper_bg']) ) {
             $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper, .wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu, .wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { background-color:' . $new_btn_dropwon['wrapper_bg'] . ' !important;}';
         }
         if ( !empty($new_btn_dropwon['bg_color']) ) {
@@ -1236,10 +1236,10 @@ class AdminBar extends AdminSettingsModel
     public function jltma_adminify_remove_admin_bar_menus()
     {
         global  $wp_admin_bar ;
-        $restricted_user = ( !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '' );
+        $restricted_user = ( !empty($this->options['admin_bar_new_button_user_roles']) ? $this->options['admin_bar_new_button_user_roles'] : '' );
         if ( $restricted_user ) {
             
-            if ( Utils::restrict_for( $this->options['admin_bar_user_roles'] ) ) {
+            if ( Utils::restrict_for( $this->options['admin_bar_new_button_user_roles'] ) ) {
                 $wp_admin_bar->remove_menu( 'new-content' );
                 return;
             }

@@ -21,64 +21,66 @@ class AdminBar extends AdminSettingsModel
     {
         return [
             'admin_bar_settings' => [
-            'admin_bar_user_roles'          => [],
-            'enable_admin_bar'              => true,
-            'admin_bar_hide_frontend'       => 'show',
-            'admin_bar_position'            => 'top',
-            'admin_bar_menu'                => true,
-            'admin_bar_search'              => true,
-            'admin_bar_comments'            => true,
-            'admin_bar_howdy_text'          => __( 'Howdy', 'adminify' ),
-            'admin_bar_view_website'        => true,
-            'admin_bar_dark_light_btn'      => true,
-            'admin_bar_container'           => 'admin_bar_only',
-            'admin_bar_light_bg'            => 'color',
-            'admin_bar_light_bg_color'      => '',
-            'admin_bar_light_bg_gradient'   => [
+            'admin_bar_user_roles'            => [],
+            'enable_admin_bar'                => true,
+            'admin_bar_hide_frontend'         => 'show',
+            'admin_bar_position'              => 'top',
+            'admin_bar_new_button_user_roles' => [],
+            'admin_bar_menu'                  => true,
+            'admin_bar_search'                => true,
+            'admin_bar_comments'              => true,
+            'admin_bar_howdy_text'            => __( 'Howdy', 'adminify' ),
+            'admin_bar_view_website'          => true,
+            'admin_bar_dark_light_btn'        => true,
+            'admin_bar_container'             => 'admin_bar_only',
+            'admin_bar_light_bg'              => 'color',
+            'admin_bar_light_bg_color'        => '',
+            'admin_bar_font_typography'       => '',
+            'admin_bar_light_bg_gradient'     => [
             'background-color'              => '',
             'background-gradient-color'     => '',
             'background-gradient-direction' => '135deg',
         ],
-            'admin_bar_dark_bg'             => 'color',
-            'admin_bar_dark_bg_color'       => '',
-            'admin_bar_dark_bg_gradient'    => [
+            'admin_bar_dark_bg'               => 'color',
+            'admin_bar_dark_bg_color'         => '',
+            'admin_bar_dark_bg_gradient'      => [
             'background-color'              => '',
             'background-gradient-color'     => '',
             'background-gradient-direction' => '135deg',
         ],
-            'admin_bar_text_color'          => '',
-            'admin_bar_link_color'          => [
+            'admin_bar_text_color'            => '',
+            'admin_bar_link_color'            => [
             'bg_color'    => '',
             'link_color'  => '',
             'hover_color' => '',
         ],
-            'admin_bar_link_dropdown_color' => [
+            'admin_bar_link_dropdown_color'   => [
             'wrapper_bg'  => '',
             'bg_color'    => '',
             'link_color'  => '',
             'hover_color' => '',
         ],
-            'admin_bar_icon_color'          => '',
+            'admin_bar_icon_color'            => '',
         ],
         ];
     }
     
     public function admin_bar_settings_user_roles( &$fields )
     {
-        $fields[] = array(
-            'id'          => 'admin_bar_user_roles',
-            'type'        => 'select',
-            'title'       => __( 'Disable for', 'adminify' ),
-            'placeholder' => __( 'Select User roles you don\'t want to show', 'adminify' ),
-            'options'     => 'roles',
-            'multiple'    => true,
-            'chosen'      => true,
-            'default'     => $this->get_default_field( 'admin_bar_settings' )['admin_bar_user_roles'],
-        );
+        // $fields[] = array(
+        //     'id'          => 'admin_bar_user_roles',
+        //     'type'        => 'select',
+        //     'title'       => __('Disable for', 'adminify'),
+        //     'placeholder' => __('Select User roles you don\'t want to show', 'adminify'),
+        //     'options'     => 'roles',
+        //     'multiple'    => true,
+        //     'chosen'      => true,
+        //     'default'     => $this->get_default_field('admin_bar_settings')['admin_bar_user_roles'],
+        // );
         $fields[] = array(
             'id'         => 'enable_admin_bar',
             'type'       => 'switcher',
-            'title'      => __( 'Admin Bar', 'adminify' ),
+            'title'      => __( 'Admin Bar Settings', 'adminify' ),
             'label'      => __( 'Enable/Disable Admin Bar includes Logo, Search, Dark/Light Mode, User Info etc.', 'adminify' ),
             'text_on'    => __( 'Enabled', 'adminify' ),
             'text_off'   => __( 'Disabled', 'adminify' ),
@@ -112,6 +114,16 @@ class AdminBar extends AdminSettingsModel
             'true|pro_feature',
             'true'
         ),
+        );
+        $fields[] = array(
+            'id'          => 'admin_bar_new_button_user_roles',
+            'type'        => 'select',
+            'title'       => __( '"New" Button Disable for', 'adminify' ),
+            'placeholder' => __( 'Select User roles you don\'t want to show', 'adminify' ),
+            'options'     => 'roles',
+            'multiple'    => true,
+            'chosen'      => true,
+            'default'     => $this->get_default_field( 'admin_bar_settings' )['admin_bar_new_button_user_roles'],
         );
         // array(
         //     'id'    => 'admin_bar_layout',
@@ -242,6 +254,26 @@ class AdminBar extends AdminSettingsModel
             'full_container',
             'true'
         ),
+        );
+        $fields[] = array(
+            'id'                 => 'admin_bar_font_typography',
+            'type'               => 'typography',
+            'title'              => __( 'Font Settings', 'adminify' ),
+            'font_family'        => false,
+            'font_weight'        => true,
+            'font_style'         => true,
+            'font_size'          => true,
+            'line_height'        => true,
+            'letter_spacing'     => true,
+            'text_align'         => true,
+            'text-transform'     => true,
+            'color'              => false,
+            'subset'             => false,
+            'backup_font_family' => false,
+            'font_variant'       => false,
+            'word_spacing'       => false,
+            'text_decoration'    => true,
+            'default'            => $this->get_default_field( 'admin_bar_settings' )['admin_bar_font_typography'],
         );
         $fields[] = array(
             'id'         => 'admin_bar_light_bg',

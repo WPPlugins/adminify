@@ -21,18 +21,20 @@ class General_Layout_Mode extends AdminSettingsModel
             'admin_bar_mode'                => 'light',
             'admin_bar_logo_type'           => 'image_logo',
             'admin_bar_light_mode'          => array(
-            'admin_bar_light_logo_text' => 'WP Adminify',
-            'admin_bar_light_logo'      => '',
-            'light_logo_size'           => array(
+            'admin_bar_light_logo_text'      => 'WP Adminify',
+            'admin_bar_light_logo_text_typo' => '',
+            'admin_bar_light_logo'           => '',
+            'light_logo_size'                => array(
             'width'  => '150',
             'height' => '45',
             'unit'   => 'px',
         ),
         ),
             'admin_bar_dark_mode'           => array(
-            'admin_bar_dark_logo_text' => 'WP Adminify',
-            'admin_bar_dark_logo'      => '',
-            'dark_logo_size'           => array(
+            'admin_bar_dark_logo_text'      => 'WP Adminify',
+            'admin_bar_dark_logo_text_typo' => '',
+            'admin_bar_dark_logo'           => '',
+            'dark_logo_size'                => array(
             'width'  => '150',
             'height' => '45',
             'unit'   => 'px',
@@ -46,7 +48,7 @@ class General_Layout_Mode extends AdminSettingsModel
     }
     
     /**
-     * Dark/Light Mode Settings
+     * Logo Options Settings
      *
      * @return void
      */
@@ -55,7 +57,7 @@ class General_Layout_Mode extends AdminSettingsModel
         $fields[] = array(
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
-            __( 'Dark/Light Mode Settings', 'adminify' ),
+            __( 'Logo Options Settings', 'adminify' ),
             'https://wpadminify.com/kb/configure-wordpress-dashboard-dark-mode/',
             'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
             'https://www.facebook.com/groups/jeweltheme',
@@ -91,7 +93,8 @@ class General_Layout_Mode extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'admin_bar_light_mode',
             'type'       => 'fieldset',
-            'fields'     => array( array(
+            'fields'     => array(
+            array(
             'id'         => 'admin_bar_light_logo_text',
             'type'       => 'text',
             'title'      => __( 'Logo Text', 'adminify' ),
@@ -102,7 +105,32 @@ class General_Layout_Mode extends AdminSettingsModel
             'true'
         ),
             'default'    => $this->get_default_field( 'admin_bar_light_mode' )['admin_bar_light_logo_text'],
-        ), array(
+        ),
+            array(
+            'id'              => 'admin_bar_light_logo_text_typo',
+            'type'            => 'typography',
+            'title'           => __( 'Logo Text Typography', 'adminify' ),
+            'font_family'     => true,
+            'font_weight'     => true,
+            'font_style'      => true,
+            'font_size'       => true,
+            'line_height'     => true,
+            'letter_spacing'  => true,
+            'text_align'      => false,
+            'text-transform'  => true,
+            'color'           => true,
+            'subset'          => false,
+            'word_spacing'    => true,
+            'text_decoration' => true,
+            'dependency'      => array(
+            'admin_bar_logo_type',
+            '==',
+            'text_logo',
+            'true'
+        ),
+            'default'         => $this->get_default_field( 'admin_bar_light_mode' )['admin_bar_light_logo_text_typo'],
+        ),
+            array(
             'id'           => 'admin_bar_light_logo',
             'type'         => 'media',
             'title'        => __( 'Light Logo', 'adminify' ),
@@ -117,7 +145,8 @@ class General_Layout_Mode extends AdminSettingsModel
             'image_logo',
             'true'
         ),
-        ), array(
+        ),
+            array(
             'id'         => 'light_logo_size',
             'type'       => 'dimensions',
             'title'      => __( 'Logo Size', 'adminify' ),
@@ -128,7 +157,8 @@ class General_Layout_Mode extends AdminSettingsModel
             'image_logo',
             'true'
         ),
-        ) ),
+        )
+        ),
             'dependency' => array(
             'admin_ui|admin_bar_mode',
             '==|==',
@@ -139,7 +169,8 @@ class General_Layout_Mode extends AdminSettingsModel
         $fields[] = array(
             'id'         => 'admin_bar_dark_mode',
             'type'       => 'fieldset',
-            'fields'     => array( array(
+            'fields'     => array(
+            array(
             'id'         => 'admin_bar_dark_logo_text',
             'type'       => 'text',
             'title'      => __( 'Logo Text', 'adminify' ),
@@ -150,7 +181,34 @@ class General_Layout_Mode extends AdminSettingsModel
             'text_logo',
             'true'
         ),
-        ), array(
+        ),
+            array(
+            'id'                 => 'admin_bar_dark_logo_text_typo',
+            'type'               => 'typography',
+            'title'              => __( 'Logo Text Typography', 'adminify' ),
+            'font_family'        => true,
+            'font_weight'        => true,
+            'font_style'         => true,
+            'font_size'          => true,
+            'line_height'        => true,
+            'letter_spacing'     => true,
+            'text_align'         => false,
+            'text-transform'     => true,
+            'color'              => true,
+            'subset'             => false,
+            'backup_font_family' => false,
+            'font_variant'       => false,
+            'word_spacing'       => true,
+            'text_decoration'    => true,
+            'dependency'         => array(
+            'admin_bar_logo_type',
+            '==',
+            'text_logo',
+            'true'
+        ),
+            'default'            => $this->get_default_field( 'admin_bar_dark_mode' )['admin_bar_dark_logo_text_typo'],
+        ),
+            array(
             'id'           => 'admin_bar_dark_logo',
             'type'         => 'media',
             'title'        => __( 'Dark Logo', 'adminify' ),
@@ -165,7 +223,8 @@ class General_Layout_Mode extends AdminSettingsModel
             'image_logo',
             'true'
         ),
-        ), array(
+        ),
+            array(
             'id'         => 'dark_logo_size',
             'type'       => 'dimensions',
             'title'      => __( 'Logo Size', 'adminify' ),
@@ -176,7 +235,8 @@ class General_Layout_Mode extends AdminSettingsModel
             'image_logo',
             'true'
         ),
-        ) ),
+        )
+        ),
             'dependency' => array(
             'admin_ui|admin_bar_mode',
             '==|==',
@@ -209,7 +269,7 @@ class General_Layout_Mode extends AdminSettingsModel
         $this->layout_mode_setting_fields( $fields );
         $this->schedule_dark_mode_fields( $fields );
         \ADMINIFY::createSection( $this->prefix, array(
-            'title'  => __( 'Dark/Light Mode', 'adminify' ),
+            'title'  => __( 'Logo Options', 'adminify' ),
             'icon'   => 'fas fa-adjust',
             'fields' => $fields,
         ) );

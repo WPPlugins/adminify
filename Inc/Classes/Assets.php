@@ -21,8 +21,9 @@ class Assets extends AdminSettingsModel
     function jltwp_adminify_google_fonts_url()
     {
         $font_url = '';
+        $font_family = ( !empty($this->options['admin_general_google_font']['font-family']) ? $this->options['admin_general_google_font']['font-family'] : 'Nunito Sans:300,400,600,700,800' );
         if ( 'off' !== _x( 'on', 'Google font: on or off', 'adminify' ) ) {
-            $font_url = add_query_arg( 'family', urlencode( 'Nunito Sans:300,400,600,700,800' ), "//fonts.googleapis.com/css" );
+            $font_url = add_query_arg( 'family', urlencode( $font_family ), "//fonts.googleapis.com/css" );
         }
         return $font_url;
     }

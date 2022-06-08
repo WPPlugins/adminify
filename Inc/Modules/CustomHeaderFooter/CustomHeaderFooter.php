@@ -60,17 +60,33 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
         // $device_display = wp_is_mobile() ? 'desktop' : 'mobile';
         
         if ( $value['script_type'] == 'css' ) {
-            echo  "\n<!-- Start of WP Adminify Custom CSS - Snippet#{$value['title']} -->\n" ;
-            echo  '<style>' ;
-            echo  "\n{$value['custom_css']}\n" ;
-            echo  '</style>' ;
-            echo  "\n<!-- /End of WP Adminify Custom CSS -->\n" ;
+            
+            if ( !empty($value['custom_css']) ) {
+                $stat_tag = "/<style>/m";
+                $end_tag = "#</style>#m";
+                $result_start = preg_match( $stat_tag, $value['custom_css'] );
+                $result_end = preg_match( $end_tag, $value['custom_css'] );
+                echo  "\n<!-- Start of WP Adminify Custom CSS - Snippet#{$value['title']} -->\n" ;
+                echo  ( !$result_start && !$result_end ? '<style>' : '' ) ;
+                echo  "\n{$value['custom_css']}\n" ;
+                echo  ( !$result_start && !$result_end ? '</style>' : '' ) ;
+                echo  "\n<!-- /End of WP Adminify Custom CSS -->\n" ;
+            }
+        
         } elseif ( $value['script_type'] === 'js' ) {
-            echo  "\n<!-- Start of WP Adminify Custom JS - Snippet#{$value['title']} -->\n" ;
-            echo  '<script>' ;
-            echo  "\n{$value['custom_js']}\n" ;
-            echo  '</script>' ;
-            echo  "\n<!-- /End of WP Adminify Custom JS -->\n" ;
+            
+            if ( !empty($value['custom_js']) ) {
+                $stat_tag = "/<script>/m";
+                $end_tag = "#</script>#m";
+                $result_start = preg_match( $stat_tag, $value['custom_js'] );
+                $result_end = preg_match( $end_tag, $value['custom_js'] );
+                echo  "\n<!-- Start of WP Adminify Custom JS - Snippet#{$value['title']} -->\n" ;
+                echo  ( !$result_start && !$result_end ? '<script>' : '' ) ;
+                echo  "\n{$value['custom_js']}\n" ;
+                echo  ( !$result_start && !$result_end ? '</script>' : '' ) ;
+                echo  "\n<!-- /End of WP Adminify Custom JS -->\n" ;
+            }
+        
         }
     
     }
@@ -132,7 +148,7 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
                 background-color: #fafafa !important;
                 border-bottom: 1px solid #f5f5f5;
             }
-        </style>' ;
+        </>' ;
     }
 
 }

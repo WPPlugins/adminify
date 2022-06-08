@@ -52,7 +52,7 @@ if (!class_exists('Admin')) {
             $this->options = (array) AdminSettings::get_instance()->get();
             new Modules();
             new CustomAdminColumns();
-            new MenuStyle();
+            new MenuStyle($this->options);
             if (!empty($this->options['admin_ui'])) {
                 new AdminBar();
             }

@@ -22,6 +22,7 @@ use  WPAdminify\Inc\Modules\PostDuplicator\PostDuplicator ;
 use  WPAdminify\Inc\Modules\MenuDuplicator\MenuDuplicator ;
 use  WPAdminify\Inc\Modules\PostTypesOrder\PostTypesOrder ;
 use  WPAdminify\Inc\Modules\DisableComments\DisableComments ;
+use  WPAdminify\Pro\RedirectUrls\RedirectUrls ;
 use  WPAdminify\Inc\Modules\ServerInformation\ServerInformation ;
 use  WPAdminify\Inc\Admin\Options\RollbackVersion ;
 // no direct access allowed

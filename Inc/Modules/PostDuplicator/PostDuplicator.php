@@ -125,8 +125,16 @@ class PostDuplicator
                 $sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) ";
                 foreach ($post_meta_infos as $meta_info) {
                     $meta_key = $meta_info->meta_key;
+
+                    // Do not copy these values
                     if ($meta_key == '_wp_old_slug') continue;
-                    if ($meta_key == \Elementor\Core\Files\CSS\Post::META_KEY) continue;
+                    if ($meta_key == '_elementor_css') continue;
+                    
+                    // Delete already added meta data triggered by wp_insert_post hook
+                    if ($meta_key == '_elementor_template_type') {
+                        delete_post_meta( $new_post_id, '_elementor_template_type' );
+                    }
+
                     $meta_value = $meta_info->meta_value;
                     $sql_query_sel[] = $wpdb->prepare("SELECT %d, %s, %s", $new_post_id, $meta_key, $meta_value);
                 }

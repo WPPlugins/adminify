@@ -49,7 +49,7 @@ class DashboardWidget extends DashboardWidgetModel
             if ( !empty($option['widget_template_type']) ) {
                 // Restricted for User Roles
                 $restricted_for_dash_widget = ( !empty($option['user_roles']) ? $option['user_roles'] : '' );
-                if ( Utils::restricted_for( $restricted_for_dash_widget ) ) {
+                if ( !Utils::restricted_for( $restricted_for_dash_widget ) ) {
                     return;
                 }
                 $this->render_welcome_panel_output();
@@ -130,7 +130,7 @@ class DashboardWidget extends DashboardWidgetModel
             }
             echo  '<style>' ;
             $css = '';
-            $css .= '.welcome-panel-content{max-width:95%;}';
+            // $css .= '.welcome-panel-content{max-width:95%;}';
             $css = str_replace( array(
                 "\r\n",
                 "\n",
@@ -163,6 +163,38 @@ class DashboardWidget extends DashboardWidgetModel
                     
                     if ( is_plugin_active( 'elementor/elementor.php' ) ) {
                         $template_id = $option['elementor_template_id'];
+                        
+                        if ( $template_id ) {
+                            $elementor->frontend->register_styles();
+                            $elementor->frontend->enqueue_styles();
+                            echo  $elementor->frontend->get_builder_content( $template_id, true ) ;
+                            $elementor->frontend->register_scripts();
+                            $elementor->frontend->enqueue_scripts();
+                        }
+                    
+                    }
+                    
+                    break;
+                case 'elementor_section':
+                    
+                    if ( is_plugin_active( 'elementor/elementor.php' ) ) {
+                        $template_id = $option['elementor_section_id'];
+                        
+                        if ( $template_id ) {
+                            $elementor->frontend->register_styles();
+                            $elementor->frontend->enqueue_styles();
+                            echo  $elementor->frontend->get_builder_content( $template_id, true ) ;
+                            $elementor->frontend->register_scripts();
+                            $elementor->frontend->enqueue_scripts();
+                        }
+                    
+                    }
+                    
+                    break;
+                case 'elementor_widget':
+                    
+                    if ( is_plugin_active( 'elementor/elementor.php' ) ) {
+                        $template_id = $option['elementor_widget_id'];
                         
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
@@ -209,7 +241,7 @@ class DashboardWidget extends DashboardWidgetModel
             if ( is_array( $value ) && !empty($value) ) {
                 // Restricted for User Roles
                 $restricted_for_dash_widget = ( !empty($value['user_roles']) ? $value['user_roles'] : '' );
-                if ( !empty(Utils::restricted_for( $restricted_for_dash_widget )) ) {
+                if ( empty(Utils::restricted_for( $restricted_for_dash_widget )) ) {
                     return;
                 }
                 $dash_widget_title = ( isset( $value['title'] ) ? $value['title'] : "" );
@@ -242,6 +274,8 @@ class DashboardWidget extends DashboardWidgetModel
             case 'shortcode':
                 break;
             case 'rss_feed':
+                break;
+            case 'script':
                 break;
         }
     }

@@ -316,7 +316,7 @@ class MenuLayout extends AdminSettingsModel
             'id'                 => 'menu_typography',
             'type'               => 'typography',
             'title'              => __( 'Font Settings', 'adminify' ),
-            'font_family'        => true,
+            'font_family'        => false,
             'font_weight'        => true,
             'font_style'         => true,
             'font_size'          => true,
@@ -329,7 +329,7 @@ class MenuLayout extends AdminSettingsModel
             'backup_font_family' => false,
             'font_variant'       => false,
             'word_spacing'       => false,
-            'text_decoration'    => false,
+            'text_decoration'    => true,
             'default'            => $this->get_default_field( 'menu_layout_settings' )['menu_styles']['menu_typography'],
         );
         $menu_styles_tab[] = array(

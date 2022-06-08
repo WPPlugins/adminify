@@ -13,10 +13,18 @@ if ( !defined( 'ABSPATH' ) ) {
 class OutputCSS extends AdminSettingsModel
 {
     public  $url ;
+    public  $options ;
+    public  $admin_bar_options ;
+    public  $custom_css_js ;
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get( 'menu_layout_settings' );
-        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_output_scripts' ], 100 );
+        $this->admin_bar_options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
+        $this->admin_bar_logo_light = (array) AdminSettings::get_instance()->get( 'admin_bar_light_mode' );
+        $this->admin_bar_logo_dark = (array) AdminSettings::get_instance()->get( 'admin_bar_dark_mode' );
+        $this->custom_css_js = AdminSettings::get_instance()->get();
+        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_output_styles' ], 100 );
+        add_action( 'admin_footer', [ $this, 'jltwp_adminify_output_scripts' ], 100 );
         add_filter( 'admin_body_class', [ $this, 'add_body_classes' ] );
         new OutputCSS_Body();
     }
@@ -55,16 +63,124 @@ class OutputCSS extends AdminSettingsModel
         return $classes . $bodyclass;
     }
     
-    public function jltwp_adminify_output_scripts()
+    public function jltwp_adminify_output_styles()
     {
         $jltwp_adminify_output_css = '';
+        // Welcome Panel Styles.
+        $latest_wordpress_version = get_bloginfo( 'version' );
+        if ( $latest_wordpress_version >= '5.0' && $latest_wordpress_version <= '5.8.4' ) {
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .button { text-shadow: none !important }';
+        }
+        
+        if ( $latest_wordpress_version >= '5.9' && $latest_wordpress_version <= '5.9.3' || $latest_wordpress_version >= '6.0' ) {
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel .welcome-panel-header h2 { font-size: 30px;line-height: 36px; }';
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel .welcome-panel-header p { font-size: 16px; }';
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel-header { padding: 70px 408px 70px 48px; }';
+            $jltwp_adminify_output_css .= '.welcome-panel a { text-decoration: underline; }';
+        }
+        
+        
+        if ( $latest_wordpress_version >= '6.0' ) {
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel .welcome-panel-header p a{ color:#3c434a !important; }';
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel-header { padding: 80px 408px 80px 48px; }';
+        }
+        
+        // Logo Text Light
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-size']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { font-size: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-size'] . 'px !important; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-family']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { font-family: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-family'] . '; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-weight']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { font-weight: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-weight'] . ' !important; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['text-transform']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { text-transform: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['text-transform'] . '; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['text-decoration']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { text-decoration: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['text-decoration'] . '; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['line-height']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { line-height: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['line-height'] . 'px !important; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['letter-spacing']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { letter-spacing: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['letter-spacing'] . 'px; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['word-spacing']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { word-spacing: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['word-spacing'] . 'px; }';
+        }
+        if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['color']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { color: ' . $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['color'] . ' !important; }';
+        }
+        // Logo Text Dark
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['font-size']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { font-size: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['font-size'] . 'px !important; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['font-family']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { font-family: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['font-family'] . '; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['font-weight']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { font-weight: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['font-weight'] . ' !important; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['text-transform']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { text-transform: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['text-transform'] . '; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['text-decoration']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { text-decoration: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['text-decoration'] . '; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['line-height']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { line-height: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['line-height'] . 'px !important; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['letter-spacing']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { letter-spacing: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['letter-spacing'] . 'px; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['word-spacing']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { word-spacing: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['word-spacing'] . 'px; }';
+        }
+        if ( !empty($this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['color']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-dark-mode .navbar .wp-adminify-site-name { color: ' . $this->admin_bar_logo_dark['admin_bar_dark_logo_text_typo']['color'] . ' !important; }';
+        }
+        // Admin Bar Typography Settings
+        // font size
+        
+        if ( !empty($this->admin_bar_options['admin_bar_font_typography']['font-size']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-label, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-icon:before { font-size: ' . ($this->admin_bar_options['admin_bar_font_typography']['font-size'] - 1) . 'px !important; }';
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item span { font-size: ' . $this->admin_bar_options['admin_bar_font_typography']['font-size'] . 'px !important; }';
+        }
+        
+        // text align
+        if ( !empty($this->admin_bar_options['admin_bar_font_typography']['text-align']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-label, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item span { text-align: ' . $this->admin_bar_options['admin_bar_font_typography']['text-align'] . '; }';
+        }
+        // text transform
+        if ( !empty($this->admin_bar_options['admin_bar_font_typography']['text-transform']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-label, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item span { text-transform: ' . $this->admin_bar_options['admin_bar_font_typography']['text-transform'] . '; }';
+        }
+        // text decoration
+        if ( !empty($this->admin_bar_options['admin_bar_font_typography']['text-decoration']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-label, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item span { text-decoration: ' . $this->admin_bar_options['admin_bar_font_typography']['text-decoration'] . '; }';
+        }
+        // line height
+        if ( !empty($this->admin_bar_options['admin_bar_font_typography']['line-height']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-label, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item span { line-height: ' . $this->admin_bar_options['admin_bar_font_typography']['line-height'] . 'px !important; }';
+        }
+        // letter spacing
+        if ( !empty($this->admin_bar_options['admin_bar_font_typography']['letter-spacing']) ) {
+            $jltwp_adminify_output_css .= '.wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-top-menu > li > a.ab-item > .ab-label, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item, .wp-adminify.adminify-top_bar #wpadminbar .ab-submenu > li > a.ab-item span { letter-spacing: ' . $this->admin_bar_options['admin_bar_font_typography']['letter-spacing'] . 'px !important; }';
+        }
         // Menu Styles
         // Typography Settings
-        if ( !empty($this->options['menu_styles']['menu_typography']['font-family']) ) {
-            if ( $this->options['layout_type'] === 'vertical' ) {
-                $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top, .wp-adminify #adminmenu .wp-submenu li a { font-family: ' . $this->options['menu_styles']['menu_typography']['font-family'] . '}';
-            }
-        }
+        // if (!empty($this->options['menu_styles']['menu_typography']['font-family'])) {
+        //     if ($this->options['layout_type'] === 'vertical') {
+        //         $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top, .wp-adminify #adminmenu .wp-submenu li a { font-family: ' . $this->options['menu_styles']['menu_typography']['font-family'] . '}';
+        //     }
+        //     if (jltwp_adminify()->can_use_premium_code__premium_only()) {
+        //         if ($this->options['layout_type'] === 'horizontal') {
+        //             $jltwp_adminify_output_css .= '.wp-adminify.horizontal-menu .wp-adminify-horizontal-menu ul.horizontal-menu li a, .wp-adminify.horizontal-menu .wp-adminify-horizontal-menu ul.horizontal-menu .wp-submenu li a { font-family: ' . $this->options['menu_styles']['menu_typography']['font-family'] . '}';
+        //         }
+        //     }
+        // }
         if ( !empty($this->options['menu_styles']['menu_typography']['font-weight']) ) {
             if ( $this->options['layout_type'] === 'vertical' ) {
                 $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top, .wp-adminify #adminmenu .wp-submenu li a { font-weight: ' . $this->options['menu_styles']['menu_typography']['font-weight'] . '}';
@@ -93,6 +209,11 @@ class OutputCSS extends AdminSettingsModel
         if ( !empty($this->options['menu_styles']['menu_typography']['letter-spacing']) ) {
             if ( $this->options['layout_type'] === 'vertical' ) {
                 $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top, .wp-adminify #adminmenu .wp-submenu li a { letter-spacing: ' . $this->options['menu_styles']['menu_typography']['letter-spacing'] . 'px;}';
+            }
+        }
+        if ( !empty($this->options['menu_styles']['menu_typography']['text-decoration']) ) {
+            if ( $this->options['layout_type'] === 'vertical' ) {
+                $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top, .wp-adminify #adminmenu .wp-submenu li a { text-decoration: ' . $this->options['menu_styles']['menu_typography']['text-decoration'] . ';}';
             }
         }
         // Menu Wrapper Padding
@@ -183,9 +304,12 @@ class OutputCSS extends AdminSettingsModel
         }
         // Active Menu Background Color
         if ( !empty($this->options['menu_styles']['parent_menu_colors']['active_bg']) ) {
+            
             if ( $this->options['layout_type'] === 'vertical' ) {
-                $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top.current { background:' . esc_attr( $this->options['menu_styles']['parent_menu_colors']['active_bg'] ) . ' !important;}';
+                $jltwp_adminify_output_css .= '.wp-adminify:not(.adminify-round-open-menu) #adminmenu .wp_adminify_admin-menu li.menu-top.wp-adminify-active > a { background:' . esc_attr( $this->options['menu_styles']['parent_menu_colors']['active_bg'] ) . ' !important;}';
+                $jltwp_adminify_output_css .= '.wp-adminify.adminify-round-open-menu #adminmenu .wp_adminify_admin-menu li.wp-adminify-active > a.menu-top::before, .wp-adminify.adminify-round-open-menu #adminmenu .wp_adminify_admin-menu li.wp-adminify-active > a.menu-top:after{ background-color:' . esc_attr( $this->options['menu_styles']['parent_menu_colors']['active_bg'] ) . ' !important;}';
             }
+        
         }
         if ( !empty($this->options['menu_styles']['parent_menu_colors']['active_color']) ) {
             if ( $this->options['layout_type'] === 'vertical' ) {
@@ -254,11 +378,6 @@ class OutputCSS extends AdminSettingsModel
                 $jltwp_adminify_output_css .= '.wp-adminify #adminmenu .awaiting-mod, .wp-adminify #adminmenu .update-plugins, .wp-adminify #sidemenu li a span.update-plugins, .wp-adminify #adminmenu li a.wp-has-current-submenu .update-plugins { color:' . esc_attr( $this->options['menu_styles']['notif_colors']['notif_color'] ) . ';}';
             }
         }
-        // Custom CSS
-        $custom_css_js = AdminSettings::get_instance()->get();
-        if ( !empty($custom_css_js['custom_css']) ) {
-            $jltwp_adminify_output_css .= $custom_css_js['custom_css'];
-        }
         if ( Utils::is_plugin_active( 'brizy/brizy.php' ) ) {
             $jltwp_adminify_output_css .= '.brz-review-notice-container a { padding-left: 14px !important; }';
         }
@@ -274,20 +393,36 @@ class OutputCSS extends AdminSettingsModel
             wp_add_inline_style( 'wp-adminify-default-ui', wp_strip_all_tags( $jltwp_adminify_output_css ) );
         }
         
+        // Custom CSS
+        
+        if ( !empty($this->custom_css_js['custom_css']) ) {
+            $stat_tag = "/<style>/m";
+            $end_tag = "#</style>#m";
+            $result_start = preg_match( $stat_tag, $this->custom_css_js['custom_css'] );
+            $result_end = preg_match( $end_tag, $this->custom_css_js['custom_css'] );
+            echo  "\n<!-- Start of WP Adminify - Admin Area Custom CSS -->\n" ;
+            echo  ( !$result_start && !$result_end ? '<style>' : '' ) ;
+            echo  "\n{$this->custom_css_js['custom_css']}\n" ;
+            echo  ( !$result_start && !$result_end ? '</style>' : '' ) ;
+            echo  "\n<!-- /End of WP Adminify - Admin Area Custom CSS -->\n" ;
+        }
+    
+    }
+    
+    public function jltwp_adminify_output_scripts()
+    {
         // Custom JS
-        $custom_js = ( !empty($custom_css_js['custom_js']) ? $custom_css_js['custom_js'] : '' );
         
-        if ( !empty($custom_js) ) {
-            $custom_js_formatted = "\n<!-- Start of WP Adminify - Admin Area Custom JS -->\n";
-            $custom_js_formatted .= $custom_js;
-            $custom_js_formatted .= "\n<!-- /End of WP Adminify - Admin Area Custom JS -->\n";
-            
-            if ( !empty($adminify_ui) ) {
-                wp_add_inline_style( 'wp-adminify-admin', wp_strip_all_tags( $jltwp_adminify_output_css ) );
-            } else {
-                wp_add_inline_style( 'wp-adminify-default-ui', wp_strip_all_tags( $jltwp_adminify_output_css ) );
-            }
-        
+        if ( !empty($this->custom_css_js['custom_js']) ) {
+            $stat_tag = "/<script>/m";
+            $end_tag = "#</script>#m";
+            $result_start = preg_match( $stat_tag, $this->custom_css_js['custom_js'] );
+            $result_end = preg_match( $end_tag, $this->custom_css_js['custom_js'] );
+            echo  "\n<!-- Start of WP Adminify - Admin Area Custom JS -->\n" ;
+            echo  ( !$result_start && !$result_end ? '<script>' : '' ) ;
+            echo  "\n{$this->custom_css_js['custom_js']}\n" ;
+            echo  ( !$result_start && !$result_end ? '</script>' : '' ) ;
+            echo  "\n<!-- /End of WP Adminify - Admin Area Custom JS -->\n" ;
         }
     
     }

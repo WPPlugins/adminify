@@ -4,6 +4,28 @@
 {
     'use strict';
 
+    // START Menu hover blink issue fixed
+    if($(".wp_adminify_sidebar_admin-menu").length > 0){
+        $(window).scroll(function() { 
+            menu_bottom_extra_space();
+        });
+    }
+    function menu_bottom_extra_space(){
+        const subMenuBound = document.querySelector("#adminmenu").getBoundingClientRect();
+        const windowHeight = document.getElementsByTagName("body")[0].clientHeight;
+        const subMenuY = Math.abs(subMenuBound.y);
+        const subMenuHeight = subMenuBound.height;
+        const bottomRestSpace = windowHeight - subMenuHeight;
+        const lastSubMenuList = [...document.querySelector("#adminmenu .wp_adminify_admin-menu li.menu-top:last-child > ul").getElementsByTagName("li")];
+        const lastSubMenuHeight = lastSubMenuList.length * 35;
+        if (bottomRestSpace < lastSubMenuHeight) {
+            document.querySelector("#adminmenu").style.paddingBottom = (lastSubMenuHeight - 45) + 'px';
+        } else {
+            document.querySelector("#adminmenu").style.paddingBottom = '0';
+        }
+    }
+    // END Menu hover blink issue fixed
+
     var adminHeight = $('.wp-adminify.adminify-top_bar').height();
     $('.wp-adminify-admin-bar.position-bottom').css('padding-bottom', adminHeight * 1.25);
 
@@ -105,11 +127,14 @@
 
         // Circle Menu Functions
         var $circle_menu = $('#circle-menu');
-
+        var direction = 'left-half';
+        if( WPAdminify_QuickMenu.is_rtl ){
+            direction = 'right-half';
+        }
         $(".wp-adminify-loader").delay(300).fadeOut("slow");
         if ( $circle_menu.length ) {
             $circle_menu.circleMenu({
-                direction: 'left-half',
+                direction: direction,
                 trigger: 'hover',
                 delay: 200
             }).fadeIn("slow").show();
@@ -518,6 +543,21 @@
             {
                 $('.top-header--search--form').toggleClass('adminify-form-expand');
             });
+        }
+
+        // betterlinks menu settings
+        if( WPAdminify_ThirdParty.better_links.active === true ) {
+            var { menu_name, submenu_manage, submenu_name, submenu_settings } = WPAdminify_ThirdParty.better_links;
+
+            if( $("body").hasClass("toplevel_page_betterlinks") ){
+                if(menu_name) $('.toplevel_page_betterlinks #toplevel_page_betterlinks .wp-menu-name').text(menu_name);
+                setTimeout(()=>{
+                    if(menu_name) $('.toplevel_page_betterlinks #toplevel_page_betterlinks .wp-submenu .wp-submenu-head').text(menu_name);
+                    if(submenu_manage) $('.toplevel_page_betterlinks #toplevel_page_betterlinks .wp-submenu li:nth-child(2) a').text(submenu_manage);
+                    if(submenu_name) $('.toplevel_page_betterlinks #toplevel_page_betterlinks .wp-submenu li:nth-child(3) a').text(submenu_name);
+                    if(submenu_settings) $('.toplevel_page_betterlinks #toplevel_page_betterlinks .wp-submenu li:nth-child(4) a').text(submenu_settings);
+                },500);
+            }
         }
 
     });

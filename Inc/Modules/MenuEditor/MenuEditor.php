@@ -171,12 +171,25 @@ if (!class_exists('MenuEditor')) {
             if (defined('DOING_AJAX') && DOING_AJAX && check_ajax_referer('adminify-menu-editor-security-nonce', 'security') > 0) {
 
                 $new_options = $this->clean_ajax_input($_POST['settings']);
+                
+                if ($new_options == "" || !is_array($new_options)) {
+                    $message = __("No options supplied to save", 'adminify');
+                    echo $this->ajax_error_message($message);
+                    die();
+                }
 
                 if (is_array($new_options)) {
                     update_option($this->prefix, $new_options);
+                    $returndata = array();
+                    $returndata['success'] = true;
+                    $returndata['message'] = __('Menu Imported', 'adminify');
+                    echo json_encode($returndata);
+                    die();
+                } else {
+                    $message = __("Something went wrong", 'adminify');
+                    echo $this->ajax_error_message($message);
+                    die();
                 }
-
-                echo __("Menu Imported", 'adminify');
             }
             die();
         }
@@ -1196,8 +1209,8 @@ if (!class_exists('MenuEditor')) {
                             <a href="#" class="dropdown-item adminify_export_menu_settings">
                                 <?php _e('Export menu', 'adminify'); ?>
                             </a>
-                            <input accept=".json" type="file" single="" id="adminify_import_menu">
-                            <a class="dropdown-item adminify_import_menu_settings">
+                            <input accept=".json" type="file" single="" id="adminify_import_menu" class="hidden">
+                            <a href="#" class="dropdown-item adminify_import_menu_settings">
                                 <?php _e('Import menu', 'adminify'); ?>
                             </a>
                             <a href="#" class="dropdown-item adminify_reset_menu_settings">

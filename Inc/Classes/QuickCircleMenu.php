@@ -39,6 +39,7 @@ class QuickCircleMenu extends AdminSettingsModel
     public function quick_circle_menu_scripts()
     {
         wp_enqueue_script('wp-adminify-circle-menu');
+        wp_localize_script('wp-adminify-admin', 'WPAdminify_QuickMenu', [ 'is_rtl' => is_rtl() ]);
         $this->circle_menu_loader_css();
     }
 

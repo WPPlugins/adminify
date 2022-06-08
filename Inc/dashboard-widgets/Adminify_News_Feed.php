@@ -19,7 +19,7 @@ class Adminify_News_Feed
 {
     public function __construct()
     {
-        add_action('wp_dashboard_setup', [$this, 'jltwp_adminify_news_feed']);
+        // add_action('wp_dashboard_setup', [$this, 'jltwp_adminify_news_feed']);
         add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_news_feed_css']);
     }
 
@@ -52,18 +52,18 @@ class Adminify_News_Feed
         $base_actions = [
             'blog' => [
                 'title' => esc_html__('Blog', 'adminify'),
-                'link' => 'https://master-addons.com/blog/',
+                'link' => 'http://wpadminify.com/blog/',
             ],
             'help' => [
                 'title' => esc_html__('Help', 'adminify'),
-                'link' => 'https://master-addons.com/docs/',
+                'link' => 'http://wpadminify.com/docs/',
             ],
         ];
 
         $additions_actions = [
             'go-pro' => [
                 'title' => esc_html__('Go Pro', 'adminify'),
-                'link' => 'https://bit.ly/2ly5eaQ#utm_source=dashboard&utm_medium=dashboard&utm_campaign=Dashboard&utm_term=dashboard&utm_content=dashboard',
+                'link' => 'https://wpadminify.com/pricing/#utm_source=wpdashboard&utm_medium=dashboardwidget&utm_campaign=wpdashboardwidget&utm_id=wpdashboard&utm_term=wpdashboardwidget&utm_content=wpdashboardwidget',
             ],
         ];
 

@@ -1,10 +1,10 @@
 === WP Adminify - WordPress Admin Dashboard Customization Toolkit ===
-Contributors: jwthemeltd, litonice13, masteraddons, freemius
+Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 5.9.3
+Tested up to: 6.0
 Requires PHP: 5.3
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Best WordPress Dashbaord Customization & White Label Dashboard plugin to beautif
 
 == Description ==
 
-[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 18+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
+[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 19+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
 
 
 >[Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
@@ -383,13 +383,73 @@ Paste on your Local Computer
 
 
 == Changelog ==
+
+= 2.0.9 (08-06-2022)=
+* Fixed: "New" Button and it's Dropdown style not working
+* Fixed: Free/Pro "WP Adminify" Menu lebel issue fixed via white lebel
+* Fixed: "Betterlinks" plugin's Menu and Submenu not changing from MenuEditor
+* Fixed: Menu Label & Remove Action Links not working in White label
+* Fixed: SEOPress Plugin ugly Icon issue fixed
+* Fixed: Gutenberg Editor Save button is hidden below Admin bar
+* Fixed: Horizontal Menu not working
+* Fixed: Adminify Pro RTL issue - Off Canvas menu overlap issue fixed
+* Fixed: Disabling Adminify UI hide the dashboard widget title
+* Fixed: Plugin List Tabs Color bug
+* Fixed: "Advanced TinyMCE Editor" Plugin conflict issue fixed
+* Fixed: Admin Pages not working by user roles
+* Fixed: Horizontal Menu Folders overlaps issue fixed
+* Fixed: No option to select a Page for welcome widget
+* Fixed: Adminify dashboard quick links (docs, video, facebook & support ) responsive issue fixed
+* Fixed: "WP Adminify Pro" text not renaming on White Label & Admin Bar Text
+* Fixed: Enabling Adminify dashboard welcome widget, occurs a blank welcome widget area
+* Fixed: Custom Dashboard Widget Roles not working issue fixed
+* Fixed: Custom Font(Google Font) not working on Admin Bar issue fixed. Body Font will apply full Admin Panel
+* Fixed: Typography font family dropdown height issue fixed
+* Removed: Font selection from "Menu Settings", Body Font will apply on Menu also
+* Fixed: Post Types Order shifting left issue fixed
+* Fixed: Using '<style>' and '<script>' tag for CSS & JS in Custom CSS & Custom JS
+* Fixed: Custom UI Templates Admin Bar dropdown transparent background issue fixed
+* Fixed: Menu svg icon normal/hover/active color issue fixed
+* Fixed: Bottom Dashboard submenu click/blink on hover issue fixed
+* Fixed: Classic Editor & Advanced Editor Tools Plugin issue fixed.
+* Fixed: Admin Pages: User Role Access role editor Broken text & not visible Text issue
+* Fixed: "Menu Editor" Import Menu function not clickable and not functioning issue fixed
+* Fixed: "Menu Editor" Added success/error message for reset menu
+* Fixed: "Welcome widget" displaying by user roles issue fixed
+* Fixed: "Welcome widget" right side extra space issue fixed
+* Fixed: "Menu Settings" Active Menu Style > classic/rounded both style issue fixed
+* Fixed: "Woocommerce" admin page top bar style conflict issue fixed
+* Fixed: Admin Page editor button 'view admin page/ add admin page' style issue fixed
+* Update: Tweaks: Check If Plugins is active for Options
+* Update: WP Adminify Options 'Light/Dark Mode' renamed to 'Logo Options'
+* Update: Hide WP Adminify pricing page for pro users
+* Update: Changed Freemius License method
+* Update: "New" Button removal option by user roles
+* Update: Added Typography settings for admin bar and load google font dynamically from options
+* Update: Remove ID from Taxonomy(Category), default value set to disabled. You can enable it if you want.
+* Update: "Select Icon" added to Menu Editor icon upload button when it is empty
+* Update: Updated all code_editor's where removed style & script tag (that was hardcoded ) to direct input from the editor by the  user
+* New: Javascript Code support for Custom Dashboard Widget
+* New: New feature "Redirect URLs" added
+* New: Elementor Template/Section/Widget selector added to the dashboard widget
+* New: Logo Text typography/color settings added
+* Removed: Removed Dashboard Widget for "News Feed - Jewel Theme".
+* Fixed: Gutenberg Editor after publishing post "View Admin as" button style issue fixed
+* Fixed: Folders - grab icon not working issue for Custom Post Types fixed
+* Updated: No Admin Notices for Premium Customers, only see Plugin Updated Changelog notice
+* Updated: Admin Pages - Adminify clone error for Elementor Page Builder issue fixed
+* Updated: Adminify Clone - Fixed for Elementor Page Templates cloning issue
+* Updated: Login Customizer Templates updated and made responsive
+* Updated: Activity Logs Module updated for debug logs
+* Updated: WooCommerece - Admin Bar issue fixed
+
 = 2.0.8 (01-05-2022)=
 * Updated: Admin Bar updated
 * Updated: Tweaks updated - Avatar Defaults return value error issue fixed
 * Support: Quill Forms support given
 * Fixed: Rounded Menu style issue fixed on Dark Mode
 * Updated: Welcome Widget text color issue fixed
-
+* Updated: Hide WP Adminify pricing page for pro users
 
 = 2.0.7 (27-03-2022)=
 * Fixed: Background color changed issue fixed

@@ -197,6 +197,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
         public function get_plugin_menu_label()
         {
             $plugin_menu_label = WP_ADMINIFY;
+            $saved_data = get_option( $this->prefix );
             return $plugin_menu_label;
         }
         
