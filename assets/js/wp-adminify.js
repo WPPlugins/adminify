@@ -6,7 +6,7 @@
 
     // START Menu hover blink issue fixed
     if($(".wp_adminify_sidebar_admin-menu").length > 0){
-        $(window).scroll(function() { 
+        $(window).scroll(function() {
             menu_bottom_extra_space();
         });
     }
@@ -128,7 +128,7 @@
         // Circle Menu Functions
         var $circle_menu = $('#circle-menu');
         var direction = 'left-half';
-        if( WPAdminify_QuickMenu.is_rtl ){
+        if( "undefined"!=typeof WPAdminify_QuickMenu && WPAdminify_QuickMenu.is_rtl ){
             direction = 'right-half';
         }
         $(".wp-adminify-loader").delay(300).fadeOut("slow");

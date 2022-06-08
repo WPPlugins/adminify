@@ -4,7 +4,7 @@ Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress a
 Requires at least: 4.0
 Tested up to: 6.0
 Requires PHP: 5.3
-Stable tag: 2.0.9
+Stable tag: 2.0.9.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -383,6 +383,8 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 2.0.9.1 (08-06-2022)=
+* Fixed: If Quick Menu Module disabled Admin Bar not loading issue fixed
 
 = 2.0.9 (08-06-2022)=
 * Fixed: "New" Button and it's Dropdown style not working
