@@ -21,6 +21,29 @@
     line-height: 34px;
     margin: 0;
     padding: 0 10px;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.wp-adminify .icon-picker-wrap ul li.select-icon.custom-icon {
+    line-height: 0;
+    padding: 0;
+    border-left: 0;
+    background: transparent;
+    position: relative;
+}
+.wp-adminify .icon-picker-wrap ul li.select-icon.custom-icon i{
+    line-height: 0;
+}
+.wp-adminify .icon-picker-wrap ul li.select-icon.custom-icon img{
+    max-width: 38px;
+    max-height: 38px;
+    width: 100%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 2px;
+    transform: translate(-50%,-50%);
 }
 
 .wp-adminify .icon-picker-wrap ul li i {
@@ -323,4 +346,105 @@
 .wp-adminify .aim-modal--footer button.aim-insert-icon-button:hover {
     background-color: #fff;
     color: #0347ff;
+}
+
+.wp-adminify .hide{
+    display: none !important;
+}
+
+.wp-adminify #adminify-drag-drop-area {
+    border: 2px dashed #c3c4c7;
+    border-radius: 4px;
+}
+.wp-adminify #adminify-drag-drop-area .drag-drop-inside {
+    margin: 30px auto 35px;
+    width: 250px;
+}
+.wp-adminify #adminify-drag-drop-area .drag-drop-inside p {
+    display: block;
+    text-align: center;
+    margin: 5px 0;
+    color: #111;
+}
+.wp-adminify #adminify-drag-drop-area .drag-drop-inside p.drag-drop-info {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 600;
+}
+.wp-adminify #adminify-drag-drop-area .drag-drop-inside p {
+    font-size: 14px;
+    line-height: 22px;
+}
+.wp-adminify #adminify-drag-drop-area .drag-drop-buttons .button-hero {
+    background-color: transparent !important;
+    border: 1px solid var(--adminify-btn-bg) !important;
+    -webkit-border-radius: 6px !important;
+    border-radius: 6px !important;
+    color: var(--adminify-btn-bg) !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 34px !important;
+    padding: 0 16px !important;
+    min-height: 36px;
+}
+.wp-adminify #adminify-drag-drop-area .drag-drop-buttons .button-hero:hover {
+    background-color: var(--adminify-btn-bg) !important;
+    color: var(--adminify-text-color) !important;
+}
+.wp-adminify .aim-modal--icon-preview-wrap #display-custom-icons{
+    margin: 25px 0;
+}
+.wp-adminify .aim-modal--icon-preview-wrap #display-custom-icons ul {
+    margin: 0 -8px;
+}
+.wp-adminify .aim-modal--icon-preview-wrap #display-custom-icons ul li {
+    display: inline-block;
+    width: calc(25% - 16px);
+    height: 150px;
+    margin: 5px 8px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    background: #f0f0f1;
+    cursor: pointer;
+    position: relative;
+    border: 3px solid rgb(0 0 0 / 10%);
+}
+.wp-adminify .aim-modal--icon-preview-wrap #display-custom-icons ul li.selected{
+    border-color: var(--adminify-btn-bg);
+}
+.wp-adminify .aim-modal--icon-preview-wrap #display-custom-icons ul li.selected::after{
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--adminify-btn-bg);
+    background-image: url('../../../../../../../wp-includes/images/uploader-icons.png');
+    background-repeat: no-repeat;
+    background-position: -18px 2px;
+    border-radius: 4px;
+}
+.wp-adminify .aim-modal--icon-preview-wrap #display-custom-icons ul li img {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate( -50%, -50% );
+    padding: 8px;
+}
+.wp-adminify .aim-modal--icon-preview-wrap.y-scroll{
+    overflow-y: scroll;
+    padding-top: 15px;
+}
+.wp-adminify #icon-upload-bar {
+    height: 5px;
+    width: 5%;
+    background: var(--adminify-btn-bg);
+    margin-bottom: 15px;
+    opacity: 0;
+}
+.wp-adminify #icon-upload-bar.show {
+    opacity: 1;
 }

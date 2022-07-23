@@ -4,6 +4,28 @@
 {
     'use strict';
 
+    // scroll to top class added to body / its currently working for gravity form header
+    window.addEventListener('scroll', function(e){
+        var distanceY = window.pageYOffset || document.documentElement.scrollTop,
+            scrollTo = 40,
+            header = document.querySelector("body");
+        if (distanceY > scrollTo) {
+            header.classList.add("adminify-scrollto-sticky");
+        } else {
+            if (header.classList.contains("adminify-scrollto-sticky")) {
+                header.classList.remove("adminify-scrollto-sticky");
+            }
+        }
+    });
+
+    // Folder div made full width and content placed to bottom
+    if (window.matchMedia('(max-width: 500px)').matches){
+        setTimeout(()=>{
+            var folder_height = $(".wp-adminify--folder-app").height();
+            $('#wpbody-content').css('margin-top',(folder_height + 180));
+        },1500);
+    }
+
     // START Menu hover blink issue fixed
     if($(".wp_adminify_sidebar_admin-menu").length > 0){
         $(window).scroll(function() {
@@ -12,13 +34,24 @@
     }
     function menu_bottom_extra_space(){
         const subMenuBound = document.querySelector("#adminmenu").getBoundingClientRect();
-        const windowHeight = document.getElementsByTagName("body")[0].clientHeight;
-        const subMenuY = Math.abs(subMenuBound.y);
+        const windowHeight = document.querySelector("body").clientHeight;
         const subMenuHeight = subMenuBound.height;
         const bottomRestSpace = windowHeight - subMenuHeight;
-        const lastSubMenuList = [...document.querySelector("#adminmenu .wp_adminify_admin-menu li.menu-top:last-child > ul").getElementsByTagName("li")];
-        const lastSubMenuHeight = lastSubMenuList.length * 35;
-        if (bottomRestSpace < lastSubMenuHeight) {
+
+        const mainMenuList = document.querySelectorAll("#adminmenu .wp_adminify_admin-menu li.menu-top");
+        let maxHeight = 0;
+        mainMenuList.forEach(li => {
+            let subMenuWrap = li.querySelector("ul.wp-adminify-nav-sub");
+            if(subMenuWrap){
+                let subMenuHeight = subMenuWrap.getBoundingClientRect().height;
+                if( subMenuHeight > maxHeight ){
+                    maxHeight = subMenuHeight;
+                }
+            }
+        });
+
+        const lastSubMenuHeight = maxHeight;
+        if (bottomRestSpace < maxHeight) {
             document.querySelector("#adminmenu").style.paddingBottom = (lastSubMenuHeight - 45) + 'px';
         } else {
             document.querySelector("#adminmenu").style.paddingBottom = '0';
@@ -451,6 +484,7 @@
             if ( $(window).innerWidth() <= 767 ) {
                 $('body').toggleClass('adminify-collapse-menu');
                 $('#adminmenumain').toggleClass('adminify-menu-expanded');
+                window.scrollTo(0, 0);
             } else {
                 jQuery('#collapse-button').trigger('click');
             }

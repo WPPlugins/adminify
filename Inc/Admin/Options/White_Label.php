@@ -19,16 +19,16 @@ class White_Label extends AdminSettingsModel
     public function get_defaults()
     {
         return [
-            'jltwp_adminify_wl_plugin_logo'            => '',
-            'jltwp_adminify_wl_plugin_name'            => 'WP Adminify',
-            'jltwp_adminify_wl_plugin_desc'            => 'Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Professional & Clean UI, White Label, Analytics, Charts, Menu UI, WP Dark Theme, User Roles management, Multisite Support and many more to get amazed.',
-            'jltwp_adminify_wl_plugin_author_name'     => 'Jewel Theme',
-            'jltwp_adminify_wl_plugin_menu_label'      => WP_ADMINIFY,
-            'jltwp_adminify_wl_plugin_url'             => 'https://wpadminify.com',
-            'jltwp_adminify_wl_plugin_row_links'       => false,
-            'jltwp_adminify_wl_plugin_tab_system_info' => false,
-            'jltwp_adminify_wl_plugin_option'          => false,
-            'jltwp_adminify_remove_action_links'       => [],
+            'jltwp_adminify_wl_plugin_logo'                             => '',
+            'jltwp_adminify_wl_plugin_name'                             => 'WP Adminify',
+            'jltwp_adminify_wl_plugin_desc'                             => 'Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Professional & Clean UI, White Label, Analytics, Charts, Menu UI, WP Dark Theme, User Roles management, Multisite Support and many more to get amazed.',
+            'jltwp_adminify_wl_plugin_author_name'                      => 'Jewel Theme',
+            'jltwp_adminify_wl_plugin_menu_label'                       => WP_ADMINIFY,
+            'jltwp_adminify_wl_plugin_url'                              => 'https://wpadminify.com',
+            'jltwp_adminify_wl_plugin_row_links'                        => false,
+            'jltwp_adminify_wl_plugin_tab_system_info'                  => false,
+            'jltwp_adminify_wl_plugin_option'                           => false,
+            'jltwp_adminify_remove_action_links'                        => [],
         ];
     }
 
@@ -131,7 +131,6 @@ class White_Label extends AdminSettingsModel
             'label'   => __('Hide Plugin Row Meta Links', 'adminify'),
             'default' => $this->get_default_field('jltwp_adminify_wl_plugin_row_links')
         );
-
         if (!jltwp_adminify()->is_plan('agency')) {
             $white_label[] = array(
                 'type'     => 'callback',

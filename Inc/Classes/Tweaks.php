@@ -29,9 +29,10 @@ class Tweaks extends AdminSettingsModel
         $this->archives_cleanup();
         $this->attachments_cleanup();
         $this->performance_cleanup();
-        $this->remove_welcome_panel();
         $this->remove_try_gutenberg_panel();
         $this->jltwp_adminify_customize_admin_bar();
+
+        add_action( 'wp_dashboard_setup', [$this,'remove_welcome_panel'],999 );
     }
 
     public function tweaks_init()

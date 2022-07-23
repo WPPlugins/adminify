@@ -27,6 +27,7 @@ if (!class_exists('MenuEditor')) {
             $this->url = WP_ADMINIFY_URL . 'Inc/Modules/MenuEditor';
             $this->menu_settings = (new MenuEditorOptions())->get();
 
+            add_filter('upload_mimes', [$this,'custom_icon_mime_types']);
             add_action('admin_menu', [$this, 'jltwp_adminify_menu_editor_submenu'], 51);
             add_filter('admin_body_class', [$this, 'jltwp_adminify_menu_editor_body_class']);
 
@@ -38,7 +39,94 @@ if (!class_exists('MenuEditor')) {
             add_action('wp_ajax_adminify_export_menu_settings', [$this, 'adminify_export_menu_settings']);
             add_action('wp_ajax_adminify_import_menu_settings', [$this, 'adminify_import_menu_settings']);
 
+            add_action('wp_ajax_adminify_file_upload', [$this, 'adminify_file_upload_callback']);
+            add_action('wp_ajax_adminify_load_custom_icons', [$this, 'adminify_load_custom_icons_callback']);
+
             new MenuEditorAssets();
+        }
+
+        public function custom_icon_mime_types($mimes) {
+            $mimes['svg'] = 'image/svg+xml';
+            return $mimes;
+        }
+
+        public function filter_attachment($value)
+        {
+            // return $value->post_title == 'adminify-custom-icon';
+            return strpos($value->guid, "adminify-custom-icon")!==false;
+        }
+
+
+        public function adminify_load_custom_icons_callback() {
+            $result['images'] = null;
+            $query = get_posts(
+                [
+                    'post_type' => 'attachment',
+                    'numberposts' => -1
+                ]
+            );
+            $filtered = array_filter($query, [$this, 'filter_attachment']);
+            foreach( $filtered as $key => $value ){
+                $result['images'][$value->ID] = $value->guid;
+            }
+            echo wp_json_encode($result);
+            die();
+        }
+
+        public function adminify_file_upload_callback()
+        {
+            $result['status'] = false;
+            check_ajax_referer('adminify-menu-editor-security-nonce', 'security');
+            
+            $upload_dir = wp_upload_dir();
+            $targeted_dir = $upload_dir['basedir'] . '/adminify-custom-icons';
+            if ( ! is_dir( $targeted_dir ) ) wp_mkdir_p( $targeted_dir );
+
+            add_filter( 'upload_dir', [$this,'adminify_icon_custom_upload_dir'] );
+            $files = $_FILES["my_file_upload"];
+            foreach ($files['name'] as $key => $value) {
+                if ($files['name'][$key]) {
+                    $file = array(
+                        'name' => $files['name'][$key],
+                        'type' => $files['type'][$key],
+                        'tmp_name' => $files['tmp_name'][$key],
+                        'error' => $files['error'][$key],
+                        'size' => $files['size'][$key]
+                    );
+                    $_FILES = array("upload_file" => $file);
+                    $attachment_id = media_handle_upload("upload_file", 0);
+
+                    if (is_wp_error($attachment_id)) {
+                        // There was an error uploading the image.
+                        $result['status'] = false;
+                        $result['message'] = 'Error uploading file.';
+                    } else {
+                        // The image was uploaded successfully!
+                        $result['status'] = true;
+                        $result['message'] = 'File Uploaded successfully.';
+                        $result['images'][$attachment_id] = wp_get_attachment_url($attachment_id);
+                    }
+                }
+            }
+            remove_filter( 'upload_dir', [$this,'adminify_icon_custom_upload_dir'] );
+            
+            echo wp_json_encode($result);
+            wp_die();
+
+        }
+
+        public function adminify_icon_custom_upload_dir( $dir_data )
+        {
+            // $dir_data already you might want to use
+            $custom_dir = 'adminify-custom-icons';
+            return [
+                'path'    => $dir_data[ 'basedir' ] . '/' . $custom_dir,
+                'url'     => $dir_data[ 'baseurl' ] . '/' . $custom_dir,
+                'subdir'  => '/' . $custom_dir,
+                'basedir' => $dir_data[ 'basedir' ],
+                'baseurl' => $dir_data[ 'baseurl' ],
+                'error'   => $dir_data[ 'error' ],
+            ];
         }
 
         // Menu Editor Body Class
@@ -866,14 +954,19 @@ if (!class_exists('MenuEditor')) {
                                         <div class="icon-picker-wrap wp-adminify-menu-icon-picker adminify-icon-picker-input icon-select-button is-clickable is-pulled-left">
                                             <ul class="icon-picker">
                                                 <li class="icon-none" title="None"><i class="dashicons dashicons-dismiss"></i></li>
-                                                <li class="select-icon" title="Icon Library">
+                                                <li class="select-icon <?php echo ( preg_match('/http(s?)\:\/\//i', $icon) || empty($icons[$default_icons]) ) ? 'custom-icon' : ''; ?>" title="Icon Library">
                                                     <?php
-                                                    $adminify_icon = WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg';
-                                                    if (empty($icons[$default_icons])) {
-                                                        echo '<i class=""><img src=' . $adminify_icon . ' ></i>';
-                                                    } else { ?>
-                                                        <i class="<?php echo $this->get_icon(esc_attr($icon), $icons[$default_icons]); ?>"></i>
-                                                    <?php } ?>
+                                                    if( preg_match('/http(s?)\:\/\//i', $icon) ) {
+                                                        $image = explode(',', $icon);
+                                                        echo '<i class=""><img src=' . $image[1] . ' ></i>';
+                                                    }else{
+                                                        $adminify_icon = WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg';
+                                                        if (empty($icons[$default_icons])) {
+                                                            echo '<i class=""><img src=' . $adminify_icon . ' ></i>';
+                                                        } else { ?>
+                                                            <i class="<?php echo $this->get_icon(esc_attr($icon), $icons[$default_icons]); ?>"></i>
+                                                        <?php } 
+                                                    }?>
 
                                                 </li>
                                                 <input type="hidden" class="menu_setting" name="icon" value="<?php echo esc_attr($icon); ?>">

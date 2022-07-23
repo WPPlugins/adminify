@@ -238,9 +238,61 @@ function adminify__get_post_type_all_columns( $post_type ) {
  * Get both visible & non visible columns of a specific post_type
  */
 function _adminify__get_post_type_all_columns( $post_type ) {
-	$columns = (array) jltwp_adminify_admin_columns_data( $post_type );
-	update_option( '_adminify_admin_columns_' . $post_type, $columns );
-	return $columns;
+
+	$column_groups = [
+		[
+			'group' => 'Default',
+			'options' => (array) jltwp_adminify_admin_columns_data( $post_type )
+		]
+	];
+
+	// Set Default Columns for First Installation
+	update_option( '_adminify_admin_columns_' . $post_type, $column_groups );
+
+	// Added custom taxonomy support
+	$taxonomies = get_taxonomies( [ 'object_type' => array($post_type) ], 'objects' );
+	$taxonomies = wp_list_pluck( $taxonomies, 'label', 'name' );
+	$taxonomy_columns = [];
+	if ( ! empty( $taxonomies ) ) {
+		foreach ( $taxonomies as $tax_name => $tax_label ) {
+
+			// Skip the default category & tag for post
+			if ( $post_type == 'post' && ( $tax_name == 'category' || $tax_name == 'post_tag' ) ) continue;
+
+			$_tax_name = 'taxonomy-' . $tax_name;
+			if ( ! in_array($_tax_name, $taxonomy_columns) ) {
+				$taxonomy_columns[$_tax_name] = $tax_label;
+			}
+		}
+	}
+
+	$column_groups[] = [ 'group' => 'Taxonomy', 'options' => $taxonomy_columns ];
+
+	$custom_admin_columns = adminify_get_custom_admin_columns();
+	$_custom_admin_columns = [];
+	
+	foreach ( $custom_admin_columns as $column ) {
+		$_custom_admin_columns[ $column['name'] ] = $column['label'];
+	}
+
+	$column_groups[] = [ 'group' => 'Custom', 'options' => $_custom_admin_columns ];
+
+	$acf_fields = WPAdminify\Inc\Modules\AdminColumns\AdminColumns::get_acf_fields( $post_type );
+	if ( !empty($acf_fields) ) {
+		$column_groups[] = [ 'group' => 'ACF', 'options' => $acf_fields ];
+	}
+
+	$pods_fields = WPAdminify\Inc\Modules\AdminColumns\AdminColumns::get_pods_fields( $post_type );
+	if ( !empty($pods_fields) ) {
+		$column_groups[] = [ 'group' => 'Pods', 'options' => $pods_fields ];
+	}
+
+	$column_groups[] = [ 'title' => 'Function', 'name' => 'function' ];
+
+	$column_groups[] = [ 'title' => 'Shortcode', 'name' => 'shortcode' ];
+
+	return $column_groups;
+
 }
 
 /*
@@ -271,11 +323,11 @@ function adminify__get_post_types_columns() {
 	foreach ( $post_types as $post_type => $post_type_title ) {
 
 		$column_data = [
-			'name' => $post_type,
-			'title' => $post_type_title,
-			'columns' => _adminify__get_post_type_all_columns( $post_type ),
+			'name' 				=> $post_type,
+			'title' 			=> $post_type_title,
+			'columns' 			=> adminify_columns_group_to_options( _adminify__get_post_type_all_columns( $post_type ) ),
 			'display_columns' 	=> adminify_prepare_post_type_column_meta( $post_type ),
-			'fields'    => adminify_get_post_type_fields( $post_type ),
+			'fields'    		=> adminify_get_post_type_fields( $post_type ),
 		];
 
 		if ( ! in_array($post_type, ['post', 'page']) ) {
@@ -375,13 +427,13 @@ function adminify_get_column_meta( $post_type, $column, $column_label ) {
 function adminify_prepare_post_type_column_meta( $post_type ) {
 
 	$columns_meta = get_option( '_adminify_admin_columns_meta_' . $post_type, null );
-
+	
 	if ( ! is_null($columns_meta) ) return (array) $columns_meta;
-
-	$columns = adminify__get_post_type_all_columns( $post_type );
-
+	
+	$columns = adminify_columns_group_to_options( adminify__get_post_type_all_columns( $post_type ) );
+	
 	$_columns = [];
-
+	
 	foreach ( $columns as $column => $column_label ) {
 		$_columns[] = [ 'name' => $column ] + (array) adminify_get_column_meta( $post_type, $column, $column_label );
 	}
@@ -416,37 +468,37 @@ function adminify_prepare_taxonomy_column_meta( $taxonomy ) {
  */
 function adminify_get_post_type_fields( $post_type ) {
 
-	$columns = array_map( 'sanitize_text_field', _adminify__get_post_type_all_columns($post_type) );
+	$columns = _adminify__get_post_type_all_columns($post_type);
 
 	return [
 		[
 			'id'          => 'type',
-			'type'        => 'select',
 			'title'       => 'Column Type',
 			'chosen'      => true,
 			'placeholder' => 'Select Column Type',
 			'options'     => $columns,
 		],
 		[
+			'id'    => 'field_name',
+			'title' => 'Field Name',
+		],
+		[
+			'id'    => 'function_name',
+			'title' => 'Function Name',
+		],
+		[
+			'id'    => 'shortcode_name',
+			'title' => 'Shortcode Name',
+		],
+		[
 			'id'    => 'label',
-			'type'  => 'text',
 			'title' => 'Label',
 		],
 		[
 			'id'      => 'width',
-			'type'    => 'slider',
 			'title'   => 'Width',
 			'unit'    => '%'
-		],
-
-		/*
-		 * Register additional fields
-		 */
-		// [
-		// 	'id'      => 'new',
-		// 	'type'    => 'text',
-		// 	'title'   => 'New'
-		// ]
+		]
 
 	];
 
@@ -491,4 +543,50 @@ function adminify_get_taxonomy_fields( $taxonomy ) {
 
 	];
 
+}
+
+function adminify_columns_group_to_options( Array $data ) {
+	$_data = [];
+	foreach ( $data as $group ) {
+		if ( ! empty($group['group']) ) {
+			$_data = array_merge( $_data, $group['options'] );
+		} else {
+			$_data[$group['name']] = $group['title'];
+		}
+	}
+	return $_data;
+}
+
+function adminify_get_custom_admin_columns() {
+
+	return [
+		[
+			'name' => 'word_cound',
+			'label' => 'Word Count',
+			'callback' => 'adminify_admin_column__word_count'
+		],
+		[
+			'name' => 'permalink',
+			'label' => 'Permalink',
+			'callback' => 'adminify_admin_column__permalink'
+		],
+		[
+			'name' => 'status',
+			'label' => 'Status',
+			'callback' => 'adminify_admin_column__status'
+		],
+	];
+
+}
+
+function adminify_admin_column__word_count( $object_id ) {
+	return str_word_count( get_the_content($object_id) );
+}
+
+function adminify_admin_column__permalink( $object_id ) {
+	return get_the_permalink( $object_id );
+}
+
+function adminify_admin_column__status( $object_id ) {
+	return get_post_status( $object_id );
 }

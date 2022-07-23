@@ -142,7 +142,9 @@ class Adminify_Setup_Wizard
             'admin_bar_dark_light_btn'
         ];
         foreach ( $admin_bar_settings as $admin_bar_setting ) {
-            $this->options['admin_bar_settings'][$admin_bar_setting] = wp_validate_boolean( $this->options['admin_bar_settings'][$admin_bar_setting] );
+            if ( isset( $this->options['admin_bar_settings'][$admin_bar_setting] ) ) {
+                $this->options['admin_bar_settings'][$admin_bar_setting] = wp_validate_boolean( $this->options['admin_bar_settings'][$admin_bar_setting] );
+            }
         }
         if ( empty($this->options['admin_bar_settings']['admin_bar_position']) ) {
             $this->options['admin_bar_settings']['admin_bar_position'] = 'top';
@@ -1229,7 +1231,7 @@ class Adminify_Setup_Wizard
                 </tr>
 
                 <!-- Start of Horizontal Layout -->
-                <tr class="active_menu_style" v-if="settings.menu_layout_settings.layout_type == 'horizontal'">
+                <tr class="icon_style" v-if="settings.menu_layout_settings.layout_type == 'horizontal'">
                     <th scope="row">
                         <label for="site_name"><?php 
         esc_html_e( 'Menu Item Style', 'adminify' );
@@ -1284,7 +1286,7 @@ class Adminify_Setup_Wizard
                     </td>
                 </tr>
 
-                <tr class="active_menu_style" v-if="settings.menu_layout_settings.layout_type == 'vertical'">
+                <tr class="icon_style" v-if="settings.menu_layout_settings.layout_type == 'vertical'">
                     <th scope="row">
                         <label for="site_name"><?php 
         esc_html_e( 'Active Menu Style', 'adminify' );
@@ -1292,13 +1294,13 @@ class Adminify_Setup_Wizard
                     </th>
                     <td>
                         <div class="wp-adminify-sw-radio-group">
-                            <input type="radio" id="active_menu_style_classic" value="classic" v-model="settings.menu_layout_settings.active_menu_style">
-                            <label for="active_menu_style_classic"><?php 
+                            <input type="radio" id="icon_style_classic" value="classic" v-model="settings.menu_layout_settings.icon_style">
+                            <label for="icon_style_classic"><?php 
         esc_html_e( 'Classic', 'adminify' );
         ?></label>
 
-                            <input type="radio" id="active_menu_style_rounded" value="rounded" v-model="settings.menu_layout_settings.active_menu_style">
-                            <label for="active_menu_style_rounded"><?php 
+                            <input type="radio" id="icon_style_rounded" value="rounded" v-model="settings.menu_layout_settings.icon_style">
+                            <label for="icon_style_rounded"><?php 
         esc_html_e( 'Rounded', 'adminify' );
         ?></label>
                         </div>

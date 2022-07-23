@@ -161,6 +161,9 @@ class VerticalMainMenu extends MenuStyleBase
 
             $link = $this->get_menu_link($menu_item);
 
+            if( 'edit.php?post_type=elementor_library' === $link ){
+                $link .= '&tabs_group=library';
+            }
             $classes = $this->get_menu_clases($menu_item, $submenu);
 
         ?>
@@ -234,7 +237,15 @@ class VerticalMainMenu extends MenuStyleBase
         $files = $this->files;
 
         foreach ($sub_menu as $sub) {
-            if (strpos($sub[2], '.php') !== false) {
+            if ($sub[2] === 'edit-tags.php?taxonomy=elementor_library_category&amp;post_type=elementor_library') {
+                $link = 'edit-tags.php?taxonomy=elementor_library_category&post_type=elementor_library';
+            } else if ($sub[2] === 'edit.php?post_type=elementor_library') {
+                $link = 'edit.php?post_type=elementor_library';
+            } else if (($sub[2] === 'e-landing-page') || ($sub[2] === 'popup_templates')) {
+                $link = 'edit.php?post_type=elementor_library&page=' . $sub[2];
+            } else if ($sub[2] === 'updraftplus') {
+                $link = 'options-general.php?page=' . $sub[2];
+            } else if (strpos($sub[2], '.php') !== false) {
                 $link = $sub[2];
 
                 $querypieces = explode("?", $link);
@@ -246,9 +257,8 @@ class VerticalMainMenu extends MenuStyleBase
             } else {
                 $link = 'admin.php?page=' . $sub[2];
             }
-
             $linkclass = '';
-            if ($wholestring == $link) {
+            if (($wholestring == $link) || ( (strpos($wholestring, 'edit.php?post_type=elementor_library') !== false) && (strpos($link, 'edit.php?post_type=elementor_library') !== false) ) ) {
                 $linkclass = "wp-has-current-submenu wp-menu-open";
                 $open = 'wp-adminify-active wp-adminify-open wp-menu-open wp-has-current-submenu';
                 $visibility = '';
@@ -298,7 +308,6 @@ class VerticalMainMenu extends MenuStyleBase
 
             <?php
             foreach ($sub_menu as $sub_item) {
-
                 $sub_menu_name = $sub_item[0];
                 $sub_menu_link = $sub_item[2];
                 $link = $this->get_menu_link($sub_item);
@@ -345,7 +354,13 @@ class VerticalMainMenu extends MenuStyleBase
         $open = 'wp-not-current-submenu';
         $files = $this->files;
 
-        if (strpos($sub_menu_item[2], '.php') !== false) {
+        if ($sub_menu_item[2] === 'edit-tags.php?taxonomy=elementor_library_category&amp;post_type=elementor_library') {
+            $link = 'edit-tags.php?taxonomy=elementor_library_category&post_type=elementor_library';
+        } else if ($sub_menu_item[2] === 'popup_templates') {
+            $link = 'edit.php?post_type=elementor_library&page=' . $sub_menu_item[2];
+        } else if ($sub_menu_item[2] === 'updraftplus') {
+            $link = 'options-general.php?page=' . $sub_menu_item[2];
+        } else if (strpos($sub_menu_item[2], '.php') !== false) {
             $link = $sub_menu_item[2];
 
             $querypieces = explode("?", $link);
@@ -404,7 +419,11 @@ class VerticalMainMenu extends MenuStyleBase
             $menu_link = 'wc-admin';
         }
 
-        if (strpos($menu_link, 'admin.php') !== false) {
+        if (($menu_link === 'e-landing-page') || ($menu_link === 'popup_templates')) {
+            $link = 'edit.php?post_type=elementor_library&page=' . $menu_link;
+        } else if ($menu_link === 'updraftplus') {
+            $link = 'options-general.php?page=' . $menu_link;
+        } else if (strpos($menu_link, 'admin.php') !== false) {
             $link = $menu_link;
         } else if (strpos($menu_link, '.php') !== false) {
 
@@ -479,12 +498,19 @@ class VerticalMainMenu extends MenuStyleBase
         $wpicon = (isset($menu_item)) ? $menu_item[6] : '';
 
 
-        if (isset($menu_item['icon'])) {
-            if ($menu_item['icon'] != "") {
+        if (isset($menu_item['icon']) && !empty($menu_item['icon'])) {
 
-        ?>
-                <span class="wp-adminify-icon-button <?php echo $menu_item['icon'] ?>"></span>
-            <?php
+            if( preg_match('/http(s?)\:\/\//i', $menu_item['icon']) ) {
+                $icon = explode(',', $menu_item['icon']);
+
+                ?>
+                    <span class="wp-adminify-icon-button" style="background-image: url(<?php echo $icon[1] ?>);"></span>
+                <?php
+                return;
+            }else{
+                ?>
+                    <span class="wp-adminify-icon-button <?php echo $menu_item['icon'] ?>"></span>
+                <?php
                 return;
             }
         }
@@ -500,10 +526,18 @@ class VerticalMainMenu extends MenuStyleBase
 
         if (!$theicon) {
             if (strpos($wpicon, 'http') !== false || strpos($wpicon, 'data:') !== false) {
-
-                ///ICON IS IMAGE
+                //ICON IS IMAGE && BASE64
+                $class = '';
+                // ICON IS BASE64
+                if(strpos($wpicon, 'data:') !== false){
+                    $deocded_bas64 = base64_decode(explode(',',$wpicon)[1]);
+                }
+                // ICON IS IMAGE
+                if(strpos($wpicon, 'http') !== false){
+                    $class = 'svg-image-icon';
+                }
             ?>
-                <span class="wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button" style="background-image: url(<?php echo $wpicon ?>);"></span>
+                <span class="wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button <?php echo $class; ?>" <?php if(strpos($wpicon, 'data:') === false) { ?> style="background-image: url(<?php echo $wpicon ?>);" <?php } ?>><?php if(strpos($wpicon, 'data:') !== false) echo $deocded_bas64; ?></span>
             <?php
 
             } else {

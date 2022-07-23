@@ -291,10 +291,11 @@
 
 		$('body').append( '<div class="aim-modal aim-close" id="aim-modal"><div class="aim-modal--content"><div class="aim-modal--header"><div class="aim-modal--header-logo-area"><span class="aim-modal--header-logo-title"><img src="'+ WPAdminifyMenuEditor.icon_picker_logo +'"> WP Adminify Icon Picker</span></div><div class="aim-modal--header-close-btn"><i class="dashicons dashicons-no-alt" title="Close"></i></div></div><div class="aim-modal--body"><div id="aim-modal--sidebar" class="aim-modal--sidebar"><div class="aim-modal--sidebar-tabs"></div></div><div id="aim-modal--icon-preview-wrap" class="aim-modal--icon-preview-wrap"><div class="aim-modal--icon-search"><input name="" value="" placeholder="Filter by name..."><i class="fas fa-search"></i></div><div class="aim-modal--icon-preview-inner"><div id="aim-modal--icon-preview"></div></div></div></div><div class="aim-modal--footer"><button class="aim-insert-icon-button">Insert</button></div></div></div>' );
 
-		this.$pickerDom 	= $('body').children( '#aim-modal' );
-		this.$sidebarTabs 	= this.$pickerDom.find('.aim-modal--sidebar-tabs');
-		this.$previewWrap 	= this.$pickerDom.find('#aim-modal--icon-preview');
-		this.$searchInput 	= this.$pickerDom.find('.aim-modal--icon-search input');
+		this.$pickerDom 	  = $('body').children( '#aim-modal' );
+		this.$previewDomWrap  = this.$pickerDom.find('.aim-modal--icon-preview-wrap');
+		this.$sidebarTabs 	  = this.$pickerDom.find('.aim-modal--sidebar-tabs');
+		this.$previewWrap 	  = this.$pickerDom.find('#aim-modal--icon-preview');
+		this.$searchInput 	  = this.$pickerDom.find('.aim-modal--icon-search input');
 
 		this.sideBarList = [{
 			"title": " all icons",
@@ -308,6 +309,9 @@
 
 		this.$previewWrap.html( this.iconMarkup );
 		this.$sidebarTabs.html( this.sideBarListMarkup() );
+
+		this.customIconSidebarMenu();
+		this.customIconUploader();
 
 		this.selected_icon = '';
 
@@ -324,6 +328,7 @@
 		this.$sidebarTabs.children().on( 'click', function() {
 			$(this).addClass('aesthetic-active').siblings().removeClass('aesthetic-active');
 			_this.searchFilterFunc();
+			_this.customIconSidebarMenuSettings($(this));
 		});
 
 		this.$previewWrap.children().on( 'click', function() {
@@ -334,7 +339,13 @@
 		this.$pickerDom.find('.aim-insert-icon-button').on('click', function (e) {
 			if ( _this.selected_icon ) {
 				_this.$currentPicker.find( _this.config.valueSelector ).val( _this.selected_icon );
-				_this.$currentPicker.find( _this.config.iconSelector ).empty().removeAttr('class').addClass( _this.selected_icon );
+				if ( Array.isArray(_this.selected_icon) ) {
+					_this.$currentPicker.find( _this.config.iconSelector ).parent('.select-icon').addClass('custom-icon');
+					_this.$currentPicker.find( _this.config.iconSelector ).empty().removeAttr('class').html( '<img src="'+_this.selected_icon[1]+'" />' );
+				}else{
+					_this.$currentPicker.find( _this.config.iconSelector ).parent('.select-icon').removeClass('custom-icon');
+					_this.$currentPicker.find( _this.config.iconSelector ).empty().removeAttr('class').addClass( _this.selected_icon );
+				}
 			}
 			_this.hidePicker();
 		});
@@ -346,13 +357,15 @@
 		this.$picker.on('click', function() {
 			_this.$currentPicker = $(this);
 			_this.openPicker();
+
+			_this.customIconsListLoad();
 		});
 
 		this.$picker.find('.icon-none').on('click', function(e) {
 			e.stopPropagation();
 			_this.selected_icon = '';
-			console.log(_this.config.iconSelector);
 			$(this).parent().find( _this.config.valueSelector ).val('');
+			$(this).parent().find( _this.config.iconSelector ).parent('.select-icon').removeClass('custom-icon');
 			$(this).parent().find( _this.config.iconSelector ).removeAttr('class').text('Select Icon');
 		});
 
@@ -446,6 +459,94 @@
 			}.bind(this) );
 
 		}.bind(this) );
+
+	}
+
+	AI_Icon_Picker.prototype.customIconSidebarMenu = function() {
+
+		var markup = '<div class="aim-modal--sidebar-tab-item" data-library-id="custom-icon"><i class="icon-cloud-upload"></i>Custom Icons</div>';
+		this.$sidebarTabs.append( markup );
+
+	}
+
+	AI_Icon_Picker.prototype.customIconSidebarMenuSettings = function(_this) {
+
+		this.$searchForm = this.$pickerDom.find('.aim-modal--icon-search');
+		this.$iconList   = this.$pickerDom.find('.aim-modal--icon-preview-inner');
+		this.$iconCustom = this.$pickerDom.find('.custom-icon-uploader-wrap');
+
+		if( _this.data('library-id') == 'custom-icon' ){
+			this.$previewDomWrap.addClass('y-scroll');
+			this.$searchForm.addClass('hide');
+			this.$iconList.addClass('hide');
+			this.$iconCustom.removeClass('hide');
+		}else{
+			this.$previewDomWrap.removeClass('y-scroll');
+			this.$searchForm.removeClass('hide');
+			this.$iconList.removeClass('hide');
+			this.$iconCustom.addClass('hide');
+		}
+	}
+
+	AI_Icon_Picker.prototype.customIconsListLoad = function() {
+		var _this = this;
+		var value = _this.$currentPicker.find( _this.config.valueSelector ).val().split(',');
+		let id = value[0]; 
+    	var displayIconsWrapper = $('#display-custom-icons ul');
+		
+		$.ajax({
+            url: WPAdminifyMenuEditor.ajax_url,
+            type: 'POST',
+            data: {
+				action: 'adminify_load_custom_icons'
+			},
+            success: function (response) {
+				let data = JSON.parse(response);
+				if( data.images != null ){
+					let images = data.images;
+					let item = '';
+					for(var key in images){
+						if (images.hasOwnProperty(key)) {
+							let image_url = images[key]
+							item += `<li data-id="${key}" ${id==key && 'class="selected"'}><img src="${image_url}"/></li>`;
+						}
+					}
+					displayIconsWrapper.html(item);
+				}
+            }
+        });
+
+		this.customIconSeleced();
+	}
+
+
+	AI_Icon_Picker.prototype.customIconSeleced = function() {
+		var _this = this;
+		$('#display-custom-icons ul').on("click",'li', function(){
+			$(this).addClass('selected').siblings().removeClass('selected');
+			var id  = $(this).data('id');
+			var url = $(this).find('img').attr('src');
+			_this.selected_icon = [id, url];
+		});
+	}
+
+	AI_Icon_Picker.prototype.customIconUploader = function() {
+		var markup = `<div class="custom-icon-uploader-wrap hide">
+				<div id="icon-upload-bar"></div>
+				<div id="adminify-drag-drop-area">
+					<div class="drag-drop-inside">
+					<p class="drag-drop-info">Drop files to upload</p>
+					<p>or</p>
+					<p class="drag-drop-buttons">
+						<input type="file" id="file" name="my_file_upload[]" multiple="multiple" style="display:none">
+						<button id="adminify-browse-button" type="button" class="browser button button-hero">Select Files</button>
+					</p>
+					<p>Maximum upload file size: ${WPAdminifyMenuEditor.max_upload_size}</p>
+				</div>
+			</div>
+			<div id="display-custom-icons"><ul></ul></div>
+		</div>`;
+		this.$previewDomWrap.append( markup );
 
 	}
 

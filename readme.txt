@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 6.0
+Tested up to: 6.0.1
 Requires PHP: 5.3
-Stable tag: 2.0.9.1
+Stable tag: 3.0.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Best WordPress Dashbaord Customization & White Label Dashboard plugin to beautif
 
 == Description ==
 
-[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 19+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
+[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 20+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
 
 
 >[Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
@@ -383,6 +383,37 @@ Paste on your Local Computer
 
 
 == Changelog ==
+
+= 3.0.0 (23-07-2022)=
+* New: Advanced Custom Fields, Pods, Metabox, Function & Shortcodes supports added on Admin Columns
+* New: Added settings for "Frontend Admin Bar" to disable based on user roles
+* New: UpdraftPlus Backup/Restore plugin dark mode supported
+* New: "Menu Editor" - Drag & Drop Custom Icon uploader added.
+* Fixed: Newtork Admin Sites Text visibility issue
+* Fixed: Woocommerce admin bar style issue fixed
+* Fixed: Dashboard parent menu active style (rounded) style issue
+* Fixed: Screen options radio checkbox checked color issue fixed on dark mode
+* Fixed: Media library single item button padding isue
+* Fixed: Background color for “change folder name” active item & rename text field background color issue fixed on dark mode
+* Fixed: Customize Panel Site Identy input field border style issue fixed
+* Fixed: Active Parent Menu rounded style conflict with 'wishlist-member-x' plugin
+* Fixed: Added white label settings for post/page thumbnail column to use custom image
+* Fixed: Made changeable 'adminify' clone text by menu label from White Label
+* Fixed: Dashboard widget video iframe overflow issue
+* Fixed: Adminify setup wizerd undefined index issue fixed
+* Fixed: ThirdParty Compatibility - One Click Demo Import page button style issue fixed
+* Fixed: Dashboard Menu all icons color same
+* Fixed: Font Awesome Icon applied to whole admin area, prebviously it won't work except framework page
+* Fixed: Menu settings menu mode variatons issue fixed
+* Fixed: ProductX plugin switcher style issue fixed
+* Fixed: Gutenberg header settings button issue fixed
+* Fixed: GravityForms Header style issue fixed with scrollto Top
+* Fixed: UpdraftPlus Menu link - active, issue fixed
+* Fixed: All button same color issue fixed on editors page
+* Fixed: Remove Welcome Panel not working issue fixed
+* Fixed: Elementor Template and lightbox popup style issue resolved on Dashboard widget
+
+
 = 2.0.9.1 (08-06-2022)=
 * Fixed: If Quick Menu Module disabled Admin Bar not loading issue fixed
 

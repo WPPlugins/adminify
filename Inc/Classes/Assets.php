@@ -231,6 +231,38 @@ class Assets extends AdminSettingsModel
         }
         // Scripts Enqueue
         wp_enqueue_script( 'wp-adminify-admin' );
+        
+        if ( !wp_script_is( 'adminify-fa', 'enqueued' ) || !wp_script_is( 'adminify-fa5', 'enqueued' ) ) {
+            // Check for developer mode
+            $min = ( \ADMINIFY::$premium && SCRIPT_DEBUG ? '' : '.min' );
+            
+            if ( apply_filters( 'adminify_fa4', false ) ) {
+                wp_enqueue_style(
+                    'adminify-fa',
+                    'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome' . $min . '.css',
+                    array(),
+                    '4.7.0',
+                    'all'
+                );
+            } else {
+                wp_enqueue_style(
+                    'adminify-fa5',
+                    'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all' . $min . '.css',
+                    array(),
+                    '5.15.5',
+                    'all'
+                );
+                wp_enqueue_style(
+                    'adminify-fa5-v4-shims',
+                    'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims' . $min . '.css',
+                    array(),
+                    '5.15.5',
+                    'all'
+                );
+            }
+        
+        }
+        
         // Load Scripts/Styles only WP Adminify Admin Page
         if ( $screen->id == 'toplevel_page_wp-adminify-settings' ) {
             // Admin Notice Dismiss

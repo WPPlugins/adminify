@@ -55,6 +55,28 @@ class ThirdPartyCompatibility
         if ( Utils::is_plugin_active( 'tinymce-templates/tinymce-templates.php' ) ) {
             echo  '<style>#tinymce-templates-wrap #tinymce-templates-preview { height: 500px !important; }</style>' ;
         }
+        if ( Utils::is_plugin_active( 'elementor/elementor.php' ) ) {
+            echo  '<style>
+                body.wp-adminify-admin-bar.admin-bar .dialog-lightbox-widget {
+                    height: calc(100vh - 0px) !important;
+                }
+                body.wp-adminify-admin-bar.admin-bar #e-admin-top-bar-root{
+                    padding-top: 70px !important;
+                    width: calc(100% + 20px) !important;
+                    margin-left: -20px;
+                }
+                body.wp-adminify-admin-bar.admin-bar #e-admin-top-bar-root .e-admin-top-bar{
+                    padding-left: 20px;
+                }
+            </style>' ;
+        }
+        if ( Utils::is_plugin_active( 'one-click-demo-import/one-click-demo-import.php' ) ) {
+            echo  '<style>
+                .wp-adminify.appearance_page_one-click-demo-import .button-hero {
+                    min-height: auto !important;
+                }
+            </style>' ;
+        }
         if ( Utils::is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
             echo  '<style>
                 #ed_toolbar{
@@ -63,6 +85,27 @@ class ThirdPartyCompatibility
                 #ed_toolbar #qt_content_dfw{
                     line-height: inherit;
                     padding: 0;
+                }
+            </style>' ;
+        }
+        if ( Utils::is_plugin_active( 'updraftplus/updraftplus.php' ) ) {
+            echo  '<style>
+                .wp-adminify.adminify-dark-mode .updraft_feat_table,
+                .wp-adminify.adminify-dark-mode .updraft_feat_table td,
+                .wp-adminify.adminify-dark-mode .updraft_next_scheduled_backups_wrapper > div,
+                .wp-adminify.adminify-dark-mode .updraft_migrate_widget_module_content{
+                    background: inherit;
+                }
+                .wp-adminify.adminify-dark-mode .updraft_premium_cta,
+                .wp-adminify.adminify-dark-mode .updraft_premium_cta__bottom,
+                .wp-adminify.adminify-dark-mode .udp-box,
+                .wp-adminify.adminify-dark-mode .updraftcentral_cloud_connect,
+                .wp-adminify.adminify-dark-mode .updraft_advert_bottom,
+                .wp-adminify.adminify-dark-mode #remote-storage-container label{
+                    background: #020407;
+                }
+                .wp-adminify.adminify-dark-mode .expertmode .advanced_settings_container .advanced_settings_menu .advanced_tools_button{
+                    color: inherit;
                 }
             </style>' ;
         }

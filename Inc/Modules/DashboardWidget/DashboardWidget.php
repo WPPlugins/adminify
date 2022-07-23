@@ -29,10 +29,36 @@ class DashboardWidget extends DashboardWidgetModel
         if ( is_admin() ) {
             add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_enqueue_scripts' ] );
             add_action( 'wp_dashboard_setup', [ $this, 'create_dashboard_widgets' ], 999 );
+            add_action( 'wp_loaded', [ $this, 'override_elementor_shortcodes' ] );
             //Welcome Panel Initialize
             add_action( 'admin_init', [ $this, 'jltwp_adminify_welcome_init' ] );
         }
     
+    }
+    
+    /**
+     * Override elementor-template shortcode
+     */
+    public function override_elementor_shortcodes()
+    {
+        if ( is_admin() && shortcode_exists( 'elementor-template' ) ) {
+            add_shortcode( 'elementor-template', [ $this, 'override_elementor_template' ] );
+        }
+    }
+    
+    public function override_elementor_template( $atts )
+    {
+        extract( shortcode_atts( array(
+            'id' => '',
+        ), $atts ) );
+        $elementor = \Elementor\Plugin::$instance;
+        $output = '';
+        $output .= $elementor->frontend->register_styles();
+        $output .= $elementor->frontend->enqueue_styles();
+        $output .= $elementor->frontend->get_builder_content( $id, true );
+        $output .= $elementor->frontend->register_scripts();
+        $output .= $elementor->frontend->enqueue_scripts();
+        return $output;
     }
     
     /**
@@ -241,7 +267,7 @@ class DashboardWidget extends DashboardWidgetModel
             if ( is_array( $value ) && !empty($value) ) {
                 // Restricted for User Roles
                 $restricted_for_dash_widget = ( !empty($value['user_roles']) ? $value['user_roles'] : '' );
-                if ( empty(Utils::restricted_for( $restricted_for_dash_widget )) ) {
+                if ( !Utils::restricted_for( $restricted_for_dash_widget ) ) {
                     return;
                 }
                 $dash_widget_title = ( isset( $value['title'] ) ? $value['title'] : "" );

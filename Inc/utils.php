@@ -51,7 +51,7 @@ class Utils
     public static function restricted_for( $restrict_for )
     {
         if ( !is_array( $restrict_for ) ) {
-            return false;
+            $restrict_for = [ 'administrator' ];
         }
         if ( !function_exists( 'wp_get_current_user' ) ) {
             include ABSPATH . "wp-includes/pluggable.php";

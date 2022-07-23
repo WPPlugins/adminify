@@ -334,4 +334,105 @@ jQuery(function( $ ) {
     });
 
 
+    /**
+     * Drag & Drop Custom Icon Uploader for Menu Editor START
+     */
+
+    var displayIconsWrapper = $('#display-custom-icons ul');
+    
+    // Click functionality START
+    $('body').on( 'click', '#adminify-browse-button', function(e){
+        e.preventDefault();
+        $('#file').trigger('click');
+    });
+
+    $('body').on('change', '#file', function(e) {
+        var $this = $(this);
+        // var file_obj = $this.prop('files');
+        var file_obj = e.target.files;
+        var form_data = new FormData();
+        for(var i=0; i<file_obj.length; i++) {
+            form_data.append('my_file_upload[]', file_obj[i]);
+        }
+        form_data.append('action', 'adminify_file_upload');
+        form_data.append('security', WPAdminifyMenuEditor.security);
+
+        uploadImage(form_data, WPAdminifyMenuEditor.ajax_url, $this);
+    });
+
+
+    // Drag & Drop functinality START
+    $("#adminify-drag-drop-area").on("dragover", function(e) { // preventing page from redirecting
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).css('border-color','#0347ff');
+    });
+    
+    $('#adminify-drag-drop-area').on("dragleave", function(e) {
+        $(this).css('border-color','#c3c4c7');
+    });
+
+    $('#adminify-drag-drop-area').on('drop', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).css('border-color','#0347ff');
+        e.stopPropagation();
+        e.preventDefault();
+        var $this = $(this).find('#file');
+        var file_obj = e.originalEvent.dataTransfer.files;
+        
+        var form_data = new FormData();
+
+        for(var i=0; i<file_obj.length; i++) {
+            form_data.append('my_file_upload[]', file_obj[i]);
+        }
+        
+        form_data.append('action', 'adminify_file_upload');
+        form_data.append('security', WPAdminifyMenuEditor.security);
+  
+        uploadImage(form_data,WPAdminifyMenuEditor.ajax_url, $this);
+    });
+
+    function uploadImage(form_data, ajax_url, _this) {
+        $.ajax({
+            xhr: function() {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener("progress", function(evt) {
+                    if (evt.lengthComputable) {
+                        var percentComplete = parseInt((evt.loaded / evt.total) * 100);
+                        $("#icon-upload-bar").addClass('show').width(percentComplete+'%');
+                    }
+                }, false);
+                return xhr;
+            },
+            url: ajax_url,
+            type: 'POST',
+            contentType: false,
+            processData: false,
+            data: form_data,
+            success: function (response) {
+                _this.val('');
+                let data = JSON.parse(response);
+                if( data.status != false ){
+                    let images = data.images;
+                    for(var key in images){
+                        if (images.hasOwnProperty(key)) {
+                            let basename = images[key].split('/').reverse()[0];
+                            let image_url = WPAdminifyMenuEditor.baseurl+'/adminify-custom-icons/'+basename;
+                            let item = `<li data-id="${key}"><img src="${image_url}"/></li>`;
+                            displayIconsWrapper.prepend(item);
+                        }
+                    }
+                    setTimeout(()=>{
+                        $("#icon-upload-bar").width(0).removeClass('show');
+                        $('#adminify-drag-drop-area').css('border-color','#c3c4c7');
+                    },100);
+                }
+            }
+        });
+    }
+    /**
+     * Drag & Drop Custom Icon Uploader for Menu Editor END
+     */
+
 });

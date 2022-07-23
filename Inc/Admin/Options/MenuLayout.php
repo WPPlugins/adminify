@@ -21,7 +21,7 @@ class MenuLayout extends AdminSettingsModel
             'menu_layout_settings' => [
             'layout_type'           => 'vertical',
             'menu_hover_submenu'    => 'classic',
-            'active_menu_style'     => 'classic',
+            'icon_style'            => 'classic',
             'menu_mode'             => 'classic',
             'user_info'             => false,
             'user_info_content'     => 'text',
@@ -105,6 +105,50 @@ class MenuLayout extends AdminSettingsModel
         ),
         );
         $settings_tab[] = array(
+            'id'         => 'menu_mode',
+            'type'       => 'button_set',
+            'title'      => __( 'Menu Mode', 'adminify' ),
+            'options'    => array(
+            'classic'   => __( 'Classic', 'adminify' ),
+            'icon_menu' => __( 'Mini Icon', 'adminify' ),
+            'rounded'   => __( 'Rounded', 'adminify' ),
+        ),
+            'default'    => $this->get_default_field( 'menu_layout_settings' )['menu_mode'],
+            'dependency' => array(
+            'layout_type',
+            '==',
+            'vertical',
+            'true'
+        ),
+        );
+        $settings_tab[] = array(
+            'type'       => 'notice',
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro( 'Rounded Menu Mode Requires "Adminify UI" Module Enabled from "WP Adminify>Modules" list ' ),
+            'dependency' => array(
+            'admin_ui|layout_type|menu_mode',
+            '!=|==|==',
+            'true|vertical|rounded',
+            'true'
+        ),
+        );
+        $settings_tab[] = array(
+            'id'         => 'icon_style',
+            'type'       => 'button_set',
+            'title'      => __( 'Icon Style', 'adminify' ),
+            'options'    => array(
+            'classic' => __( 'Classic', 'adminify' ),
+            'rounded' => __( 'Rounded', 'adminify' ),
+        ),
+            'dependency' => array(
+            'admin_ui|layout_type|menu_mode',
+            '==|==|==',
+            'true|vertical|icon_menu',
+            'true'
+        ),
+            'default'    => $this->get_default_field( 'menu_layout_settings' )['icon_style'],
+        );
+        $settings_tab[] = array(
             'id'         => 'menu_hover_submenu',
             'type'       => 'button_set',
             'title'      => __( 'Sub Menu Style', 'adminify' ),
@@ -133,22 +177,6 @@ class MenuLayout extends AdminSettingsModel
         ),
         );
         $settings_tab[] = array(
-            'id'         => 'active_menu_style',
-            'type'       => 'button_set',
-            'title'      => __( 'Active Menu Style', 'adminify' ),
-            'options'    => array(
-            'classic' => __( 'Classic', 'adminify' ),
-            'rounded' => __( 'Rounded', 'adminify' ),
-        ),
-            'dependency' => array(
-            'admin_ui|layout_type',
-            '==|==',
-            'true|vertical',
-            'true'
-        ),
-            'default'    => $this->get_default_field( 'menu_layout_settings' )['active_menu_style'],
-        );
-        $settings_tab[] = array(
             'type'       => 'notice',
             'title'      => __( 'Horizontal Menu', 'adminify' ),
             'style'      => 'warning',
@@ -157,34 +185,6 @@ class MenuLayout extends AdminSettingsModel
             'admin_ui|layout_type',
             '==|==',
             'true|horizontal',
-            'true'
-        ),
-        );
-        $settings_tab[] = array(
-            'id'         => 'menu_mode',
-            'type'       => 'button_set',
-            'title'      => __( 'Menu Mode', 'adminify' ),
-            'options'    => array(
-            'classic'   => __( 'Classic', 'adminify' ),
-            'icon_menu' => __( 'Mini Icon', 'adminify' ),
-            'rounded'   => __( 'Rounded', 'adminify' ),
-        ),
-            'default'    => $this->get_default_field( 'menu_layout_settings' )['menu_mode'],
-            'dependency' => array(
-            'layout_type',
-            '==',
-            'vertical',
-            'true'
-        ),
-        );
-        $settings_tab[] = array(
-            'type'       => 'notice',
-            'style'      => 'warning',
-            'content'    => Utils::adminify_upgrade_pro( 'Rounded Menu Mode Requires "Adminify UI" Module Enabled from "WP Adminify>Modules" list ' ),
-            'dependency' => array(
-            'admin_ui|layout_type|menu_mode',
-            '!=|==|==',
-            'true|vertical|rounded',
             'true'
         ),
         );

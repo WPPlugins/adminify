@@ -18,8 +18,10 @@ if (!defined('ABSPATH'))  exit;
 
 class MenuEditorAssets extends AdminSettingsModel
 {
+    public $max_upload_size;
     public function __construct()
     {
+        $this->max_upload_size = \wp_max_upload_size();
         $this->options = (array) AdminSettings::get_instance()->get();
         add_action('admin_enqueue_scripts', [$this, 'menu_editor_enqueue_scripts'], 100);
     }
@@ -74,6 +76,8 @@ class MenuEditorAssets extends AdminSettingsModel
             'plugins_icons'    => $plugins_icons,
             'icon_picker_logo' => WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg',
             'security'         => wp_create_nonce('adminify-menu-editor-security-nonce'),
+            'max_upload_size'  => size_format( wp_max_upload_size() ),
+            'baseurl'          => wp_upload_dir()['baseurl']
         );
         wp_localize_script('wp-adminify-menu-editor', 'WPAdminifyMenuEditor', $localize_menu_data);
     }

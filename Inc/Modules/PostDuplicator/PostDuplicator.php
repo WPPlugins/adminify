@@ -3,6 +3,7 @@
 namespace WPAdminify\Inc\Modules\PostDuplicator;
 
 use WPAdminify\Inc\Utils;
+use WPAdminify\Inc\Admin\AdminSettings;
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
 
@@ -19,8 +20,11 @@ if (!defined('ABSPATH')) exit; // If this file is called directly, abort.
 class PostDuplicator
 {
 
+    private $clone_title;
+
     public function __construct()
     {
+        $this->clone_title = AdminSettings::get_instance()->get('jltwp_adminify_wl_plugin_menu_label');
         add_action('admin_action_adminify_duplicate', [$this, 'adminify_duplicate_post_as_draft']);
         add_filter('post_row_actions', [$this, 'jltma_duplicator_row_actions'], 10, 2);
         add_filter('page_row_actions', [$this, 'jltma_duplicator_row_actions'], 10, 2);
@@ -37,7 +41,10 @@ class PostDuplicator
             $adminify_duplicate_link = admin_url('admin.php?action=adminify_duplicate&post=' . $post->ID);
             $adminify_duplicate_link = wp_nonce_url($adminify_duplicate_link, 'jltma_post_duplicator_nonce');
 
-            $actions['adminify_duplicate'] = sprintf('<a href="%s" title="%s" rel="permalink">%s</a>', $adminify_duplicate_link,  __('Duplicate this item ' . $post->post_title, 'adminify'), esc_html__('Adminify Clone', 'adminify'));
+            $clone_title = !empty($this->clone_title) ? $this->clone_title : 'Adminify';
+            $clone_title = preg_replace('/wp/i', '', $clone_title) . ' Clone';
+            $duplicate_title = 'Duplicate this item ' . $post->post_title;
+            $actions['adminify_duplicate'] = sprintf(__('<a href="%s" title="%s" rel="permalink">%s</a>','adminify'), $adminify_duplicate_link, $duplicate_title, $clone_title);
         }
         return $actions;
     }

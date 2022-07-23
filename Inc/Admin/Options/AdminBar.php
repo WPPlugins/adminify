@@ -21,46 +21,47 @@ class AdminBar extends AdminSettingsModel
     {
         return [
             'admin_bar_settings' => [
-            'admin_bar_user_roles'            => [],
-            'enable_admin_bar'                => true,
-            'admin_bar_hide_frontend'         => 'show',
-            'admin_bar_position'              => 'top',
-            'admin_bar_new_button_user_roles' => [],
-            'admin_bar_menu'                  => true,
-            'admin_bar_search'                => true,
-            'admin_bar_comments'              => true,
-            'admin_bar_howdy_text'            => __( 'Howdy', 'adminify' ),
-            'admin_bar_view_website'          => true,
-            'admin_bar_dark_light_btn'        => true,
-            'admin_bar_container'             => 'admin_bar_only',
-            'admin_bar_light_bg'              => 'color',
-            'admin_bar_light_bg_color'        => '',
-            'admin_bar_font_typography'       => '',
-            'admin_bar_light_bg_gradient'     => [
+            'admin_bar_user_roles'               => [],
+            'enable_admin_bar'                   => true,
+            'admin_bar_hide_frontend'            => 'show',
+            'admin_bar_position'                 => 'top',
+            'admin_bar_new_button_user_roles'    => [],
+            'admin_bar_hide_frontend_user_roles' => [],
+            'admin_bar_menu'                     => true,
+            'admin_bar_search'                   => true,
+            'admin_bar_comments'                 => true,
+            'admin_bar_howdy_text'               => __( 'Howdy', 'adminify' ),
+            'admin_bar_view_website'             => true,
+            'admin_bar_dark_light_btn'           => true,
+            'admin_bar_container'                => 'admin_bar_only',
+            'admin_bar_light_bg'                 => 'color',
+            'admin_bar_light_bg_color'           => '',
+            'admin_bar_font_typography'          => '',
+            'admin_bar_light_bg_gradient'        => [
             'background-color'              => '',
             'background-gradient-color'     => '',
             'background-gradient-direction' => '135deg',
         ],
-            'admin_bar_dark_bg'               => 'color',
-            'admin_bar_dark_bg_color'         => '',
-            'admin_bar_dark_bg_gradient'      => [
+            'admin_bar_dark_bg'                  => 'color',
+            'admin_bar_dark_bg_color'            => '',
+            'admin_bar_dark_bg_gradient'         => [
             'background-color'              => '',
             'background-gradient-color'     => '',
             'background-gradient-direction' => '135deg',
         ],
-            'admin_bar_text_color'            => '',
-            'admin_bar_link_color'            => [
+            'admin_bar_text_color'               => '',
+            'admin_bar_link_color'               => [
             'bg_color'    => '',
             'link_color'  => '',
             'hover_color' => '',
         ],
-            'admin_bar_link_dropdown_color'   => [
+            'admin_bar_link_dropdown_color'      => [
             'wrapper_bg'  => '',
             'bg_color'    => '',
             'link_color'  => '',
             'hover_color' => '',
         ],
-            'admin_bar_icon_color'            => '',
+            'admin_bar_icon_color'               => '',
         ],
         ];
     }
@@ -100,6 +101,18 @@ class AdminBar extends AdminSettingsModel
             'enable_admin_bar',
             '==',
             'true',
+            'true'
+        ),
+        );
+        $fields[] = array(
+            'type'       => 'notice',
+            'title'      => __( '"Frontend Admin Bar" Disable for', 'adminify' ),
+            'style'      => 'warning',
+            'content'    => Utils::adminify_upgrade_pro(),
+            'dependency' => array(
+            'enable_admin_bar|admin_bar_hide_frontend',
+            '==|==',
+            'true|show',
             'true'
         ),
         );

@@ -59,7 +59,33 @@ class AdminBar extends AdminSettingsModel
                 add_filter( 'show_admin_bar', '__return_false' );
             }
         }
+        
+        add_action( 'wp_admin_bar_class', [ $this, 'load_wp_admin_bar_class' ] );
+        add_action( 'adminify/before/secondary_menu', [ $this, 'before_secondary_menu' ] );
+    }
     
+    public function before_secondary_menu()
+    {
+        if ( !empty($this->options['admin_bar_search']) ) {
+            ?>
+            <div class="wp-adminify-top-header--search--form">
+                <form class="top-header--search--form" action="$">
+                    <span class="adminify-search-expand"><i class="icon-magnifier icons"></i></span>
+                    <input id="top-header-search-input" class="top-header-search-input" type="search" placeholder="Search here">
+                </form>
+
+                <div id="top-header-search-results" class=" top-header-search-results" style="display: none;">
+                    <div class="top-header-results-wrapper">
+                    </div>
+                </div>
+            </div>
+        <?php 
+        }
+    }
+    
+    public function load_wp_admin_bar_class()
+    {
+        return 'WPAdminify\\Inc\\Classes\\Adminify_Admin_Bar';
     }
     
     public function jltwp_adminify_front_bar()
@@ -749,100 +775,82 @@ class AdminBar extends AdminSettingsModel
                 <?php 
         $this->jltwp_adminify_logo();
         ?>
-
-                <div class="adminify-legacy-admin">
-                    <?php 
+                <div class="adminify-admin-wrapper">
+                    <div class="adminify-legacy-admin">
+                        <?php 
         if ( !$enable_hide_wp_links ) {
             echo  wp_admin_bar_render() ;
         }
         ?>
-                </div>
-
-                <div id="wp-adminify-top-adminbar" class="navbar-menu">
-                    <div class="navbar-start">
-
-                        <?php 
-        if ( !empty($this->options['admin_bar_search']) ) {
-            ?>
-                            <div class="wp-adminify-top-header--search--form">
-                                <form class="top-header--search--form" action="$">
-                                    <span class="adminify-search-expand"><i class="icon-magnifier icons"></i></span>
-                                    <input id="top-header-search-input" class="top-header-search-input" type="search" placeholder="Search here">
-                                </form>
-
-                                <div id="top-header-search-results" class=" top-header-search-results" style="display: none;">
-                                    <div class="top-header-results-wrapper">
-                                    </div>
-                                </div>
-                            </div>
-                        <?php 
-        }
-        ?>
-
                     </div>
 
-                    <div class="navbar-end">
-                        <div class="field is-grouped">
+                    <div id="wp-adminify-top-adminbar" class="navbar-menu">
+                        <!-- <div class="navbar-start">
 
-                            <?php 
+                        </div> -->
+
+                        <div class="navbar-end">
+                            <div class="field is-grouped">
+
+                                <?php 
         
         if ( !empty($this->options['admin_bar_dark_light_btn']) ) {
             ?>
-                                <div class="wp-admnify--mode--switcher pr-4">
-                                    <label class="admnify-switcher is-pulled-right">
-                                        <input type="checkbox" id="light-dark-switcher-btn" <?php 
+                                    <div class="wp-admnify--mode--switcher pr-4">
+                                        <label class="admnify-switcher is-pulled-right">
+                                            <input type="checkbox" id="light-dark-switcher-btn" <?php 
             checked( $enable_dark_mode, 1 );
             ?>>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </div>
-                            <?php 
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                <?php 
         }
         
         ?>
 
-                            <?php 
+                                <?php 
         
         if ( !empty($this->options['admin_bar_comments']) ) {
             ?>
-                                <div class="wp-adminify--top--comment ml-4 mr-4">
-                                    <button class="comment-trigger is-clickable">
-                                        <div class="topbar-icon">
-                                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M0.25 13.75V1.75C0.25 0.921573 0.921572 0.25 1.75 0.25H12.25C13.0784 0.25 13.75 0.921573 13.75 1.75V9.25C13.75 10.0784 13.0784 10.75 12.25 10.75H4.75C4.42535 10.7494 4.10936 10.8547 3.85 11.05L0.25 13.75ZM1.75 1.75V10.75L3.3505 9.55C3.60973 9.35448 3.9258 9.24913 4.2505 9.25H12.25V1.75H1.75Z" fill="#4E4B66" />
-                                            </svg>
-                                        </div>
-                                        <span class="comment-counter p-0 tag is-rounded">
-                                            <?php 
+                                    <div class="wp-adminify--top--comment ml-4 mr-4">
+                                        <button class="comment-trigger is-clickable">
+                                            <div class="topbar-icon">
+                                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M0.25 13.75V1.75C0.25 0.921573 0.921572 0.25 1.75 0.25H12.25C13.0784 0.25 13.75 0.921573 13.75 1.75V9.25C13.75 10.0784 13.0784 10.75 12.25 10.75H4.75C4.42535 10.7494 4.10936 10.8547 3.85 11.05L0.25 13.75ZM1.75 1.75V10.75L3.3505 9.55C3.60973 9.35448 3.9258 9.24913 4.2505 9.25H12.25V1.75H1.75Z" fill="#4E4B66" />
+                                                </svg>
+                                            </div>
+                                            <span class="comment-counter p-0 tag is-rounded">
+                                                <?php 
             $comments_count = wp_count_comments();
             echo  $comments_count->moderated ;
             ?>
-                                        </span>
-                                    </button>
-                                </div>
+                                            </span>
+                                        </button>
+                                    </div>
 
-                            <?php 
+                                <?php 
         }
         
         
         if ( !empty($this->options['admin_bar_view_website']) ) {
             ?>
-                                <div class="wp-adminify--preview mr-4">
-                                    <a class="preview-trigger is-clickable" href="<?php 
+                                    <div class="wp-adminify--preview mr-4">
+                                        <a class="preview-trigger is-clickable" href="<?php 
             echo  get_home_url() ;
             ?>" target="_blank">
-                                        <i class="dashicons dashicons-visibility"></i>
-                                    </a>
-                                </div>
-                            <?php 
+                                            <i class="dashicons dashicons-visibility"></i>
+                                        </a>
+                                    </div>
+                                <?php 
         }
         
         ?>
 
-                            <div class="wp-adminify--user--account">
-                                <button class="user-avatar is-clickable">
-                                    <div class="image is-45x45">
-                                        <?php 
+                                <div class="wp-adminify--user--account">
+                                    <button class="user-avatar is-clickable">
+                                        <div class="image is-45x45">
+                                            <?php 
         echo  get_avatar(
             $current_user->user_email,
             45,
@@ -853,11 +861,12 @@ class AdminBar extends AdminSettingsModel
         )
         ) ;
         ?>
-                                    </div>
-                                    <span class="user-status tag p-0 is-rounded"></span>
-                                </button>
-                            </div>
+                                        </div>
+                                        <span class="user-status tag p-0 is-rounded"></span>
+                                    </button>
+                                </div>
 
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1226,7 +1235,6 @@ class AdminBar extends AdminSettingsModel
                 <i class="dashicons dashicons-menu-alt"></i>
             </div>
 
-
         </div>
 
 <?php 
@@ -1249,7 +1257,6 @@ class AdminBar extends AdminSettingsModel
         $wp_admin_bar->remove_menu( 'site-name' );
         $wp_admin_bar->remove_menu( 'updates' );
         $wp_admin_bar->remove_menu( 'menu-toggle' );
-        $wp_admin_bar->remove_menu( 'top-secondary' );
     }
 
 }

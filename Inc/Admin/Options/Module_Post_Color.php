@@ -18,7 +18,7 @@ class Module_Post_Color extends AdminSettingsModel
     public function get_defaults()
     {
         return [
-            'post_status_bg_colors' => [
+            'post_status_bg_colors'        => [
             'publish' => '#DBE2F5',
             'pending' => '#FCE4EE',
             'future'  => '#E0F1ED',
@@ -26,10 +26,11 @@ class Module_Post_Color extends AdminSettingsModel
             'draft'   => '#EBE0F5',
             'trash'   => '#EFF4E1',
         ],
-            'post_thumb_column'     => '',
-            'post_page_id_column'   => false,
-            'taxonomy_id_column'    => false,
-            'comment_id_column'     => false,
+            'post_thumb_column'            => '',
+            'post_page_column_thumb_image' => '',
+            'post_page_id_column'          => false,
+            'taxonomy_id_column'           => false,
+            'comment_id_column'            => false,
         ];
     }
     
@@ -65,12 +66,44 @@ class Module_Post_Color extends AdminSettingsModel
             'type'    => 'subheading',
             'content' => __( 'Custom Columns', 'adminify' ),
         );
-        $fields[] = array(
-            'type'    => 'notice',
-            'title'   => __( 'Show Thumbnail Column', 'adminify' ),
-            'style'   => 'warning',
-            'content' => Utils::adminify_upgrade_pro(),
-        );
+        
+        if ( jltwp_adminify()->can_use_premium_code__premium_only() && jltwp_adminify()->is_plan( 'agency' ) ) {
+            $fields[] = array(
+                'id'         => 'post_thumb_column',
+                'type'       => 'switcher',
+                'title'      => __( 'Show Thumbnail Column', 'adminify' ),
+                'subtitle'   => __( 'Display a thumbnail column before the title for post and page table lists.', 'adminify' ),
+                'text_on'    => 'Show',
+                'text_off'   => 'Hide',
+                'text_width' => 100,
+                'default'    => $this->get_default_field( 'post_thumb_column' ),
+            );
+            $fields[] = array(
+                'id'           => 'post_page_column_thumb_image',
+                'type'         => 'media',
+                'class'        => 'custom-thumb-image',
+                'title'        => __( 'Column Thumbnail Image', 'adminify' ),
+                'library'      => 'image',
+                'preview_size' => 'thumbnail',
+                'button_title' => __( 'Add Thumbnail Image', 'adminify' ),
+                'remove_title' => __( 'Remove Thumbnail Image', 'adminify' ),
+                'default'      => $this->get_default_field( 'post_page_column_thumb_image' ),
+                'dependency'   => array(
+                'post_thumb_column',
+                '==',
+                'true',
+                'true'
+            ),
+            );
+        } else {
+            $fields[] = array(
+                'type'    => 'notice',
+                'title'   => __( 'Show Thumbnail Column', 'adminify' ),
+                'style'   => 'warning',
+                'content' => Utils::adminify_upgrade_pro(),
+            );
+        }
+        
         $fields[] = array(
             'type'    => 'notice',
             'title'   => __( 'Show Post/Page ID Column', 'adminify' ),
