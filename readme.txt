@@ -4,7 +4,7 @@ Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress a
 Requires at least: 4.0
 Tested up to: 6.0.1
 Requires PHP: 5.3
-Stable tag: 3.0.0
+Stable tag: 3.0.0.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -383,6 +383,9 @@ Paste on your Local Computer
 
 
 == Changelog ==
+
+= 3.0.0.1 (23-07-2022)=
+* Update: Updates Post Link updated
 
 = 3.0.0 (23-07-2022)=
 * New: Advanced Custom Fields, Pods, Metabox, Function & Shortcodes supports added on Admin Columns
