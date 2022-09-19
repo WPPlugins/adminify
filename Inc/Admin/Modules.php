@@ -57,35 +57,11 @@ class Modules extends AdminSettingsModel
         if ( Utils::check_modules( $this->options['quick_menu'] ) ) {
             new QuickCircleMenu();
         }
-        if ( Utils::check_modules( $this->options['login_customizer'] ) ) {
-            new LoginCustomizer();
-        }
         if ( Utils::check_modules( $this->options['admin_notices'] ) ) {
             new Dismiss_Admin_Notices();
         }
-        if ( Utils::check_modules( $this->options['admin_columns'] ) ) {
-            new AdminColumns();
-        }
-        if ( Utils::check_modules( $this->options['menu_editor'] ) ) {
-            new MenuEditor();
-        }
-        if ( Utils::check_modules( $this->options['dashboard_widgets'] ) ) {
-            new DashboardWidget();
-        }
-        if ( Utils::check_modules( $this->options['pagespeed_insights'] ) ) {
-            new GooglePageSpeed();
-        }
-        if ( Utils::check_modules( $this->options['custom_css_js'] ) ) {
-            new CustomHeaderFooter();
-        }
         if ( Utils::check_modules( $this->options['menu_duplicator'] ) ) {
             new MenuDuplicator();
-        }
-        if ( Utils::check_modules( $this->options['activity_logs'] ) ) {
-            ActivityLogs::get_instance();
-        }
-        if ( Utils::check_modules( $this->options['notification_bar'] ) ) {
-            new NotificationBar();
         }
         if ( Utils::check_modules( $this->options['post_duplicator'] ) ) {
             new PostDuplicator();
@@ -96,11 +72,35 @@ class Modules extends AdminSettingsModel
         if ( Utils::check_modules( $this->options['disable_comments'] ) ) {
             new DisableComments();
         }
+        if ( Utils::check_modules( $this->options['dashboard_widgets'] ) ) {
+            new DashboardWidget();
+        }
+        if ( Utils::check_modules( $this->options['custom_css_js'] ) ) {
+            new CustomHeaderFooter();
+        }
         if ( Utils::check_modules( $this->options['sidebar_generator'] ) ) {
             new Sidebar_Generator();
         }
         if ( Utils::check_modules( $this->options['server_info'] ) ) {
             new ServerInformation();
+        }
+        if ( Utils::check_modules( $this->options['notification_bar'] ) ) {
+            new NotificationBar();
+        }
+        if ( Utils::check_modules( $this->options['pagespeed_insights'] ) ) {
+            new GooglePageSpeed();
+        }
+        if ( Utils::check_modules( $this->options['login_customizer'] ) ) {
+            new LoginCustomizer();
+        }
+        if ( Utils::check_modules( $this->options['admin_columns'] ) ) {
+            new AdminColumns();
+        }
+        if ( Utils::check_modules( $this->options['menu_editor'] ) ) {
+            new MenuEditor();
+        }
+        if ( Utils::check_modules( $this->options['activity_logs'] ) ) {
+            ActivityLogs::get_instance();
         }
         // TO DO: Turned Off for future release, after making Network Options stable
         // if (Utils::check_modules($this->options['server_info'])) {

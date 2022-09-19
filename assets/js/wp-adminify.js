@@ -4,6 +4,18 @@
 {
     'use strict';
 
+    // wp adminify adminbar menu displaying issue fixed START
+    if(!$("#wp-admin-bar-top-secondary").length){
+        $("#wp-toolbar.quicklinks").append(`<ul id="wp-adminify-default-top-secondary"></ul>`)
+    }
+    // wp adminify adminbar menu displaying issue fixed END
+
+    // Icon Class replaced when adminify_ui is disabled
+    $("body:not(.adminify-ui) div[class*=' dashicons-adminify']").each(function(){
+        var el_class = $(this).attr('class').replace("dashicons-before dashicons-adminify-", "adminify-menu-icon ");
+        $(this).attr('class',el_class);
+    });
+
     // scroll to top class added to body / its currently working for gravity form header
     window.addEventListener('scroll', function(e){
         var distanceY = window.pageYOffset || document.documentElement.scrollTop,
@@ -106,7 +118,8 @@
 
     jQuery(".accordion .accordion-body").css("display", "none");
 
-    jQuery(".accordion-button, .accordion-opener").on('click', function (e)
+    jQuery('body').on( 'click', '.accordion-button, .accordion-opener', function(e)
+    // jQuery(".accordion-button, .accordion-opener").on('click', function (e)
     {
         e.preventDefault();
         jQuery(this).toggleClass('show');

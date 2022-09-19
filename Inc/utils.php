@@ -530,6 +530,9 @@ class Utils
             $pro_content = $custom_message;
         }
         
+        if ( !empty($custom_message) ) {
+            $pro_message = $custom_message;
+        }
         $jltwp_pro_notice = sprintf( __( '%s <a href="https://wpadminify.com/pricing" target="_blank">Upgrade to Pro Now!</a>', 'adminify' ), $pro_message );
         $pro_content = '<div class="adminify-pro-notice">
             <svg class="adminify-pro-notice-icon is-pulled-left mr-2" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">

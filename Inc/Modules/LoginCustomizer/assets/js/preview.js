@@ -856,16 +856,40 @@
 
 	function updateFormOthers() {
 
+		let is_registration_open = WPAdminifyLoginCustomizer.anyone_can_register;
+		let form_disable_register;
 		let form_button_remember_me 	= wp.customize( 'jltwp_adminify_login[login_form_button_remember_me]' ).get() == ( 0 || false ) ? false : true,
 			form_disable_lost_pass 		= wp.customize( 'jltwp_adminify_login[login_form_disable_lost_pass]' ).get() == ( 0 || false ) ? false : true,
 			form_disable_back_to_site 	= wp.customize( 'jltwp_adminify_login[login_form_disable_back_to_site]' ).get() == ( 0 || false ) ? false : true;
+		if( is_registration_open == 1 ){
+			form_disable_register 		= wp.customize( 'jltwp_adminify_login[login_form_disable_register]' ).get() == ( 0 || false ) ? false : true;
+		}else{
+			form_disable_register = false;
+		}
 		
 		customizer_css.removeCSS( 'body.wp-adminify-login-customizer p.forgetmenot', 'display' );
 		customizer_css.removeCSS( 'body.wp-adminify-login-customizer p#nav', 'display' );
 		customizer_css.removeCSS( 'body.wp-adminify-login-customizer p#backtoblog', 'display' );
 
 		if ( form_button_remember_me ) customizer_css.addCSS( 'body.wp-adminify-login-customizer p.forgetmenot', 'display', 'none' );
-		if ( form_disable_lost_pass ) customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav', 'display', 'none' );
+
+		if( is_registration_open == 1 ){
+			customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav', 'color', 'revert' );
+			if ( form_disable_register ) {
+				customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav a:nth-child(1)', 'display', 'none' );
+				customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav', 'color', 'transparent !important' );
+			}else{
+				customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav a:nth-child(1)', 'display', 'revert' );
+			}
+			if ( form_disable_lost_pass ) {
+				customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav a:nth-child(2)', 'display', 'none' );
+				customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav', 'color', 'transparent !important' );
+			}else{
+				customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav a:nth-child(2)', 'display', 'revert' );
+			}
+		}else{
+			if ( form_disable_lost_pass ) customizer_css.addCSS( 'body.wp-adminify-login-customizer p#nav', 'display', 'none' );
+		}
 		if ( form_disable_back_to_site ) customizer_css.addCSS( 'body.wp-adminify-login-customizer p#backtoblog', 'display', 'none' );
 
 		customizer_css.toDom();
@@ -1070,6 +1094,7 @@
 		// Form Others
 		[
 			'jltwp_adminify_login[login_form_button_remember_me]',
+			'jltwp_adminify_login[login_form_disable_register]',
 			'jltwp_adminify_login[login_form_disable_lost_pass]',
 			'jltwp_adminify_login[login_form_disable_back_to_site]'
 		].forEach( function( model ) {

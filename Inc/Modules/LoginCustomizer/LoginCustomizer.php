@@ -69,8 +69,23 @@ if (!class_exists('LoginCustomizer')) {
 
             // Templates Ajax
             add_action('wp_ajax_jltwp_adminify_adminify_presets', [$this, 'jltwp_adminify_templates']);
+
+            if ( \wp_is_block_theme() ) {
+                add_action('customize_register', [$this, 'remove_customizer_settings_for_block_theme'], 20);
+            }
         }
 
+        public function remove_customizer_settings_for_block_theme( $WP_Customize_Manager ){
+            //check if WP_Customize_Nav_Menus object exist
+            if (isset($WP_Customize_Manager->nav_menus) && is_object($WP_Customize_Manager->nav_menus)) {
+                remove_action( 'customize_controls_enqueue_scripts', array( $WP_Customize_Manager->nav_menus, 'enqueue_scripts' ) );
+                remove_action( 'customize_controls_print_footer_scripts', array( $WP_Customize_Manager->nav_menus, 'available_items_template' ) );
+            }
+            //check if WP_Customize_Widgets object exist
+            if (isset($WP_Customize_Manager->widgets) && is_object($WP_Customize_Manager->widgets)) {
+                remove_action( 'customize_controls_print_footer_scripts', array( $WP_Customize_Manager->widgets, 'output_widget_control_templates' ) );
+            }
+        }
 
         // Template Include
         public function jltwp_adminify_template_include($template)
@@ -112,7 +127,6 @@ if (!class_exists('LoginCustomizer')) {
          */
         public function jltwp_adminify_preview_scripts()
         {
-
             if (!is_customize_preview()) {
                 return;
             }
@@ -137,20 +151,21 @@ if (!class_exists('LoginCustomizer')) {
         public function jltwp_adminify_create_js_object()
         {
             return array(
-                'homeUrl'        => home_url(),
-                'ajaxurl'        => admin_url('admin-ajax.php'),
-                'loginPageUrl'   => home_url('wp-adminify-login-customizer'),
-                'pluginUrl'      => rtrim(WP_ADMINIFY_URL, '/'),
-                'login_template' => $this->options['templates'],
-                'moduleUrl'      => $this->url,
-                'assetUrl'       => $this->url . '/assets/',
-                'preset_nonce'   => wp_create_nonce('wp-adminify-login-customizer-template-nonce'),
-                'wpLogoUrl'      => admin_url('images/wordpress-logo.svg?ver=' . WP_ADMINIFY_VER),
-                'siteurl'        => get_option('siteurl'),
-                'register_url'   => wp_registration_url(),
-                'filter_bg'      => apply_filters('adminify_logincustomizer_bg', ''),
-                'preset_loader'  => includes_url('js/tinymce/skins/lightgray/img/loader.gif'),
-                'isProActive'    => jltwp_adminify()->can_use_premium_code__premium_only() ? true : false
+                'homeUrl'               => home_url(),
+                'ajaxurl'               => admin_url('admin-ajax.php'),
+                'loginPageUrl'          => home_url('wp-adminify-login-customizer'),
+                'pluginUrl'             => rtrim(WP_ADMINIFY_URL, '/'),
+                'login_template'        => $this->options['templates'],
+                'moduleUrl'             => $this->url,
+                'assetUrl'              => $this->url . '/assets/',
+                'preset_nonce'          => wp_create_nonce('wp-adminify-login-customizer-template-nonce'),
+                'wpLogoUrl'             => admin_url('images/wordpress-logo.svg?ver=' . WP_ADMINIFY_VER),
+                'siteurl'               => get_option('siteurl'),
+                'register_url'          => wp_registration_url(),
+                'anyone_can_register'   => get_option('users_can_register'),
+                'filter_bg'             => apply_filters('adminify_logincustomizer_bg', ''),
+                'preset_loader'         => includes_url('js/tinymce/skins/lightgray/img/loader.gif'),
+                'isProActive'           => jltwp_adminify()->can_use_premium_code__premium_only() ? true : false
             );
         }
 

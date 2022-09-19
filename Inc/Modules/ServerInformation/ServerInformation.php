@@ -113,7 +113,7 @@ class ServerInformation
             'menu_type'               => 'submenu', // menu, submenu, options, theme, etc.
             'menu_capability'         => 'manage_options',
             'menu_icon'               => '',
-            'menu_position'           => 56,
+            'menu_position'           => 59,
             'menu_hidden'             => false,
             'menu_parent'             => 'wp-adminify-settings',
 

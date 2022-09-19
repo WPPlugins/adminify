@@ -3,6 +3,7 @@
 namespace WPAdminify;
 
 use  WPAdminify\Inc\Classes\Assets ;
+use  WPAdminify\Inc\Classes\Upgrade ;
 use  WPAdminify\Inc\Admin\Admin ;
 use  WPAdminify\Inc\Admin\AdminSettings ;
 // No, Direct access Sir !!!
@@ -17,6 +18,8 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         private static  $instance = null ;
         public function __construct()
         {
+            add_action( 'plugins_loaded', [ $this, 'maybe_run_upgrades' ], -100 );
+            // This should run earlier
             add_action( 'plugins_loaded', [ $this, 'jltwp_adminify_plugins_loaded' ], 999 );
             add_filter( 'plugin_action_links_' . WP_ADMINIFY_BASE, [ $this, 'plugin_action_links' ] );
             add_filter( 'network_admin_plugin_action_links_' . WP_ADMINIFY_BASE, [ $this, 'plugin_action_links' ] );
@@ -96,6 +99,17 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         public function jltwp_adminify_plugins_loaded()
         {
             self::jltwp_adminify_activation_hook();
+        }
+        
+        public function maybe_run_upgrades()
+        {
+            if ( !is_admin() && !current_user_can( 'manage_options' ) ) {
+                return;
+            }
+            $upgrade = new Upgrade();
+            if ( $upgrade->if_updates_available() ) {
+                $upgrade->run_updates();
+            }
         }
         
         public function jltwp_adminify_include_files()

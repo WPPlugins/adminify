@@ -210,8 +210,15 @@ jQuery(function( $ ) {
         };
     });
 
+    // menu editor accordin title design conflict by third plugin (instagram-feed)) issue fixed
+    $(".adminify_menu_item, .adminify_sub_menu_item").each(function (index, element) {
+        if (!$(element).find('> a').is('.menu-editor-title, .accordion-button, .p-4')) {
+            $(element).find('> a').attr({'class':'menu-editor-title accordion-button p-4'})
+        }
+    });
 
     var menuSettings = {};
+    var removed_items = [];
 
     function adminify_menu_items_object(){
         // Menu Items
@@ -223,10 +230,24 @@ jQuery(function( $ ) {
             $(element)
                 .find(".adminify_top_level_settings .menu_setting")
                 .each(function (index, item) {
-                    var setting_name = $(item).attr("name"),
+                    var setting_name = $(item).attr("name"),value = '';
+                    if(setting_name === 'separator'){
+                        if($(item).prop("checked") == true){
+                            value = 1;
+                        }else{
+                            value = 0;
+                        }
+                    }else{
                         value = $(item).val();
+                    }
                     menu_object[setting_name] = value;
                 });
+
+            if( menu_name.includes('adminify-custom-menu-') ){
+                if( menu_object.link === '' ){
+                    menu_object.link = `#${menu_name}`;
+                }
+            }
 
             
 
@@ -249,6 +270,12 @@ jQuery(function( $ ) {
                                 var sub_value = $(subsubitem).val();
                                 submenu_item[sub_setting_name] = sub_value;
                             });
+
+                        if( sub_menu_name.includes('adminify-custom-submenu-') ){
+                            if( submenu_item.link === '' ){
+                                submenu_item.link = `#${sub_menu_name}`;
+                            }
+                        }
                     });
 
 
@@ -257,6 +284,15 @@ jQuery(function( $ ) {
 
 
         });
+
+        // removed parent menu items, `parent.remove()` actually doesn't remove item from this menuSettings object.
+        if( removed_items.length ){
+            removed_items.forEach(item => {
+                if (item in menuSettings){
+                    delete menuSettings[item];
+                }
+            });
+        }
     }
 
     // Live Changes
@@ -317,9 +353,11 @@ jQuery(function( $ ) {
     });
 
     // Submenu Item Tabs
-    $('.tab-content > div:not(.wp-adminify-page-speed-wrapper > div)').hide();
+    $('.tab-content > div:not(.wp-adminify-page-speed-wrapper > div,.remove-add-new-menu)').hide();
     $('.tab-content > div:first-of-type').show();
-    $('.nav-tabs a:not(.wp-adminify-page-speed-wrapper a)').click(function (e)
+
+    $('body').on( 'click', '.nav-tabs a:not(.wp-adminify-page-speed-wrapper a)', function(e)
+    // $('.nav-tabs a:not(.wp-adminify-page-speed-wrapper a)').click(function (e)
     {
         e.preventDefault();
         var $this = $(this),
@@ -332,6 +370,129 @@ jQuery(function( $ ) {
         $(target).show();
         $(target).siblings().hide();
     });
+
+    /**
+     * Add New Menu Item to Menu Editor
+     */
+    if( WPAdminifyMenuEditor.can_use_premium ){
+        $('.wp-adminify--menu--editor--settings').on('click', '.add-new-menu-editor-item', function(e) {
+            e.preventDefault();
+
+            var $this = $(this),
+                $submenu = $(this).hasClass('submenu') || false,
+                $repeater = $this.closest('.wp-adminify--menu--editor--settings').find('.adminify_menu_item'),
+                count = $repeater.length,
+                $clone = $repeater.first().clone();
+
+            // var randomNumber = Math.floor(Math.random() * 26) + Date.now();
+            var randomNumber = Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(2);
+
+            // Set name, id attribute for newly created custom menu item
+            var uniqueId = 'adminify-custom-menu-' + randomNumber;
+
+            var menuNewId = $clone.attr('id').slice(0,25) + uniqueId;
+
+            if( $submenu ){
+                $clone.attr('class','accordion adminify_sub_menu_item');
+                $clone.find('.accordion-body').attr('class','accordion-body');
+                $clone.find('.menu_setting').attr('class','sub_menu_setting');
+                $clone.find('.tabs.tabbable,.tab-pane--submenu').remove();
+                $clone.find('.tab-content .tab-pane:nth-child(1)').show();
+                $clone.find('select.sub_menu_setting').addClass('adminify-menu-settings');
+                $clone.find('.icon-picker-wrap').siblings('label').html('Set Custom Icon <i>(Not available for Submenu.)</i>');
+                $clone.find('.icon-picker-wrap').removeClass('is-clickable').addClass('is-clickable-no');
+                $clone.find('.menu-editor-form .columns:nth-child(3)').remove();
+                // console.log($clone)
+                count += $(this).siblings().length + 2;
+                uniqueId = 'adminify-custom-submenu-' + randomNumber;
+                menuNewId = 'wp-adminify-sub-menu-menu' + uniqueId;
+            }
+
+            $this.siblings().find('.menu-editor-title').removeClass('show');
+            $this.siblings().find('.accordion-body').removeClass('show').hide();
+
+            var newTitle = 'Custom Menu';
+            $clone.attr({'id':menuNewId,'name':uniqueId});
+            var svg_drag_icon = `<svg class="drag-icon is-pulled-left mr-2 ui-sortable-handle" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72"></path>
+                <path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72"></path>
+            </svg>`; 
+            $clone.find('> .menu-editor-title').html(svg_drag_icon + newTitle);
+
+            $clone.find('.nav-tabs li').each(function(index) {
+                var id = '#tab-' + uniqueId + '-' + index;
+                $(this).find('.nav-link').attr('href',id);
+            });
+
+            let default_icon = $(`<img src="${WPAdminifyMenuEditor.icon_picker_logo}"/>`);
+            $clone.find('.icon-picker .select-icon').addClass('custom-icon');
+            $clone.find('.icon-picker .select-icon i').attr('class','').html(default_icon);
+
+            $clone.find('.tab-content .tab-pane').each(function(index) {
+                if($(this).attr('id') !== undefined ){
+                    var id = 'tab-' + uniqueId + '-' + index;
+                    $(this).attr('id',id);
+                }
+                if( $(this).hasClass('tab-pane--submenu') == true ) {
+                    $(this).find('.adminify_sub_menu_item').each(function(){
+                        $(this).remove();
+                    });
+                    $(this).prepend($(`<span>No submenu items are left.</span>`));
+                }
+            });
+
+            $clone.find('.menu-editor-form .column').each(function() {
+                $(this).find('label').attr('for',uniqueId);
+                $(this).find('[name="name"]').attr({'data-top-menu-id':uniqueId,'placeholder':newTitle,'value':newTitle});
+                $(this).find('[name="separator"]').attr({'id':uniqueId});
+            });
+
+            $clone.find('.tokenize').remove();
+            var token_selector = $clone.find('.adminify-menu-settings');
+
+            $clone.find('[name="separator"]').prop( "checked", false ).val(0);
+
+            $(token_selector).tokenize2({
+                placeholder: 'Select roles or users'
+            });
+
+            $(token_selector).on('tokenize:select', function() {
+                $(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
+            });
+
+            var remove_icon = $(`<div class="remove-add-new-menu"><span data-id="${uniqueId}"><i class="icon-close"></i> Delete</span></div>`);
+            $clone.find('.tab-content .tab-pane:nth-child(1)').append(remove_icon);
+            $clone.find('.menu-editor-title').addClass('show');
+            $clone.find('.accordion-body').addClass('show').css('display','block');
+
+            $this.prev('span').remove();
+            $clone.insertBefore($this);
+        });
+
+        // remove add new icon
+        $('body').on('click', '.remove-add-new-menu span', function(e) {
+            var $this = $(this);
+            let id = $this.data('id');
+            let parent = $this.parent('.remove-add-new-menu').parent('.tab-pane').parent('.tab-content').parent('.accordion-body').parent('.accordion');
+            if( parent.hasClass('adminify_sub_menu_item') ){
+                let num_of_element = parent.siblings('.adminify_sub_menu_item').length;
+                if( num_of_element < 1 ){
+                    parent.parent('.tab-pane--submenu').prepend($(`<span>No submenu items are left.</span>`));
+                }
+            }
+            if(parent.attr('name') === id){
+                parent.remove(); // this doesn't atually remove the items from menuSettings object  L276
+                removed_items = [...removed_items,id];
+            }
+        });
+    }
 
 
     /**

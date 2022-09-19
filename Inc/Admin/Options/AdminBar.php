@@ -25,13 +25,13 @@ class AdminBar extends AdminSettingsModel
             'enable_admin_bar'                   => true,
             'admin_bar_hide_frontend'            => 'show',
             'admin_bar_position'                 => 'top',
-            'admin_bar_new_button_user_roles'    => [],
             'admin_bar_hide_frontend_user_roles' => [],
-            'admin_bar_menu'                     => true,
             'admin_bar_search'                   => true,
             'admin_bar_comments'                 => true,
             'admin_bar_howdy_text'               => __( 'Howdy', 'adminify' ),
             'admin_bar_view_website'             => true,
+            'admin_bar_view_website_window_type' => 'new_tab',
+            'admin_bar_user_offcanvas_menu'      => true,
             'admin_bar_dark_light_btn'           => true,
             'admin_bar_container'                => 'admin_bar_only',
             'admin_bar_light_bg'                 => 'color',
@@ -118,43 +118,13 @@ class AdminBar extends AdminSettingsModel
         );
         $fields[] = array(
             'type'       => 'notice',
-            'title'      => __( 'Admin Bar Postion', 'adminify' ),
+            'title'      => __( 'Admin Bar Position', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
             'dependency' => array(
             'enable_admin_bar|admin_bar_position',
             '==|==',
             'true|pro_feature',
-            'true'
-        ),
-        );
-        $fields[] = array(
-            'id'          => 'admin_bar_new_button_user_roles',
-            'type'        => 'select',
-            'title'       => __( '"New" Button Disable for', 'adminify' ),
-            'placeholder' => __( 'Select User roles you don\'t want to show', 'adminify' ),
-            'options'     => 'roles',
-            'multiple'    => true,
-            'chosen'      => true,
-            'default'     => $this->get_default_field( 'admin_bar_settings' )['admin_bar_new_button_user_roles'],
-        );
-        // array(
-        //     'id'    => 'admin_bar_layout',
-        //     'type'  => 'switcher',
-        //     'title' => 'Default Admin bar'
-        // ),
-        $fields[] = array(
-            'id'         => 'admin_bar_menu',
-            'type'       => 'switcher',
-            'title'      => __( '"WP Adminify" Menu', 'adminify' ),
-            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_menu'],
-            'text_on'    => __( 'Show', 'adminify' ),
-            'text_off'   => __( 'Hide', 'adminify' ),
-            'text_width' => '100',
-            'dependency' => array(
-            'enable_admin_bar',
-            '==',
-            'true',
             'true'
         ),
         );
@@ -166,6 +136,21 @@ class AdminBar extends AdminSettingsModel
             'text_on'    => __( 'Show', 'adminify' ),
             'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => '100',
+            'dependency' => array(
+            'admin_ui|enable_admin_bar',
+            '==|==',
+            'true|true',
+            'true'
+        ),
+        );
+        $fields[] = array(
+            'id'         => 'admin_bar_dark_light_btn',
+            'type'       => 'switcher',
+            'title'      => __( 'Light/Dark Switcher', 'adminify' ),
+            'text_on'    => __( 'Show', 'adminify' ),
+            'text_off'   => __( 'Hide', 'adminify' ),
+            'text_width' => '100',
+            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_dark_light_btn'],
             'dependency' => array(
             'admin_ui|enable_admin_bar',
             '==|==',
@@ -216,13 +201,29 @@ class AdminBar extends AdminSettingsModel
         ),
         );
         $fields[] = array(
-            'id'         => 'admin_bar_dark_light_btn',
+            'id'         => 'admin_bar_view_website_window_type',
+            'type'       => 'button_set',
+            'title'      => __( 'Website Open In', 'adminify' ),
+            'options'    => array(
+            'same_tab' => __( 'Same Window', 'adminify' ),
+            'new_tab'  => __( 'New Window', 'adminify' ),
+        ),
+            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_view_website_window_type'],
+            'dependency' => array(
+            'admin_ui|enable_admin_bar|admin_bar_view_website',
+            '==|==|==',
+            'true|true|true',
+            'true'
+        ),
+        );
+        $fields[] = array(
+            'id'         => 'admin_bar_user_offcanvas_menu',
             'type'       => 'switcher',
-            'title'      => __( 'Light/Dark Switcher', 'adminify' ),
-            'text_on'    => __( 'Show', 'adminify' ),
-            'text_off'   => __( 'Hide', 'adminify' ),
+            'title'      => __( 'User Offcanvas Menu', 'adminify' ),
+            'text_on'    => __( 'Enabled', 'adminify' ),
+            'text_off'   => __( 'Disabled', 'adminify' ),
             'text_width' => '100',
-            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_dark_light_btn'],
+            'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_user_offcanvas_menu'],
             'dependency' => array(
             'admin_ui|enable_admin_bar',
             '==|==',

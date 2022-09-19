@@ -41,6 +41,10 @@ class MenuEditorAssets extends AdminSettingsModel
             wp_enqueue_script('wp-adminify-tokenize2');
             wp_enqueue_script('wp-adminify-icon-picker');
             wp_enqueue_script('wp-adminify-menu-editor');
+
+            wp_localize_script('wp-adminify-icon-picker', 'WPAdminifyIconPicker', [
+                'is_elementor_active' => Utils::is_plugin_active('elementor/elementor.php')
+            ]);
         }
 
 
@@ -77,6 +81,7 @@ class MenuEditorAssets extends AdminSettingsModel
             'icon_picker_logo' => WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg',
             'security'         => wp_create_nonce('adminify-menu-editor-security-nonce'),
             'max_upload_size'  => size_format( wp_max_upload_size() ),
+            'can_use_premium'  => jltwp_adminify()->can_use_premium_code__premium_only(),
             'baseurl'          => wp_upload_dir()['baseurl']
         );
         wp_localize_script('wp-adminify-menu-editor', 'WPAdminifyMenuEditor', $localize_menu_data);

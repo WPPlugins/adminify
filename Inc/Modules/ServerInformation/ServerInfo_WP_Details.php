@@ -199,15 +199,16 @@ class ServerInfo_WP_Details
                     </td>
                 </tr>
                 <?php if (is_child_theme()) :
-                    $parent_theme = wp_get_theme($active_theme->Template); ?>
+                    $parent_theme = wp_get_theme()->parent();
+                ?>
                     <tr>
                         <td><?php esc_html_e('Parent Theme Name', 'adminify'); ?>:</td>
-                        <td><?php echo esc_html($parent_theme->Name); ?></td>
+                        <td><?php if (!empty($parent_theme)) echo esc_html($parent_theme->Name); ?></td>
                     </tr>
                     <tr>
                         <td><?php esc_html_e('Parent Theme Version', 'adminify'); ?>:</td>
                         <td>
-                            <?php echo esc_html($parent_theme->Version);
+                            <?php if (!empty($parent_theme)) echo esc_html($parent_theme->Version);
                             if (version_compare($parent_theme->Version, $update_theme_version, '<')) {
                                 echo ' &ndash; <strong style="color:red;">' . sprintf(__('%s is available', 'adminify'), esc_html($update_theme_version)) . '</strong>';
                             } ?>
@@ -215,7 +216,7 @@ class ServerInfo_WP_Details
                     </tr>
                     <tr>
                         <td><?php esc_html_e('Parent Theme Author URL', 'adminify'); ?>:</td>
-                        <td><?php echo $parent_theme->{'Author URI'}; ?></td>
+                        <td><?php if (!empty($parent_theme)) echo $parent_theme->{'Author URI'}; ?></td>
                     </tr>
                 <?php endif ?>
             </tbody>

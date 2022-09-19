@@ -155,6 +155,33 @@ if ( !class_exists( 'Output_Customization' ) ) {
         public function login_inline_style()
         {
             $css = '';
+            // register & lost pasword disable from login form
+            if ( !is_customize_preview() ) {
+                
+                if ( get_option( 'users_can_register' ) == 1 ) {
+                    
+                    if ( !empty($this->options['login_form_disable_register']) ) {
+                        $css .= 'body.wp-adminify-login-customizer p#nav a:nth-child(1) { display:none;}';
+                        $css .= 'body.wp-adminify-login-customizer p#nav { color:transparent !important;}';
+                    } else {
+                        $css .= 'body.wp-adminify-login-customizer p#nav a:nth-child(1) { display:revert;}';
+                    }
+                    
+                    
+                    if ( !empty($this->options['login_form_disable_lost_pass']) ) {
+                        $css .= 'body.wp-adminify-login-customizer p#nav a:nth-child(2) { display:none;}';
+                        $css .= 'body.wp-adminify-login-customizer p#nav { color:transparent !important;}';
+                    } else {
+                        $css .= 'body.wp-adminify-login-customizer p#nav a:nth-child(2) { display:revert;}';
+                    }
+                
+                } else {
+                    if ( !empty($this->options['login_form_disable_lost_pass']) ) {
+                        $css .= 'body.wp-adminify-login-customizer p#nav { display:none;}';
+                    }
+                }
+            
+            }
             $css .= '
 			.wp-adminify-badge {
 				overflow: hidden;

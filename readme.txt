@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 6.0.1
+Tested up to: 6.0.2
 Requires PHP: 5.3
-Stable tag: 3.0.0.1
+Stable tag: 3.0.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,7 @@ This plugin gives you access to the following feature:
 17. [Post Type order module](https://wpadminify.com/post-types-order/): It's a powerful module that helps you to sort or order any type of post type. Not only post type but also it works for media and taxonomy order too. You can prevent different user roles to order post types too.
 
 
-18. [Server Information](https://wpadminify.com/server-information/): WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file.
+18. [Server Information](https://wpadminify.com/server-information/): WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file. Get Informations - phpinfo, mysql, php, server, serverinfo, info, information, memcached, memcache etc.
 
 19. [Light & Dark Mode](https://wpadminify.com/dark-mode/): Set schedule dark mode on specific type or operating system. When your OS will be on dark mode, your website dashbaord automatically turn into dark. You can customize the logo for light and dark mode too.
 
@@ -383,11 +383,21 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 3.0.1 (19-09-2022)=
+* New: Menu separator added on "Menu Editor"
+* Fixed: Dashboard widget "Server Uptime" error issue fixed
+* Fixed: Admin Bar  displaying broken menu items issue fixed
+* Fixed: Off Canvas Menu Show/Hide option added on Admin Bar Settings
+* Fixed: WooCommerce Admin bar not loading issue fixed
+* Fixed: Button Color control from settings issue fixed
+* Fixed: Search Bar on Admin Bar postion issue fixed
+* Fixed: Comet Cache Plugin top secondary menu issue fixed
+* Fixed: Customizer php warning issue fixed for block theme
+* Fixed: Added "Disable Register?" for hiding Register Option for Login Customizer. Now register and lost password show/hide can be controlled from individually.
 
-= 3.0.0.1 (23-07-2022)=
-* Update: Updates Post Link updated
+= 3.0.0.1 (17-07-2022)=
 
-= 3.0.0 (23-07-2022)=
+= 3.0.0 (17-07-2022)=
 * New: Advanced Custom Fields, Pods, Metabox, Function & Shortcodes supports added on Admin Columns
 * New: Added settings for "Frontend Admin Bar" to disable based on user roles
 * New: UpdraftPlus Backup/Restore plugin dark mode supported

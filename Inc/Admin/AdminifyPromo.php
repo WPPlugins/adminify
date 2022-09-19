@@ -56,18 +56,18 @@ class AdminifyPromo
         }
         $jltwp_adminify_changelog_message = sprintf(
             __( '%3$s %4$s %5$s %6$s %7$s %8$s <br> <strong>Check Changelogs for </strong> <a href="%1$s" target="__blank">%2$s</a>', 'adminify' ),
-            esc_url_raw( 'https://wpadminify.com/updates/v3-0-0/' ),
+            esc_url_raw( 'https://wpadminify.com/updates/v3-0-1' ),
             __( 'More Details', 'adminify' ),
             /** Changelog Items
              * Starts from: %3$s
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> ACF,Toolset, Pods, Metabox supports for Admin Columns</span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> "Menu Editor" - Drag & Drop Custom Icon uploader added </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added settings for "Frontend Admin Bar" to disable based on user roles </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Woocommerce admin bar style issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Media library single item button padding isue </span><br>', 'adminify' )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu separator added on "Menu Editor"</span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Bar  displaying broken menu items issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added "Disable Register?" option for login customizer </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added "Disable Register?" for hiding Register Option for Login Customizer </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Off Canvas Menu Show/Hide Option added on Admin Bar Settings </span><br>', 'adminify' )
         );
         printf( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>', $jltwp_adminify_changelog_message );
     }

@@ -5,6 +5,7 @@ namespace WPAdminify\Inc\Classes\MenuStyles;
 use WPAdminify\Inc\Utils;
 use WPAdminify\Inc\Admin\AdminSettings;
 use WPAdminify\Inc\Classes\MenuStyles\MenuStyleBase;
+use WPAdminify\Inc\Modules\MenuEditor\MenuEditorOptions;
 
 // no direct access allowed
 if (!defined('ABSPATH'))  exit;
@@ -16,6 +17,7 @@ class VerticalMainMenu extends MenuStyleBase
     public function __construct()
     {
         parent::__construct();
+        $this->menu_settings = (new MenuEditorOptions())->get();
         $this->options = (array) AdminSettings::get_instance()->get();
 
         add_filter('admin_body_class', [$this, 'admin_menu_body_class']);
@@ -136,16 +138,38 @@ class VerticalMainMenu extends MenuStyleBase
     {
         global $submenu;
         $this->original_submenu = $submenu;
+        $menu_options = $this->menu_settings;
 
         foreach ($the_menu as $menu_item) {
-
             $menu_name = $menu_item[0];
             $menu_link = $menu_item[2];
             $divider = false;
 
+            $disabled_for = [];
+            if (is_array($menu_options)) {
+                if (isset($menu_options[$menu_item[2]])) {
+                    $optiongroup = $menu_options[$menu_item[2]];
+                    if (isset($optiongroup['hidden_for'])) {
+                        $disabled_for = $optiongroup['hidden_for'];
+                    }
+                }
+            }
+            $custom_menu = isset($menu_item[5]) ? $menu_item[5] : '';
+            if(str_contains($custom_menu, 'adminify-custom-menu-')){
+                if (isset($menu_options[$menu_item[5]]['hidden_for'])) {
+                    $disabled_for = $menu_options[$menu_item[5]]['hidden_for'];
+                }
+                $disabled_for = array_flip($disabled_for);
+                $disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
+                $disabled_for = array_flip($disabled_for);
+                if (Utils::restricted_for($disabled_for)) {
+                    continue;
+                }
+            }
+
             if (strpos($menu_link, "separator") !== false) {
                 $divider = true;
-                $this->render_divider($menu_item);
+                // $this->render_divider($menu_item);
                 continue;
             }
 
@@ -169,23 +193,27 @@ class VerticalMainMenu extends MenuStyleBase
         ?>
 
             <li class="<?php echo $classes ?>" id="<?php echo $menu_item[5] ?>">
-                <a class="menu-icon-generic <?php echo $classes ?>" href="<?php echo $link ?>">
+                <a class="menu-icon-generic <?php echo $classes; ?>" href="<?php echo $link; ?>">
 
-                    <?php $this->get_icon($menu_item) ?>
+                    <?php $this->get_icon($menu_item); ?>
 
-                    <span class="wp-menu-name" id="adminify-main-topmenu-<?php echo preg_replace("/[^A-Za-z0-9 ]/", '', $menu_item[5]); ?>"><?php echo $menu_name ?></span>
+                    <span class="wp-menu-name" id="adminify-main-topmenu-<?php echo preg_replace("/[^A-Za-z0-9 ]/", '', $menu_item[5]); ?>"><?php echo $menu_name; ?></span>
 
                 </a>
 
                 <?php
                 if (is_array($sub_menu_items)) {
-                    $this->render_sub_level_menu_items($sub_menu_items);
+                    $this->render_sub_level_menu_items($sub_menu_items,$menu_item,$menu_options);
                 }
                 ?>
 
             </li>
 
         <?php
+
+        if( isset($menu_item['separator']) && $menu_item['separator'] == 1 ){
+            $this->render_divider($menu_item);
+        }
 
         }
     }
@@ -301,7 +329,7 @@ class VerticalMainMenu extends MenuStyleBase
      *
      * @return void
      */
-    public function render_sub_level_menu_items($sub_menu)
+    public function render_sub_level_menu_items($sub_menu,$parent_menu,$menu_options)
     {
         ?>
         <ul class="wp-adminify-nav-sub wp-submenu wp-submenu-wrap">
@@ -314,6 +342,23 @@ class VerticalMainMenu extends MenuStyleBase
                 $class = $this->check_if_single_active($sub_item);
 
                 $parent_menu_id = preg_replace("/[^A-Za-z0-9 ]/", '', $sub_menu_link);
+
+                $disabled_for = [];
+                $custom_submenu = isset($sub_item['key']) ? $sub_item['key'] : '';
+                if(str_contains($parent_menu[5], 'adminify-custom-menu-')){
+                    if(str_contains($custom_submenu, 'adminify-custom-submenu-')){
+                        $submenu_options = $menu_options[$parent_menu[5]]['submenu'][$custom_submenu];
+                        if( !empty($submenu_options['hidden_for']) ){
+                            $disabled_for = $submenu_options['hidden_for'];
+                        }
+                        $disabled_for = array_flip($disabled_for);
+                        $disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
+                        $disabled_for = array_flip($disabled_for);
+                        if (Utils::restricted_for($disabled_for)) {
+                            continue;
+                        }
+                    }
+                }
 
                 // hide pricing menu when user is using pro version
                 if ( ($sub_menu_link === 'wp-adminify-settings-pricing') && jltwp_adminify()->can_use_premium_code__premium_only() ) {
@@ -497,7 +542,6 @@ class VerticalMainMenu extends MenuStyleBase
         // $wpicon = $menu_item;
         $wpicon = (isset($menu_item)) ? $menu_item[6] : '';
 
-
         if (isset($menu_item['icon']) && !empty($menu_item['icon'])) {
 
             if( preg_match('/http(s?)\:\/\//i', $menu_item['icon']) ) {
@@ -535,6 +579,7 @@ class VerticalMainMenu extends MenuStyleBase
                 // ICON IS IMAGE
                 if(strpos($wpicon, 'http') !== false){
                     $class = 'svg-image-icon';
+                    $wpicon = str_contains($wpicon,',') ? explode(',',$wpicon)[1] : $wpicon;
                 }
             ?>
                 <span class="wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button <?php echo $class; ?>" <?php if(strpos($wpicon, 'data:') === false) { ?> style="background-image: url(<?php echo $wpicon ?>);" <?php } ?>><?php if(strpos($wpicon, 'data:') !== false) echo $deocded_bas64; ?></span>
@@ -543,9 +588,17 @@ class VerticalMainMenu extends MenuStyleBase
             } else {
 
                 ///ICON IS ::BEFORE ELEMENT
-            ?>
-                <div class="wp-menu-image dashicons-before <?php echo $wpicon ?> wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button"></div>
-<?php
+                if( empty($wpicon) ){
+                    $wpicon =  empty($wpicon) ? WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg' : '';
+                    ?>
+                        <span class="wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button svg-image-icon" style="background-image: url(<?php echo $wpicon ?>);"></span>
+                    <?php
+                }else{
+                    $wpicon =  str_contains($wpicon,'dashicons-') ? 'dashicons-before '. $wpicon : $wpicon;
+                    ?>
+                        <div class="wp-menu-image <?php echo $wpicon ?> wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button"></div>
+                    <?php
+                }
 
             }
         }

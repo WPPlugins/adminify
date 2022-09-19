@@ -305,6 +305,7 @@ class ServerInfo
     {
 
         error_reporting(0);
+        $disabled_funcs = [];
 
         if (ini_get('disable_functions')) {
             $disabled_funcs = array_map('trim', explode(',', ini_get('disable_functions')));

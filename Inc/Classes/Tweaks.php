@@ -143,7 +143,7 @@ class Tweaks extends AdminSettingsModel
     public function jltwp_adminify_customize_admin_bar()
     {
         // add_action('admin_bar_menu', [$this, 'remove_from_admin_bar'], 999);
-        add_action('admin_bar_menu', [$this, 'clear_node_title'], 999);
+        // add_action('admin_bar_menu', [$this, 'clear_node_title'], 999);
         add_filter('admin_bar_menu', [$this, 'jltma_adminify_change_howdy_text'], 25);
     }
 

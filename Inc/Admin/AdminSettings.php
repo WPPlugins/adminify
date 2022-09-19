@@ -216,8 +216,6 @@ if ( !class_exists( 'AdminSettings' ) ) {
             }
             
             $plugin_author_name = WP_ADMINIFY_AUTHOR;
-            // Show/Hide "WP Adminify" Options Menu on Admin Bar
-            $jlt_wpadminify_menu = ( !empty($saved_data['admin_bar_settings']['admin_bar_menu']) ? '11' : '0' );
             // WP Adminify Options
             \ADMINIFY::createOptions( $this->prefix, array(
                 'framework_title'         => '<img class="wp-adminify-settings-logo" src=' . $logo_image_url . '>' . ' <small>by ' . $plugin_author_name . '</small>',
@@ -229,7 +227,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 'menu_position'           => 30,
                 'menu_hidden'             => false,
                 'menu_parent'             => 'admin.php?page=wp-adminify-settings',
-                'show_bar_menu'           => $jlt_wpadminify_menu,
+                'show_bar_menu'           => true,
                 'show_sub_menu'           => false,
                 'show_in_network'         => false,
                 'show_in_customizer'      => false,

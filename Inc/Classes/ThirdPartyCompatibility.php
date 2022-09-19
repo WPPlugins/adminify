@@ -52,6 +52,15 @@ class ThirdPartyCompatibility
         // } else {
         //     wp_add_inline_style('wp-adminify-default-ui', wp_strip_all_tags($jltwp_adminify_plugin_conflict_css));
         // }
+        if ( Utils::is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+            echo  '<style>
+            body.woocommerce-page #wpwrap #wpcontent,
+            body.woocommerce-page.woocommerce_page_wc-admin #wpwrap #wpbody-content {
+                overflow-x: unset !important;
+                position: unset !important;
+            }
+            </style>' ;
+        }
         if ( Utils::is_plugin_active( 'tinymce-templates/tinymce-templates.php' ) ) {
             echo  '<style>#tinymce-templates-wrap #tinymce-templates-preview { height: 500px !important; }</style>' ;
         }

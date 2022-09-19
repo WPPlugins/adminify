@@ -354,14 +354,16 @@
 			_this.hidePicker();
 		});
 
-		this.$picker.on('click', function() {
-			_this.$currentPicker = $(this);
+		// this.$picker.on('click', function() {
+		$('body').on('click','.select-icon', function() {
+			_this.$currentPicker = $(this).parents('.wp-adminify-menu-icon-picker');
 			_this.openPicker();
 
 			_this.customIconsListLoad();
 		});
 
-		this.$picker.find('.icon-none').on('click', function(e) {
+		// this.$picker.find('.icon-none').on('click', function(e) {
+		$('body').on('click','.icon-none', function(e) {
 			e.stopPropagation();
 			_this.selected_icon = '';
 			$(this).parent().find( _this.config.valueSelector ).val('');
@@ -403,8 +405,14 @@
 	AI_Icon_Picker.prototype.sideBarListMarkup = function() {
 
 		var markup = '';
-
-		this.sideBarList.forEach(function( item, index ) {
+		var elementorActive = WPAdminifyIconPicker.is_elementor_active;
+		this.sideBarList.filter(item => {
+			if( !elementorActive && ('Elementor Icons' == item.title) ) {
+				return;
+			}else{
+				return item;
+			}
+		}).forEach(function( item, index ) {
 			if ( 'all' !== item['library-id'] ) {
 				markup += '<div class="aim-modal--sidebar-tab-item" data-library-id="'+item['library-id']+'"><i class="'+item['list-icon']+'"></i>'+item['title']+'</div>';
 			} else {
@@ -434,7 +442,6 @@
 
 	AI_Icon_Picker.prototype.setSideBarList = function( library, object ) {
 		object.forEach(function (item, index) {
-
 			var icon_title = (item[0] !=='') ? library + ' - ' + item[0] : library,
 				listItem = {
 					"title": icon_title,

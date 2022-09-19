@@ -281,6 +281,25 @@ class Assets extends AdminSettingsModel
     {
         //Styles
         wp_register_style( 'wp-adminify-vegas', WP_ADMINIFY_ASSETS . 'vendors/vegas/vegas.min.css' );
+        //Icons
+        wp_register_style(
+            'wp-adminify-simple-line-icons',
+            WP_ADMINIFY_ASSETS . 'fonts/simple-line-icons/css/simple-line-icons.css',
+            false,
+            WP_ADMINIFY_VER
+        );
+        wp_register_style(
+            'wp-adminify-icomoon',
+            WP_ADMINIFY_ASSETS . 'fonts/icomoon/style.css',
+            false,
+            WP_ADMINIFY_VER
+        );
+        wp_register_style(
+            'wp-adminify-themify-icons',
+            WP_ADMINIFY_ASSETS . 'fonts/themify-icons/themify-icons.css',
+            false,
+            WP_ADMINIFY_VER
+        );
         //Scripts
         wp_register_script(
             'wp-adminify-vegas',

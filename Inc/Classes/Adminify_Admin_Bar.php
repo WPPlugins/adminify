@@ -5,7 +5,7 @@ namespace WPAdminify\Inc\Classes;
 class Adminify_Admin_Bar extends \WP_Admin_Bar {
 
     public function render() {
-
+        
         $root = $this->_bind();
 
         if ( empty($root) ) return;
@@ -29,7 +29,7 @@ class Adminify_Admin_Bar extends \WP_Admin_Bar {
                 }
 
                 ?> 
-                    <?php do_action( 'adminify/before/secondary_menu' ); ?> 
+                    <?php if(is_admin()) do_action( 'adminify/before/secondary_menu' ); ?> 
                 <?php
 
                 foreach ( $root->children as $group ) {

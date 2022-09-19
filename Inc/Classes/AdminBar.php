@@ -19,7 +19,6 @@ class AdminBar extends AdminSettingsModel
         // if (Utils::restricted_for($admin_bar_user_roles)) {
         //     return;
         // }
-        $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
         // Disable the default admin bar
         // add_filter('show_admin_bar', '__return_false');
         // Add admin-bar support if not already activated
@@ -30,13 +29,21 @@ class AdminBar extends AdminSettingsModel
         if ( !empty($_GET['page']) && 'wp-adminify-setup-wizard' == $_GET['page'] ) {
             return;
         }
+        add_action( 'plugins_loaded', [ $this, 'initialize' ] );
+        add_action( 'wp_admin_bar_class', [ $this, 'load_wp_admin_bar_class' ] );
+        add_action( 'adminify/before/secondary_menu', [ $this, 'before_secondary_menu' ] );
+    }
+    
+    public function initialize()
+    {
+        $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
         
         if ( is_admin() ) {
             if ( $admin_bar_position == 'top' || $admin_bar_position == 'bottom' ) {
                 add_action( 'admin_init', [ $this, 'jltwp_adminify_add_admin_bar' ] );
             }
             // Remove Unnecessary Menus from Admin bar
-            add_action( 'wp_before_admin_bar_render', [ $this, 'jltma_adminify_remove_admin_bar_menus' ], 0 );
+            // add_action('wp_before_admin_bar_render', [$this, 'jltma_adminify_remove_admin_bar_menus'], 0);
             add_filter( 'admin_body_class', [ $this, 'admin_bar_body_class' ] );
             add_action( 'admin_head', [ $this, 'jltwp_adminify_admin_bar_css' ], 999 );
             add_action( 'wp_ajax_adminify_all_search', [ $this, 'adminify_all_search' ] );
@@ -59,9 +66,7 @@ class AdminBar extends AdminSettingsModel
                 add_filter( 'show_admin_bar', '__return_false' );
             }
         }
-        
-        add_action( 'wp_admin_bar_class', [ $this, 'load_wp_admin_bar_class' ] );
-        add_action( 'adminify/before/secondary_menu', [ $this, 'before_secondary_menu' ] );
+    
     }
     
     public function before_secondary_menu()
@@ -838,7 +843,15 @@ class AdminBar extends AdminSettingsModel
                                     <div class="wp-adminify--preview mr-4">
                                         <a class="preview-trigger is-clickable" href="<?php 
             echo  get_home_url() ;
-            ?>" target="_blank">
+            ?>" 
+                                        <?php 
+            if ( !empty($this->options['admin_bar_view_website_window_type']) && $this->options['admin_bar_view_website_window_type'] == 'new_tab' ) {
+                ?>
+                                            target="_blank"
+                                        <?php 
+            }
+            ?>
+                                        >
                                             <i class="dashicons dashicons-visibility"></i>
                                         </a>
                                     </div>
@@ -872,251 +885,258 @@ class AdminBar extends AdminSettingsModel
                 </div>
             </nav>
 
-
-            <div class="wp-adminify--user--wrapper">
-                <div class="user-wqrapper-inner">
-                    <button class="user-wrapper-close is-clickable">
-                        <img src="<?php 
-        echo  WP_ADMINIFY_ASSETS ;
-        ?>images/header/close.svg" alt="Close Icon">
-                    </button>
-
-                    <div class="user-wrapper-top media">
-                        <figure class="media-left">
-                            <p class="image is-85x85">
-                                <?php 
-        echo  get_avatar(
-            $current_user->user_email,
-            85,
-            '',
-            '',
-            array(
-            'class' => 'is-rounded',
-        )
-        ) ;
-        ?>
-                            </p>
-                        </figure>
-                        <div class="media-content">
-                            <div class="content">
-                                <h3 class="name">
-                                    <?php 
-        echo  esc_html( $current_user->display_name ) ;
-        ?>
-                                </h3>
-                                <a href="<?php 
-        echo  admin_url( 'profile.php' ) ;
-        ?>" class="email">
-                                    <?php 
-        echo  is_email( $current_user->user_email ) ;
-        ?>
-                                </a>
-                                <br>
-                                <a href="<?php 
-        echo  wp_logout_url() ;
-        ?>" class="logout button">
-                                    <?php 
-        echo  esc_html__( 'Log Out', 'adminify' ) ;
-        ?>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="user-wrapper-content">
-                        <div class="panel-insider">
-                            <h4 class="title"><?php 
-        esc_html__( 'Overview', 'adminify' );
-        ?></h4>
-                            <ul>
-                                <li>
-                                    <a href="<?php 
-        echo  get_home_url() ;
-        ?>" target="_blank">
-                                        <img class="user-panel-icon" src="<?php 
-        echo  WP_ADMINIFY_ASSETS ;
-        ?>images/header/panel/building.svg" alt="<?php 
-        echo  esc_html__( 'View Website Icon', 'adminify' ) ;
-        ?>">
-                                        <?php 
-        echo  _e( 'View Website', 'adminify' ) ;
-        ?>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?php 
-        echo  admin_url( 'profile.php' ) ;
-        ?>">
-                                        <img class="user-panel-icon" src="<?php 
-        echo  WP_ADMINIFY_ASSETS ;
-        ?>images/header/panel/users.svg" alt="<?php 
-        echo  esc_html__( 'Profile Icon', 'adminify' ) ;
-        ?>">
-                                        <?php 
-        _e( 'View Profile', 'adminify' );
-        ?>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <?php 
-        $all_updates = Utils::get_all_updates();
-        $total_updates = $all_updates['total'];
-        $plugin_updates = $all_updates['plugin'];
-        $theme_updates = $all_updates['theme'];
-        $wp_updates = $all_updates['wordpress'];
-        ?>
-
-
-                        <div class="panel-insider">
-                            <h4 class="title"><?php 
-        _e( 'Updates', 'adminify' );
-        ?></h4>
-                            <?php 
+            <?php 
         
-        if ( $total_updates < 1 ) {
+        if ( !empty($this->options['admin_bar_user_offcanvas_menu']) ) {
             ?>
-                                <p class="adminify-meta">
+                <div class="wp-adminify--user--wrapper">
+                    <div class="user-wqrapper-inner">
+                        <button class="user-wrapper-close is-clickable">
+                            <img src="<?php 
+            echo  WP_ADMINIFY_ASSETS ;
+            ?>images/header/close.svg" alt="Close Icon">
+                        </button>
+
+                        <div class="user-wrapper-top media">
+                            <figure class="media-left">
+                                <p class="image is-85x85">
                                     <?php 
-            _e( 'Everything is up to date', 'adminify' );
+            echo  get_avatar(
+                $current_user->user_email,
+                85,
+                '',
+                '',
+                array(
+                'class' => 'is-rounded',
+            )
+            ) ;
             ?>
                                 </p>
-                            <?php 
-        } else {
+                            </figure>
+                            <div class="media-content">
+                                <div class="content">
+                                    <h3 class="name">
+                                        <?php 
+            echo  esc_html( $current_user->display_name ) ;
             ?>
-                                <ul>
+                                    </h3>
+                                    <a href="<?php 
+            echo  admin_url( 'profile.php' ) ;
+            ?>" class="email">
+                                        <?php 
+            echo  is_email( $current_user->user_email ) ;
+            ?>
+                                    </a>
+                                    <br>
+                                    <a href="<?php 
+            echo  wp_logout_url() ;
+            ?>" class="logout button">
+                                        <?php 
+            echo  esc_html__( 'Log Out', 'adminify' ) ;
+            ?>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
 
+
+                        <div class="user-wrapper-content">
+                            <div class="panel-insider">
+                                <h4 class="title"><?php 
+            esc_html__( 'Overview', 'adminify' );
+            ?></h4>
+                                <ul>
                                     <li>
                                         <a href="<?php 
-            echo  admin_url( 'update-core.php' ) ;
+            echo  get_home_url() ;
+            ?>" target="_blank">
+                                            <img class="user-panel-icon" src="<?php 
+            echo  WP_ADMINIFY_ASSETS ;
+            ?>images/header/panel/building.svg" alt="<?php 
+            echo  esc_html__( 'View Website Icon', 'adminify' ) ;
             ?>">
-                                            <span class="icon-reload"></span>
                                             <?php 
-            _e( 'All Updates', 'adminify' );
+            echo  _e( 'View Website', 'adminify' ) ;
             ?>
-                                            <span class="count tag is-rounded">
-                                                <?php 
-            echo  esc_html( $total_updates ) ;
-            ?>
-                                            </span>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="<?php 
-            echo  admin_url( 'update-core.php' ) ;
-            ?>">
-                                            <span class="dashicons dashicons-wordpress"></span>
-                                            <?php 
-            _e( ' WordPress Core', 'adminify' );
-            ?>
-                                            <span class="count tag is-rounded">
-                                                <?php 
-            echo  esc_html( $wp_updates ) ;
-            ?>
-                                            </span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="<?php 
-            echo  admin_url( 'plugins.php' ) ;
-            ?>">
-                                            <span class="icon-energy"></span>
-                                            <?php 
-            _e( ' Plugins', 'adminify' );
-            ?>
-                                            <span class="count tag is-rounded"><?php 
-            echo  esc_html( count( $plugin_updates ) ) ;
-            ?></span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="<?php 
-            echo  admin_url( 'themes.php' ) ;
+            echo  admin_url( 'profile.php' ) ;
             ?>">
                                             <img class="user-panel-icon" src="<?php 
             echo  WP_ADMINIFY_ASSETS ;
-            ?>images/header/panel/plugins.svg" />
+            ?>images/header/panel/users.svg" alt="<?php 
+            echo  esc_html__( 'Profile Icon', 'adminify' ) ;
+            ?>">
                                             <?php 
-            _e( ' Themes', 'adminify' );
+            _e( 'View Profile', 'adminify' );
             ?>
-                                            <span class="count tag is-rounded"><?php 
-            echo  esc_html( count( $theme_updates ) ) ;
-            ?></span>
                                         </a>
                                     </li>
                                 </ul>
+                            </div>
+
                             <?php 
+            $all_updates = Utils::get_all_updates();
+            $total_updates = $all_updates['total'];
+            $plugin_updates = $all_updates['plugin'];
+            $theme_updates = $all_updates['theme'];
+            $wp_updates = $all_updates['wordpress'];
+            ?>
+
+
+                            <div class="panel-insider">
+                                <h4 class="title"><?php 
+            _e( 'Updates', 'adminify' );
+            ?></h4>
+                                <?php 
+            
+            if ( $total_updates < 1 ) {
+                ?>
+                                    <p class="adminify-meta">
+                                        <?php 
+                _e( 'Everything is up to date', 'adminify' );
+                ?>
+                                    </p>
+                                <?php 
+            } else {
+                ?>
+                                    <ul>
+
+                                        <li>
+                                            <a href="<?php 
+                echo  admin_url( 'update-core.php' ) ;
+                ?>">
+                                                <span class="icon-reload"></span>
+                                                <?php 
+                _e( 'All Updates', 'adminify' );
+                ?>
+                                                <span class="count tag is-rounded">
+                                                    <?php 
+                echo  esc_html( $total_updates ) ;
+                ?>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="<?php 
+                echo  admin_url( 'update-core.php' ) ;
+                ?>">
+                                                <span class="dashicons dashicons-wordpress"></span>
+                                                <?php 
+                _e( ' WordPress Core', 'adminify' );
+                ?>
+                                                <span class="count tag is-rounded">
+                                                    <?php 
+                echo  esc_html( $wp_updates ) ;
+                ?>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="<?php 
+                echo  admin_url( 'plugins.php' ) ;
+                ?>">
+                                                <span class="icon-energy"></span>
+                                                <?php 
+                _e( ' Plugins', 'adminify' );
+                ?>
+                                                <span class="count tag is-rounded"><?php 
+                echo  esc_html( count( $plugin_updates ) ) ;
+                ?></span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="<?php 
+                echo  admin_url( 'themes.php' ) ;
+                ?>">
+                                                <img class="user-panel-icon" src="<?php 
+                echo  WP_ADMINIFY_ASSETS ;
+                ?>images/header/panel/plugins.svg" />
+                                                <?php 
+                _e( ' Themes', 'adminify' );
+                ?>
+                                                <span class="count tag is-rounded"><?php 
+                echo  esc_html( count( $theme_updates ) ) ;
+                ?></span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                <?php 
+            }
+            
+            ?>
+                            </div>
+
+                            <div class="panel-insider">
+                                <h4 class="title"><?php 
+            _e( 'Preferences', 'adminify' );
+            ?></h4>
+                                <ul>
+                                    <li>
+                                        <?php 
+            _e( 'Screen Tab Hide', 'adminify' );
+            ?>
+                                        <label class="admnify-switcher is-pulled-right">
+                                            <input type="checkbox" id="screen-option-switcher-btn" <?php 
+            checked( $enable_screen_tab, 1 );
+            ?>>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <?php 
+            _e( 'Help Tab Hide ', 'adminify' );
+            ?>
+                                        <label class="admnify-switcher is-pulled-right">
+                                            <input type="checkbox" id="help-option-switcher-btn" <?php 
+            checked( $enable_help_tab, 1 );
+            ?>>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <?php 
+            _e( 'Hide WP Links', 'adminify' );
+            ?>
+                                        <label class="admnify-switcher is-pulled-right">
+                                            <input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
+            checked( $enable_hide_wp_links, 1 );
+            ?>>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- <div class="user-notification-area pb-5">
+                            <h4><?php 
+            //_e('All Notifications', 'adminify');
+            ?></h4>
+                            <ul class="m-0 p-0">
+                                <li>
+                                    <a href="#">Dashboard: <span class="count has-text-centered is-pulled-right">2</span></a>
+                                </li>
+                                <li>
+                                    <a href="#">Themes: <span class="count has-text-centered is-pulled-right">2</span></a>
+                                </li>
+                                <li>
+                                    <a href="#">Plugins: <span class="count has-text-centered is-pulled-right">2</span></a>
+                                </li>
+                                <li>
+                                    <a href="#">Settings: <span class="count has-text-centered is-pulled-right">2</span></a>
+                                </li>
+                            </ul>
+                        </div> -->
+
+                    </div>
+                </div>
+            <?php 
         }
         
         ?>
-                        </div>
-
-                        <div class="panel-insider">
-                            <h4 class="title"><?php 
-        _e( 'Preferences', 'adminify' );
-        ?></h4>
-                            <ul>
-                                <li>
-                                    <?php 
-        _e( 'Screen Tab Hide', 'adminify' );
-        ?>
-                                    <label class="admnify-switcher is-pulled-right">
-                                        <input type="checkbox" id="screen-option-switcher-btn" <?php 
-        checked( $enable_screen_tab, 1 );
-        ?>>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </li>
-                                <li>
-                                    <?php 
-        _e( 'Help Tab Hide ', 'adminify' );
-        ?>
-                                    <label class="admnify-switcher is-pulled-right">
-                                        <input type="checkbox" id="help-option-switcher-btn" <?php 
-        checked( $enable_help_tab, 1 );
-        ?>>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </li>
-                                <li>
-                                    <?php 
-        _e( 'Hide WP Links', 'adminify' );
-        ?>
-                                    <label class="admnify-switcher is-pulled-right">
-                                        <input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
-        checked( $enable_hide_wp_links, 1 );
-        ?>>
-                                        <span class="slider round"></span>
-                                    </label>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- <div class="user-notification-area pb-5">
-                        <h4><?php 
-        //_e('All Notifications', 'adminify');
-        ?></h4>
-                        <ul class="m-0 p-0">
-                            <li>
-                                <a href="#">Dashboard: <span class="count has-text-centered is-pulled-right">2</span></a>
-                            </li>
-                            <li>
-                                <a href="#">Themes: <span class="count has-text-centered is-pulled-right">2</span></a>
-                            </li>
-                            <li>
-                                <a href="#">Plugins: <span class="count has-text-centered is-pulled-right">2</span></a>
-                            </li>
-                            <li>
-                                <a href="#">Settings: <span class="count has-text-centered is-pulled-right">2</span></a>
-                            </li>
-                        </ul>
-                    </div> -->
-
-                </div>
-            </div>
         </div>
 
     <?php 
