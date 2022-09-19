@@ -4,7 +4,7 @@ Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress a
 Requires at least: 4.0
 Tested up to: 6.0.2
 Requires PHP: 5.3
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -383,6 +383,9 @@ Paste on your Local Computer
 
 
 == Changelog ==
+= 3.0.2 (19-09-2022)=
+* Fixed: Data Upgrader function working issue
+
 = 3.0.1 (19-09-2022)=
 * New: Menu separator added on "Menu Editor"
 * Fixed: Dashboard widget "Server Uptime" error issue fixed
