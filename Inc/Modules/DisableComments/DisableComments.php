@@ -165,6 +165,6 @@ class DisableComments extends AdminSettingsModel
             return $matches[0];
         }
 
-        return '<span class="wp-adminify-author-link-to-data-uri" data-uri="' . $matches[1] . '" > ' . $matches[2] . '</span>';
+        return '<span class="wp-adminify-author-link-to-data-uri" data-adminify-comment-uri="' . $matches[1] . '" > ' . $matches[2] . '</span>';
     }
 }

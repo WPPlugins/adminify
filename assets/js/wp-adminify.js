@@ -38,38 +38,6 @@
         },1500);
     }
 
-    // START Menu hover blink issue fixed
-    if($(".wp_adminify_sidebar_admin-menu").length > 0){
-        $(window).scroll(function() {
-            menu_bottom_extra_space();
-        });
-    }
-    function menu_bottom_extra_space(){
-        const subMenuBound = document.querySelector("#adminmenu").getBoundingClientRect();
-        const windowHeight = document.querySelector("body").clientHeight;
-        const subMenuHeight = subMenuBound.height;
-        const bottomRestSpace = windowHeight - subMenuHeight;
-
-        const mainMenuList = document.querySelectorAll("#adminmenu .wp_adminify_admin-menu li.menu-top");
-        let maxHeight = 0;
-        mainMenuList.forEach(li => {
-            let subMenuWrap = li.querySelector("ul.wp-adminify-nav-sub");
-            if(subMenuWrap){
-                let subMenuHeight = subMenuWrap.getBoundingClientRect().height;
-                if( subMenuHeight > maxHeight ){
-                    maxHeight = subMenuHeight;
-                }
-            }
-        });
-
-        const lastSubMenuHeight = maxHeight;
-        if (bottomRestSpace < maxHeight) {
-            document.querySelector("#adminmenu").style.paddingBottom = (lastSubMenuHeight - 45) + 'px';
-        } else {
-            document.querySelector("#adminmenu").style.paddingBottom = '0';
-        }
-    }
-    // END Menu hover blink issue fixed
 
     var adminHeight = $('.wp-adminify.adminify-top_bar').height();
     $('.wp-adminify-admin-bar.position-bottom').css('padding-bottom', adminHeight * 1.25);

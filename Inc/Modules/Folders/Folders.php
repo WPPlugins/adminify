@@ -17,11 +17,11 @@ class Folders
         $this->options = (array) array_intersect_key( AdminSettings::get_instance()->get(), array_flip( $needed_keys ) );
         add_action( 'init', [ $this, 'register_folders_terms' ], 999 );
         add_action( 'admin_footer', [ $this, 'add_footer_markup' ] );
-        add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], 100 );
+        add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], PHP_INT_MAX );
         add_action( 'wp_ajax_adminify_folder', [ $this, 'handle_adminify_folder' ] );
         add_action( 'ajax_query_attachments_args', [ $this, 'filter_grid' ] );
         add_filter( 'pre_get_posts', [ $this, 'filter_list' ] );
-        $this->modify_columns_actions();
+        add_action( 'admin_init', [ $this, 'modify_columns_actions' ] );
     }
     
     public function get_post_types()
@@ -147,13 +147,14 @@ class Folders
             return [];
         }
         foreach ( $folders as $folder ) {
-            $count = $this->items_in_taxonomy( $folder->term_id, $post_type, $post_type_tax );
+            $posts = $this->get_posts_by_folder( $folder->term_id, $post_type, $post_type_tax );
             $color = get_term_meta( $folder->term_id, '_wp_adminify_fodler_color', true );
             if ( empty($color) ) {
                 $color = '';
             }
             $folder->color = $color;
-            $folder->count = $count;
+            $folder->count = count( $posts );
+            $folder->posts = $posts;
         }
         return $folders;
     }
@@ -166,7 +167,7 @@ class Folders
         $current_screen = get_current_screen();
         wp_enqueue_style(
             'wp-adminify--folder',
-            WP_ADMINIFY_URL . 'assets/admin/css/wp-adminify--folder.css',
+            WP_ADMINIFY_URL . 'assets/admin/css/wp-adminify--folder' . Utils::assets_ext( '.css' ),
             [],
             WP_ADMINIFY_VER
         );
@@ -257,6 +258,7 @@ class Folders
         $post_type_tax = sanitize_text_field( $data['post_type_tax'] );
         global  $mode ;
         $mode = ( empty($data['mode']) ? 'list' : sanitize_text_field( $data['mode'] ) );
+        $move_to_folder = wp_validate_boolean( $data['move_to_folder'] );
         foreach ( $post_ids as $post_id ) {
             
             if ( $folder_id == 'uncategorized' ) {
@@ -275,7 +277,7 @@ class Folders
                     $post_id,
                     $term->slug,
                     $post_type_tax,
-                    true
+                    !$move_to_folder
                 );
             }
         }
@@ -427,7 +429,7 @@ class Folders
         );
     }
     
-    public function items_in_taxonomy( $term_id, $post_type, $taxonomy )
+    public function get_posts_by_folder( $term_id, $post_type, $taxonomy )
     {
         $posts = get_posts( array(
             'numberposts' => -1,
@@ -441,7 +443,7 @@ class Folders
             'terms'    => $term_id,
         ) ),
         ) );
-        return count( $posts );
+        return $posts;
     }
     
     public static function get_post_type_taxonomy( $post_type )
@@ -550,29 +552,20 @@ class Folders
         }
     }
     
-    public static function sanitize_options( $value, $type = '' )
-    {
-        $value = stripslashes( $value );
-        if ( $type == "int" ) {
-            return filter_var( $value, FILTER_SANITIZE_NUMBER_INT );
-        }
-        if ( $type == "email" ) {
-            return filter_var( $value, FILTER_SANITIZE_EMAIL );
-        }
-        return filter_var( $value, FILTER_SANITIZE_STRING );
-    }
-    
     function manage_columns_head( $posts_columns )
     {
         $post_type = null;
         if ( isset( $_REQUEST['post_type'] ) ) {
             $post_type = sanitize_text_field( $_REQUEST['post_type'] );
         }
+        
         if ( $this->is_module_active( $post_type ) ) {
+            $title = sprintf( __( 'Moving selected items', 'adminify' ), '<span class="adminify-folder-items--count"></span>' );
             return [
-                'adminify_move' => '<div class="adminify-move-multiple adminify-col" title="' . esc_attr__( 'Move selected items', 'adminify' ) . '"><span class="dashicons dashicons-move"></span><div class="adminify-items"></div></div>',
+                'adminify_move' => '<div class="adminify-move-multiple adminify-col" title="' . esc_attr__( 'Move selected items', 'adminify' ) . '"><span class="dashicons dashicons-move"></span><span class="adminify-move-file--title">' . wp_kses_post( $title ) . '</span><div class="adminify-items"></div></div>',
             ] + $posts_columns;
         }
+        
         return $posts_columns;
     }
     
@@ -583,6 +576,8 @@ class Folders
             $post_type = sanitize_text_field( $_REQUEST['post_type'] );
         }
         $postIDs = self::$postIds;
+        $folder_ids = $this->get_folders_by_post( $post_ID );
+        $folder_ids = implode( ',', $folder_ids );
         if ( !is_array( $postIDs ) ) {
             $postIDs = array();
         }
@@ -590,8 +585,6 @@ class Folders
         if ( !in_array( $post_ID, $postIDs ) ) {
             $postIDs[] = $post_ID;
             self::$postIds = $postIDs;
-            // global $typenow;
-            // $type = $typenow;
             if ( $this->is_module_active( $post_type ) ) {
                 
                 if ( $column_name == 'adminify_move' ) {
@@ -599,12 +592,22 @@ class Folders
                     if ( strlen( $title ) > 20 ) {
                         $title = substr( $title, 0, 20 ) . "...";
                     }
-                    echo  "<div class='adminify-move-file' data-id='{$post_ID}'><span class='adminify-move dashicons dashicons-move' data-id='{$post_ID}'></span><span class='adminify-move-file--title'>{$title}</span></div>" ;
+                    echo  "<div class='adminify-move-file' data-id='{$post_ID}' data-folders='{$folder_ids}'><span class='adminify-move dashicons dashicons-move'></span><span class='adminify-move-file--title'>{$title}</span></div>" ;
                 }
             
             }
         }
     
+    }
+    
+    public function get_folders_by_post( $post_ID, $return_type = 'ids' )
+    {
+        $folder_tax = self::get_post_type_taxonomy( get_post_type( $post_ID ) );
+        $folders = wp_get_post_terms( $post_ID, $folder_tax );
+        if ( $return_type == 'ids' ) {
+            return wp_list_pluck( $folders, 'term_id' );
+        }
+        return $folders;
     }
     
     public function custom_bulk_action( $bulk_actions )

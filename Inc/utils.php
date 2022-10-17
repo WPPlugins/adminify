@@ -735,5 +735,13 @@ class Utils
         }
         return $options;
     }
+    
+    public static function assets_ext( $ext )
+    {
+        if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
+            return $ext;
+        }
+        return '.min' . $ext;
+    }
 
 }

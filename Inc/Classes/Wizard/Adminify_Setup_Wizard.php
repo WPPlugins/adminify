@@ -3,6 +3,7 @@
 namespace WPAdminify\Inc\Classes\Wizard;
 
 use  WPAdminify\Inc\Admin\AdminSettings ;
+use  WPAdminify\Inc\Utils ;
 // no direct access allowed
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -70,24 +71,12 @@ class Adminify_Setup_Wizard
     public function load_scripts()
     {
         // Register
-        wp_register_script(
-            'wp-adminify-vue-manifest',
-            WP_ADMINIFY_ASSETS . 'admin/js/manifest.js',
-            [],
-            WP_ADMINIFY_VER,
-            true
-        );
-        wp_register_script(
-            'wp-adminify-vue-vendors',
-            WP_ADMINIFY_ASSETS . 'admin/js/vendor.js',
-            [ 'wp-adminify-vue-manifest' ],
-            WP_ADMINIFY_VER,
-            true
-        );
+        // wp_register_script('wp-adminify-vue-manifest', WP_ADMINIFY_ASSETS . 'admin/js/manifest.js', [], WP_ADMINIFY_VER, true);
+        // wp_register_script('wp-adminify-vue-vendors', WP_ADMINIFY_ASSETS . 'admin/js/vendor' . Utils::assets_ext('.js'), ['wp-adminify-vue-manifest'], WP_ADMINIFY_VER, true);
         wp_register_style( 'wp-adminify-sw-setup', WP_ADMINIFY_ASSETS . 'css/setup.css', array( 'dashicons', 'install' ) );
         wp_register_script(
             'wp-adminify-sw-setup',
-            WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify--setup-wizard.js',
+            WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify--setup-wizard' . Utils::assets_ext( '.js' ),
             [ 'jquery', 'wp-adminify-vue-vendors' ],
             WP_ADMINIFY_VER,
             true

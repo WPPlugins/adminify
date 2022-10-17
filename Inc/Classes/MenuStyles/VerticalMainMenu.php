@@ -155,7 +155,7 @@ class VerticalMainMenu extends MenuStyleBase
                 }
             }
             $custom_menu = isset($menu_item[5]) ? $menu_item[5] : '';
-            if(str_contains($custom_menu, 'adminify-custom-menu-')){
+            if (strpos($custom_menu, 'adminify-custom-menu-') !== false) {
                 if (isset($menu_options[$menu_item[5]]['hidden_for'])) {
                     $disabled_for = $menu_options[$menu_item[5]]['hidden_for'];
                 }
@@ -345,8 +345,8 @@ class VerticalMainMenu extends MenuStyleBase
 
                 $disabled_for = [];
                 $custom_submenu = isset($sub_item['key']) ? $sub_item['key'] : '';
-                if(str_contains($parent_menu[5], 'adminify-custom-menu-')){
-                    if(str_contains($custom_submenu, 'adminify-custom-submenu-')){
+                if (strpos($parent_menu[5], 'adminify-custom-menu-') !== false) {
+                    if (strpos($custom_submenu, 'adminify-custom-submenu-') !== false) {
                         $submenu_options = $menu_options[$parent_menu[5]]['submenu'][$custom_submenu];
                         if( !empty($submenu_options['hidden_for']) ){
                             $disabled_for = $submenu_options['hidden_for'];
@@ -579,7 +579,7 @@ class VerticalMainMenu extends MenuStyleBase
                 // ICON IS IMAGE
                 if(strpos($wpicon, 'http') !== false){
                     $class = 'svg-image-icon';
-                    $wpicon = str_contains($wpicon,',') ? explode(',',$wpicon)[1] : $wpicon;
+                    $wpicon = (strpos($wpicon,',') !== false) ? explode(',',$wpicon)[1] : $wpicon;
                 }
             ?>
                 <span class="wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button <?php echo $class; ?>" <?php if(strpos($wpicon, 'data:') === false) { ?> style="background-image: url(<?php echo $wpicon ?>);" <?php } ?>><?php if(strpos($wpicon, 'data:') !== false) echo $deocded_bas64; ?></span>
@@ -594,7 +594,7 @@ class VerticalMainMenu extends MenuStyleBase
                         <span class="wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button svg-image-icon" style="background-image: url(<?php echo $wpicon ?>);"></span>
                     <?php
                 }else{
-                    $wpicon =  str_contains($wpicon,'dashicons-') ? 'dashicons-before '. $wpicon : $wpicon;
+                    $wpicon =  (strpos($wpicon,'dashicons-') !== false) ? 'dashicons-before '. $wpicon : $wpicon;
                     ?>
                         <div class="wp-menu-image <?php echo $wpicon ?> wp-adminify-icon wp-adminify-icon-image wp-adminify-icon-button"></div>
                     <?php

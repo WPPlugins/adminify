@@ -340,12 +340,12 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 if ( empty($this->options['admin_ui']) ) {
                     if ( $icon !== null ) {
                         
-                        if ( str_contains( $icon, 'dashicons ' ) ) {
+                        if ( strpos( $icon, 'dashicons ' ) !== false ) {
                             $menu_icon = str_replace( 'dashicons ', '', $icon );
                             $current_menu_item[6] = $menu_icon;
                         } else {
                             
-                            if ( str_contains( $icon, ',' ) ) {
+                            if ( strpos( $icon, ',' ) !== false ) {
                                 $menu_icon = explode( ',', $icon )[1];
                             } else {
                                 $menu_icon = 'dashicons-adminify- ' . $icon;
@@ -382,11 +382,11 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     
                     if ( empty($this->options['admin_ui']) ) {
                         
-                        if ( str_contains( $menu_s['icon'], 'dashicons ' ) ) {
+                        if ( strpos( $menu_s['icon'], 'dashicons ' ) !== false ) {
                             $menu_icon = str_replace( 'dashicons ', '', $menu_s['icon'] );
                         } else {
                             
-                            if ( empty($menu_s['icon']) || str_contains( $menu_s['icon'], ',' ) ) {
+                            if ( empty($menu_s['icon']) || strpos( $menu_s['icon'], ',' ) !== false ) {
                                 
                                 if ( empty($menu_s['icon']) ) {
                                     $menu_icon = WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg';
@@ -487,7 +487,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                         $tmp_sub_menu = [];
                         $i = 0;
                         foreach ( $menu_s['submenu'] as $k => $sub_menu ) {
-                            if ( !str_contains( $k, 'adminify-custom-submenu' ) ) {
+                            if ( strpos( $k, 'adminify-custom-submenu' ) === false ) {
                                 continue;
                             }
                             $order = $sub_menu['order'] ?? $i;
@@ -549,7 +549,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                         if ( $newitem ) {
                             array_push( $tempmenu, $newitem );
                             $parent_key = $newitem[2];
-                            if ( str_contains( $newitem[5], 'adminify-custom-menu-' ) ) {
+                            if ( strpos( $newitem[5], 'adminify-custom-menu-' ) !== false ) {
                                 $parent_key = $newitem[5];
                             }
                             
@@ -631,7 +631,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 
                 $custom_menu = ( isset( $current_menu_item['key'] ) ? $current_menu_item['key'] : '' );
                 
-                if ( str_contains( $custom_menu, 'adminify-custom-submenu-' ) ) {
+                if ( strpos( $custom_menu, 'adminify-custom-submenu-' ) !== false ) {
                     if ( isset( $submenu_settings[$current_menu_item['key']]['hidden_for'] ) ) {
                         $disabled_for = $submenu_settings[$current_menu_item['key']]['hidden_for'];
                     }
@@ -713,7 +713,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 
                 $custom_menu = ( isset( $current_menu_item[5] ) ? $current_menu_item[5] : '' );
                 
-                if ( str_contains( $custom_menu, 'adminify-custom-menu-' ) ) {
+                if ( strpos( $custom_menu, 'adminify-custom-menu-' ) !== false ) {
                     if ( isset( $this->menu_settings[$current_menu_item[5]]['hidden_for'] ) ) {
                         $disabled_for = $this->menu_settings[$current_menu_item[5]]['hidden_for'];
                     }
@@ -1003,7 +1003,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             $name_attr = $current_menu_item[2];
             
-            if ( str_contains( $current_menu_item[5], 'adminify-custom-menu-' ) ) {
+            if ( strpos( $current_menu_item[5], 'adminify-custom-menu-' ) !== false ) {
                 $name_attr = $current_menu_item[5];
                 $name = $current_menu_item[0];
                 $link = $current_menu_item[2];
@@ -1253,7 +1253,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                             </div>
                             <?php 
             
-            if ( str_contains( $current_menu_item[5], 'adminify-custom-menu-' ) ) {
+            if ( strpos( $current_menu_item[5], 'adminify-custom-menu-' ) !== false ) {
                 ?>
                                 <div class="remove-add-new-menu"><span data-id="<?php 
                 echo  esc_attr( $current_menu_item[5] ) ;
@@ -1475,7 +1475,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 $sub_menu_name_attr = $current_menu_item['key'];
             }
             
-            if ( str_contains( $sub_menu_name_attr, 'adminify-custom-submenu-' ) ) {
+            if ( strpos( $sub_menu_name_attr, 'adminify-custom-submenu-' ) !== false ) {
                 $name = $current_menu_item[0];
                 $link = $current_menu_item[2];
                 if ( isset( $optiongroup['submenu'][$sub_menu_name_attr]['hidden_for'] ) ) {
@@ -1634,7 +1634,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
             $custom_class = '';
             $icon = '<i class="' . $this->get_icon( esc_attr( $icon ), 'dashicons dashicons-external' ) . '"></i>';
             
-            if ( str_contains( $sub_menu_name_attr, 'adminify-custom-submenu-' ) ) {
+            if ( strpos( $sub_menu_name_attr, 'adminify-custom-submenu-' ) !== false ) {
                 $custom_class = 'custom-icon';
                 $icon = '<img src="' . WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg" />';
             }
@@ -1658,7 +1658,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                             </div>
                             <?php 
             
-            if ( str_contains( $sub_menu_name_attr, 'adminify-custom-submenu-' ) ) {
+            if ( strpos( $sub_menu_name_attr, 'adminify-custom-submenu-' ) !== false ) {
                 ?>
                                 <div class="remove-add-new-menu"><span data-id="<?php 
                 echo  esc_attr( $sub_menu_name_attr ) ;

@@ -1,14 +1,14 @@
-=== WP Adminify - WordPress Admin Dashboard Customization Toolkit ===
+=== WP Adminify - Customize WordPress Admin Dashboard, Admin Columns, Admin Pages & Change WP-Admin Login | White Label WordPress, Media Library Folders ===
 Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
-Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notificaiton bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
+Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notification bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
 Tested up to: 6.0.2
 Requires PHP: 5.3
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Best WordPress Dashbaord Customization & White Label Dashboard plugin to beautify the interface and helps you to being productive. Packed each required module to customize WordPress Admin panel.
+Best WordPress Dashboard Customization & White Label Dashboard plugin to beautify the interface and helps you to being productive. Packed each required module to customize WordPress Admin panel.
 
 
 == Description ==
@@ -381,8 +381,19 @@ We're adding new Features everyday. You'll get regular Updates also !
 2. Or, UNZIP "adminify.zip" folder and Upload adminify on "wp-content/plugins/" folder via FTP or Copy and
 Paste on your Local Computer
 
-
 == Changelog ==
+= 3.0.3 (17-10-2022)=
+* Fixed: Folders Drag and drop issue fixed
+* Fixed: Missing Multisite styles for Network settings issue fixed
+* Fixed: Folders URL Sorting issue fixed
+* Fixed: Multi select items folders item moving issue fixed
+* Added: Copy/Move items on folders
+* Fixed: Dashboard Menu click issue fixed
+* Fixed: Comments empty content & JS link click issue
+* Fixed: str_contains(...) replaced by strpos(...), to provide support for older version
+* Fixed: check if wp version greater than or equal to 5.9 to detect block theme
+* Fixed: Added Unminified version for all Minified Styles/Scripts
+
 = 3.0.2 (19-09-2022)=
 * Fixed: Data Upgrader function working issue
 

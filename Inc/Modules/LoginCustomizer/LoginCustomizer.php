@@ -47,6 +47,7 @@ if (!class_exists('LoginCustomizer')) {
          */
         public function _hooks()
         {
+            global $wp_version;
 
             add_action('admin_menu', [$this, 'jltwp_adminify_login_customizer_submenu'], 50);
             // add_action('network_admin_menu', [$this, 'jltwp_adminify_login_customizer_submenu'], 50);
@@ -70,8 +71,10 @@ if (!class_exists('LoginCustomizer')) {
             // Templates Ajax
             add_action('wp_ajax_jltwp_adminify_adminify_presets', [$this, 'jltwp_adminify_templates']);
 
-            if ( \wp_is_block_theme() ) {
-                add_action('customize_register', [$this, 'remove_customizer_settings_for_block_theme'], 20);
+            if ( version_compare( $wp_version, '5.9', '>=' ) && function_exists('wp_is_block_theme') ) {
+                if ( wp_is_block_theme() ) {
+                    add_action('customize_register', [$this, 'remove_customizer_settings_for_block_theme'], 20);
+                }
             }
         }
 
