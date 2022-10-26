@@ -53,12 +53,30 @@ class Adminify_Setup_Wizard
         return $setting;
     }
     
+    /**
+     * Recursive sanitation for an array
+     * This will use later with time
+     */
+    function array_recursive_sanitize_text_field( $array )
+    {
+        foreach ( $array as $key => &$value ) {
+            
+            if ( is_array( $value ) ) {
+                $value = recursive_sanitize_text_field( $value );
+            } else {
+                $value = sanitize_text_field( $value );
+            }
+        
+        }
+        return $array;
+    }
+    
     public function wpadminify_save_wizard_data()
     {
         check_ajax_referer( 'jltwp_adminify_sw' );
         $this->setup_steps();
         if ( !empty($_POST['active_step']) ) {
-            $this->step = $_POST['active_step'];
+            $this->step = sanitize_text_field( $_POST['active_step'] );
         }
         $settings = ( empty($_POST['settings']) ? [] : (array) $_POST['settings'] );
         $settings = $this->validate_before_save( $settings );

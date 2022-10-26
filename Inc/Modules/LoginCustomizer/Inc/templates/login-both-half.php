@@ -420,12 +420,12 @@ function login_header($title = 'Log In', $message = '', $wp_error = null)
                     if (empty($_POST['user_login']) || !is_string($_POST['user_login'])) {
                         $errors->add('empty_username', __('<strong>ERROR</strong>: Enter a username or email address.'));
                     } elseif (strpos($_POST['user_login'], '@')) {
-                        $user_data = get_user_by('email', trim(wp_unslash($_POST['user_login'])));
+                        $user_data = get_user_by('email', trim(wp_unslash(sanitize_text_field($_POST['user_login']))));
                         if (empty($user_data)) {
                             $errors->add('invalid_email', __('<strong>ERROR</strong>: There is no account with that username or email address.'));
                         }
                     } else {
-                        $login     = trim($_POST['user_login']);
+                        $login     = trim(sanitize_text_field($_POST['user_login']));
                         $user_data = get_user_by('login', $login);
                     }
 
@@ -462,9 +462,9 @@ function login_header($title = 'Log In', $message = '', $wp_error = null)
                         $site_name = get_network()->site_name;
                     } else {
                         /*
-		 * The blogname option is escaped with esc_html on the way into the database
-		 * in sanitize_option we want to reverse this for the plain text arena of emails.
-		 */
+                        * The blogname option is escaped with esc_html on the way into the database
+                        * in sanitize_option we want to reverse this for the plain text arena of emails.
+                        */
                         $site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
                     }
 
@@ -1104,19 +1104,19 @@ function login_header($title = 'Log In', $message = '', $wp_error = null)
                             }
 
                             if (isset($_POST['user_email']) && is_string($_POST['user_email'])) {
-                                $user_email = wp_unslash($_POST['user_email']);
+                                $user_email = wp_unslash(sanitize_email($_POST['user_email']));
                             }
 
                             $errors = register_new_user($user_login, $user_email);
 
                             if (!is_wp_error($errors)) {
-                                $redirect_to = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'wp-login.php?checkemail=registered';
+                                $redirect_to = !empty($_POST['redirect_to']) ? esc_url_raw($_POST['redirect_to']) : 'wp-login.php?checkemail=registered';
                                 wp_safe_redirect($redirect_to);
                                 exit();
                             }
                         }
 
-                        $registration_redirect = !empty($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
+                        $registration_redirect = !empty($_REQUEST['redirect_to']) ? esc_url_raw($_REQUEST['redirect_to']) : '';
 
                         /**
                          * Filters the registration redirect URL.

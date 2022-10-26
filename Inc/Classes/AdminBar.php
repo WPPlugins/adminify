@@ -276,7 +276,7 @@ class AdminBar extends AdminSettingsModel
     {
         
         if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-admin-bar-security-nonce', 'security' ) > 0 ) {
-            $term = $_POST['search'];
+            $term = sanitize_text_field( $_POST['search'] );
             // Search Arguments
             $args = array(
                 'numberposts' => -1,

@@ -1694,10 +1694,9 @@ if ( !class_exists( 'MenuEditor' ) ) {
             echo  Utils::adminify_upgrade_pro( ' ' ) ;
             ?>
             </div>
-        <?
+        <?php 
         }
-
-
+        
         /**
          * Menu Editor Header
          *
@@ -1705,7 +1704,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
          */
         public function render_menu_editor_header()
         {
-        ?>
+            ?>
 
             <div class="adminify-menu-editor-help-urls wp-heading-inline is-pulled-left is-flex is-align-items-center">
                 <?php 

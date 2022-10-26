@@ -42,7 +42,7 @@ class Adminify_Rollback
         }
 
         $plugin_slug = basename(WP_ADMINIFY_BASE, '.php');
-        $plugin_version = $_GET['version'];
+        $plugin_version = sanitize_text_field($_GET['version']);
 
         $jltwp_adminify_rollback = new self(
             [

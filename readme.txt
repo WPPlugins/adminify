@@ -2,13 +2,13 @@
 Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
 Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notification bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
 Requires at least: 4.0
-Tested up to: 6.0.2
+Tested up to: 6.1
 Requires PHP: 5.3
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Best WordPress Dashboard Customization & White Label Dashboard plugin to beautify the interface and helps you to being productive. Packed each required module to customize WordPress Admin panel.
+Customize WordPress dashboard or admin panel, admin Pages and admin login URL. Also get white label WordPress, media library folders and more.
 
 
 == Description ==
@@ -16,7 +16,7 @@ Best WordPress Dashboard Customization & White Label Dashboard plugin to beautif
 [WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 20+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
 
 
->[Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
+>[Live Demo](https://demo.wpadminify.com/) | [Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
 
 [youtube https://www.youtube.com/watch?v=6WWFTOk6xVo]
 
@@ -28,61 +28,61 @@ WP Adminify comes with some pre-built Template for your Dashboard. With a single
 ## WP Adminify - Best WordPress Admin Dashboard Customization Tool ##
 This plugin gives you access to the following feature:
 
-1. [Admin Columns Customizer](https://wpadminify.com/admin-columns/): By default, WordPress provides a list of admin columns for different post types. Using this module, you can customize those admin columns and add or remove them when it's required.
+1. **[WordPress Dashboard White Label ](https://wpadminify.com/modules/wordpress-white-label/)**: This free WordPress Dashboard White label module will help you to change your admin panel and Login screen. Control your admin footer copyright text by hiding it or customize it. Add custom Admin Menu if it's necessary and set a restriction on existing menu items for a specific user or user roles. This CMS branding plugin will enhance your site interface by helping you to add custom Dashboard widget or modify the default Welcome panel. You can control the Dashboard background, add client logo, hide WordPress or other plugins version, Change the top admin bar, set conditions to ignore users for any admin menu item, and more. This is a perfect solution to create a minimalistic back end in WordPress.
 
-2. [Post type & Media Folders](https://wpadminify.com/media-folders/): Folders module will help you quickly organize all of your Pages, Posts, and Media. With it, you can create unlimited folders to give your posts the best home they could ever want.
+2. **[Adminify UI](https://wpadminify.com/kb/wp-adminify-options-panel/)**: Get access to 10 modern WordPress Dashboard UI templates with WP Adminify Plugin. You have the ability to create your WP Admin Panel Templates by using the option panel. You can change Admin menu color, background color, typography, body font, body background, and many more. You can also change any button color with hover effects too.
 
+3. **[Post type & Media Folders](https://wpadminify.com/media-folders/)**: This Folder plugin can help you to organize your media, post, page, product, music, photograph, portfolio, service, and any post type. WordPress media library organization is a challenge for users. Now you can easily manage unlimited photographs in different folders. You will see the power of a real media library after installing this WordPress folder module. You can create an unlimited folder and upload an unmetered amount of items to the folder. Of course it depends on your server space and speed. Also, it’s easy to rename and delete all unwanted folders from your Dashboard. After organizing your media or post type, you can use the folder sort system to filter and find your desired folder. Create a subfolder under a parent folder too.
 
-3. [Google Pagespeed Insights](https://wpadminify.com/google-pagespeed-insights/): Google Pagespeed Insights is a tool that helps you to find out issues for better page speed. WP Adminify integrated Google lighthouse inside this module, it will provide you an in-depth page optimization suggestions for a fast page.
+4. **[Admin Columns Customizer](https://wpadminify.com/admin-columns/)**: Manage WordPress Admin column with this Plugin. You can access some custom Column like Post Id, Post Counter, wordcount, Featured Image, Show ID on Admin, and many more. Not only this, but the admin column supports ACF (Advanced custom field), Metabox, Pods Content framework too. Customize User column, Taxonomy column, Category columns, and get a perfect overview of your admin panel. You can customize the width for each admin column and  enhance the beauty of the admin interface.
 
+5. **[WordPress Login Customizer](https://wpadminify.com/login-customizer/)**: Customization of WordPress admin login screen was never so easy then before. WP Adminify comes with the best WordPress admin login customizer plugin, that offers you to add a logo, customize logo type, customize login page error messages, copyright text, placeholder text, label text, and many more.
 
-4. [Disable Admin Notices](https://wpadminify.com/admin-notices/): Do you know what it's like when a plugin notifies you to upgrade to the paid version, collects your technical data & then shows a never-ending onslaught of notifications? Maybe it interrupts your work with WordPress? With the help of disable comments module, you can get rid of all notice in a second.
+6. **[Redirect URLs](https://wpadminify.com/modules/redirect-urls/)**: Changing admin login page links is super easy with the WP Adminify plugin. It has the feature to rename or rewrite your wp admin page URL. Create a custom admin url to login and redirect all users to a specific page who is trying to login your dashboard via default WordPress login url. Using this WordPress Admin plugin can hide your sensitive data, widget, info from your WordPress Dashboard.
 
+7. **[Disable Admin Notices](https://wpadminify.com/admin-notices/)**: Getting automatic promotional notices or notifications from your active plugin or theme seems annoying. Luckily there is a way to disable admin notices, disable core updates, hide warnings, disable plugin update, hide update nags, etc. This Admin notice module creates a separate “Notice” page under Dashboard. Your all hidden notification will be stored in this page.
 
-5. [Dashboard Menu Editor](https://wpadminify.com/menu-editor/): If you're looking to edit the admin menu, then you should try this Admin Menu Editor by WP Adminify. With just a few clicks, you can change user role permissions, edit default text, URL, and icon.
+8. **[Dashboard Menu Editor](https://wpadminify.com/menu-editor/)**: Have you ever wanted to rearrange the admin menu to suit your needs, but couldn't find the right plugin? Well, the Admin Menu Editor lets you do just that! It gives you complete control over what is shown on your WordPress site's Dashboard. You have the option to add a new custom menu in WordPress Dashboard and Add separator to any existing Admin menu items. Of course, you can change the admin menu item text, change admin menu URL, change admin menu items icons, select user role to show or hide specific WordPress Admin menu items.
 
+9. **Admin bar editor UPCOMING**: Customizing the WordPress admin toolbar is the perfect way to give the user a more personalized look and experience. The WordPress Admin bar came with a standard look and was useful for most WordPress users. But sometimes, it’s necessary to customize the WordPress Admin bar. Because, the standard layout doesn’t suit the needs of every WordPress user. When you customize your own WordPress Admin bar, you can add in options that you need and remove all unwanted options that are not required. In this Admin bar Editor plugin you can customize the Admin bar and specify different options for user roles. Add new Admin bar menu items and easily hide all unwanted admin bar menu items. You can also set custom icons and rename menu item text for all existing Amin bar options.
 
-6. [WordPress Login Customizer](https://wpadminify.com/login-customizer/): Login Customizer by WP Adminify comes with many customization settings to personalize your WordPress login page. You can change the style, layout, typography and even some of its textual elements like label, placeholder or error messages too.
+10. **User Role Editor UPCOMING**: If you're looking for an easy way to edit user roles and capabilities, then you should take a look at the User Role Editor WordPress plugin. It allows you to edit users and their capabilities with just a few clicks of the mouse. You can add custom user roles, add user role capabilities, customize default user roles capabilities with this user role editor plugin by WP Adminify.
 
+11. **[Dashboard & Welcome Widget](https://wpadminify.com/dashboard-welcome-widgets/)**: This plugin allows you to add new custom dashboard widgets to your WordPress Dashboard. You can add content via default WordPress Editor, Shortcode, Video, Icon, RSS Feed, Script. With the help of script , you can input raw code in your WordPress Dashboard widget. The widgets can be filtered by user roles, that means - you can easily hide your desired WordPress Dashboard widget for specific user roles. Add unlimited Custom Dashboard widgets and if you don’t like to manually add widget one by one, just click on the duplicate button - it will clone your desired WordPress Dashboard widget.
 
-7. [WordPress Activity Logs](https://wpadminify.com/activity-logs/): If you want to track every event happening on your WordPress website, you need to use the WP Adminify plugin. It's like a hidden security camera that tracks what happens in the pages, posts, etc, and tells you exactly who did what.
+12. **[Light & Dark Mode](https://wpadminify.com/dark-mode/)**: Set schedule dark mode on specific type or operating system. When your OS is in dark mode, your website dashboard automatically turns dark. You can customize the logo for light and dark mode too.
 
+13. **[Header / Footer Script](https://wpadminify.com/header-footer-scripts/)**: You don’t have to edit the theme’s functions.php file to add any Style or Script, because we have a special Header & Footer scripts plugin that allows you to add unlimited snippets in your Website. Our handy Header Footer Snippet module helps you to add code like Google Analytics, custom CSS, FB Pixel and more. Forget theme file customization to do this simple task. You can add Custom CSS and Custom JS code for selected page, post, post types, or entire site too. Not only this but also can select where you like to place your code like header, footer, body. Select desktop or mobile if you like to write response custom css or JS code.
 
-8. [Disable Comments for WordPress](https://wpadminify.com/disable-comments/): Spammers always love the comment form. You can disable the comment form website URL field and disable link in the comment form, author URL too. With a single click, you can get rid of all comment form on your website.
+14. **[Quick Floating Menu](https://wpadminify.com/quick-menu/)**: WordPress Floating Menu is a free WordPress plugin that will make your website Dashboard easier to use. It allows you to place your important options on the bottom right corner. It will float on your entire WordPress Dashboard. This is great for users to access necessary options quickly. You can add an unlimited Quick Floating menu for your WordPress Dashboard by using WP Adminify plugin. You can customize the icon, URL, for your quick menu. To understand what menu you are modifying, we have an option to input your menu item name.
 
+15. **[Menu Duplicator for WordPress](https://wpadminify.com/menu-duplicator/)**: Duplicate your existing WordPress menu or menu items. If you are managing a huge menu for your Website, then adding new menu items or arranging a new menu for a specific page with little customization seems complex. For example, imagine you have 50+ menu items in your Website Menu. Now you need to add a new menu item in the middle of your existing menu. If you add a new custom menu item, then it will be placed at the very bottom of your menu. Drag and drop seems boring in this scenario, you can easily duplicate menu items inside your existing menu and arrange it. The menu duplicator for WordPress plugin interface is modern, you just need to click on a single button and your menu or menu item will be duplicated instantly.
 
-9. [Notification Bar for WordPress](https://wpadminify.com/notification-bar/): Notification Bar by WP Adminify enables the admin to create notification bars in the top or bottom position for the full site or page or post. The notification bar features a text message, and a button (optional). it can be configured to show on desktop and mobile devices. You can use it as a cookie notice by defining the position at the bottom.
+16. **[WordPress Activity Logs](https://wpadminify.com/activity-logs/)**: WordPress Activity Log is a powerful plugin that provides administrators with real-time logs of all user activity that are happening on their website. The plugin stores every single data from post, page, media, comment, post type, theme, plugin, and other necessary options. You can filter user role or user based data too. The rich filter system will allow you to find your specific activity logs data within a few seconds. The WordPress Activity Log plugin will help you to prevent spam by checking the overall activity of your website.
 
+17. **[WordPress Post Duplicator](https://wpadminify.com/post-duplicator/)**: Duplicate Post is a plugin that allows you to make an exact duplicate of a selected post. Custom post types are supported, along with custom taxonomies and custom fields. The plugin works by simply hovering over a post in the edit page and clicking on the ‘Adminify Duplicate’ option. You can define what post type you like to duplicate, by default you will see Post Duplicator for Page and Post only. If you have any custom post type on your website, then just select those post types from the post duplicator option panel and you are ready to go.
 
-10. [Dashboard & Welcome Widget](https://wpadminify.com/dashboard-welcome-widgets/): Input text, icon, video, shortcode, RSS feed content inside your Dashboard widget. The welcome widget can be customized in the normal text editor or Elementor page builder.
+18. **[Admin Pages For WordPress](https://wpadminify.com/admin-pages/)**: Create custom admin pages in WordPress Dashboard by this plugin. It will help you to edit your Admin page by any page builder plugin. You can show or hide custom page titles, add custom CSS or JS script, hide your custom admin page from specific user roles and many more. Configuration is super easy, all you have to do is select where you like to showcase your custom admin page and it will be placed on your desired location properly. You can create a top level menu with this Custom admin page module or insert as a subpage under any existing admin menu items.
 
+18. **[Post Type order module](https://wpadminify.com/post-types-order/)**: Post type order is a very simple WordPress plugin that allows you to order any post, page or post type via drag and drop sortable JavaScript. There is no extra configuration except the post type selector. You have to select all post types where you like to enable the post types order system.
 
-11. [Header / Footer Script](https://wpadminify.com/header-footer-scripts/): You can just use some CSS and JS codes to customize your WordPress site without modifying any other plugin or theme files. It has options to enable snippets for specific devices, pages, posts, taxonomy pages.
+19. **[Server Information](https://wpadminify.com/server-information/)**: WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file. Get Information – phpinfo, mysql, php, server, serverinfo, info, information, memcached, memcache etc.
 
+20. **[Disable Comments for WordPress](https://wpadminify.com/disable-comments/)**: Spammers always love the comment form. You can disable the comment form website URL field and disable link in the comment form, author URL too. With a single click, you can get rid of all comment forms on your website.
 
-12. [Quick Floating Menu](https://wpadminify.com/quick-menu/): With the help of floating dashboard quick menu, you can arrange your necessary pages here. No matter where you navigate in your dashboard, it will be always accessible.
+21. **[Google Pagespeed Insights](https://wpadminify.com/google-pagespeed-insights/)**: Google Pagespeed Insights is a tool that helps you to find out issues for better page speed. WP Adminify integrated Google lighthouse inside this module, it will provide you in-depth page optimization suggestions for a fast page.
 
+22. **[Admin Menu Customization](https://wpadminify.com/kb/dashboard-menu-settings/)**: Using the WP Adminify option panel you can set the Horizontal or Vertical Admin menu on your WordPress Dashboard. That’s not the end, you can define accordion, toggle type for the admin menu items. It provides you the option to customize your menu typography, color, admin menu font, padding and many more.
 
-13. [Menu Duplicator for WordPress](https://wpadminify.com/menu-duplicator/): Duplicating a full menu or specific menu item is super easy with WP Adminify. Within a single click, you can duplicate any menu or menu item. After duplicate just customizes it to your needs.
+23. **[Admin Bar Customization](https://wpadminify.com/kb/wp-admin-bar/)**: Use your imagination to create different types of admin bars based on user role. You can add new admin bar items, hide default admin bar items, create submenu under any existing admin bar menu and so on. There you can modify both the back-end and front-end admin bar.
 
+24. **[Dashboard Custom CSS / JS]()**: You can just use some CSS and JS codes to customize your WordPress site without modifying any other plugin or theme files. It has options to enable snippets for specific devices, pages, posts, taxonomy pages.
 
-14. [Admin Pages For WordPress](https://wpadminify.com/admin-pages/): Admin page module can help you to create parent or sub-pages under any existing dashboard menu item. You can design your custom admin page using any page builder like Visual composer, Elementor, Oxygen, etc.
+25. **[WP Adminify White Label](https://wpadminify.com/kb/wp-adminify-options-panel/)**: WP Adminify offers White label for the plugin. You can easily rebrand the plugin with your agency or website name, logo, and other information.
 
+26. **[Notification Bar for WordPress](https://wpadminify.com/notification-bar/)**: Notification Bar by WP Adminify enables the admin to create notification bars in the top or bottom position for the full site or page or post. The notification bar features a text message, and a button (optional). it can be configured to show on desktop and mobile devices. You can use it as a cookie notice by defining the position at the bottom.
 
-15. [WordPress Post Duplicator](https://wpadminify.com/post-duplicator/): Do you like to create a different page or post in the same layout but with different content? Arranging a page or post from sketch is painful and time-consuming. Here Post Duplicator by WP Adminify can help you. Within a single click, you will get a full clone of your main page or post or post type.
-
-
-16. [WordPress Sidebar Generator](https://wpadminify.com/custom-sidebar/): Create unlimited WordPress sidebar. Input title, description for your sidebar and sort them anytime.
-
-
-17. [Post Type order module](https://wpadminify.com/post-types-order/): It's a powerful module that helps you to sort or order any type of post type. Not only post type but also it works for media and taxonomy order too. You can prevent different user roles to order post types too.
-
-
-18. [Server Information](https://wpadminify.com/server-information/): WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file. Get Informations - phpinfo, mysql, php, server, serverinfo, info, information, memcached, memcache etc.
-
-19. [Light & Dark Mode](https://wpadminify.com/dark-mode/): Set schedule dark mode on specific type or operating system. When your OS will be on dark mode, your website dashbaord automatically turn into dark. You can customize the logo for light and dark mode too.
-
-20. WordPress Admin Theme: WP Adminify comes with some pre built Admin Theme. From the Customize option, you can select your desire color palate to see instant changes.
+27. **[WordPress Sidebar Generator](https://wpadminify.com/custom-sidebar/)**: Create an unlimited WordPress sidebar. Input title, and description for your sidebar and sort them anytime. WordPress Sidebar Generator by WP Adminify works fine for both Classic Widgets and Gutenberg Widget layouts.
 
 
 == More Key Features by WP Adminify ==
@@ -382,6 +382,9 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.0.4 (26-10-2022)=
+* Fixed: Menu Editor 'render_menu_editor_header()' error issue fixed
+
 = 3.0.3 (17-10-2022)=
 * Fixed: Folders Drag and drop issue fixed
 * Fixed: Missing Multisite styles for Network settings issue fixed

@@ -38,8 +38,11 @@ class AdminifyPromo
         add_action( 'network_admin_notices', [ $this, 'jltwp_adminify_latest_update_details' ], 10 );
         add_action( 'admin_notices', [ $this, 'jltwp_adminify_review_notice_generator' ], 10 );
         add_action( 'admin_notices', [ $this, 'jltwp_adminify_upgrade_pro_notice_generator' ], 10 );
+        add_action( 'admin_notices', [ $this, 'jltwp_adminify_upgrade_pro_notice_popup' ], 10 );
         // Black Friday & Cyber Monday Offer
         add_action( 'admin_notices', [ $this, 'jltwp_adminify_black_friday_cyber_monday_deals' ] );
+        // Halloween Offer
+        add_action( 'admin_notices', [ $this, 'jltwp_adminify_halloween_deals' ] );
         // Styles
         add_action( 'admin_print_styles', [ $this, 'jltwp_adminify_admin_notice_styles' ] );
     }
@@ -92,6 +95,129 @@ class AdminifyPromo
         $this->jltwp_adminify_notice_footer();
     }
     
+    public function jltwp_adminify_crown_icon()
+    {
+        $svg_icon = '<svg width="43" height="38" viewBox="0 0 43 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="42.3448" height="38" rx="12" fill="url(#paint0_linear_3851_7357)"/>
+            <path d="M28.4345 25.75H13.9103C13.6031 25.75 13.3517 26.0031 13.3517 26.3125V27.4375C13.3517 27.7469 13.6031 28 13.9103 28H28.4345C28.7417 28 28.9931 27.7469 28.9931 27.4375V26.3125C28.9931 26.0031 28.7417 25.75 28.4345 25.75ZM30.669 14.5C29.7438 14.5 28.9931 15.2559 28.9931 16.1875C28.9931 16.4371 29.049 16.6691 29.1467 16.8836L26.619 18.4094C26.0813 18.7328 25.3865 18.55 25.0758 18.0016L22.2303 12.9883C22.6039 12.6789 22.8483 12.2148 22.8483 11.6875C22.8483 10.7559 22.0976 10 21.1724 10C20.2472 10 19.4966 10.7559 19.4966 11.6875C19.4966 12.2148 19.741 12.6789 20.1145 12.9883L17.2691 18.0016C16.9583 18.55 16.26 18.7328 15.7259 18.4094L13.2016 16.8836C13.2959 16.6727 13.3552 16.4371 13.3552 16.1875C13.3552 15.2559 12.6046 14.5 11.6794 14.5C10.7541 14.5 10 15.2559 10 16.1875C10 17.1191 10.7506 17.875 11.6759 17.875C11.7666 17.875 11.8574 17.8609 11.9447 17.8469L14.469 24.625H27.8759L30.4001 17.8469C30.4874 17.8609 30.5782 17.875 30.669 17.875C31.5942 17.875 32.3448 17.1191 32.3448 16.1875C32.3448 15.2559 31.5942 14.5 30.669 14.5Z" fill="#FB0066"/>
+            <defs>
+            <linearGradient id="paint0_linear_3851_7357" x1="0" y1="0" x2="42.9298" y2="37.3272" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFF3B4"/>
+            <stop offset="1" stop-color="#FFFCF0" stop-opacity="0.35"/>
+            </linearGradient>
+            </defs>
+            </svg>';
+        return $svg_icon;
+    }
+    
+    public function jltwp_adminify_admin_upgrade_pro_notice_popup( $notice_key )
+    {
+        if ( !self::is_admin_notice_active( $notice_key ) ) {
+            return;
+        }
+        // Place popup image here as well at the alt value.
+        $campaign_image_data = [
+            'url' => WP_ADMINIFY_ASSETS_IMAGE . 'popup.jpeg',
+            'alt' => 'WP Adminify Pro',
+        ];
+        $this->jltwp_adminify_popup_header( $notice_key, $campaign_image_data );
+        ?>
+
+        <h4> <?php 
+        echo  $this->jltwp_adminify_crown_icon() ;
+        ?> <?php 
+        echo  __( 'Upgrade to', 'adminify' ) ;
+        ?> </h4>
+        <h3>
+            <?php 
+        echo  sprintf( __( '%1s <span>%2s</span>', 'adminify' ), __( 'WP Adminify', 'adminify' ), __( 'Pro', 'adminify' ) ) ;
+        ?>
+        </h3>
+
+        <p>
+            <?php 
+        echo  __( 'Get Access to exclusive Modules & Unlock all features to Customize the Dashboard.', 'adminify' ) ;
+        ?>
+        </p>
+        <ul class="list-items">
+            <?php 
+        echo  sprintf(
+            __( '<li><span>System Dark Mode</span> will change Website\'s Color mode based on System Preferences.</li>', 'adminify' ),
+            __( '<li>Change the <span>Login Page URL</span> & Redirect unwanted wp-admin visitors to specific pages.</li>', 'adminify' ),
+            __( '<li><li>Add <span>Custom Admin Menu</span>, Submenu, & <span>Separator</span> by using our Menu Editor Module.</li>', 'adminify' ),
+            __( '<li>More <span>Typography & Color Options</span> to create a better Custom WordPress Dashboard.</li>', 'adminify' )
+        ) ;
+        ?>
+        </ul>
+
+    <?php 
+        $this->jltwp_adminify_popup_footer();
+    }
+    
+    public function jltwp_adminify_popup_header( $notice_key, $campaign_image_data )
+    {
+        ?>
+        <div data-dismissible="<?php 
+        echo  esc_attr( $notice_key ) ;
+        ?>" id="<?php 
+        echo  esc_attr( $notice_key ) ;
+        ?>" class="notice is-dismissible upgrade-pro-popup">
+            <div class="upst-body">
+                <div class="col">
+                    <img src="<?php 
+        echo  esc_url( $campaign_image_data['url'] ) ;
+        ?>" alt="<?php 
+        echo  esc_url( $campaign_image_data['alt'] ) ;
+        ?>">
+                </div>
+                <div class="col">
+                    <div class="content-body">
+                    <?php 
+    }
+    
+    public function jltwp_adminify_popup_footer()
+    {
+        ?>
+                        <a href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" class="button adminify-sure-do-btn is-warning mt-4 upgrade-btn pt-1 pb-1 pr-4 pl-4 upgrade-button" target="_blank">
+                            <?php 
+        echo  __( 'Upgrade to Pro', 'adminify' ) ;
+        ?>
+                            &nbsp;<?php 
+        //echo $this->jltwp_adminify_crown_icon();
+        ?>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="upst-footer">
+                <ul>
+                    <li>
+                        <a href="https://wpadminify.com/support-forum/" target="_blank">
+                            <?php 
+        echo  __( 'Support', 'adminify' ) ;
+        ?>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wpadminify.com/docs/" target="_blank">
+                            <?php 
+        echo  __( 'Documentation', 'adminify' ) ;
+        ?>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wpadminify.com/contact/" target="_blank">
+                            <?php 
+        echo  __( 'Request Features', 'adminify' ) ;
+        ?>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    <?php 
+    }
+    
     public function jltwp_adminify_admin_upgrade_pro_notice( $notice_key )
     {
         if ( !self::is_admin_notice_active( $notice_key ) ) {
@@ -115,10 +241,26 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>', 'adminify' ),
-            __( "Unlock all possiblities - Schedule Dark Mode, hide all Admin Notices, Pagespeed Insights, unlock Folders etc.. <br>", 'adminify' ),
-            __( '50% Huge Discount for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>', 'adminify' ),
-            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM50</strong>", 'adminify' )
+            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>', 'adminify' ),
+            __( "Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard. <br>", 'adminify' ),
+            __( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>', 'adminify' ),
+            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM25</strong>", 'adminify' )
+        ) ;
+        $this->jltwp_adminify_notice_footer();
+    }
+    
+    // Halloween Offer
+    public function jltwp_adminify_admin_halloween_notice( $notice_key )
+    {
+        if ( !self::is_admin_notice_active( $notice_key ) ) {
+            return;
+        }
+        $this->jltwp_adminify_notice_header( $notice_key );
+        echo  sprintf(
+            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>', 'adminify' ),
+            __( "Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard.<br>", 'adminify' ),
+            __( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Halloween Deals</span><br>', 'adminify' ),
+            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>SPOOKY25</strong>", 'adminify' )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -287,7 +429,7 @@ class AdminifyPromo
     public function jltwp_adminify_admin_notice_styles()
     {
         $jltwp_adminify_promo_css = '';
-        $jltwp_adminify_promo_css .= '.wp-adminify-review-notice .notice-dismiss{padding:0 0 0 26px}.wp-adminify-notice .adminify-update-head{margin:0}.wp-adminify-notice .adminify-update-head span{font-size:.9em}.wp-adminify-notice .adminify-changes-list{padding-left:.5em}.wp-adminify-review-notice .notice-dismiss:before{display:none}.wp-adminify-review-notice.wp-adminify-review-notice{background-color:#fff;border-radius:3px;border-left:4px solid transparent;display:flex;align-items:center;padding:10px 10px 10px 0}.wp-adminify-review-notice .wp-adminify-review-thumbnail{width:160px;float:left;margin-right:20px;padding-top:20px;text-align:center;border-right:4px solid transparent}.wp-adminify-review-notice .wp-adminify-review-thumbnail img{vertical-align:middle}.wp-adminify-review-notice .wp-adminify-review-text{flex:0 0 1;overflow:hidden}.wp-adminify-review-notice .wp-adminify-review-text h3{font-size:24px;margin:0 0 5px;font-weight:400;line-height:1.3}.wp-adminify-review-notice .wp-adminify-review-text p{margin:0 0 5px}.wp-adminify-review-notice .wp-adminify-review-ul{margin:5px 0 0;padding:0}.wp-adminify-review-notice .wp-adminify-review-ul li{display:inline-block;margin:5px 15px 0 0}.wp-adminify-review-notice .wp-adminify-review-ul li a{display:inline-block;color:#4b00e7;text-decoration:none;padding-top:10px;position:relative}.wp-adminify-review-notice .wp-adminify-review-ul li a:not(.notice-dismiss) span.dashicons{font-size:17px;float:left;height:auto;width:auto;margin-right:3px}.wp-adminify #wpbody-content .wp-adminify-notice.adminify-review-notice-banner{background-color:#0347ff;border-left:0;padding-right:.5rem}.wp-adminify #wpbody-content .adminify-review-notice-banner .wp-adminify-notice-banner{-webkit-box-flex:0;-webkit-flex:0 0 100%;-ms-flex:0 0 100%;flex:0 0 100%}.wp-adminify-notice-banner .columns{margin-top:-2em!important;margin-bottom:-2em!important}.wp-adminify #wpbody-content .adminify-review-notice-banner .wp-adminify-review-notice{background-color:transparent;font-size:15px}.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice p{color:#fff;font-size:15px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-left-nav{margin:0}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-left-nav li{margin-bottom:5px}.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice .adminify-notice-left-nav a{color:#fff}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-left-nav a i{background-color:#fff;color:#0347ff;font-size:20px;height:26px;width:26px;line-height:26px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .upgrade-btn{background-color:#fff;border:1px solid #fff;color:#0347ff;font-size:16px;font-weight:800;border-radius:8px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .upgrade-btn:hover{border:1px solid #fff!important;background:#0347ff!important;color:#fff!important}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .upgrade-btn:focus{background-color:#fff}.adminify-review-notice-banner .adminify-logo{display:flex;margin:0 auto 1rem;max-width:135px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-social-icon i{background-color:#fff;height:40px;width:40px;line-height:40px;margin:3px}.adminify-review-notice-banner .adminify-logo{max-width:135px}.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice .adminify-rate-contents,.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice .adminify-rate-contents a{color:#fff}.wp-adminify .adminify-review-notice-banner .adminify-rating{direction:rtl}.wp-adminify .adminify-review-notice-banner .adminify-rating label{font-size:0;line-height:0}.wp-adminify .adminify-review-notice-banner .adminify-rate-contents i{font-size:14px;height:auto;width:auto;line-height:0;vertical-align:middle}.adminify-rating input{display:none!important}.adminify-rating:hover span i:before{content:"\\f154"}.adminify-rating span:hover i:before,.adminify-rating span:hover~span i:before{content:"\\f155"}.wp-adminify #wpbody-content .adminify-review-notice-banner .notice-dismiss{border-color:#fff}.wp-adminify #wpbody-content .adminify-review-notice-banner .notice-dismiss:before{color:#fff}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .adminify-sure-do-btn:hover{background-color:#00d1b2!important;border-color:transparent!important}';
+        $jltwp_adminify_promo_css .= '.wp-adminify-review-notice .notice-dismiss{padding:0 0 0 26px}.wp-adminify-notice .adminify-update-head{margin:0}.wp-adminify-notice .adminify-update-head span{font-size:.9em}.wp-adminify-notice .adminify-changes-list{padding-left:.5em}.wp-adminify-review-notice .notice-dismiss:before{display:none}.wp-adminify-review-notice.wp-adminify-review-notice{background-color:#fff;border-radius:3px;border-left:4px solid transparent;display:flex;align-items:center;padding:10px 10px 10px 0}.wp-adminify-review-notice .wp-adminify-review-thumbnail{width:160px;float:left;margin-right:20px;padding-top:20px;text-align:center;border-right:4px solid transparent}.wp-adminify-review-notice .wp-adminify-review-thumbnail img{vertical-align:middle}.wp-adminify-review-notice .wp-adminify-review-text{flex:0 0 1;overflow:hidden}.wp-adminify-review-notice .wp-adminify-review-text h3{font-size:24px;margin:0 0 5px;font-weight:400;line-height:1.3}.wp-adminify-review-notice .wp-adminify-review-text p{margin:0 0 5px}.wp-adminify-review-notice .wp-adminify-review-ul{margin:5px 0 0;padding:0}.wp-adminify-review-notice .wp-adminify-review-ul li{display:inline-block;margin:5px 15px 0 0}.wp-adminify-review-notice .wp-adminify-review-ul li a{display:inline-block;color:#4b00e7;text-decoration:none;padding-top:10px;position:relative}.wp-adminify-review-notice .wp-adminify-review-ul li a:not(.notice-dismiss) span.dashicons{font-size:17px;float:left;height:auto;width:auto;margin-right:3px}.wp-adminify #wpbody-content .wp-adminify-notice.adminify-review-notice-banner{background-color:#0347ff;border-left:0;padding-right:.5rem}.wp-adminify #wpbody-content .adminify-review-notice-banner .wp-adminify-notice-banner{-webkit-box-flex:0;-webkit-flex:0 0 100%;-ms-flex:0 0 100%;flex:0 0 100%}.wp-adminify-notice-banner .columns{margin-top:-2em!important;margin-bottom:-2em!important}.wp-adminify #wpbody-content .adminify-review-notice-banner .wp-adminify-review-notice{background-color:transparent;font-size:15px}.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice p{color:#fff;font-size:15px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-left-nav{margin:0}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-left-nav li{margin-bottom:5px}.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice .adminify-notice-left-nav a{color:#fff}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-left-nav a i{background-color:#fff;color:#0347ff;font-size:20px;height:26px;width:26px;line-height:26px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .upgrade-btn{background-color:#fff;border:1px solid #fff;color:#0347ff;font-size:16px;font-weight:800;border-radius:8px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .upgrade-btn:hover{border:1px solid #fff!important;background:#0347ff!important;color:#fff!important}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .upgrade-btn:focus{background-color:#fff}.adminify-review-notice-banner .adminify-logo{display:flex;margin:0 auto 1rem;max-width:135px}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-social-icon i{background-color:#fff;height:40px;width:40px;line-height:40px;margin:3px}.adminify-review-notice-banner .adminify-logo{max-width:135px}.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice .adminify-rate-contents,.wp-adminify #wpbody-content .adminify-review-notice-banner #wp-adminify-bfcm-upgrade-notice .adminify-rate-contents a{color:#fff}.wp-adminify .adminify-review-notice-banner .adminify-rating{direction:rtl}.wp-adminify .adminify-review-notice-banner .adminify-rating label{font-size:0;line-height:0}.wp-adminify .adminify-review-notice-banner .adminify-rate-contents i{font-size:14px;height:auto;width:auto;line-height:0;vertical-align:middle}.adminify-rating input{display:none!important}.adminify-rating:hover span i:before{content:"\\f154"}.adminify-rating span:hover i:before,.adminify-rating span:hover~span i:before{content:"\\f155"}.wp-adminify #wpbody-content .adminify-review-notice-banner .notice-dismiss{border-color:#fff}.wp-adminify #wpbody-content .adminify-review-notice-banner .notice-dismiss:before{color:#fff}.wp-adminify #wpbody-content .adminify-review-notice-banner .adminify-notice-middle .adminify-sure-do-btn:hover{background-color:#00d1b2!important;border-color:transparent!important} .upgrade-pro-popup {max-width: 850px;width: 100%;gap: 15px;background: #fff;border-radius: 5px !important;margin: 80px 20px !important;padding: 40px !important;position: absolute !important;z-index: 9999;left: 30%;top: 1%;transform: translate(-30%, -2%);-webkit-box-shadow: 0px 0px 54px 0px rgb(20 20 42 / 7%) !important;box-shadow: 0px 0px 54px 0px rgb(20 20 42 / 7%) !important;}.upgrade-pro-popup .upst-body{display:flex;}.upgrade-pro-popup .col{flex-basis:50%;}.upgrade-pro-popup .col:nth-child(1){padding-right: 20px;padding-top: 90px;}.upgrade-pro-popup .col:nth-child(1) img{max-width:100%;}.upgrade-pro-popup .col:nth-child(2){padding-left: 20px;}.upgrade-pro-popup .upst-body .content-body{color: rgba(78, 75, 102, 0.72);}.upgrade-pro-popup .upst-body .content-body h4{display:flex;color: #FB0066;margin-bottom: 10px;letter-spacing: 1px;gap: 10px;font-size: 22px;line-height: 32px;}.upgrade-pro-popup .upst-body .content-body h4 i {background: #ffff004a;padding: 5px 9px;border-radius: 5px;font-size: 16px;text-align: center;line-height: 24px;width:39px;}.upgrade-pro-popup .upst-body .content-body h3{color: #14142B;letter-spacing: 1px;font-size:28px;}.upgrade-pro-popup .upst-body .content-body h3 span{color: #0347ff;}.upgrade-pro-popup .upst-body .content-body p{font-weight: normal !important;line-height: 22px !important;font-size: 16px !important;}.upgrade-pro-popup .upst-body .content-body ul li {margin: 10px 0;line-height: 22px;padding-left: 30px;}.upgrade-pro-popup .upst-body .content-body ul li:before {color: #fff;top: 2px;left: 1px;font-size: 17px;}.upgrade-pro-popup .upst-body .content-body ul li:after {position: absolute;content: "";background: #00BA88;border-radius: 50px;width: 18px;height: 18px;top: 3px !important;left: 1px;}.upgrade-pro-popup .upst-body .content-body ul li span{color: #14142B !important;}.upgrade-pro-popup .upst-body .content-body .upgrade-btn {background: #0347ff;color: #fff;font-size: 16px;border:0 !important;border-radius: 6px;}.upgrade-pro-popup .upst-body .content-body .upgrade-btn:hover {color: #fff !important;}.upgrade-pro-popup .upst-footer ul{display: flex;padding-top:60px;width: 60%;margin: 0 auto;justify-content: space-between;}.upgrade-pro-popup ul li{position: relative;list-style: none;padding-left: 25px;}.upgrade-pro-popup ul li:before{position: absolute;content:"\\f15e";font-family: dashicons;font-size: 19px;left: 0;top: 0;z-index: 1;}.upgrade-pro-popup .upst-footer ul li a{color: rgba(78, 75, 102, 0.72) !important;}.upgrade-pro-popup .upst-footer ul li a:hover{color: #0347FF !important;}.upgrade-pro-popup .upst-footer ul li:before{font-size: 22px;color: #00BA88;}.upgrade-pro-popup .notice-dismiss {border: 0 !important;outline: none !important;background: transparent !important;}.upgrade-pro-popup .notice-dismiss:before{content: "\\00d7" !important;font-size: 30px !important;height: 22px !important;width: 22px !important;color: rgba(78, 75, 102, 0.72) !important;}@media only screen and (max-width: 1110px) {.upgrade-pro-popup {max-width: 90%;}}@media only screen and (max-width: 960px) {.upgrade-pro-popup {max-width: 80%;}.upgrade-pro-popup .upst-body {display: block;}.upgrade-pro-popup .col:nth-child(1) {padding: 0;margin-bottom: 40px;}.upgrade-pro-popup .col:nth-child(2){padding:0}.upgrade-pro-popup .upst-footer ul {width: 80%;padding-top: 40px;}}@media only screen and (max-width: 768px) {.upgrade-pro-popup .upst-footer ul {width: 100%;display:block;}}@media only screen and (max-width: 600px) {.upgrade-pro-popup {padding: 40px 20px 30px !important;}}';
         $jltwp_adminify_promo_css = preg_replace( '#/\\*.*?\\*/#s', '', $jltwp_adminify_promo_css );
         $jltwp_adminify_promo_css = preg_replace( '/\\s*([{}|:;,])\\s+/', '$1', $jltwp_adminify_promo_css );
         $jltwp_adminify_promo_css = preg_replace( '/\\s\\s+(.*)/', '$1', $jltwp_adminify_promo_css );
@@ -317,6 +459,15 @@ class AdminifyPromo
         }
     }
     
+    public function jltwp_adminify_upgrade_pro_notice_popup()
+    {
+        $jltwp_adminify_activation_time = get_option( 'jltwp_adminify_activation_time' );
+        $diff_days = $this->get_diff_days( $jltwp_adminify_activation_time );
+        if ( $diff_days >= 12 ) {
+            $this->jltwp_adminify_admin_upgrade_pro_notice_popup( 'wp-adminify-offer-popup-12' );
+        }
+    }
+    
     public function jltwp_adminify_upgrade_pro_notice_generator()
     {
         $this->jltwp_adminify_admin_upgrade_pro_notice( 'wp-adminify-review-20' );
@@ -325,13 +476,26 @@ class AdminifyPromo
     public function jltwp_adminify_black_friday_cyber_monday_deals()
     {
         $today = date( "Y-m-d" );
-        $start_date = '2021-11-20';
-        $expire_date = '2021-12-30';
+        $start_date = '2022-11-23';
+        $expire_date = '2022-11-30';
         $today_time = strtotime( $today );
         $start_time = strtotime( $start_date );
         $expire_time = strtotime( $expire_date );
         if ( $today_time >= $start_time && $today_time <= $expire_time ) {
-            $this->jltwp_adminify_admin_black_friday_cyber_monday_notice( 'wp-adminify-bfcm-2021' );
+            $this->jltwp_adminify_admin_black_friday_cyber_monday_notice( 'wp-adminify-bfcm-2022' );
+        }
+    }
+    
+    public function jltwp_adminify_halloween_deals()
+    {
+        $today = date( "Y-m-d" );
+        $start_date = '2022-10-27';
+        $expire_date = '2022-11-07';
+        $today_time = strtotime( $today );
+        $start_time = strtotime( $start_date );
+        $expire_time = strtotime( $expire_date );
+        if ( $today_time >= $start_time && $today_time <= $expire_time ) {
+            $this->jltwp_adminify_admin_halloween_notice( 'wp-adminify-hlwn-2022' );
         }
     }
 
