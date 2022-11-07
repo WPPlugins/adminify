@@ -50,7 +50,7 @@ if ( !class_exists( 'Modules' ) ) {
          */
         public function module_fields( &$modules_fields )
         {
-            $modules_fields[] = array(
+            $modules_fields[] = [
                 'id'         => 'admin_ui',
                 'type'       => 'switcher',
                 'title'      => __( 'Adminify UI', 'adminify' ),
@@ -59,8 +59,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'admin_ui' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'folders',
                 'type'       => 'switcher',
                 'title'      => __( 'Folders', 'adminify' ),
@@ -69,8 +69,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'folders' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'login_customizer',
                 'type'       => 'switcher',
                 'title'      => __( 'Login Customizer', 'adminify' ),
@@ -79,8 +79,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'login_customizer' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'admin_notices',
                 'type'       => 'switcher',
                 'title'      => __( 'Admin Notices', 'adminify' ),
@@ -89,8 +89,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'admin_notices' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'admin_columns',
                 'type'       => 'switcher',
                 'title'      => __( 'Admin Columns', 'adminify' ),
@@ -99,8 +99,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'admin_columns' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'menu_editor',
                 'type'       => 'switcher',
                 'title'      => __( 'Menu Editor', 'adminify' ),
@@ -109,8 +109,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'menu_editor' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'dashboard_widgets',
                 'type'       => 'switcher',
                 'title'      => __( 'Dashboard & Welcome Widget', 'adminify' ),
@@ -119,8 +119,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'dashboard_widgets' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'pagespeed_insights',
                 'type'       => 'switcher',
                 'title'      => __( 'Pagespeed Insights', 'adminify' ),
@@ -129,8 +129,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'pagespeed_insights' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'custom_css_js',
                 'type'       => 'switcher',
                 'title'      => __( 'Header/Footer Scripts', 'adminify' ),
@@ -139,8 +139,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'custom_css_js' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'quick_menu',
                 'type'       => 'switcher',
                 'title'      => __( 'Quick Menu', 'adminify' ),
@@ -149,8 +149,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'quick_menu' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'menu_duplicator',
                 'type'       => 'switcher',
                 'title'      => __( 'Menu Duplicator', 'adminify' ),
@@ -159,8 +159,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'menu_duplicator' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'notification_bar',
                 'type'       => 'switcher',
                 'title'      => __( 'Notification Bar', 'adminify' ),
@@ -169,8 +169,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'notification_bar' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'activity_logs',
                 'type'       => 'switcher',
                 'title'      => __( 'Activity Logs', 'adminify' ),
@@ -179,8 +179,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'activity_logs' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'post_duplicator',
                 'type'       => 'switcher',
                 'title'      => __( 'Post Duplicator', 'adminify' ),
@@ -189,8 +189,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'post_duplicator' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'admin_pages',
                 'type'       => 'switcher',
                 'title'      => __( 'Admin Pages', 'adminify' ),
@@ -199,8 +199,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'admin_pages' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'sidebar_generator',
                 'type'       => 'switcher',
                 'title'      => __( 'Sidebar Generator', 'adminify' ),
@@ -209,8 +209,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'sidebar_generator' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'post_types_order',
                 'type'       => 'switcher',
                 'title'      => __( 'Post Types Order', 'adminify' ),
@@ -219,8 +219,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'post_types_order' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'server_info',
                 'type'       => 'switcher',
                 'title'      => __( 'Server Info', 'adminify' ),
@@ -229,8 +229,8 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'server_info' ),
-            );
-            $modules_fields[] = array(
+            ];
+            $modules_fields[] = [
                 'id'         => 'disable_comments',
                 'type'       => 'switcher',
                 'title'      => __( 'Disable Comments', 'adminify' ),
@@ -239,7 +239,7 @@ if ( !class_exists( 'Modules' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'disable_comments' ),
-            );
+            ];
         }
         
         public function jltwp_adminify_general_options()
@@ -250,12 +250,12 @@ if ( !class_exists( 'Modules' ) ) {
             $modules_fields = [];
             $this->module_fields( $modules_fields );
             // Modules Section
-            \ADMINIFY::createSection( $this->prefix, array(
+            \ADMINIFY::createSection( $this->prefix, [
                 'title'  => __( 'Modules', 'adminify' ),
                 'icon'   => 'fas fa-layer-group',
                 'class'  => 'wp-adminify-two-columns aminify-title-width-65',
                 'fields' => $modules_fields,
-            ) );
+            ] );
         }
     
     }

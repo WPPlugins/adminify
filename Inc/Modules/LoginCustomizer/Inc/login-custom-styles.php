@@ -50,7 +50,7 @@ class WP_Adminify_Custom_CSS
     
     public function getStyle()
     {
-        return printf( '<style id="wpadminify-customizer-custom-css">%s</style>', $this->getCSS() );
+        return '<style id="wpadminify-customizer-custom-css">' . esc_attr( $this->getCSS() ) . '</style>';
     }
 
 }
@@ -65,14 +65,16 @@ function getBoxedFormTemplates()
     ];
 }
 
-/* ==============================================
+/*
+ ==============================================
  * Change Logo Image
  * ============================================== */
 $image = $this->options['logo_image'];
 if ( $image && $image['url'] != '' ) {
     $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a', 'background-image', sprintf( 'url(%s)', $image['url'] ) );
 }
-/* ==============================================
+/*
+ ==============================================
  * Login title Style
  * ============================================== */
 $logo_settings = $this->options['logo_settings'];
@@ -85,16 +87,16 @@ foreach ( $modules as $module => $module_val ) {
         
         if ( $logo_settings == 'image-only' ) {
             if ( !empty($module_val['width']) ) {
-                $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a', 'width', $module_val['width'] . $module_val['unit'] . '!important' );
+                $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a', 'width', esc_attr( $module_val['width'] ) . esc_attr( $module_val['unit'] ) . '!important' );
             }
             if ( !empty($module_val['height']) ) {
-                $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a', 'height', $module_val['height'] . $module_val['unit'] . '!important' );
+                $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a', 'height', esc_attr( $module_val['height'] ) . esc_attr( $module_val['unit'] ) . '!important' );
             }
         }
         
         if ( $logo_settings == 'both' ) {
             if ( !empty($module_val['height']) ) {
-                $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a:before', 'height', $module_val['height'] . $module_val['unit'] . '!important' );
+                $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1 a:before', 'height', esc_attr( $module_val['height'] ) . esc_attr( $module_val['unit'] ) . '!important' );
             }
         }
     }
@@ -102,18 +104,18 @@ foreach ( $modules as $module => $module_val ) {
     // Logo Padding
     
     if ( jltwp_adminify()->can_use_premium_code__premium_only() && $module == 'logo_padding' ) {
-        $unit = ( empty($module_val['unit']) ? 'px' : $module_val['unit'] );
+        $unit = ( empty($module_val['unit']) ? 'px' : esc_attr( $module_val['unit'] ) );
         if ( !empty($module_val['top']) ) {
-            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-top', $module_val['top'] . $unit );
+            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-top', esc_attr( $module_val['top'] ) . $unit );
         }
         if ( !empty($module_val['right']) ) {
-            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-right', $module_val['right'] . $unit );
+            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-right', esc_attr( $module_val['right'] ) . $unit );
         }
         if ( !empty($module_val['bottom']) ) {
-            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-bottom', $module_val['bottom'] . $unit );
+            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-bottom', esc_attr( $module_val['bottom'] ) . $unit );
         }
         if ( !empty($module_val['left']) ) {
-            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-left', $module_val['left'] . $unit );
+            $customizer_css->addCSS( 'body.wp-adminify-login-customizer #login h1', 'padding-left', esc_attr( $module_val['left'] ) . $unit );
         }
     }
     
@@ -125,33 +127,34 @@ foreach ( $modules as $module => $module_val ) {
             $customizer_css->addCSS( $selector, 'color', $module_val['color'] );
         }
         if ( !empty($module_val['font-size']) ) {
-            $customizer_css->addCSS( $selector, 'font-size', $module_val['font-size'] . $module_val['unit'] );
+            $customizer_css->addCSS( $selector, 'font-size', esc_attr( $module_val['font-size'] ) . esc_attr( $module_val['unit'] ) );
         }
         if ( !empty($module_val['font-family']) ) {
-            $customizer_css->addCSS( $selector, 'font-family', $module_val['font-family'] );
+            $customizer_css->addCSS( $selector, 'font-family', esc_attr( $module_val['font-family'] ) );
         }
         if ( !empty($module_val['font-style']) ) {
-            $customizer_css->addCSS( $selector, 'font-style', $module_val['font-style'] );
+            $customizer_css->addCSS( $selector, 'font-style', esc_attr( $module_val['font-style'] ) );
         }
         if ( !empty($module_val['font-weight']) ) {
-            $customizer_css->addCSS( $selector, 'font-weight', $module_val['font-weight'] );
+            $customizer_css->addCSS( $selector, 'font-weight', esc_attr( $module_val['font-weight'] ) );
         }
         if ( !empty($module_val['letter-spacing']) ) {
-            $customizer_css->addCSS( $selector, 'letter-spacing', $module_val['letter-spacing'] . $module_val['unit'] );
+            $customizer_css->addCSS( $selector, 'letter-spacing', esc_attr( $module_val['letter-spacing'] ) . esc_attr( $module_val['unit'] ) );
         }
         if ( !empty($module_val['line-height']) ) {
-            $customizer_css->addCSS( $selector, 'line-height', $module_val['line-height'] . $module_val['unit'] );
+            $customizer_css->addCSS( $selector, 'line-height', esc_attr( $module_val['line-height'] ) . esc_attr( $module_val['unit'] ) );
         }
         if ( !empty($module_val['text-decoration']) ) {
-            $customizer_css->addCSS( $selector, 'text-decoration', $module_val['text-decoration'] );
+            $customizer_css->addCSS( $selector, 'text-decoration', esc_attr( $module_val['text-decoration'] ) );
         }
         if ( !empty($module_val['text-transform']) ) {
-            $customizer_css->addCSS( $selector, 'text-transform', $module_val['text-transform'] );
+            $customizer_css->addCSS( $selector, 'text-transform', esc_attr( $module_val['text-transform'] ) );
         }
     }
 
 }
-/* ==============================================
+/*
+ ==============================================
  * Login Page Background
  * ============================================== */
 $bg_type = $this->options['jltwp_adminify_login_bg_type'];
@@ -178,27 +181,27 @@ if ( $bg_type == 'color_image' ) {
         
         if ( !empty($bg_color) ) {
             if ( !empty($bg_color['background-color']) ) {
-                $customizer_css->addCSS( $selector, 'background', $bg_color['background-color'] );
+                $customizer_css->addCSS( $selector, 'background', esc_attr( $bg_color['background-color'] ) );
             }
             
             if ( !empty($bg_color['background-image']) && !empty($bg_color['background-image']['url']) ) {
                 if ( !empty($bg_color['background-color']) ) {
-                    $customizer_css->addCSS( $selector, 'background-color', $bg_color['background-color'] );
+                    $customizer_css->addCSS( $selector, 'background-color', esc_attr( $bg_color['background-color'] ) );
                 }
                 if ( !empty($bg_color['background-image']['url']) ) {
-                    $customizer_css->addCSS( $selector, 'background-image', sprintf( 'url(%s)', $bg_color['background-image']['url'] ) );
+                    $customizer_css->addCSS( $selector, 'background-image', sprintf( 'url(%s)', esc_attr( $bg_color['background-image']['url'] ) ) );
                 }
                 if ( !empty($bg_color['background-position']) ) {
-                    $customizer_css->addCSS( $selector, 'background-position', $bg_color['background-position'] );
+                    $customizer_css->addCSS( $selector, 'background-position', esc_attr( $bg_color['background-position'] ) );
                 }
                 if ( !empty($bg_color['background-repeat']) ) {
-                    $customizer_css->addCSS( $selector, 'background-repeat', $bg_color['background-repeat'] );
+                    $customizer_css->addCSS( $selector, 'background-repeat', esc_attr( $bg_color['background-repeat'] ) );
                 }
                 if ( !empty($bg_color['background-attachment']) ) {
-                    $customizer_css->addCSS( $selector, 'background-attachment', $bg_color['background-attachment'] );
+                    $customizer_css->addCSS( $selector, 'background-attachment', esc_attr( $bg_color['background-attachment'] ) );
                 }
                 if ( !empty($bg_color['background-size']) ) {
-                    $customizer_css->addCSS( $selector, 'background-size', $bg_color['background-size'] );
+                    $customizer_css->addCSS( $selector, 'background-size', esc_attr( $bg_color['background-size'] ) );
                 }
             }
         
@@ -208,11 +211,11 @@ if ( $bg_type == 'color_image' ) {
         
         if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($gradient_bg) ) {
             if ( !empty($gradient_bg['background-color']) ) {
-                $customizer_css->addCSS( $selector, 'background', $gradient_bg['background-color'] );
+                $customizer_css->addCSS( $selector, 'background', esc_attr( $gradient_bg['background-color'] ) );
             }
             
             if ( !empty($gradient_bg['background-color']) && !empty($gradient_bg['background-gradient-color']) ) {
-                $gradient_color = $gradient_bg['background-color'] . ', ' . $gradient_bg['background-gradient-color'];
+                $gradient_color = $gradient_bg['background-color'] . ', ' . esc_attr( $gradient_bg['background-gradient-color'] );
                 if ( !empty($gradient_bg['background-gradient-direction']) ) {
                     $gradient_color = $gradient_bg['background-gradient-direction'] . ', ' . $gradient_color;
                 }
@@ -225,16 +228,16 @@ if ( $bg_type == 'color_image' ) {
 
 }
 if ( $bg_overlay_type == 'color' && !empty($bg_overlay_color) && !empty($bg_overlay_color['background-color']) ) {
-    $customizer_css->addCSS( $selector . ':after', 'background', $bg_overlay_color['background-color'] );
+    $customizer_css->addCSS( $selector . ':after', 'background', esc_attr( $bg_overlay_color['background-color'] ) );
 }
 
 if ( jltwp_adminify()->can_use_premium_code__premium_only() && $bg_overlay_type == 'gradient' && !empty($bg_overlay_g_color) ) {
     if ( !empty($bg_overlay_g_color['background-color']) ) {
-        $customizer_css->addCSS( $selector . ':after', 'background', $bg_overlay_g_color['background-color'] );
+        $customizer_css->addCSS( $selector . ':after', 'background', esc_attr( $bg_overlay_g_color['background-color'] ) );
     }
     
     if ( !empty($bg_overlay_g_color['background-color']) && !empty($bg_overlay_g_color['background-gradient-color']) ) {
-        $gradient_color = $bg_overlay_g_color['background-color'] . ', ' . $bg_overlay_g_color['background-gradient-color'];
+        $gradient_color = $bg_overlay_g_color['background-color'] . ', ' . esc_attr( $bg_overlay_g_color['background-gradient-color'] );
         if ( !empty($bg_overlay_g_color['background-gradient-direction']) ) {
             $gradient_color = $bg_overlay_g_color['background-gradient-direction'] . ', ' . $gradient_color;
         }
@@ -249,13 +252,14 @@ if ( !empty($bg_overlay_type) && !empty($overlay_opacity) ) {
     $customizer_css->addCSS( $selector . ':after', 'opacity', $overlay_opacity / 100 );
 }
 
-/* ==============================================
+/*
+ ==============================================
  * Layout Style
  * ============================================== */
 $login_width = $this->options['alignment_login_width'];
 $login_bg_type = ( !empty($this->options['alignment_login_bg_type']) ? $this->options['alignment_login_bg_type'] : '' );
-$login_bg_color = ( !empty($this->options['alignment_login_bg_color']) ? $this->options['alignment_login_bg_color'] : '' );
-$login_bg_g_color = ( !empty($this->options['alignment_login_bg_gradient_color']) ? $this->options['alignment_login_bg_gradient_color'] : '' );
+$login_bg_color = ( !empty($this->options['alignment_login_bg_color']) ? $this->options['alignment_login_bg_color'] : [] );
+$login_bg_g_color = ( !empty($this->options['alignment_login_bg_gradient_color']) ? $this->options['alignment_login_bg_gradient_color'] : [] );
 $login_bg_skew = ( !empty($this->options['alignment_login_bg_skew']) ? $this->options['alignment_login_bg_skew'] : '' );
 $selector_fullwidth = 'body.wp-adminify-login-customizer.wp-adminify-fullwidth .wp-adminify-form-container:after';
 $selector_half = 'body.wp-adminify-login-customizer.wp-adminify-half-screen .wp-adminify-container:before';
@@ -295,26 +299,23 @@ if ( $login_bg_type == 'color' && !empty($login_bg_color) ) {
         }
     }
 
-} else {
+} elseif ( jltwp_adminify()->can_use_premium_code__premium_only() && $login_bg_type == 'gradient' && !empty($login_bg_g_color) ) {
+    if ( !empty($login_bg_g_color['background-color']) ) {
+        $customizer_css->addCSS( $selector, 'background', $login_bg_g_color['background-color'] );
+    }
     
-    if ( jltwp_adminify()->can_use_premium_code__premium_only() && $login_bg_type == 'gradient' && !empty($login_bg_g_color) ) {
-        if ( !empty($login_bg_g_color['background-color']) ) {
-            $customizer_css->addCSS( $selector, 'background', $login_bg_g_color['background-color'] );
+    if ( !empty($login_bg_g_color['background-color']) && !empty($login_bg_g_color['background-gradient-color']) ) {
+        $gradient_color = $login_bg_g_color['background-color'] . ', ' . esc_attr( $login_bg_g_color['background-gradient-color'] );
+        if ( !empty($login_bg_g_color['background-gradient-direction']) ) {
+            $gradient_color = $login_bg_g_color['background-gradient-direction'] . ', ' . $gradient_color;
         }
-        
-        if ( !empty($login_bg_g_color['background-color']) && !empty($login_bg_g_color['background-gradient-color']) ) {
-            $gradient_color = $login_bg_g_color['background-color'] . ', ' . $login_bg_g_color['background-gradient-color'];
-            if ( !empty($login_bg_g_color['background-gradient-direction']) ) {
-                $gradient_color = $login_bg_g_color['background-gradient-direction'] . ', ' . $gradient_color;
-            }
-            $customizer_css->addCSS( $selector, 'background', 'linear-gradient(' . $gradient_color . ')' );
-        }
-    
+        $customizer_css->addCSS( $selector, 'background', 'linear-gradient(' . $gradient_color . ')' );
     }
 
 }
 
-/* ==============================================
+/*
+ ==============================================
  * Login Form
  * ============================================== */
 $template = $this->options['templates'];
@@ -367,7 +368,7 @@ if ( jltwp_adminify()->can_use_premium_code__premium_only() && $login_form_bg_ty
     }
     
     if ( $login_form_bg_gradient['background-color'] && $login_form_bg_gradient['background-gradient-color'] ) {
-        $gradient_color = $login_form_bg_gradient['background-color'] . ', ' . $login_form_bg_gradient['background-gradient-color'];
+        $gradient_color = $login_form_bg_gradient['background-color'] . ', ' . esc_attr( $login_form_bg_gradient['background-gradient-color'] );
         if ( $login_form_bg_gradient['background-gradient-direction'] ) {
             $gradient_color = $login_form_bg_gradient['background-gradient-direction'] . ', ' . $gradient_color;
         }
@@ -379,7 +380,7 @@ if ( jltwp_adminify()->can_use_premium_code__premium_only() && $login_form_bg_ty
 // Height Width
 
 if ( !empty($login_form_height_width) ) {
-    $unit = ( empty($login_form_height_width['unit']) ? 'px' : $login_form_height_width['unit'] );
+    $unit = ( empty($login_form_height_width['unit']) ? 'px' : esc_attr( $login_form_height_width['unit'] ) );
     if ( !empty($login_form_height_width['width']) ) {
         $customizer_css->addCSS( $selector_login, 'width', $login_form_height_width['width'] . $unit );
     }
@@ -391,7 +392,7 @@ if ( !empty($login_form_height_width) ) {
 // Margin
 
 if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_form_margin) ) {
-    $unit = ( empty($login_form_margin['unit']) ? 'px' : $login_form_margin['unit'] );
+    $unit = ( empty($login_form_margin['unit']) ? 'px' : esc_attr( $login_form_margin['unit'] ) );
     if ( $login_form_margin['top'] ) {
         $customizer_css->addCSS( $selector_login_form, 'margin-top', $login_form_margin['top'] . $unit );
     }
@@ -409,7 +410,7 @@ if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_for
 // Padding
 
 if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_form_padding) ) {
-    $unit = ( empty($login_form_padding['unit']) ? 'px' : $login_form_padding['unit'] );
+    $unit = ( empty($login_form_padding['unit']) ? 'px' : esc_attr( $login_form_padding['unit'] ) );
     if ( $login_form_padding['top'] ) {
         $customizer_css->addCSS( $selector, 'padding-top', $login_form_padding['top'] . $unit );
     }
@@ -427,8 +428,8 @@ if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_for
 // Border
 
 if ( $login_form_border ) {
-    $style = $login_form_border['style'];
-    $color = $login_form_border['color'];
+    $style = esc_attr( $login_form_border['style'] );
+    $color = esc_attr( $login_form_border['color'] );
     
     if ( !empty($color) && !empty($style) ) {
         if ( $login_form_border['top'] ) {
@@ -470,8 +471,8 @@ if ( $login_form_border ) {
 // Border Radius
 
 if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_form_border_radius) ) {
-    $border_radius = $login_form_border_radius;
-    $unit = ( empty($border_radius['unit']) ? 'px' : $border_radius['unit'] );
+    $border_radius = esc_attr( $login_form_border_radius );
+    $unit = ( empty($border_radius['unit']) ? 'px' : esc_attr( $border_radius['unit'] ) );
     $form_borders = [
         $border_radius['top'],
         $border_radius['right'],
@@ -498,15 +499,16 @@ if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_for
 
 if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($login_form_box_shadow) && !empty($login_form_box_shadow['bs_color']) ) {
     $bs_color = $login_form_box_shadow['bs_color'] . ' ';
-    $bs_hz = (( empty($login_form_box_shadow['bs_hz']) ? 0 : $login_form_box_shadow['bs_hz'] )) . 'px ';
-    $bs_ver = (( empty($login_form_box_shadow['bs_ver']) ? 0 : $login_form_box_shadow['bs_ver'] )) . 'px ';
-    $bs_blur = (( empty($login_form_box_shadow['bs_blur']) ? 0 : $login_form_box_shadow['bs_blur'] )) . 'px ';
-    $bs_spread = (( empty($login_form_box_shadow['bs_spread']) ? 0 : $login_form_box_shadow['bs_spread'] )) . 'px ';
+    $bs_hz = (( empty($login_form_box_shadow['bs_hz']) ? 0 : esc_attr( $login_form_box_shadow['bs_hz'] ) )) . 'px ';
+    $bs_ver = (( empty($login_form_box_shadow['bs_ver']) ? 0 : esc_attr( $login_form_box_shadow['bs_ver'] ) )) . 'px ';
+    $bs_blur = (( empty($login_form_box_shadow['bs_blur']) ? 0 : esc_attr( $login_form_box_shadow['bs_blur'] ) )) . 'px ';
+    $bs_spread = (( empty($login_form_box_shadow['bs_spread']) ? 0 : esc_attr( $login_form_box_shadow['bs_spread'] ) )) . 'px ';
     $bs_spread_pos = $login_form_box_shadow['bs_spread_pos'];
     $customizer_css->addCSS( $selector, 'box-shadow', $bs_hz . $bs_ver . $bs_blur . $bs_spread . $bs_color . $bs_spread_pos );
 }
 
-/* ==============================================
+/*
+ ==============================================
  * Form Fields
  * ============================================== */
 $login_form_fields = (array) $this->options['login_form_fields'];
@@ -639,7 +641,8 @@ foreach ( $login_form_fields as $setting => $value ) {
             break;
     }
 }
-/* ==============================================
+/*
+ ==============================================
  * Submit Button
  * ============================================== */
 $button_size = $this->options['button_size'];
@@ -650,10 +653,10 @@ $selector = 'body.wp-adminify-login-customizer #loginform #wp-submit';
 
 if ( !empty($button_size) && !empty($button_size['unit']) ) {
     if ( !empty($button_size['width']) ) {
-        $customizer_css->addCSS( $selector, 'width', $button_size['width'] . $button_size['unit'] );
+        $customizer_css->addCSS( $selector, 'width', esc_attr( $button_size['width'] ) . esc_attr( $button_size['unit'] ) );
     }
     if ( !empty($button_size['height']) ) {
-        $customizer_css->addCSS( $selector, 'height', $button_size['height'] . $button_size['unit'] );
+        $customizer_css->addCSS( $selector, 'height', esc_attr( $button_size['height'] ) . esc_attr( $button_size['unit'] ) );
     }
 }
 
@@ -677,10 +680,10 @@ foreach ( $button_settings as $setting => $value ) {
         case 'button_text_shadow':
             
             if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($value['ts_color']) ) {
-                $btn_ts_color = $value['ts_color'] . ' ';
-                $btn_ts_hz = (( empty($value['ts_hz']) ? 0 : $value['ts_hz'] )) . 'px ';
-                $btn_ts_ver = (( empty($value['ts_ver']) ? 0 : $value['ts_ver'] )) . 'px ';
-                $btn_ts_blur = (( empty($value['ts_ver']) ? 0 : $value['ts_ver'] )) . 'px ';
+                $btn_ts_color = esc_attr( $value['ts_color'] ) . ' ';
+                $btn_ts_hz = (( empty($value['ts_hz']) ? 0 : esc_attr( $value['ts_hz'] ) )) . 'px ';
+                $btn_ts_ver = (( empty($value['ts_ver']) ? 0 : esc_attr( $value['ts_ver'] ) )) . 'px ';
+                $btn_ts_blur = (( empty($value['ts_ver']) ? 0 : esc_attr( $value['ts_ver'] ) )) . 'px ';
                 $customizer_css->addCSS( $selector, 'text-shadow', $btn_ts_hz . $btn_ts_ver . $btn_ts_blur . $btn_ts_color );
             }
             
@@ -699,41 +702,41 @@ foreach ( $button_settings as $setting => $value ) {
             
             if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($value['ts_color']) ) {
                 $btn_ts_color = $value['ts_color'] . ' ';
-                $btn_ts_hz = (( empty($value['ts_hz']) ? 0 : $value['ts_hz'] )) . 'px ';
-                $btn_ts_ver = (( empty($value['ts_ver']) ? 0 : $value['ts_ver'] )) . 'px ';
-                $btn_ts_blur = (( empty($value['ts_ver']) ? 0 : $value['ts_ver'] )) . 'px ';
+                $btn_ts_hz = (( empty($value['ts_hz']) ? 0 : esc_attr( $value['ts_hz'] ) )) . 'px ';
+                $btn_ts_ver = (( empty($value['ts_ver']) ? 0 : esc_attr( $value['ts_ver'] ) )) . 'px ';
+                $btn_ts_blur = (( empty($value['ts_ver']) ? 0 : esc_attr( $value['ts_ver'] ) )) . 'px ';
                 $customizer_css->addCSS( $selector . ':hover', 'text-shadow', $btn_ts_hz . $btn_ts_ver . $btn_ts_blur . $btn_ts_color );
             }
             
             break;
         case 'button_margin':
-            $unit = ( empty($value['unit']) ? 'px' : $value['unit'] );
+            $unit = ( empty($value['unit']) ? 'px' : esc_attr( $value['unit'] ) );
             if ( $value['top'] ) {
-                $customizer_css->addCSS( $selector, 'margin-top', $value['top'] . $unit );
+                $customizer_css->addCSS( $selector, 'margin-top', esc_attr( $value['top'] ) . $unit );
             }
             if ( $value['right'] ) {
-                $customizer_css->addCSS( $selector, 'margin-right', $value['right'] . $unit );
+                $customizer_css->addCSS( $selector, 'margin-right', esc_attr( $value['right'] ) . $unit );
             }
             if ( $value['bottom'] ) {
-                $customizer_css->addCSS( $selector, 'margin-bottom', $value['bottom'] . $unit );
+                $customizer_css->addCSS( $selector, 'margin-bottom', esc_attr( $value['bottom'] ) . $unit );
             }
             if ( $value['left'] ) {
-                $customizer_css->addCSS( $selector, 'margin-left', $value['left'] . $unit );
+                $customizer_css->addCSS( $selector, 'margin-left', esc_attr( $value['left'] ) . $unit );
             }
             break;
         case 'button_padding':
-            $unit = ( empty($value['unit']) ? 'px' : $value['unit'] );
+            $unit = ( empty($value['unit']) ? 'px' : esc_attr( $value['unit'] ) );
             if ( $value['top'] ) {
-                $customizer_css->addCSS( $selector, 'padding-top', $value['top'] . $unit );
+                $customizer_css->addCSS( $selector, 'padding-top', esc_attr( $value['top'] ) . $unit );
             }
             if ( $value['right'] ) {
-                $customizer_css->addCSS( $selector, 'padding-right', $value['right'] . $unit );
+                $customizer_css->addCSS( $selector, 'padding-right', esc_attr( $value['right'] ) . $unit );
             }
             if ( $value['bottom'] ) {
-                $customizer_css->addCSS( $selector, 'padding-bottom', $value['bottom'] . $unit );
+                $customizer_css->addCSS( $selector, 'padding-bottom', esc_attr( $value['bottom'] ) . $unit );
             }
             if ( $value['left'] ) {
-                $customizer_css->addCSS( $selector, 'padding-left', $value['left'] . $unit );
+                $customizer_css->addCSS( $selector, 'padding-left', esc_attr( $value['left'] ) . $unit );
             }
             break;
         case 'button_border':
@@ -781,11 +784,11 @@ foreach ( $button_settings as $setting => $value ) {
         case 'button_box_shadow':
             
             if ( jltwp_adminify()->can_use_premium_code__premium_only() && !empty($value['bs_color']) ) {
-                $bs_color = $value['bs_color'] . ' ';
-                $bs_hz = (( empty($value['bs_hz']) ? 0 : $value['bs_hz'] )) . 'px ';
-                $bs_ver = (( empty($value['bs_ver']) ? 0 : $value['bs_ver'] )) . 'px ';
-                $bs_blur = (( empty($value['bs_blur']) ? 0 : $value['bs_blur'] )) . 'px ';
-                $bs_spread = (( empty($value['bs_spread']) ? 0 : $value['bs_spread'] )) . 'px ';
+                $bs_color = sanitize_hex_color( $value['bs_color'] ) . ' ';
+                $bs_hz = (( empty($value['bs_hz']) ? 0 : esc_attr( $value['bs_hz'] ) )) . 'px ';
+                $bs_ver = (( empty($value['bs_ver']) ? 0 : esc_attr( $value['bs_ver'] ) )) . 'px ';
+                $bs_blur = (( empty($value['bs_blur']) ? 0 : esc_attr( $value['bs_blur'] ) )) . 'px ';
+                $bs_spread = (( empty($value['bs_spread']) ? 0 : esc_attr( $value['bs_spread'] ) )) . 'px ';
                 $bs_spread_pos = $value['bs_spread_pos'];
                 $customizer_css->addCSS( $selector, 'box-shadow', $bs_hz . $bs_ver . $bs_blur . $bs_spread . $bs_color . $bs_spread_pos );
                 break;

@@ -6,6 +6,7 @@ use  WPAdminify\Inc\Utils ;
 use  WPAdminify\Inc\Admin\AdminSettingsModel ;
 /**
  * WP Adminify
+ *
  * @package WP Admin Bar
  *
  * @author Jewel Theme <support@jeweltheme.com>
@@ -69,16 +70,16 @@ class AdminBar extends AdminSettingsModel
     public function admin_bar_settings_user_roles( &$fields )
     {
         // $fields[] = array(
-        //     'id'          => 'admin_bar_user_roles',
-        //     'type'        => 'select',
-        //     'title'       => __('Disable for', 'adminify'),
-        //     'placeholder' => __('Select User roles you don\'t want to show', 'adminify'),
-        //     'options'     => 'roles',
-        //     'multiple'    => true,
-        //     'chosen'      => true,
-        //     'default'     => $this->get_default_field('admin_bar_settings')['admin_bar_user_roles'],
+        // 'id'          => 'admin_bar_user_roles',
+        // 'type'        => 'select',
+        // 'title'       => __('Disable for', 'adminify'),
+        // 'placeholder' => __('Select User roles you don\'t want to show', 'adminify'),
+        // 'options'     => 'roles',
+        // 'multiple'    => true,
+        // 'chosen'      => true,
+        // 'default'     => $this->get_default_field('admin_bar_settings')['admin_bar_user_roles'],
         // );
-        $fields[] = array(
+        $fields[] = [
             'id'         => 'enable_admin_bar',
             'type'       => 'switcher',
             'title'      => __( 'Admin Bar Settings', 'adminify' ),
@@ -87,48 +88,48 @@ class AdminBar extends AdminSettingsModel
             'text_off'   => __( 'Disabled', 'adminify' ),
             'text_width' => 100,
             'default'    => $this->get_default_field( 'admin_bar_settings' )['enable_admin_bar'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_hide_frontend',
             'type'       => 'button_set',
             'title'      => __( 'Frontend Admin Bar', 'adminify' ),
-            'options'    => array(
+            'options'    => [
             'show' => __( 'Show', 'adminify' ),
             'hide' => __( 'Hide', 'adminify' ),
-        ),
+        ],
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_hide_frontend'],
-            'dependency' => array(
+            'dependency' => [
             'enable_admin_bar',
             '==',
             'true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'type'       => 'notice',
             'title'      => __( '"Frontend Admin Bar" Disable for', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'enable_admin_bar|admin_bar_hide_frontend',
             '==|==',
             'true|show',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'type'       => 'notice',
             'title'      => __( 'Admin Bar Position', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'enable_admin_bar|admin_bar_position',
             '==|==',
             'true|pro_feature',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_search',
             'type'       => 'switcher',
             'title'      => __( 'Search Form', 'adminify' ),
@@ -136,14 +137,14 @@ class AdminBar extends AdminSettingsModel
             'text_on'    => __( 'Show', 'adminify' ),
             'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => '100',
-            'dependency' => array(
+            'dependency' => [
             'admin_ui|enable_admin_bar',
             '==|==',
             'true|true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_dark_light_btn',
             'type'       => 'switcher',
             'title'      => __( 'Light/Dark Switcher', 'adminify' ),
@@ -151,14 +152,14 @@ class AdminBar extends AdminSettingsModel
             'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => '100',
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_dark_light_btn'],
-            'dependency' => array(
+            'dependency' => [
             'admin_ui|enable_admin_bar',
             '==|==',
             'true|true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_comments',
             'type'       => 'switcher',
             'title'      => __( 'Comments Icon', 'adminify' ),
@@ -166,26 +167,26 @@ class AdminBar extends AdminSettingsModel
             'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => '100',
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_comments'],
-            'dependency' => array(
+            'dependency' => [
             'enable_admin_bar',
             '==',
             'true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_howdy_text',
             'type'       => 'text',
             'title'      => __( '"Howdy" Text', 'adminify' ),
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_howdy_text'],
-            'dependency' => array(
+            'dependency' => [
             'admin_ui|enable_admin_bar',
             '!=|==',
             'true|true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_view_website',
             'type'       => 'switcher',
             'title'      => 'View Website Icon',
@@ -193,30 +194,30 @@ class AdminBar extends AdminSettingsModel
             'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => '100',
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_view_website'],
-            'dependency' => array(
+            'dependency' => [
             'admin_ui|enable_admin_bar',
             '==|==',
             'true|true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_view_website_window_type',
             'type'       => 'button_set',
             'title'      => __( 'Website Open In', 'adminify' ),
-            'options'    => array(
+            'options'    => [
             'same_tab' => __( 'Same Window', 'adminify' ),
             'new_tab'  => __( 'New Window', 'adminify' ),
-        ),
+        ],
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_view_website_window_type'],
-            'dependency' => array(
+            'dependency' => [
             'admin_ui|enable_admin_bar|admin_bar_view_website',
             '==|==|==',
             'true|true|true',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_user_offcanvas_menu',
             'type'       => 'switcher',
             'title'      => __( 'User Offcanvas Menu', 'adminify' ),
@@ -224,13 +225,13 @@ class AdminBar extends AdminSettingsModel
             'text_off'   => __( 'Disabled', 'adminify' ),
             'text_width' => '100',
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_user_offcanvas_menu'],
-            'dependency' => array(
+            'dependency' => [
             'admin_ui|enable_admin_bar',
             '==|==',
             'true|true',
             'true'
-        ),
-        );
+        ],
+        ];
     }
     
     /**
@@ -240,36 +241,36 @@ class AdminBar extends AdminSettingsModel
      */
     public function admin_bar_style_tab_settings( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'id'          => 'admin_bar_container',
             'type'        => 'button_set',
             'title'       => __( 'Admin Bar Select', 'adminify' ),
             'description' => __( 'Select to change Colors of Full Container(with Admin bar and Navigation) or Admin Bar only', 'adminify' ),
-            'options'     => array(
+            'options'     => [
             'full_container' => __( 'Full Container', 'adminify' ),
             'admin_bar_only' => __( 'Admin Bar', 'adminify' ),
-        ),
+        ],
             'default'     => $this->get_default_field( 'admin_bar_settings' )['admin_bar_container'],
-            'dependency'  => array(
+            'dependency'  => [
             'layout_type',
             '==',
             'horizontal',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'type'       => 'notice',
             'title'      => __( '', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_container',
             '==',
             'full_container',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'                 => 'admin_bar_font_typography',
             'type'               => 'typography',
             'title'              => __( 'Font Settings', 'adminify' ),
@@ -288,133 +289,133 @@ class AdminBar extends AdminSettingsModel
             'word_spacing'       => false,
             'text_decoration'    => true,
             'default'            => $this->get_default_field( 'admin_bar_settings' )['admin_bar_font_typography'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_light_bg',
             'type'       => 'button_set',
             'title'      => __( 'Background', 'adminify' ),
-            'options'    => array(
+            'options'    => [
             'color'    => __( 'Color', 'adminify' ),
             'gradient' => __( 'Gradient', 'adminify' ),
-        ),
+        ],
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_light_bg'],
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_mode',
             '==',
             'light',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_light_bg_color',
             'type'       => 'color',
             'title'      => __( 'Background Color', 'adminify' ),
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_light_bg_color'],
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_light_bg|admin_bar_mode',
             '==|==',
             'color|light',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'type'       => 'notice',
             'title'      => __( '', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_light_bg|admin_bar_mode',
             '==|==',
             'gradient|light',
             'true'
-        ),
-        );
+        ],
+        ];
         // Dark Background
-        $fields[] = array(
+        $fields[] = [
             'id'         => 'admin_bar_dark_bg',
             'type'       => 'button_set',
             'title'      => __( 'Background Type', 'adminify' ),
-            'options'    => array(
+            'options'    => [
             'color'    => __( 'Color', 'adminify' ),
             'gradient' => __( 'Gradient', 'adminify' ),
-        ),
+        ],
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_dark_bg'],
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_mode',
             '==',
             'dark',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'         => 'admin_bar_dark_bg_color',
             'type'       => 'color',
             'title'      => __( 'Background Color', 'adminify' ),
             'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_dark_bg_color'],
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_dark_bg|admin_bar_mode',
             '==|==',
             'color|dark',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'type'       => 'notice',
             'title'      => __( '', 'adminify' ),
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_bar_dark_bg|admin_bar_mode',
             '==|==',
             'gradient|dark',
             'true'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'id'      => 'admin_bar_text_color',
             'type'    => 'color',
             'title'   => __( 'Text Color', 'adminify' ),
             'default' => $this->get_default_field( 'admin_bar_settings' )['admin_bar_text_color'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'type'    => 'subheading',
             'content' => __( '"New" Button Style', 'adminify' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'       => 'admin_bar_link_color',
             'type'     => 'color_group',
             'title'    => __( '"New" Button color', 'adminify' ),
             'subtitle' => __( '"New" Button Link colors active, hover, background etc ', 'adminify' ),
-            'options'  => array(
+            'options'  => [
             'bg_color'    => __( 'Background Color', 'adminify' ),
             'link_color'  => __( 'Text Color', 'adminify' ),
             'hover_color' => __( 'Hover Color', 'adminify' ),
-        ),
+        ],
             'default'  => $this->get_default_field( 'admin_bar_settings' )['admin_bar_link_color'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'       => 'admin_bar_link_dropdown_color',
             'type'     => 'color_group',
             'title'    => __( '"New" Dropdown', 'adminify' ),
             'subtitle' => __( '"New" Dropdown Link colors active, hover, background etc ', 'adminify' ),
-            'options'  => array(
+            'options'  => [
             'wrapper_bg'  => __( 'Wrapper BG', 'adminify' ),
             'bg_color'    => __( 'Item Hover BG', 'adminify' ),
             'link_color'  => __( 'Link Color', 'adminify' ),
             'hover_color' => __( 'Hover Color', 'adminify' ),
-        ),
+        ],
             'default'  => $this->get_default_field( 'admin_bar_settings' )['admin_bar_link_dropdown_color'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'type'    => 'subheading',
             'content' => __( 'Icon Color', 'adminify' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'      => 'admin_bar_icon_color',
             'type'    => 'color',
             'title'   => __( 'Color', 'adminify' ),
             'default' => $this->get_default_field( 'admin_bar_settings' )['admin_bar_icon_color'],
-        );
+        ];
     }
     
     public function admin_bar_settings()
@@ -427,10 +428,10 @@ class AdminBar extends AdminSettingsModel
         $this->admin_bar_settings_user_roles( $settings_tab_fields );
         $this->admin_bar_style_tab_settings( $style_tab_fields );
         // Admin Bar Section
-        \ADMINIFY::createSection( $this->prefix, array(
+        \ADMINIFY::createSection( $this->prefix, [
             'title'  => __( 'Admin Bar', 'adminify' ),
             'icon'   => 'fas fa-user-shield',
-            'fields' => array( array(
+            'fields' => [ [
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
             __( 'Admin Bar Settings', 'adminify' ),
@@ -439,19 +440,19 @@ class AdminBar extends AdminSettingsModel
             'https://www.facebook.com/groups/jeweltheme',
             'https://wpadminify.com/support/'
         ),
-        ), array(
+        ], [
             'id'    => 'admin_bar_settings',
             'type'  => 'tabbed',
             'title' => '',
-            'tabs'  => array( array(
+            'tabs'  => [ [
             'title'  => __( 'Settings', 'adminify' ),
             'fields' => $settings_tab_fields,
-        ), array(
+        ], [
             'title'  => 'Styles',
             'fields' => $style_tab_fields,
-        ) ),
-        ) ),
-        ) );
+        ] ],
+        ] ],
+        ] );
     }
 
 }

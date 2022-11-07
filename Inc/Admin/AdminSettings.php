@@ -71,7 +71,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
         
         public function get_sites_option_empty()
         {
-            return sprintf( '<option value="%s">%s</option>', 0, __( 'Select', 'adminify' ) );
+            return sprintf( __( '<option value="%1$s">%2$s</option>', 'adminify' ), 0, __( 'Select', 'adminify' ) );
         }
         
         public function get_sites_option( $sites = array(), $add_empty_slot = false )
@@ -84,7 +84,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 $_sites[] = $this->get_sites_option_empty();
             }
             foreach ( $sites as $site ) {
-                $_sites[] = sprintf( '<option value="%s">%s</option>', $site->blog_id, $site->name );
+                $_sites[] = sprintf( __( '<option value="%1$s">%2$s</option>', 'adminify' ), $site->blog_id, $site->name );
             }
             return implode( '', $_sites );
         }
@@ -94,30 +94,27 @@ if ( !class_exists( 'AdminSettings' ) ) {
             if ( empty($this->message) ) {
                 return;
             }
-            $classes = 'adminify-status adminify-status--' . $this->message['type'];
-            printf( '<div class="%s"><p>%s</p></div>', $classes, $this->message['message'] );
+            $classes = 'adminify-status adminify-status--' . esc_attr( $this->message['type'] );
+            printf( esc_html__( '<div class="%1$s"><p>%2$s</p></div>', 'adminify' ), esc_attr( $classes ), wp_kses_post( $this->message['message'] ) );
         }
         
         public function network_panel_display()
         {
-            echo  '<h2>Network Settings</h2>' ;
-            echo  '<div>' ;
-            echo  Utils::adminify_upgrade_pro( 'Upgrade to Pro' ) ;
-            echo  '</div>' ;
+            echo  sprintf( esc_html__( '<h2>%1$1s</h2> <div>%2$2s</div>', 'adminify' ), esc_html__( 'Network Settings', 'adminify' ), Utils::adminify_upgrade_pro( 'Upgrade to Pro', 'adminify' ) ) ;
         }
         
         public function option_modules()
         {
             return (array) apply_filters( 'adminify_clone_blog_option_modules', [
-                '_wpadminify'                                 => __( 'Adminify Core' ),
-                '_wp_adminify_sidebar_settings'               => __( 'Sidebar Settings' ),
-                '_wpadminify_custom_js_css'                   => __( 'Custom JS CSS' ),
-                '_adminify_admin_columns_adminify_admin_page' => __( 'Admin Page Columns Data' ),
-                '_adminify_admin_columns_page'                => __( 'Page Columns Data' ),
-                '_adminify_admin_columns_post'                => __( 'Post Columns Data' ),
-                '_wpadminify_admin_saved_notices'             => __( 'Saved Notices' ),
-                '_adminify_notification_bar'                  => __( 'Notification Bar' ),
-                'jltwp_adminify_login'                        => __( 'Login Customizer' ),
+                '_wpadminify'                                 => __( 'Adminify Core', 'adminify' ),
+                '_wp_adminify_sidebar_settings'               => __( 'Sidebar Settings', 'adminify' ),
+                '_wpadminify_custom_js_css'                   => __( 'Custom JS CSS', 'adminify' ),
+                '_adminify_admin_columns_adminify_admin_page' => __( 'Admin Page Columns Data', 'adminify' ),
+                '_adminify_admin_columns_page'                => __( 'Page Columns Data', 'adminify' ),
+                '_adminify_admin_columns_post'                => __( 'Post Columns Data', 'adminify' ),
+                '_wpadminify_admin_saved_notices'             => __( 'Saved Notices', 'adminify' ),
+                '_adminify_notification_bar'                  => __( 'Notification Bar', 'adminify' ),
+                'jltwp_adminify_login'                        => __( 'Login Customizer', 'adminify' ),
             ] );
         }
         
@@ -142,7 +139,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
             $table_name = $wpdb->prefix . 'adminify_page_speed';
             foreach ( $histories as $history ) {
                 unset( $history['id'] );
-                $wpdb->insert( "{$table_name}", $history, array(
+                $wpdb->insert( "{$table_name}", $history, [
                     'url'           => '%s',
                     'score_desktop' => '%d',
                     'score_mobile'  => '%d',
@@ -150,7 +147,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
                     'data_mobile'   => '%s',
                     'screenshot'    => '%s',
                     'time'          => '%s',
-                ) );
+                ] );
             }
             restore_current_blog();
         }
@@ -159,14 +156,14 @@ if ( !class_exists( 'AdminSettings' ) ) {
         {
             $options = [];
             switch_to_blog( $copy_from );
-            $args = array(
+            $args = [
                 'public' => true,
-            );
+            ];
             $types = get_post_types( $args );
             unset( $types['attachment'] );
             restore_current_blog();
             foreach ( $types as $type ) {
-                $options[] = '_adminify_admin_columns_meta_' . $type;
+                $options[] = '_adminify_admin_columns_meta_' . esc_attr( $type );
             }
             return $options;
         }
@@ -207,18 +204,18 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 return;
             }
             $saved_data = get_option( $this->prefix );
-            $admin_bar_mode = ( empty($saved_data['admin_bar_mode']) ? 'light' : $saved_data['admin_bar_mode'] );
+            $admin_bar_mode = ( empty($saved_data['admin_bar_mode']) ? 'light' : sanitize_text_field( $saved_data['admin_bar_mode'] ) );
             
             if ( $admin_bar_mode == 'light' ) {
-                $logo_image_url = WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-light.svg';
+                $logo_image_url = esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'logos/logo-text-light.svg';
             } else {
-                $logo_image_url = WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-dark.svg';
+                $logo_image_url = esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'logos/logo-text-dark.svg';
             }
             
-            $plugin_author_name = WP_ADMINIFY_AUTHOR;
+            $plugin_author_name = esc_html( WP_ADMINIFY_AUTHOR );
             // WP Adminify Options
-            \ADMINIFY::createOptions( $this->prefix, array(
-                'framework_title'         => '<img class="wp-adminify-settings-logo" src=' . $logo_image_url . '>' . ' <small>by ' . $plugin_author_name . '</small>',
+            \ADMINIFY::createOptions( $this->prefix, [
+                'framework_title'         => '<img class="wp-adminify-settings-logo" src=' . esc_url( $logo_image_url ) . '>' . ' <small>by ' . esc_html( $plugin_author_name ) . '</small>',
                 'framework_class'         => '',
                 'menu_title'              => $this->get_plugin_menu_label(),
                 'menu_slug'               => 'wp-adminify-settings',
@@ -247,7 +244,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 'footer_credit'           => ' ',
                 'database'                => 'options',
                 'transient_time'          => 0,
-                'contextual_help'         => array(),
+                'contextual_help'         => [],
                 'contextual_help_sidebar' => '',
                 'enqueue_webfont'         => true,
                 'async_webfont'           => false,
@@ -255,8 +252,8 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 'nav'                     => 'normal',
                 'theme'                   => 'dark',
                 'class'                   => 'wp-adminify-settings',
-                'defaults'                => array(),
-            ) );
+                'defaults'                => [],
+            ] );
             $this->defaults = array_merge( $this->defaults, ( new Modules() )->get_defaults() );
             $this->defaults = array_merge( $this->defaults, ( new General() )->get_defaults() );
             $this->defaults = array_merge( $this->defaults, ( new Admin_Footer() )->get_defaults() );
@@ -270,10 +267,10 @@ if ( !class_exists( 'AdminSettings' ) ) {
             $this->defaults = array_merge( $this->defaults, ( new Custom_CSS_JS_Admin_Area() )->get_defaults() );
             $this->defaults = array_merge( $this->defaults, ( new White_Label() )->get_defaults() );
             // Backup Settings
-            \ADMINIFY::createSection( $this->prefix, array(
-                'title'  => 'Backup',
+            \ADMINIFY::createSection( $this->prefix, [
+                'title'  => __( 'Backup', 'adminify' ),
                 'icon'   => 'fas fa-shield-alt',
-                'fields' => array( array(
+                'fields' => [ [
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
                 __( 'Backup Config Settings', 'adminify' ),
@@ -282,10 +279,10 @@ if ( !class_exists( 'AdminSettings' ) ) {
                 'https://www.facebook.com/groups/jeweltheme',
                 'https://wpadminify.com/support/'
             ),
-            ), array(
+            ], [
                 'type' => 'backup',
-            ) ),
-            ) );
+            ] ],
+            ] );
         }
     
     }

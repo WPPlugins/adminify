@@ -27,7 +27,7 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
         
         public function adminify_duplicate_post_user_roles( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
                 __( 'Duplicate Post/Page/Custom Post Types Settings', 'adminify' ),
@@ -36,8 +36,8 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
                 'https://www.facebook.com/groups/jeweltheme',
                 'https://wpadminify.com/support/post-page-custom-post-type-duplicator/'
             ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'          => 'adminify_clone_post_user_roles',
                 'type'        => 'select',
                 'title'       => __( 'Disable for', 'adminify' ),
@@ -46,45 +46,45 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
                 'multiple'    => true,
                 'chosen'      => true,
                 'default'     => $this->get_default_field( 'adminify_clone_post_user_roles' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'         => 'adminify_clone_post_posts',
                 'type'       => 'checkbox',
                 'title'      => __( 'Enable for Post Types', 'adminify' ),
                 'subtitle'   => __( 'Select Post Types for Enabling Duplicate feature', 'adminify' ),
                 'options'    => 'post_types',
-                'query_args' => array(
+                'query_args' => [
                 'orderby' => 'post_title',
                 'order'   => 'ASC',
-            ),
+            ],
                 'default'    => $this->get_default_field( 'adminify_clone_post_posts' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'type'       => 'notice',
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
-                'dependency' => array( array(
+                'dependency' => [ [
                 'adminify_clone_post_posts',
                 'not-any',
                 'post,page',
                 'true'
-            ), array(
+            ], [
                 'adminify_clone_post_posts',
                 '!=',
                 '',
                 'true'
-            ) ),
-            );
+            ] ],
+            ];
         }
         
         public function adminify_duplicate_post_taxonomy( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'type'    => 'notice',
                 'style'   => 'warning',
                 'title'   => __( 'Enable for Taxonomies', 'adminify' ),
                 'content' => Utils::adminify_upgrade_pro(),
-            );
+            ];
         }
         
         /**
@@ -99,13 +99,13 @@ if ( !class_exists( 'Module_Duplicate_Post' ) ) {
             $this->adminify_duplicate_post_user_roles( $fields );
             // $this->adminify_duplicate_post_taxonomy($fields);
             // Duplicate Post Setttings
-            \ADMINIFY::createSection( $this->prefix, array(
+            \ADMINIFY::createSection( $this->prefix, [
                 'title'  => __( 'Duplicate Post', 'adminify' ),
                 'id'     => 'duplicate_post_section',
                 'parent' => 'module_settings',
                 'icon'   => 'far fa-copy',
                 'fields' => $fields,
-            ) );
+            ] );
         }
     
     }

@@ -31,6 +31,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 /**
  * WP Adminify
+ *
  * @package Modules
  *
  * @author Jewel Theme <support@jeweltheme.com>
@@ -104,7 +105,7 @@ class Modules extends AdminSettingsModel
         }
         // TO DO: Turned Off for future release, after making Network Options stable
         // if (Utils::check_modules($this->options['server_info'])) {
-        //     new RollbackVersion();
+        // new RollbackVersion();
         // }
     }
     
@@ -155,18 +156,18 @@ class Modules extends AdminSettingsModel
         }
         ?>
 
-        <div class="notice notice-warning is-dismissible">
-            <p class="notice-brand-identifier"><img width="100" src="<?php 
-        echo  WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-light.svg' ;
+		<div class="notice notice-warning is-dismissible">
+			<p class="notice-brand-identifier"><img width="100" src="<?php 
+        echo  esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'logos/logo-text-light.svg' ;
         ?>" alt=""></p>
-            <br />
-            <p>You are using <strong><?php 
-        echo  $result['Name'] ;
-        ?></strong> plugin, which serve the same purpose as our folder module.</p>
-            <p>We have Disabled our <strong>Folder</strong> module, to avoid conflicts.</p>
-        </div>
+			<br />
+			<?php 
+        echo  sprintf( wp_kses_post( '<p>You are using <strong>%s</strong> plugin, which serve the same purpose as our folder module.</p><p>We have Disabled our <strong>Folder</strong> module, to avoid conflicts.</p>' ), esc_html( $result['Name'] ) ) ;
+        ?>
 
-<?php 
+		</div>
+
+		<?php 
         $adminSettings = AdminSettings::get_instance();
         $options = get_option( $adminSettings->prefix );
         $options['folders'] = false;

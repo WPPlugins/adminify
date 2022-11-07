@@ -16,8 +16,14 @@ var helpers = {
     return JSON.parse(JSON.stringify(data));
   },
   getScoreClass: function getScoreClass(score) {
-    if (score >= 90) return "pass";
-    if (score >= 50) return "average";
+    if (score >= 90) {
+      return "pass";
+    }
+
+    if (score >= 50) {
+      return "average";
+    }
+
     return "fail";
   },
   markdownToLink: function markdownToLink(linkUrl) {
@@ -25,24 +31,56 @@ var helpers = {
     return regularHTML;
   },
   fcpScoreClass: function fcpScoreClass(seconds) {
-    if (seconds < 1.8) return "adminify-ps-pass";
-    if (seconds > 1.8 && seconds < 3) return "adminify-ps-average";
-    if (seconds > 3) return "adminify-ps-fail";
+    if (seconds < 1.8) {
+      return "adminify-ps-pass";
+    }
+
+    if (seconds > 1.8 && seconds < 3) {
+      return "adminify-ps-average";
+    }
+
+    if (seconds > 3) {
+      return "adminify-ps-fail";
+    }
   },
   lcpScoreClass: function lcpScoreClass(seconds) {
-    if (seconds < 2.5) return "adminify-ps-pass";
-    if (seconds > 2.5 && seconds < 4) return "adminify-ps-average";
-    if (seconds > 4) return "adminify-ps-fail";
+    if (seconds < 2.5) {
+      return "adminify-ps-pass";
+    }
+
+    if (seconds > 2.5 && seconds < 4) {
+      return "adminify-ps-average";
+    }
+
+    if (seconds > 4) {
+      return "adminify-ps-fail";
+    }
   },
   fidScoreClass: function fidScoreClass(miliseconds) {
-    if (miliseconds < 100) return "adminify-ps-pass";
-    if (miliseconds > 100 && miliseconds < 300) return "adminify-ps-average";
-    if (miliseconds > 300) return "adminify-ps-fail";
+    if (miliseconds < 100) {
+      return "adminify-ps-pass";
+    }
+
+    if (miliseconds > 100 && miliseconds < 300) {
+      return "adminify-ps-average";
+    }
+
+    if (miliseconds > 300) {
+      return "adminify-ps-fail";
+    }
   },
   clsScoreClass: function clsScoreClass(seconds) {
-    if (seconds < 0.1) return "adminify-ps-pass";
-    if (seconds > 100 && seconds < 300) return "adminify-ps-average";
-    if (seconds > 300) return "adminify-ps-fail";
+    if (seconds < 0.1) {
+      return "adminify-ps-pass";
+    }
+
+    if (seconds > 100 && seconds < 300) {
+      return "adminify-ps-average";
+    }
+
+    if (seconds > 300) {
+      return "adminify-ps-fail";
+    }
   },
   barClass: function barClass(index) {
     if (index === 0) {
@@ -67,24 +105,51 @@ var helpers = {
   },
   getScoreStatusInt: function getScoreStatusInt(score) {
     var fullMode = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
-    if (typeof score == null) return 0;
-    if (!fullMode) score = score * 100;
-    if (score >= 90) return 2;
-    if (score >= 50) return 1;
+
+    if (typeof score == null) {
+      return 0;
+    }
+
+    if (!fullMode) {
+      score = score * 100;
+    }
+
+    if (score >= 90) {
+      return 2;
+    }
+
+    if (score >= 50) {
+      return 1;
+    }
+
     return 0;
   },
   getScoreStatusClass: function getScoreStatusClass(score) {
     var fullMode = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
     var scoreInt = this.getScoreStatusInt(score, fullMode);
-    if (scoreInt == 2) return "data-metric--pass";
-    if (scoreInt == 1) return "data-metric--average";
+
+    if (scoreInt == 2) {
+      return "data-metric--pass";
+    }
+
+    if (scoreInt == 1) {
+      return "data-metric--average";
+    }
+
     return "data-metric--fail";
   },
   getScoreStatus: function getScoreStatus(score) {
     var fullMode = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
     var scoreInt = this.getScoreStatusInt(score, fullMode);
-    if (scoreInt == 2) return "Excellent";
-    if (scoreInt == 1) return "Good";
+
+    if (scoreInt == 2) {
+      return "Excellent";
+    }
+
+    if (scoreInt == 1) {
+      return "Good";
+    }
+
     return "Poor";
   }
 };

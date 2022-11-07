@@ -24,7 +24,7 @@ class Assets extends AdminSettingsModel
         $font_url = '';
         $font_family = ( !empty($this->options['admin_general_google_font']['font-family']) ? $this->options['admin_general_google_font']['font-family'] : 'Nunito Sans:300,400,600,700,800' );
         if ( 'off' !== _x( 'on', 'Google font: on or off', 'adminify' ) ) {
-            $font_url = add_query_arg( 'family', urlencode( $font_family ), "//fonts.googleapis.com/css" );
+            $font_url = add_query_arg( 'family', urlencode( $font_family ), '//fonts.googleapis.com/css' );
         }
         return $font_url;
     }
@@ -32,7 +32,7 @@ class Assets extends AdminSettingsModel
     public function jltwp_adminify_admin_scripts()
     {
         $screen = get_current_screen();
-        //Register Styles
+        // Register Styles
         wp_register_style(
             'wp-adminify-admin',
             WP_ADMINIFY_ASSETS . 'css/wp-adminify' . Utils::assets_ext( '.css' ),
@@ -77,7 +77,7 @@ class Assets extends AdminSettingsModel
         );
         wp_register_style(
             'wp-adminify-tokenize2',
-            WP_ADMINIFY_ASSETS . 'vendors/tokenize/tokenize2.min' . Utils::assets_ext( '.css' ),
+            WP_ADMINIFY_ASSETS . 'vendors/tokenize/tokenize2' . Utils::assets_ext( '.css' ),
             false,
             WP_ADMINIFY_VER
         );
@@ -106,7 +106,7 @@ class Assets extends AdminSettingsModel
             false,
             WP_ADMINIFY_VER
         );
-        //Register Scripts
+        // Register Scripts
         wp_register_script(
             'wp-adminify-circle-menu',
             WP_ADMINIFY_ASSETS . 'vendors/circle-menu/jQuery.circleMenu.js',
@@ -238,7 +238,7 @@ class Assets extends AdminSettingsModel
                 wp_enqueue_style(
                     'adminify-fa',
                     'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome' . Utils::assets_ext( '.css' ),
-                    array(),
+                    [],
                     '4.7.0',
                     'all'
                 );
@@ -246,14 +246,14 @@ class Assets extends AdminSettingsModel
                 wp_enqueue_style(
                     'adminify-fa5',
                     'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all' . Utils::assets_ext( '.css' ),
-                    array(),
+                    [],
                     '5.15.5',
                     'all'
                 );
                 wp_enqueue_style(
                     'adminify-fa5-v4-shims',
                     'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims' . Utils::assets_ext( '.css' ),
-                    array(),
+                    [],
                     '5.15.5',
                     'all'
                 );
@@ -276,9 +276,9 @@ class Assets extends AdminSettingsModel
     // Styles & Scripts
     public static function jltwp_adminify_enqueue_scripts()
     {
-        //Styles
+        // Styles
         wp_register_style( 'wp-adminify-vegas', WP_ADMINIFY_ASSETS . 'vendors/vegas/vegas' . Utils::assets_ext( '.css' ) );
-        //Icons
+        // Icons
         wp_register_style(
             'wp-adminify-simple-line-icons',
             WP_ADMINIFY_ASSETS . 'fonts/simple-line-icons/css/simple-line-icons' . Utils::assets_ext( '.css' ),
@@ -297,7 +297,7 @@ class Assets extends AdminSettingsModel
             false,
             WP_ADMINIFY_VER
         );
-        //Scripts
+        // Scripts
         wp_register_script(
             'wp-adminify-vegas',
             WP_ADMINIFY_ASSETS . 'vendors/vegas/vegas' . Utils::assets_ext( '.js' ),

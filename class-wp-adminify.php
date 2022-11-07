@@ -70,7 +70,7 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         /**
          * Plugin action links
          *
-         * @param   array  $links
+         * @param   array $links
          *
          * @return array
          */
@@ -121,7 +121,7 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         public function jltwp_adminify_init()
         {
             $this->jltwp_adminify_load_textdomain();
-            //Redirect Hook
+            // Redirect Hook
             // add_action('admin_init', [$this, 'jltwp_adminify_redirect_hook']);
         }
         
@@ -148,7 +148,7 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         {
             $current_adminify_version = get_option( 'wp_adminify_version', null );
             if ( get_option( 'jltwp_adminify_activation_time' ) === false ) {
-                update_option( 'jltwp_adminify_activation_time', strtotime( "now" ) );
+                update_option( 'jltwp_adminify_activation_time', strtotime( 'now' ) );
             }
             if ( is_null( $current_adminify_version ) ) {
                 update_option( 'wp_adminify_version', self::VERSION );

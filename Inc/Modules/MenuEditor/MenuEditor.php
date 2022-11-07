@@ -11,6 +11,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 /**
  * WP Adminify
+ *
  * @package WP Adminify: Menu Editor
  *
  * @author WP Adminify <support@wpadminify.com>
@@ -49,7 +50,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
         public function filter_attachment( $value )
         {
             // return $value->post_title == 'adminify-custom-icon';
-            return strpos( $value->guid, "adminify-custom-icon" ) !== false;
+            return strpos( $value->guid, 'adminify-custom-icon' ) !== false;
         }
         
         public function adminify_load_custom_icons_callback()
@@ -77,30 +78,30 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 wp_mkdir_p( $targeted_dir );
             }
             add_filter( 'upload_dir', [ $this, 'adminify_icon_custom_upload_dir' ] );
-            $files = $_FILES["my_file_upload"];
+            $files = sanitize_text_field( wp_unslash( $_FILES['my_file_upload'] ) );
             foreach ( $files['name'] as $key => $value ) {
                 
                 if ( $files['name'][$key] ) {
-                    $file = array(
+                    $file = [
                         'name'     => $files['name'][$key],
                         'type'     => $files['type'][$key],
                         'tmp_name' => $files['tmp_name'][$key],
                         'error'    => $files['error'][$key],
                         'size'     => $files['size'][$key],
-                    );
-                    $_FILES = array(
-                        "upload_file" => $file,
-                    );
-                    $attachment_id = media_handle_upload( "upload_file", 0 );
+                    ];
+                    $_FILES = [
+                        'upload_file' => $file,
+                    ];
+                    $attachment_id = media_handle_upload( 'upload_file', 0 );
                     
                     if ( is_wp_error( $attachment_id ) ) {
                         // There was an error uploading the image.
                         $result['status'] = false;
-                        $result['message'] = 'Error uploading file.';
+                        $result['message'] = __( 'Error uploading file.', 'adminify' );
                     } else {
                         // The image was uploaded successfully!
                         $result['status'] = true;
-                        $result['message'] = 'File Uploaded successfully.';
+                        $result['message'] = __( 'File Uploaded successfully.', 'adminify' );
                         $result['images'][$attachment_id] = wp_get_attachment_url( $attachment_id );
                     }
                 
@@ -135,6 +136,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
         
         /**
          * Sanitises and strips tags of input from ajax
+         *
          * @since 1.0.0
          * @variables $values = item to clean (array or string)
          */
@@ -160,12 +162,13 @@ if ( !class_exists( 'MenuEditor' ) ) {
         
         /**
          * Returns ajax error
+         *
          * @since 1.4
          * @variables $message = error message to send back to user (string)
          */
         public function ajax_error_message( $message )
         {
-            $returndata = array();
+            $returndata = [];
             $returndata['error'] = true;
             $returndata['error_message'] = $message;
             return json_encode( $returndata );
@@ -175,26 +178,26 @@ if ( !class_exists( 'MenuEditor' ) ) {
         {
             
             if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-menu-editor-security-nonce', 'security' ) > 0 ) {
-                $options = $_POST['options'];
+                $options = wp_kses_post_deep( wp_unslash( $_POST['options'] ) );
                 $options = $this->clean_ajax_input( $options );
                 
-                if ( $options == "" || !is_array( $options ) ) {
-                    $message = __( "No options supplied to save", 'adminify' );
-                    echo  $this->ajax_error_message( $message ) ;
+                if ( $options == '' || !is_array( $options ) ) {
+                    $message = __( 'No options supplied to save', 'adminify' );
+                    echo  Utils::wp_kses_custom( $this->ajax_error_message( $message ) ) ;
                     die;
                 }
                 
                 
                 if ( is_array( $options ) ) {
                     update_option( $this->prefix, $options );
-                    $returndata = array();
+                    $returndata = [];
                     $returndata['success'] = true;
                     $returndata['message'] = __( 'Settings saved', 'adminify' );
                     echo  json_encode( $returndata ) ;
                     die;
                 } else {
-                    $message = __( "Something went wrong", 'adminify' );
-                    echo  $this->ajax_error_message( $message ) ;
+                    $message = __( 'Something went wrong', 'adminify' );
+                    echo  Utils::wp_kses_custom( $this->ajax_error_message( $message ) ) ;
                     die;
                 }
             
@@ -212,18 +215,18 @@ if ( !class_exists( 'MenuEditor' ) ) {
         {
             
             if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-menu-editor-security-nonce', 'security' ) > 0 ) {
-                update_option( $this->prefix, array() );
+                update_option( $this->prefix, [] );
                 $menu_editor_options = get_option( $this->prefix );
                 
                 if ( !$menu_editor_options ) {
-                    $returndata = array();
+                    $returndata = [];
                     $returndata['success'] = true;
                     $returndata['message'] = __( 'Settings reset', 'adminify' );
                     echo  json_encode( $returndata ) ;
                     die;
                 } else {
-                    $message = __( "Something went wrong", 'adminify' );
-                    echo  $this->ajax_error_message( $message ) ;
+                    $message = __( 'Something went wrong', 'adminify' );
+                    echo  Utils::wp_kses_custom( $this->ajax_error_message( $message ) ) ;
                     die;
                 }
             
@@ -250,31 +253,32 @@ if ( !class_exists( 'MenuEditor' ) ) {
         
         /**
          * Import Menu Editor Settings
+         *
          * @since 1.0.0
          */
         public function adminify_import_menu_settings()
         {
             
             if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-menu-editor-security-nonce', 'security' ) > 0 ) {
-                $new_options = $this->clean_ajax_input( $_POST['settings'] );
+                $new_options = $this->clean_ajax_input( sanitize_text_field( wp_unslash( $_POST['settings'] ) ) );
                 
-                if ( $new_options == "" || !is_array( $new_options ) ) {
-                    $message = __( "No options supplied to save", 'adminify' );
-                    echo  $this->ajax_error_message( $message ) ;
+                if ( $new_options == '' || !is_array( $new_options ) ) {
+                    $message = __( 'No options supplied to save', 'adminify' );
+                    echo  Utils::wp_kses_custom( $this->ajax_error_message( $message ) ) ;
                     die;
                 }
                 
                 
                 if ( is_array( $new_options ) ) {
                     update_option( $this->prefix, $new_options );
-                    $returndata = array();
+                    $returndata = [];
                     $returndata['success'] = true;
                     $returndata['message'] = __( 'Menu Imported', 'adminify' );
                     echo  json_encode( $returndata ) ;
                     die;
                 } else {
-                    $message = __( "Something went wrong", 'adminify' );
-                    echo  $this->ajax_error_message( $message ) ;
+                    $message = __( 'Something went wrong', 'adminify' );
+                    echo  Utils::wp_kses_custom( $this->ajax_error_message( $message ) ) ;
                     die;
                 }
             
@@ -304,15 +308,15 @@ if ( !class_exists( 'MenuEditor' ) ) {
         public function sort_menu_settings( $thismenu )
         {
             $menu_settings = $this->menu_settings;
-            $tempmenu = array();
+            $tempmenu = [];
             foreach ( $thismenu as $key => $current_menu_item ) {
                 $next_menu_item = next( $thismenu );
-                $optiongroup = array();
+                $optiongroup = [];
                 $order = $key;
                 $separator = 0;
                 $icon = null;
                 $hidden_for = [];
-                if ( !empty($next_menu_item) && strpos( $next_menu_item[2], "separator" ) !== false ) {
+                if ( !empty($next_menu_item) && strpos( $next_menu_item[2], 'separator' ) !== false ) {
                     $separator = 1;
                 }
                 if ( is_array( $menu_settings ) ) {
@@ -424,10 +428,8 @@ if ( !class_exists( 'MenuEditor' ) ) {
             
             if ( $a['order'] > $b['order'] ) {
                 $result = 1;
-            } else {
-                if ( $a['order'] < $b['order'] ) {
-                    $result = -1;
-                }
+            } elseif ( $a['order'] < $b['order'] ) {
+                $result = -1;
             }
             
             return $result;
@@ -438,21 +440,22 @@ if ( !class_exists( 'MenuEditor' ) ) {
          */
         public function sort_array( $tosort )
         {
-            usort( $tosort, [ $this, "sort_array_helper" ] );
+            usort( $tosort, [ $this, 'sort_array_helper' ] );
             return $tosort;
         }
         
         /**
          * Sorts Sub Menu for settings
+         *
          * @since 1.4
          */
         public function sort_sub_menu_settings( $themenu, $thesubmenu )
         {
             $menu_settings = $this->menu_settings;
-            $tempsubmenu = array();
+            $tempsubmenu = [];
             foreach ( $themenu as $current_menu_item ) {
-                $optiongroup = array();
-                $submenu_items = array();
+                $optiongroup = [];
+                $submenu_items = [];
                 
                 if ( isset( $thesubmenu[$current_menu_item[2]] ) ) {
                     $submenuitems = $thesubmenu[$current_menu_item[2]];
@@ -527,8 +530,8 @@ if ( !class_exists( 'MenuEditor' ) ) {
         public function apply_menu( $parent_file )
         {
             global  $menu, $submenu ;
-            $tempmenu = array();
-            $tempsub = array();
+            $tempmenu = [];
+            $tempsub = [];
             $submenu = $this->sort_sub_menu_settings( $menu, $submenu );
             if ( $this->menu && is_array( $this->menu ) ) {
                 foreach ( $this->menu as $key => $menu_item ) {
@@ -536,7 +539,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                         continue;
                     }
                     
-                    if ( strpos( $menu_item[2], "separator" ) !== false && !$menu_item[0] ) {
+                    if ( strpos( $menu_item[2], 'separator' ) !== false && !$menu_item[0] ) {
                         // Build Separator
                         $newitem = $this->apply_separator_settings( $menu_item, $key );
                         if ( $newitem ) {
@@ -573,6 +576,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
         
         /**
          * Applies top level menu item settings
+         *
          * @since 1.4
          */
         public function apply_sub_level_settings( $subitems, $parentname )
@@ -584,23 +588,23 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 return $subitems;
             }
             $submenu_settings = $this->menu_settings[$parentname]['submenu'];
-            $tempsub = array();
+            $tempsub = [];
             foreach ( $subitems as $current_menu_item ) {
                 if ( empty($current_menu_item[0]) || $current_menu_item[2] === 'wp-adminify-settings-pricing' && jltwp_adminify()->can_use_premium_code__premium_only() ) {
                     continue;
                 }
                 $name = '';
                 $link = '';
-                $disabled_for = array();
-                $optiongroup = array();
-                ///NO SETTINGS
+                $disabled_for = [];
+                $optiongroup = [];
+                // NO SETTINGS
                 
                 if ( isset( $submenu_settings[$current_menu_item[2]] ) ) {
                     $optiongroup = $submenu_settings[$current_menu_item[2]];
                     
                     if ( isset( $optiongroup['name'] ) ) {
                         $name = $optiongroup['name'];
-                        if ( $name != "" ) {
+                        if ( $name != '' ) {
                             $current_menu_item[0] = $name;
                         }
                     }
@@ -609,7 +613,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     if ( isset( $optiongroup['link'] ) ) {
                         $link = $optiongroup['link'];
                         
-                        if ( $link != "" ) {
+                        if ( $link != '' ) {
                             $current_menu_item[2] = $link;
                             $current_menu_item['link'] = $link;
                         }
@@ -656,6 +660,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
         
         /**
          * Applies top level menu item settings
+         *
          * @since 1.4
          */
         public function apply_top_level_settings( $current_menu_item, $key )
@@ -663,8 +668,8 @@ if ( !class_exists( 'MenuEditor' ) ) {
             $name = '';
             $link = '';
             $icon = '';
-            $disabled_for = array();
-            $optiongroup = array();
+            $disabled_for = [];
+            $optiongroup = [];
             $order = $key;
             
             if ( is_array( $this->menu_settings ) ) {
@@ -674,7 +679,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     
                     if ( isset( $optiongroup['name'] ) ) {
                         $name = $optiongroup['name'];
-                        if ( $name != "" ) {
+                        if ( $name != '' ) {
                             $current_menu_item[0] = $name;
                         }
                     }
@@ -683,7 +688,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     if ( isset( $optiongroup['link'] ) ) {
                         $link = $optiongroup['link'];
                         
-                        if ( $link != "" ) {
+                        if ( $link != '' ) {
                             $current_menu_item[2] = $link;
                             $current_menu_item['link'] = $link;
                         }
@@ -693,7 +698,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     
                     if ( isset( $optiongroup['icon'] ) ) {
                         $icon = $optiongroup['icon'];
-                        if ( $icon != "" ) {
+                        if ( $icon != '' ) {
                             $current_menu_item['icon'] = $icon;
                         }
                     }
@@ -759,7 +764,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
             if ( in_array( $current_name, $disabled_for ) ) {
                 return true;
             }
-            ///MULTISITE SUPER ADMIN
+            // MULTISITE SUPER ADMIN
             if ( is_super_admin() && is_multisite() ) {
                 
                 if ( in_array( 'Super Admin', $disabled_for ) ) {
@@ -769,7 +774,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 }
             
             }
-            ///NORMAL SUPER ADMIN
+            // NORMAL SUPER ADMIN
             if ( $current_user->ID === 1 ) {
                 
                 if ( in_array( 'Super Admin', $disabled_for ) ) {
@@ -789,13 +794,14 @@ if ( !class_exists( 'MenuEditor' ) ) {
         
         /**
          * Applies separator menu item settings
+         *
          * @since 1.0.0
          */
         public function apply_separator_settings( $current_menu_item, $key )
         {
             $name = '';
-            $disabled_for = array();
-            $optiongroup = array();
+            $disabled_for = [];
+            $optiongroup = [];
             $order = $key;
             if ( is_array( $this->menu_settings ) ) {
                 
@@ -804,7 +810,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     
                     if ( isset( $optiongroup['name'] ) ) {
                         $name = $optiongroup['name'];
-                        if ( $name != "" ) {
+                        if ( $name != '' ) {
                             $current_menu_item['name'] = $name;
                         }
                     }
@@ -911,9 +917,9 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 foreach ( $this->menu as $menu_item ) {
                     $next_menu_item = next( $this->menu );
                     
-                    if ( strpos( $menu_item[2], "separator" ) !== false && !$menu_item[0] ) {
+                    if ( strpos( $menu_item[2], 'separator' ) !== false && !$menu_item[0] ) {
                         // Render Separator
-                        //$this->render_menu_separator($menu_item);
+                        // $this->render_menu_separator($menu_item);
                     } else {
                         // Render Top Level menu
                         $this->render_top_level_menu_item(
@@ -927,22 +933,22 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 }
                 $this->render_add_new_menu_item();
                 ?>
-                <script>
-                    jQuery(function($) {
+				<script>
+					jQuery(function($) {
 
-                        $('.adminify-menu-settings').tokenize2({
-                            placeholder: '<?php 
-                _e( 'Select roles or users', 'adminify' );
+						$('.adminify-menu-settings').tokenize2({
+							placeholder: '<?php 
+                esc_html_e( 'Select roles or users', 'adminify' );
                 ?>'
-                        });
+						});
 
-                        $('.adminify-menu-settings').on('tokenize:select', function() {
-                            $(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
-                        });
+						$('.adminify-menu-settings').on('tokenize:select', function() {
+							$(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
+						});
 
-                    });
-                </script>
-            <?php 
+					});
+				</script>
+				<?php 
             }
         
         }
@@ -968,15 +974,15 @@ if ( !class_exists( 'MenuEditor' ) ) {
         )
         {
             $disabled_for = '';
-            $menu_id = preg_replace( "/[^A-Za-z0-9 ]/", '', $current_menu_item[5] );
+            $menu_id = preg_replace( '/[^A-Za-z0-9 ]/', '', $current_menu_item[5] );
             $name = '';
             $link = '';
             $icon = '';
             $separator = '';
-            $disabled_for = array();
-            $optiongroup = array();
+            $disabled_for = [];
+            $optiongroup = [];
             $menu_options = $this->menu_settings;
-            if ( !empty($next_menu_item) && strpos( $next_menu_item[2], "separator" ) !== false ) {
+            if ( !empty($next_menu_item) && strpos( $next_menu_item[2], 'separator' ) !== false ) {
                 $separator = 1;
             }
             if ( is_array( $menu_options ) ) {
@@ -1022,10 +1028,10 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             
             if ( !is_array( $disabled_for ) ) {
-                $disabled_for = array();
+                $disabled_for = [];
             }
-            /// LIST OF AVAILABLE MENU ICONS
-            $icons = array(
+            // LIST OF AVAILABLE MENU ICONS
+            $icons = [
                 'dashicons-admin-multisite'  => 'dashicons dashicons-admin-multisite',
                 'dashicons-dashboard'        => 'dashicons dashicons-dashboard',
                 'dashicons-admin-post'       => 'dashicons dashicons-admin-post',
@@ -1039,103 +1045,103 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 'dashicons-admin-tools'      => 'dashicons dashicons-admin-tools',
                 'dashicons-chart-bar'        => 'dashicons dashicons-chart-bar',
                 'dashicons-admin-settings'   => 'dashicons dashicons-admin-settings',
-            );
+            ];
             $default_icons = ( isset( $current_menu_item ) ? $current_menu_item[6] : 'dashicons dashicons-external' );
             ?>
-            <div class="accordion adminify_menu_item" name="<?php 
+			<div class="accordion adminify_menu_item" name="<?php 
             echo  esc_attr( $name_attr ) ;
             ?>" id="wp-adminify-top-menu-<?php 
             echo  esc_attr( $menu_id ) ;
             ?>">
-                <input type="number" class="top_level_order" value="" style="display:none;">
-                <a class="menu-editor-title accordion-button p-4" href="#">
-                    <svg class="drag-icon is-pulled-left mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                    </svg>
-                    <?php 
-            echo  preg_replace( '/\\<span.*?>.*?\\<\\/span><\\/span>/s', '', $current_menu_item[0] ) ;
+				<input type="number" class="top_level_order" value="" style="display:none;">
+				<a class="menu-editor-title accordion-button p-4" href="#">
+					<svg class="drag-icon is-pulled-left mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
+					</svg>
+					<?php 
+            echo  wp_kses_post( preg_replace( '/\\<span.*?>.*?\\<\\/span><\\/span>/s', '', $current_menu_item[0] ) ) ;
             ?>
-                </a>
+				</a>
 
-                <div class="accordion-body adminify_top_level_settings">
-                    <div class="tabs tabbable m-0">
-                        <ul class="m-0 b-0 nav nav-tabs">
-                            <li class="nav-item active">
-                                <a class="nav-link is-clickable active" href="#tab-<?php 
+				<div class="accordion-body adminify_top_level_settings">
+					<div class="tabs tabbable m-0">
+						<ul class="m-0 b-0 nav nav-tabs">
+							<li class="nav-item active">
+								<a class="nav-link is-clickable active" href="#tab-<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-1">
-                                    <?php 
-            _e( 'Settings', 'adminify' );
+									<?php 
+            esc_html_e( 'Settings', 'adminify' );
             ?>
-                                </a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link is-clickable" href="#tab-<?php 
+								</a>
+							</li>
+							<li class="nav-item" role="presentation">
+								<a class="nav-link is-clickable" href="#tab-<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-2">
-                                    <?php 
-            _e( 'Submenu', 'adminify' );
+									<?php 
+            esc_html_e( 'Submenu', 'adminify' );
             ?>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+								</a>
+							</li>
+						</ul>
+					</div>
 
-                    <div class="tab-content tab-panel panel p-4">
-                        <div id="tab-<?php 
+					<div class="tab-content tab-panel panel p-4">
+						<div id="tab-<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-1" class="tab-pane">
-                            <div class="menu-editor-form">
-                                <div class="columns">
-                                    <div class="column">
-                                        <label for="<?php 
+							<div class="menu-editor-form">
+								<div class="columns">
+									<div class="column">
+										<label for="<?php 
             echo  esc_attr( $current_menu_item[2] ) ;
             ?>">
-                                            <?php 
-            _e( 'Rename as', 'adminify' );
+											<?php 
+            esc_html_e( 'Rename as', 'adminify' );
             ?>
-                                        </label>
-                                        <input class="menu_setting" type="text" name="name" data-top-menu-id="<?php 
+										</label>
+										<input class="menu_setting" type="text" name="name" data-top-menu-id="<?php 
             echo  esc_attr( $menu_id ) ;
             ?>" placeholder="<?php 
             echo  esc_attr( $current_menu_item[0] ) ;
             ?>" value='<?php 
             echo  esc_attr( $name ) ;
             ?>' />
-                                    </div>
-                                    <div class="column">
-                                        <label for="<?php 
+									</div>
+									<div class="column">
+										<label for="<?php 
             echo  esc_attr( $current_menu_item[2] ) ;
             ?>">
-                                            <?php 
-            _e( 'Hidden For Rules', 'adminify' );
+											<?php 
+            esc_html_e( 'Hidden For Rules', 'adminify' );
             ?>
-                                        </label>
+										</label>
 
-                                        <div class="select is-small">
-                                            <select class="adminify-menu-settings menu_setting" name="hidden_for" id="<?php 
+										<div class="select is-small">
+											<select class="adminify-menu-settings menu_setting" name="hidden_for" id="<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types" multiple>
-                                                <?php 
+												<?php 
             $sel = '';
             if ( in_array( 'Super Admin', $disabled_for ) ) {
                 $sel = 'selected';
             }
             ?>
-                                                <option value="Super Admin" <?php 
+												<option value="Super Admin" <?php 
             echo  esc_attr( $sel ) ;
             ?>><?php 
-            _e( 'Super Admin', 'adminify' );
+            esc_html_e( 'Super Admin', 'adminify' );
             ?></option>
-                                                <?php 
+												<?php 
             foreach ( $this->roles as $role ) {
                 $rolename = $role['name'];
                 $sel = '';
@@ -1143,14 +1149,14 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $sel = 'selected';
                 }
                 ?>
-                                                    <option value="<?php 
+													<option value="<?php 
                 echo  esc_attr( $rolename ) ;
                 ?>" <?php 
                 echo  esc_attr( $sel ) ;
                 ?>><?php 
                 echo  esc_html( $rolename ) ;
                 ?></option>
-                                                <?php 
+													<?php 
             }
             foreach ( $this->users as $user ) {
                 $username = $user->display_name;
@@ -1159,47 +1165,47 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $sel = 'selected';
                 }
                 ?>
-                                                    <option value="<?php 
+													<option value="<?php 
                 echo  esc_attr( $username ) ;
                 ?>" <?php 
                 echo  esc_attr( $sel ) ;
                 ?>><?php 
                 echo  esc_attr( $username ) ;
                 ?></option>
-                                                <?php 
+													<?php 
             }
             ?>
-                                            </select>
+											</select>
 
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="columns">
-                                    <div class="column">
-                                        <label for="">
-                                            <?php 
-            _e( 'Change Link', 'adminify' );
+										</div>
+									</div>
+								</div>
+								<div class="columns">
+									<div class="column">
+										<label for="">
+											<?php 
+            esc_html_e( 'Change Link', 'adminify' );
             ?>
-                                        </label>
-                                        <input class="menu_setting" name="link" type="url" placeholder="<?php 
-            _e( 'New link', 'adminify' );
+										</label>
+										<input class="menu_setting" name="link" type="url" placeholder="<?php 
+            esc_html_e( 'New link', 'adminify' );
             ?>" value="<?php 
             echo  esc_attr( ( $name_attr != ltrim( $link, '#' ) ? $link : '' ) ) ;
             ?>">
-                                    </div>
-                                    <div class="column">
-                                        <label for="">
-                                            <?php 
-            _e( 'Set Custom Icon', 'adminify' );
+									</div>
+									<div class="column">
+										<label for="">
+											<?php 
+            esc_html_e( 'Set Custom Icon', 'adminify' );
             ?>
-                                        </label>
-                                        <div class="icon-picker-wrap wp-adminify-menu-icon-picker adminify-icon-picker-input icon-select-button is-clickable is-pulled-left">
-                                            <ul class="icon-picker">
-                                                <li class="icon-none" title="None"><i class="dashicons dashicons-dismiss"></i></li>
-                                                <li class="select-icon <?php 
+										</label>
+										<div class="icon-picker-wrap wp-adminify-menu-icon-picker adminify-icon-picker-input icon-select-button is-clickable is-pulled-left">
+											<ul class="icon-picker">
+												<li class="icon-none" title="None"><i class="dashicons dashicons-dismiss"></i></li>
+												<li class="select-icon <?php 
             echo  ( !empty($icon) && preg_match( '/http(s?)\\:\\/\\//i', $icon ) || empty($icon) && empty($icons[$default_icons]) ? 'custom-icon' : '' ) ;
             ?>" title="Icon Library">
-                                                    <?php 
+													<?php 
             
             if ( !empty($icon) ) {
                 
@@ -1208,10 +1214,10 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     echo  '<i class=""><img src=' . esc_url( $image[1] ) . ' ></i>' ;
                 } else {
                     ?>
-                                                            <i class="<?php 
-                    echo  $this->get_icon( esc_attr( $icon ), '' ) ;
+															<i class="<?php 
+                    echo  esc_attr( $this->get_icon( esc_attr( $icon ), '' ) ) ;
                     ?>"></i>
-                                                        <?php 
+															<?php 
                 }
             
             } else {
@@ -1221,52 +1227,52 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     echo  '<i class=""><img src=' . esc_url( $adminify_icon ) . ' ></i>' ;
                 } else {
                     ?>
-                                                            <i class="<?php 
-                    echo  $this->get_icon( esc_attr( $icon ), $icons[$default_icons] ) ;
+															<i class="<?php 
+                    echo  wp_kses_post( $this->get_icon( esc_attr( $icon ), $icons[$default_icons] ) ) ;
                     ?>"></i>
-                                                    <?php 
+															<?php 
                 }
             
             }
             
             ?>
 
-                                                </li>
-                                                <input type="hidden" class="menu_setting" name="icon" value="<?php 
+												</li>
+												<input type="hidden" class="menu_setting" name="icon" value="<?php 
             echo  esc_attr( $icon ) ;
             ?>">
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class='columns'>
-                                    <div class='column <?php 
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class='columns'>
+									<div class='column <?php 
             echo  ( !jltwp_adminify()->can_use_premium_code__premium_only() ? 'upgrade-pro' : '' ) ;
             ?>'>
-                                        <?php 
+										<?php 
             ?>
-                                        <?php 
+										<?php 
             echo  Utils::adminify_upgrade_pro( 'Add Separator' ) ;
             ?>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php 
+									</div>
+								</div>
+							</div>
+							<?php 
             
             if ( strpos( $current_menu_item[5], 'adminify-custom-menu-' ) !== false ) {
                 ?>
-                                <div class="remove-add-new-menu"><span data-id="<?php 
+								<div class="remove-add-new-menu"><span data-id="<?php 
                 echo  esc_attr( $current_menu_item[5] ) ;
                 ?>"><i class="icon-close"></i> Delete</span></div>
-                            <?php 
+							<?php 
             }
             
             ?>
-                        </div>
-                        <div id="tab-<?php 
+						</div>
+						<div id="tab-<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-2" class="tab-pane tab-pane--submenu">
-                            <?php 
+							<?php 
             // Sub Menu Items Check
             $link = $current_menu_item[2];
             
@@ -1276,30 +1282,30 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 }
             } else {
                 ?>
-                                <span><?php 
-                _e( 'No sub menu items', 'adminify' );
+								<span><?php 
+                esc_html_e( 'No sub menu items', 'adminify' );
                 ?></span>
-                            <?php 
+								<?php 
             }
             
             $this->render_add_new_menu_item( true );
             // true for submenu item
             ?>
 
-                        </div>
-                    </div>
+						</div>
+					</div>
 
-                </div>
-            </div>
+				</div>
+			</div>
 
-        <?php 
+			<?php 
         }
         
         public function render_menu_separator( $current_menu_item )
         {
-            $disabled_for = array();
+            $disabled_for = [];
             $name = '';
-            $menu_id = preg_replace( "/[^A-Za-z0-9 ]/", '', $current_menu_item[2] );
+            $menu_id = preg_replace( '/[^A-Za-z0-9 ]/', '', $current_menu_item[2] );
             $menu_options = $this->menu_settings;
             if ( is_array( $menu_options ) ) {
                 
@@ -1315,67 +1321,67 @@ if ( !class_exists( 'MenuEditor' ) ) {
             
             }
             if ( !is_array( $disabled_for ) ) {
-                $disabled_for = array();
+                $disabled_for = [];
             }
             ?>
-            <div class="accordion adminify_menu_item" name="<?php 
+			<div class="accordion adminify_menu_item" name="<?php 
             echo  esc_attr( $current_menu_item[2] ) ;
             ?>" id="<?php 
             echo  esc_attr( $menu_id ) ;
             ?>">
-                <input type="number" class="top_level_order" value="" style="display:none;">
-                <a class="menu-editor-title accordion-button p-4" href="#">
-                    <svg class="drag-icon is-pulled-left mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                    </svg>
-                    <?php 
-            _e( 'Separator', 'adminify' );
+				<input type="number" class="top_level_order" value="" style="display:none;">
+				<a class="menu-editor-title accordion-button p-4" href="#">
+					<svg class="drag-icon is-pulled-left mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
+					</svg>
+					<?php 
+            esc_html_e( 'Separator', 'adminify' );
             ?>
-                </a>
+				</a>
 
-                <div class="accordion-body adminify_top_level_settings">
-                    <div class="tab-content tab-panel panel p-4">
-                        <div class="menu-editor-form">
-                            <div class="columns">
-                                <div class="column">
-                                    <label for=""><?php 
-            _e( 'Rename as', 'adminify' );
+				<div class="accordion-body adminify_top_level_settings">
+					<div class="tab-content tab-panel panel p-4">
+						<div class="menu-editor-form">
+							<div class="columns">
+								<div class="column">
+									<label for=""><?php 
+            esc_html_e( 'Rename as', 'adminify' );
             ?></label>
-                                    <input class="menu_setting" type="text" name="name" placeholder="<?php 
-            _e( 'New Name', 'adminify' );
+									<input class="menu_setting" type="text" name="name" placeholder="<?php 
+            esc_html_e( 'New Name', 'adminify' );
             ?>" value="<?php 
             echo  esc_attr( $name ) ;
             ?>">
-                                </div>
-                                <div class="column">
-                                    <label for=""><?php 
-            _e( 'Hidden For Rules', 'adminify' );
+								</div>
+								<div class="column">
+									<label for=""><?php 
+            esc_html_e( 'Hidden For Rules', 'adminify' );
             ?></label>
 
-                                    <div class="select is-small">
-                                        <select class="adminify-menu-settings menu_setting" name="hidden_for" id="<?php 
+									<div class="select is-small">
+										<select class="adminify-menu-settings menu_setting" name="hidden_for" id="<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types" multiple>
-                                            <?php 
+											<?php 
             $sel = '';
             if ( in_array( 'Super Admin', $disabled_for ) ) {
                 $sel = 'selected';
             }
             ?>
-                                            <option value="Super Admin" <?php 
+											<option value="Super Admin" <?php 
             echo  esc_attr( $sel ) ;
             ?>><?php 
-            _e( 'Super Admin', 'adminify' );
+            esc_html_e( 'Super Admin', 'adminify' );
             ?></option>
-                                            <?php 
+											<?php 
             foreach ( $this->roles as $role ) {
                 $rolename = $role['name'];
                 $sel = '';
@@ -1383,14 +1389,14 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $sel = 'selected';
                 }
                 ?>
-                                                <option value="<?php 
+												<option value="<?php 
                 echo  esc_attr( $rolename ) ;
                 ?>" <?php 
                 echo  esc_attr( $sel ) ;
                 ?>><?php 
                 echo  esc_html( $rolename ) ;
                 ?></option>
-                                            <?php 
+												<?php 
             }
             foreach ( $this->users as $user ) {
                 $username = $user->display_name;
@@ -1399,48 +1405,48 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $sel = 'selected';
                 }
                 ?>
-                                                <option value="<?php 
+												<option value="<?php 
                 echo  esc_attr( $username ) ;
                 ?>" <?php 
                 echo  esc_attr( $sel ) ;
                 ?>><?php 
                 echo  esc_html( $username ) ;
                 ?></option>
-                                            <?php 
+												<?php 
             }
             ?>
-                                        </select>
+										</select>
 
-                                        <script>
-                                            jQuery('#<?php 
+										<script>
+											jQuery('#<?php 
             echo  esc_attr( $menu_id ) ;
             ?> #<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types').tokenize2({
-                                                placeholder: '<?php 
-            _e( 'Select roles or users', 'adminify' );
+												placeholder: '<?php 
+            esc_html_e( 'Select roles or users', 'adminify' );
             ?>'
-                                            });
-                                            jQuery(document).ready(function($) {
-                                                $('#<?php 
+											});
+											jQuery(document).ready(function($) {
+												$('#<?php 
             echo  esc_attr( $menu_id ) ;
             ?> #<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types').on('tokenize:select', function(container) {
-                                                    $(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
-                                                });
-                                            })
-                                        </script>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+													$(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
+												});
+											})
+										</script>
+									</div>
+								</div>
+							</div>
+						</div>
 
-                    </div>
-                </div>
-            </div>
+					</div>
+				</div>
+			</div>
 
-        <?php 
+			<?php 
         }
         
         public function build_sub_menu_item( $current_menu_item, $optiongroup, $name_attr )
@@ -1448,8 +1454,8 @@ if ( !class_exists( 'MenuEditor' ) ) {
             $name = '';
             $link = '';
             $icon = '';
-            $disabled_for = array();
-            $suboptiongroup = array();
+            $disabled_for = [];
+            $suboptiongroup = [];
             $menu_options = $this->menu_settings;
             if ( isset( $optiongroup['submenu'] ) ) {
                 
@@ -1487,71 +1493,71 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             
             if ( !is_array( $disabled_for ) ) {
-                $disabled_for = array();
+                $disabled_for = [];
             }
-            $menu_id = preg_replace( "/[^A-Za-z0-9 ]/", '', $sub_menu_name_attr );
+            $menu_id = preg_replace( '/[^A-Za-z0-9 ]/', '', $sub_menu_name_attr );
             ?>
-            <div class="accordion adminify_sub_menu_item" name="<?php 
+			<div class="accordion adminify_sub_menu_item" name="<?php 
             echo  esc_attr( $sub_menu_name_attr ) ;
             ?>" id="wp-adminify-sub-menu-<?php 
             echo  esc_attr( $menu_id ) ;
             ?>">
-                <input type="number" class="top_level_order" value="" style="display:none;">
-                <a class="menu-editor-title accordion-button p-4" href="#">
-                    <svg class="drag-icon is-pulled-left mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72" />
-                        <path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
-                    </svg>
-                    <?php 
-            echo  preg_replace( '/\\<span.*?>.*?\\<\\/span><\\/span>/s', '', $current_menu_item[0] ) ;
+				<input type="number" class="top_level_order" value="" style="display:none;">
+				<a class="menu-editor-title accordion-button p-4" href="#">
+					<svg class="drag-icon is-pulled-left mr-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M12 7C13.1046 7 14 6.10457 14 5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5C10 6.10457 10.8954 7 12 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M12 21C13.1046 21 14 20.1046 14 19C14 17.8954 13.1046 17 12 17C10.8954 17 10 17.8954 10 19C10 20.1046 10.8954 21 12 21Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 14C6.10457 14 7 13.1046 7 12C7 10.8954 6.10457 10 5 10C3.89543 10 3 10.8954 3 12C3 13.1046 3.89543 14 5 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 7C6.10457 7 7 6.10457 7 5C7 3.89543 6.10457 3 5 3C3.89543 3 3 3.89543 3 5C3 6.10457 3.89543 7 5 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M5 21C6.10457 21 7 20.1046 7 19C7 17.8954 6.10457 17 5 17C3.89543 17 3 17.8954 3 19C3 20.1046 3.89543 21 5 21Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 14C20.1046 14 21 13.1046 21 12C21 10.8954 20.1046 10 19 10C17.8954 10 17 10.8954 17 12C17 13.1046 17.8954 14 19 14Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 7C20.1046 7 21 6.10457 21 5C21 3.89543 20.1046 3 19 3C17.8954 3 17 3.89543 17 5C17 6.10457 17.8954 7 19 7Z" fill="#4E4B66" fill-opacity="0.72" />
+						<path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
+					</svg>
+					<?php 
+            echo  wp_kses_post( preg_replace( '/\\<span.*?>.*?\\<\\/span><\\/span>/s', '', $current_menu_item[0] ) ) ;
             ?>
-                </a>
+				</a>
 
-                <div class="accordion-body">
-                    <div class="tab-content tab-panel panel p-4">
-                        <div class="tab-pane">
-                            <div class="menu-editor-form">
-                                <div class="columns">
-                                    <div class="column">
-                                        <label for=""><?php 
-            _e( 'Rename as', 'adminify' );
+				<div class="accordion-body">
+					<div class="tab-content tab-panel panel p-4">
+						<div class="tab-pane">
+							<div class="menu-editor-form">
+								<div class="columns">
+									<div class="column">
+										<label for=""><?php 
+            esc_html_e( 'Rename as', 'adminify' );
             ?></label>
-                                        <input class="sub_menu_setting" type="text" data-sub-menu-id="<?php 
+										<input class="sub_menu_setting" type="text" data-sub-menu-id="<?php 
             echo  esc_attr( $menu_id ) ;
             ?>" name="name" placeholder="<?php 
-            _e( 'New Menu name...', 'adminify' );
+            esc_html_e( 'New Menu name...', 'adminify' );
             ?>" value="<?php 
             echo  esc_attr( $name ) ;
             ?>">
-                                    </div>
-                                    <div class="column">
-                                        <label for=""><?php 
-            _e( 'Hidden For Rules', 'adminify' );
+									</div>
+									<div class="column">
+										<label for=""><?php 
+            esc_html_e( 'Hidden For Rules', 'adminify' );
             ?></label>
 
-                                        <div class="select is-small">
-                                            <select class="adminify-menu-settings sub_menu_setting" name="hidden_for" id="<?php 
+										<div class="select is-small">
+											<select class="adminify-menu-settings sub_menu_setting" name="hidden_for" id="<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types" multiple>
-                                                <?php 
+												<?php 
             $sel = '';
             if ( in_array( 'Super Admin', $disabled_for ) ) {
                 $sel = 'selected';
             }
             ?>
-                                                <option value="Super Admin" <?php 
+												<option value="Super Admin" <?php 
             echo  esc_attr( $sel ) ;
             ?>><?php 
-            _e( 'Super Admin', 'adminify' );
+            esc_html_e( 'Super Admin', 'adminify' );
             ?></option>
-                                                <?php 
+												<?php 
             foreach ( $this->roles as $role ) {
                 $rolename = $role['name'];
                 $sel = '';
@@ -1559,14 +1565,14 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $sel = 'selected';
                 }
                 ?>
-                                                    <option value="<?php 
+													<option value="<?php 
                 echo  esc_attr( $rolename ) ;
                 ?>" <?php 
                 echo  esc_attr( $sel ) ;
                 ?>><?php 
                 echo  esc_html( $rolename ) ;
                 ?></option>
-                                                <?php 
+													<?php 
             }
             foreach ( $this->users as $user ) {
                 $username = $user->display_name;
@@ -1575,104 +1581,104 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $sel = 'selected';
                 }
                 ?>
-                                                    <option value="<?php 
+													<option value="<?php 
                 echo  esc_attr( $username ) ;
                 ?>" <?php 
                 echo  esc_attr( $sel ) ;
                 ?>><?php 
                 echo  esc_html( $username ) ;
                 ?></option>
-                                                <?php 
+													<?php 
             }
             ?>
-                                            </select>
+											</select>
 
-                                            <script>
-                                                jQuery('#wp-adminify-sub-menu-<?php 
+											<script>
+												jQuery('#wp-adminify-sub-menu-<?php 
             echo  esc_attr( $menu_id ) ;
             ?> #<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types').tokenize2({
-                                                    placeholder: '<?php 
-            _e( 'Select roles or users', 'adminify' );
+													placeholder: '<?php 
+            esc_html_e( 'Select roles or users', 'adminify' );
             ?>'
-                                                });
-                                                jQuery(document).ready(function($) {
-                                                    $('#wp-adminify-sub-menu-<?php 
+												});
+												jQuery(document).ready(function($) {
+													$('#wp-adminify-sub-menu-<?php 
             echo  esc_attr( $menu_id ) ;
             ?> #<?php 
             echo  esc_attr( $menu_id ) ;
             ?>-user-role-types').on('tokenize:select', function(container) {
-                                                        $(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
-                                                    });
-                                                })
-                                            </script>
+														$(this).tokenize2().trigger('tokenize:search', [$(this).tokenize2().input.val()]);
+													});
+												})
+											</script>
 
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="columns">
-                                    <div class="column">
-                                        <label for=""><?php 
-            _e( 'Change Link', 'adminify' );
+										</div>
+									</div>
+								</div>
+								<div class="columns">
+									<div class="column">
+										<label for=""><?php 
+            esc_html_e( 'Change Link', 'adminify' );
             ?></label>
-                                        <input class="sub_menu_setting" name="link" type="url" placeholder="New link" value="<?php 
+										<input class="sub_menu_setting" name="link" type="url" placeholder="New link" value="<?php 
             echo  esc_attr( ( $sub_menu_name_attr != ltrim( $link, '#' ) ? $link : '' ) ) ;
             ?>">
-                                    </div>
-                                    <div class="column">
-                                        <label for=""><?php 
-            _e( 'Set Custom Icon', 'adminify' );
+									</div>
+									<div class="column">
+										<label for=""><?php 
+            esc_html_e( 'Set Custom Icon', 'adminify' );
             ?> <i>(<?php 
-            _e( 'Not available for Submenu.', 'adminify' );
+            esc_html_e( 'Not available for Submenu.', 'adminify' );
             ?>)</i></label>
 
-                                        <div class="icon-picker-wrap wp-adminify-menu-icon-picker adminify-icon-picker-input icon-select-button is-clickable-no is-pulled-left">
-                                            <ul class="icon-picker">
-                                                <li class="icon-none" title="None"><i class="dashicons dashicons-dismiss"></i></li>
-                                                <?php 
+										<div class="icon-picker-wrap wp-adminify-menu-icon-picker adminify-icon-picker-input icon-select-button is-clickable-no is-pulled-left">
+											<ul class="icon-picker">
+												<li class="icon-none" title="None"><i class="dashicons dashicons-dismiss"></i></li>
+												<?php 
             $custom_class = '';
             $icon = '<i class="' . $this->get_icon( esc_attr( $icon ), 'dashicons dashicons-external' ) . '"></i>';
             
             if ( strpos( $sub_menu_name_attr, 'adminify-custom-submenu-' ) !== false ) {
                 $custom_class = 'custom-icon';
-                $icon = '<img src="' . WP_ADMINIFY_ASSETS_IMAGE . 'logos/menu-icon.svg" />';
+                $icon = '<img src="' . esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'logos/menu-icon.svg" />';
             }
             
             ?>
-                                                <li class="select-icon <?php 
+												<li class="select-icon <?php 
             echo  esc_attr( $custom_class ) ;
             ?>" title="Icon Library">
-                                                    <?php 
-            echo  $icon ;
+													<?php 
+            echo  wp_kses_post( $icon ) ;
             ?>
-                                                </li>
-                                                <input type="hidden" class="sub_menu_setting" name="icon" value="<?php 
+												</li>
+												<input type="hidden" class="sub_menu_setting" name="icon" value="<?php 
             echo  esc_attr( $icon ) ;
             ?>">
-                                            </ul>
-                                        </div>
+											</ul>
+										</div>
 
-                                    </div>
-                                </div>
-                            </div>
-                            <?php 
+									</div>
+								</div>
+							</div>
+							<?php 
             
             if ( strpos( $sub_menu_name_attr, 'adminify-custom-submenu-' ) !== false ) {
                 ?>
-                                <div class="remove-add-new-menu"><span data-id="<?php 
+								<div class="remove-add-new-menu"><span data-id="<?php 
                 echo  esc_attr( $sub_menu_name_attr ) ;
                 ?>"><i class="icon-close"></i> Delete</span></div>
-                            <?php 
+							<?php 
             }
             
             ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-        <?php 
+			<?php 
         }
         
         /**
@@ -1681,20 +1687,22 @@ if ( !class_exists( 'MenuEditor' ) ) {
         public function render_add_new_menu_item( $submenu = false )
         {
             ?>
-            <div class="accordion add-new-menu-editor-item <?php 
+			<div class="accordion add-new-menu-editor-item <?php 
             echo  esc_attr( ( $submenu ? 'submenu' : '' ) ) ;
             ?> <?php 
             echo  ( !jltwp_adminify()->can_use_premium_code__premium_only() ? 'upgrade-pro' : '' ) ;
             ?>">
-                <div class="inner-text">
-                    <i class="dashicons dashicons-plus-alt"></i>
-                    <span class="title">Add Item</span>
-                </div>
-                <?php 
+				<div class="inner-text">
+					<i class="dashicons dashicons-plus-alt"></i>
+					<span class="title"><?php 
+            esc_html_e( 'Add Item', 'adminify' );
+            ?></span>
+				</div>
+				<?php 
             echo  Utils::adminify_upgrade_pro( ' ' ) ;
             ?>
-            </div>
-        <?php 
+			</div>
+			<?php 
         }
         
         /**
@@ -1706,105 +1714,105 @@ if ( !class_exists( 'MenuEditor' ) ) {
         {
             ?>
 
-            <div class="adminify-menu-editor-help-urls wp-heading-inline is-pulled-left is-flex is-align-items-center">
-                <?php 
+			<div class="adminify-menu-editor-help-urls wp-heading-inline is-pulled-left is-flex is-align-items-center">
+				<?php 
             echo  Utils::adminfiy_help_urls(
-                'Menu Editor',
+                __( 'Menu Editor', 'adminify' ),
                 'https://wpadminify.com/kb/wordpress-dashboard-menu-editor/',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
                 'https://wpadminify.com/support/'
             ) ;
             ?>
-            </div>
+			</div>
 
 
-            <div class="wp-adminify--page--title--actions mt-1 is-pulled-right">
+			<div class="wp-adminify--page--title--actions mt-1 is-pulled-right">
 
-                <button class="page-title-action mr-3 adminify_menu_save_settings">
-                    <?php 
-            _e( 'Save', 'adminify' );
+				<button class="page-title-action mr-3 adminify_menu_save_settings">
+					<?php 
+            esc_html_e( 'Save', 'adminify' );
             ?>
-                </button>
+				</button>
 
-                <div class="dropdown is-right is-hoverable is-pulled-right">
-                    <div class="dropdown-trigger">
-                        <button class="button" aria-haspopup="true" aria-controls="dropdown-menu">
-                            <svg class="icon" width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5 12C3.63144 12.0007 2.43589 11.0751 2.09375 9.75H0.5V8.25H2.0945C2.48423 6.74059 3.96509 5.78119 5.50196 6.04243C7.03883 6.30366 8.11953 7.69847 7.98865 9.25188C7.85776 10.8053 6.55892 11.9996 5 12ZM5 7.5C4.18055 7.50083 3.51342 8.15914 3.50167 8.97851C3.48993 9.79788 4.13792 10.475 4.95702 10.4993C5.77611 10.5237 6.46312 9.88613 6.5 9.0675V9.3675V9C6.5 8.17158 5.82843 7.5 5 7.5ZM15.5 9.75H8.75V8.25H15.5V9.75ZM8.75 6C7.38172 6.00035 6.18657 5.07483 5.8445 3.75H0.5V2.25H5.8445C6.23423 0.740588 7.71509 -0.218809 9.25196 0.0424253C10.7888 0.30366 11.8695 1.69847 11.7386 3.25188C11.6078 4.80529 10.3089 5.99961 8.75 6ZM8.75 1.5C7.93055 1.50083 7.26342 2.15914 7.25167 2.97851C7.23993 3.79788 7.88792 4.47503 8.70702 4.49934C9.52611 4.52365 10.2131 3.88613 10.25 3.0675V3.3675V3C10.25 2.17158 9.57843 1.5 8.75 1.5ZM15.5 3.75H12.5V2.25H15.5V3.75Z" fill="#0347FF" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="dropdown-menu" id="dropdown-menu" role="menu">
-                        <div class="dropdown-content">
-                            <a href="#" class="dropdown-item adminify_export_menu_settings">
-                                <?php 
-            _e( 'Export menu', 'adminify' );
+				<div class="dropdown is-right is-hoverable is-pulled-right">
+					<div class="dropdown-trigger">
+						<button class="button" aria-haspopup="true" aria-controls="dropdown-menu">
+							<svg class="icon" width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M5 12C3.63144 12.0007 2.43589 11.0751 2.09375 9.75H0.5V8.25H2.0945C2.48423 6.74059 3.96509 5.78119 5.50196 6.04243C7.03883 6.30366 8.11953 7.69847 7.98865 9.25188C7.85776 10.8053 6.55892 11.9996 5 12ZM5 7.5C4.18055 7.50083 3.51342 8.15914 3.50167 8.97851C3.48993 9.79788 4.13792 10.475 4.95702 10.4993C5.77611 10.5237 6.46312 9.88613 6.5 9.0675V9.3675V9C6.5 8.17158 5.82843 7.5 5 7.5ZM15.5 9.75H8.75V8.25H15.5V9.75ZM8.75 6C7.38172 6.00035 6.18657 5.07483 5.8445 3.75H0.5V2.25H5.8445C6.23423 0.740588 7.71509 -0.218809 9.25196 0.0424253C10.7888 0.30366 11.8695 1.69847 11.7386 3.25188C11.6078 4.80529 10.3089 5.99961 8.75 6ZM8.75 1.5C7.93055 1.50083 7.26342 2.15914 7.25167 2.97851C7.23993 3.79788 7.88792 4.47503 8.70702 4.49934C9.52611 4.52365 10.2131 3.88613 10.25 3.0675V3.3675V3C10.25 2.17158 9.57843 1.5 8.75 1.5ZM15.5 3.75H12.5V2.25H15.5V3.75Z" fill="#0347FF" />
+							</svg>
+						</button>
+					</div>
+					<div class="dropdown-menu" id="dropdown-menu" role="menu">
+						<div class="dropdown-content">
+							<a href="#" class="dropdown-item adminify_export_menu_settings">
+								<?php 
+            esc_html_e( 'Export menu', 'adminify' );
             ?>
-                            </a>
-                            <input accept=".json" type="file" single="" id="adminify_import_menu" class="hidden">
-                            <a href="#" class="dropdown-item adminify_import_menu_settings">
-                                <?php 
-            _e( 'Import menu', 'adminify' );
+							</a>
+							<input accept=".json" type="file" single="" id="adminify_import_menu" class="hidden">
+							<a href="#" class="dropdown-item adminify_import_menu_settings">
+								<?php 
+            esc_html_e( 'Import menu', 'adminify' );
             ?>
-                            </a>
-                            <a href="#" class="dropdown-item adminify_reset_menu_settings">
-                                <?php 
-            _e( 'Reset menu', 'adminify' );
+							</a>
+							<a href="#" class="dropdown-item adminify_reset_menu_settings">
+								<?php 
+            esc_html_e( 'Reset menu', 'adminify' );
             ?>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
 
-            <div class="is-inline-block">
-                <p><?php 
-            _e( 'Edit each menu item\'s name, link, icon and visibility. Drag and drop to rearange the menu. Changes will take effect after page refresh.', 'adminify' );
+			<div class="is-inline-block">
+				<p><?php 
+            esc_html_e( 'Edit each menu item\'s name, link, icon and visibility. Drag and drop to rearange the menu. Changes will take effect after page refresh.', 'adminify' );
             ?></p>
-                <p>
-                    <svg class="is-pulled-left mr-1 mt-1" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7.33398 7.32002C7.33398 7.14321 7.40422 6.97364 7.52925 6.84861C7.65427 6.72359 7.82384 6.65335 8.00065 6.65335C8.17746 6.65335 8.34703 6.72359 8.47206 6.84861C8.59708 6.97364 8.66732 7.14321 8.66732 7.32002V11.32C8.66732 11.4968 8.59708 11.6664 8.47206 11.7914C8.34703 11.9164 8.17746 11.9867 8.00065 11.9867C7.82384 11.9867 7.65427 11.9164 7.52925 11.7914C7.40422 11.6664 7.33398 11.4968 7.33398 11.32V7.32002Z" fill="#4E4B66" />
-                        <path d="M8.00065 4.034C7.82384 4.034 7.65427 4.10423 7.52925 4.22926C7.40422 4.35428 7.33398 4.52385 7.33398 4.70066C7.33398 4.87747 7.40422 5.04704 7.52925 5.17207C7.65427 5.29709 7.82384 5.36733 8.00065 5.36733C8.17746 5.36733 8.34703 5.29709 8.47206 5.17207C8.59708 5.04704 8.66732 4.87747 8.66732 4.70066C8.66732 4.52385 8.59708 4.35428 8.47206 4.22926C8.34703 4.10423 8.17746 4.034 8.00065 4.034Z" fill="#4E4B66" />
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.00065 1.33334C4.31865 1.33334 1.33398 4.31801 1.33398 8.00001C1.33398 11.682 4.31865 14.6667 8.00065 14.6667C11.6827 14.6667 14.6673 11.682 14.6673 8.00001C14.6673 4.31801 11.6827 1.33334 8.00065 1.33334ZM2.66732 8.00001C2.66732 9.4145 3.22922 10.7711 4.22942 11.7712C5.22961 12.7714 6.58616 13.3333 8.00065 13.3333C9.41514 13.3333 10.7717 12.7714 11.7719 11.7712C12.7721 10.7711 13.334 9.4145 13.334 8.00001C13.334 6.58552 12.7721 5.22897 11.7719 4.22877C10.7717 3.22858 9.41514 2.66668 8.00065 2.66668C6.58616 2.66668 5.22961 3.22858 4.22942 4.22877C3.22922 5.22897 2.66732 6.58552 2.66732 8.00001V8.00001Z" fill="#4E4B66" />
-                    </svg>
+				<p>
+					<svg class="is-pulled-left mr-1 mt-1" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M7.33398 7.32002C7.33398 7.14321 7.40422 6.97364 7.52925 6.84861C7.65427 6.72359 7.82384 6.65335 8.00065 6.65335C8.17746 6.65335 8.34703 6.72359 8.47206 6.84861C8.59708 6.97364 8.66732 7.14321 8.66732 7.32002V11.32C8.66732 11.4968 8.59708 11.6664 8.47206 11.7914C8.34703 11.9164 8.17746 11.9867 8.00065 11.9867C7.82384 11.9867 7.65427 11.9164 7.52925 11.7914C7.40422 11.6664 7.33398 11.4968 7.33398 11.32V7.32002Z" fill="#4E4B66" />
+						<path d="M8.00065 4.034C7.82384 4.034 7.65427 4.10423 7.52925 4.22926C7.40422 4.35428 7.33398 4.52385 7.33398 4.70066C7.33398 4.87747 7.40422 5.04704 7.52925 5.17207C7.65427 5.29709 7.82384 5.36733 8.00065 5.36733C8.17746 5.36733 8.34703 5.29709 8.47206 5.17207C8.59708 5.04704 8.66732 4.87747 8.66732 4.70066C8.66732 4.52385 8.59708 4.35428 8.47206 4.22926C8.34703 4.10423 8.17746 4.034 8.00065 4.034Z" fill="#4E4B66" />
+						<path fill-rule="evenodd" clip-rule="evenodd" d="M8.00065 1.33334C4.31865 1.33334 1.33398 4.31801 1.33398 8.00001C1.33398 11.682 4.31865 14.6667 8.00065 14.6667C11.6827 14.6667 14.6673 11.682 14.6673 8.00001C14.6673 4.31801 11.6827 1.33334 8.00065 1.33334ZM2.66732 8.00001C2.66732 9.4145 3.22922 10.7711 4.22942 11.7712C5.22961 12.7714 6.58616 13.3333 8.00065 13.3333C9.41514 13.3333 10.7717 12.7714 11.7719 11.7712C12.7721 10.7711 13.334 9.4145 13.334 8.00001C13.334 6.58552 12.7721 5.22897 11.7719 4.22877C10.7717 3.22858 9.41514 2.66668 8.00065 2.66668C6.58616 2.66668 5.22961 3.22858 4.22942 4.22877C3.22922 5.22897 2.66732 6.58552 2.66732 8.00001V8.00001Z" fill="#4E4B66" />
+					</svg>
 
-                    <?php 
-            _e( 'If you have WP Adminify Menu Module disabled, icons and label dividers won\'t change.', 'adminify' );
+					<?php 
+            esc_html_e( 'If you have WP Adminify Menu Module disabled, icons and label dividers won\'t change.', 'adminify' );
             ?>
 
-                </p>
-            </div>
+				</p>
+			</div>
 
 
-        <?php 
+			<?php 
         }
         
         public function jltwp_adminify_menu_editor_contents()
         {
             ?>
 
-            <div class="wrap">
-                <div class="wp-adminify--menu--editor--container mt-4">
+			<div class="wrap">
+				<div class="wp-adminify--menu--editor--container mt-4">
 
-                    <div id="adminify-data-saved-message"></div>
+					<div id="adminify-data-saved-message"></div>
 
-                    <?php 
+					<?php 
             $this->render_menu_editor_header();
             ?>
 
 
-                    <div class="wp-adminify--menu--editor--settings mt-5 pt-3">
-                        <div class="wp-adminify-menu-editor-loader"></div>
-                        <?php 
+					<div class="wp-adminify--menu--editor--settings mt-5 pt-3">
+						<div class="wp-adminify-menu-editor-loader"></div>
+						<?php 
             $this->render_menu_editor();
             ?>
-                    </div>
+					</div>
 
-                </div>
-            </div>
-            <a href="#" id="adminify_download_settings" style="display: none;" ?></a>
-<?php 
+				</div>
+			</div>
+			<a href="#" id="adminify_download_settings" style="display: none;" ?></a>
+			<?php 
         }
     
     }

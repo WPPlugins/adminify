@@ -212,9 +212,15 @@ var mutations = {
 };
 var getters = {
   post_types: function post_types(state) {
-    if (!Array.isArray(state.post_types) || !state.post_types.length) return [];
+    if (!Array.isArray(state.post_types) || !state.post_types.length) {
+      return [];
+    }
+
     return state.post_types.map(function (item) {
-      if (!item.display_columns) item.display_columns = [];
+      if (!item.display_columns) {
+        item.display_columns = [];
+      }
+
       item.display_columns = item.display_columns.map(function (d_col) {
         delete d_col.forceOpen;
         return d_col;
@@ -223,9 +229,15 @@ var getters = {
     });
   },
   taxonomies: function taxonomies(state) {
-    if (!Array.isArray(state.taxonomies) || !state.taxonomies.length) return [];
+    if (!Array.isArray(state.taxonomies) || !state.taxonomies.length) {
+      return [];
+    }
+
     return state.taxonomies.map(function (item) {
-      if (!item.display_columns) item.display_columns = [];
+      if (!item.display_columns) {
+        item.display_columns = [];
+      }
+
       item.display_columns = item.display_columns.map(function (d_col) {
         delete d_col.forceOpen;
         return d_col;

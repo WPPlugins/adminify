@@ -42,10 +42,8 @@ class Folders
             
             if ( $pagenow == 'edit.php' ) {
                 $post_type = 'post';
-            } else {
-                if ( $pagenow == 'upload.php' ) {
-                    $post_type = 'attachment';
-                }
+            } elseif ( $pagenow == 'upload.php' ) {
+                $post_type = 'attachment';
             }
         
         }
@@ -56,17 +54,17 @@ class Folders
         if ( !isset( $_REQUEST[$taxonomy] ) ) {
             return $query;
         }
-        $term = sanitize_text_field( $_REQUEST[$taxonomy] );
+        $term = sanitize_text_field( wp_unslash( $_REQUEST[$taxonomy] ) );
         if ( $term != '-1' ) {
             return $query;
         }
         unset( $query->query_vars[$taxonomy] );
-        $tax_query = array(
+        $tax_query = [
             'taxonomy' => $taxonomy,
-            'operator' => 'NOT EXISTS',
-        );
-        $query->set( 'tax_query', array( $tax_query ) );
-        $query->tax_query = new \WP_Tax_Query( array( $tax_query ) );
+            'operator' => __( 'NOT EXISTS', 'adminify' ),
+        ];
+        $query->set( 'tax_query', [ $tax_query ] );
+        $query->tax_query = new \WP_Tax_Query( [ $tax_query ] );
         return $query;
     }
     
@@ -77,14 +75,14 @@ class Folders
             return $args;
         }
         $term = sanitize_text_field( $args[$taxonomy] );
-        if ( $term != "-1" ) {
+        if ( $term != '-1' ) {
             return $args;
         }
         unset( $args[$taxonomy] );
-        $args['tax_query'] = array( array(
+        $args['tax_query'] = [ [
             'taxonomy' => $taxonomy,
-            'operator' => 'NOT EXISTS',
-        ) );
+            'operator' => __( 'NOT EXISTS', 'adminify' ),
+        ] ];
         return $args;
     }
     
@@ -121,12 +119,12 @@ class Folders
     public function get_uncategorized_posts( $post_type )
     {
         global  $wpdb ;
-        $post_table = $wpdb->prefix . "posts";
-        $term_table = $wpdb->prefix . "term_relationships";
-        $term_taxonomy_table = $wpdb->prefix . "term_taxonomy";
+        $post_table = $wpdb->prefix . 'posts';
+        $term_table = $wpdb->prefix . 'term_relationships';
+        $term_taxonomy_table = $wpdb->prefix . 'term_taxonomy';
         $post_type_tax = self::get_post_type_taxonomy( $post_type );
         
-        if ( $post_type != "attachment" ) {
+        if ( $post_type != 'attachment' ) {
             $query = "SELECT COUNT(DISTINCT({$post_table}.ID)) AS total_records FROM {$post_table} WHERE 1=1  AND (\n                NOT EXISTS (\n                    SELECT 1\n                    FROM {$term_table}\n                    INNER JOIN {$term_taxonomy_table}\n                    ON {$term_taxonomy_table}.term_taxonomy_id = {$term_table}.term_taxonomy_id\n                    WHERE {$term_taxonomy_table}.taxonomy = '%s'\n                    AND {$term_table}.object_id = {$post_table}.ID\n                )\n            ) AND {$post_table}.post_type = '%s' AND (({$post_table}.post_status = 'publish' OR {$post_table}.post_status = 'future' OR {$post_table}.post_status = 'draft' OR {$post_table}.post_status = 'private'))";
         } else {
             $query = "SELECT COUNT(DISTINCT({$post_table}.ID)) AS total_records FROM {$post_table} WHERE 1=1  AND (\n                NOT EXISTS (\n                    SELECT 1\n                    FROM {$term_table}\n                    INNER JOIN {$term_taxonomy_table}\n                    ON {$term_taxonomy_table}.term_taxonomy_id = {$term_table}.term_taxonomy_id\n                    WHERE {$term_taxonomy_table}.taxonomy = '%s'\n                    AND {$term_table}.object_id = {$post_table}.ID\n                )\n            ) AND {$post_table}.post_type = '%s' AND {$post_table}.post_status = 'inherit'";
@@ -139,10 +137,10 @@ class Folders
     
     public function get_folders( $post_type, $post_type_tax )
     {
-        $folders = get_terms( $post_type_tax, array(
+        $folders = get_terms( $post_type_tax, [
             'hide_empty' => false,
             'pad_counts' => true,
-        ) );
+        ] );
         if ( is_wp_error( $folders ) ) {
             return [];
         }
@@ -192,7 +190,7 @@ class Folders
         check_ajax_referer( '__adminify-folder-secirity__' );
         
         if ( !empty($_POST['route']) ) {
-            $route_handler = 'handle_' . $_POST['route'];
+            $route_handler = 'handle_' . sanitize_text_field( wp_unslash( $_POST['route'] ) );
             if ( is_callable( get_class( $this ), $route_handler ) ) {
                 $this->{$route_handler}( $_POST );
             }
@@ -285,27 +283,27 @@ class Folders
         
         if ( $post_type == 'attachment' ) {
             global  $wp_query ;
-            $args = array(
+            $args = [
                 'posts_per_page' => count( $post_ids ),
                 'orderby'        => 'title',
                 'order'          => 'ASC',
                 'post_type'      => $post_type,
                 'post_status'    => 'any',
                 'post__in'       => $post_ids,
-            );
+            ];
             $wp_query = new \WP_Query( $args );
-            $wp_list_table = \_get_list_table( 'WP_Media_List_Table', array(
-                'screen' => $_POST['screen'],
-            ) );
+            $wp_list_table = \_get_list_table( 'WP_Media_List_Table', [
+                'screen' => sanitize_text_field( wp_unslash( $_POST['screen'] ) ),
+            ] );
             foreach ( $post_ids as $post_id ) {
                 ob_start();
                 $wp_list_table->display_rows();
                 $updated_rows = ob_get_clean();
             }
         } else {
-            $wp_list_table = \_get_list_table( 'WP_Posts_List_Table', array(
-                'screen' => $_POST['screen'],
-            ) );
+            $wp_list_table = \_get_list_table( 'WP_Posts_List_Table', [
+                'screen' => sanitize_text_field( wp_unslash( $_POST['screen'] ) ),
+            ] );
             foreach ( $post_ids as $post_id ) {
                 $level = 0;
                 
@@ -406,15 +404,15 @@ class Folders
              *
              * @param string[] $post_types An array of post type names. Default empty array.
              */
-            $default_category_post_types = apply_filters( 'default_category_post_types', array() );
+            $default_category_post_types = apply_filters( 'default_category_post_types', [] );
             // Regular posts always require a default category.
-            $default_category_post_types = array_merge( $default_category_post_types, array( 'post' ) );
+            $default_category_post_types = array_merge( $default_category_post_types, [ 'post' ] );
             
             if ( in_array( $post_type, $default_category_post_types, true ) && is_object_in_taxonomy( $post_type, 'category' ) && 'auto-draft' !== $post_status ) {
-                $post_categories = array( get_option( 'default_category' ) );
+                $post_categories = [ get_option( 'default_category' ) ];
                 $append = false;
             } else {
-                $post_categories = array();
+                $post_categories = [];
             }
         
         } elseif ( 1 === count( $post_categories ) && '' === reset( $post_categories ) ) {
@@ -431,18 +429,18 @@ class Folders
     
     public function get_posts_by_folder( $term_id, $post_type, $taxonomy )
     {
-        $posts = get_posts( array(
+        $posts = get_posts( [
             'numberposts' => -1,
             'post_status' => 'any',
             'post_type'   => $post_type,
             'fields'      => 'ids',
-            'tax_query'   => array( array(
+            'tax_query'   => [ [
             'operator' => 'IN',
             'taxonomy' => $taxonomy,
             'field'    => 'term_id',
             'terms'    => $term_id,
-        ) ),
-        ) );
+        ] ],
+        ] );
         return $posts;
     }
     
@@ -461,7 +459,7 @@ class Folders
     {
         $post_types = $this->get_post_types();
         foreach ( $post_types as $post_type ) {
-            $labels = array(
+            $labels = [
                 'name'          => esc_html__( 'Folders', 'adminify' ),
                 'singular_name' => esc_html__( 'Folder', 'adminify' ),
                 'all_items'     => esc_html__( 'All Folders', 'adminify' ),
@@ -472,8 +470,8 @@ class Folders
                 'menu_name'     => esc_html__( 'Folders', 'adminify' ),
                 'search_items'  => esc_html__( 'Search Folders', 'adminify' ),
                 'parent_item'   => esc_html__( 'Parent Folder', 'adminify' ),
-            );
-            $args = array(
+            ];
+            $args = [
                 'label'             => esc_html__( 'Folder', 'adminify' ),
                 'labels'            => $labels,
                 'show_tagcloud'     => false,
@@ -485,13 +483,13 @@ class Folders
                 'show_admin_column' => true,
                 'query_var'         => true,
                 'rewrite'           => false,
-                'capabilities'      => array(
+                'capabilities'      => [
                 'manage_terms' => 'manage_categories',
                 'edit_terms'   => 'manage_categories',
                 'delete_terms' => 'manage_categories',
                 'assign_terms' => 'manage_categories',
-            ),
-            );
+            ],
+            ];
             $taxonomy = self::get_post_type_taxonomy( $post_type );
             register_taxonomy( $taxonomy, $post_type, $args );
         }
@@ -512,41 +510,33 @@ class Folders
                     2
                 );
                 add_filter( 'bulk_actions-edit-post', [ $this, 'custom_bulk_action' ] );
+            } elseif ( $post_type == 'page' ) {
+                add_filter( 'manage_edit-page_columns', [ $this, 'manage_columns_head' ] );
+                add_filter( 'manage_page_posts_columns', [ $this, 'manage_columns_head' ] );
+                add_action(
+                    'manage_page_posts_custom_column',
+                    [ $this, 'manage_columns_content' ],
+                    10,
+                    2
+                );
+                add_filter( 'bulk_actions-edit-page', [ $this, 'custom_bulk_action' ] );
+            } elseif ( $post_type == 'attachment' ) {
+                add_filter( 'manage_media_columns', [ $this, 'manage_columns_head' ] );
+                add_action(
+                    'manage_media_custom_column',
+                    [ $this, 'manage_columns_content' ],
+                    10,
+                    2
+                );
             } else {
-                
-                if ( $post_type == 'page' ) {
-                    add_filter( 'manage_edit-page_columns', [ $this, 'manage_columns_head' ] );
-                    add_filter( 'manage_page_posts_columns', [ $this, 'manage_columns_head' ] );
-                    add_action(
-                        'manage_page_posts_custom_column',
-                        [ $this, 'manage_columns_content' ],
-                        10,
-                        2
-                    );
-                    add_filter( 'bulk_actions-edit-page', [ $this, 'custom_bulk_action' ] );
-                } else {
-                    
-                    if ( $post_type == 'attachment' ) {
-                        add_filter( 'manage_media_columns', [ $this, 'manage_columns_head' ] );
-                        add_action(
-                            'manage_media_custom_column',
-                            [ $this, 'manage_columns_content' ],
-                            10,
-                            2
-                        );
-                    } else {
-                        add_filter( 'manage_edit-' . $post_type . '_columns', [ $this, 'manage_columns_head' ], 99999 );
-                        add_action(
-                            'manage_' . $post_type . '_posts_custom_column',
-                            [ $this, 'manage_columns_content' ],
-                            2,
-                            2
-                        );
-                        add_filter( 'bulk_actions-edit-' . $post_type, [ $this, 'custom_bulk_action' ] );
-                    }
-                
-                }
-            
+                add_filter( 'manage_edit-' . $post_type . '_columns', [ $this, 'manage_columns_head' ], 99999 );
+                add_action(
+                    'manage_' . $post_type . '_posts_custom_column',
+                    [ $this, 'manage_columns_content' ],
+                    2,
+                    2
+                );
+                add_filter( 'bulk_actions-edit-' . $post_type, [ $this, 'custom_bulk_action' ] );
             }
         
         }
@@ -556,7 +546,7 @@ class Folders
     {
         $post_type = null;
         if ( isset( $_REQUEST['post_type'] ) ) {
-            $post_type = sanitize_text_field( $_REQUEST['post_type'] );
+            $post_type = sanitize_text_field( wp_unslash( $_REQUEST['post_type'] ) );
         }
         
         if ( $this->is_module_active( $post_type ) ) {
@@ -573,13 +563,13 @@ class Folders
     {
         $post_type = null;
         if ( isset( $_REQUEST['post_type'] ) ) {
-            $post_type = sanitize_text_field( $_REQUEST['post_type'] );
+            $post_type = sanitize_text_field( wp_unslash( $_REQUEST['post_type'] ) );
         }
         $postIDs = self::$postIds;
         $folder_ids = $this->get_folders_by_post( $post_ID );
         $folder_ids = implode( ',', $folder_ids );
         if ( !is_array( $postIDs ) ) {
-            $postIDs = array();
+            $postIDs = [];
         }
         
         if ( !in_array( $post_ID, $postIDs ) ) {
@@ -590,9 +580,9 @@ class Folders
                 if ( $column_name == 'adminify_move' ) {
                     $title = get_the_title();
                     if ( strlen( $title ) > 20 ) {
-                        $title = substr( $title, 0, 20 ) . "...";
+                        $title = substr( $title, 0, 20 ) . '...';
                     }
-                    echo  "<div class='adminify-move-file' data-id='{$post_ID}' data-folders='{$folder_ids}'><span class='adminify-move dashicons dashicons-move'></span><span class='adminify-move-file--title'>{$title}</span></div>" ;
+                    echo  Utils::wp_kses_custom( '<div class="adminify-move-file" data-id="' . esc_attr( $post_ID ) . '" data-folders="' . esc_attr( $folder_ids ) . '"><span class="adminify-move dashicons dashicons-move"></span><span class="adminify-move-file--title">' . esc_html( $title ) . '</span></div>' ) ;
                 }
             
             }

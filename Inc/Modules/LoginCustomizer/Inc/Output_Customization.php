@@ -552,7 +552,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
                 return $video_html;
             } else {
                 if ( is_customize_preview() ) {
-                    printf( '<script type="text/javascript" src="%s?ver=%s"></script>', WP_ADMINIFY_ASSETS . 'vendors/vidim/vidim.min.js', WP_ADMINIFY_VER );
+                    printf( '<script type="text/javascript" src="%s?ver=%s"></script>', esc_url( WP_ADMINIFY_ASSETS ) . 'vendors/vidim/vidim.min.js', esc_attr( WP_ADMINIFY_VER ) );
                 }
             }
         

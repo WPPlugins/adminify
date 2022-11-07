@@ -9,6 +9,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 /**
  * WPAdminify
+ *
  * @package Module: Dashboard Widget
  *
  * @author Jewel Theme <support@jeweltheme.com>
@@ -25,7 +26,7 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
     public function get_defaults()
     {
         return [
-            'custom_scripts' => array(
+            'custom_scripts' => [
             'title'             => '',
             'display_on'        => 'full_site',
             'custom_posts'      => '',
@@ -47,7 +48,7 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'custom_css'        => '<style>
     /* Write your Dashboard Widget CSS code here */
 </style>',
-        ),
+        ],
         ];
     }
     
@@ -58,82 +59,82 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
      */
     public function custom_header_footer_setting_fields( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'id'      => 'title',
             'type'    => 'text',
             'title'   => __( 'Snippet Title', 'adminify' ),
             'default' => $this->get_default_field( 'custom_scripts' )['title'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'          => 'display_on',
             'type'        => 'select',
             'title'       => __( 'Display on', 'adminify' ),
             'placeholder' => __( 'Select an option', 'adminify' ),
-            'options'     => array(
+            'options'     => [
             'full_site'        => __( 'Full Site', 'adminify' ),
             'posts_pro'        => __( 'Specific Posts (Pro)', 'adminify' ),
             'pages_pro'        => __( 'Specific Page (Pro)', 'adminify' ),
             'categories_pro'   => __( 'Specific Categories (Pro)', 'adminify' ),
             'custom_posts_pro' => __( 'Specific Post Types (Pro)', 'adminify' ),
             'tags_pro'         => __( 'Specific Tags (Pro)', 'adminify' ),
-        ),
+        ],
             'default'     => $this->get_default_field( 'custom_scripts' )['display_on'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'      => 'location',
             'type'    => 'button_set',
             'title'   => __( 'Location', 'adminify' ),
-            'options' => array(
+            'options' => [
             'header'             => __( 'Header', 'adminify' ),
             'footer'             => __( 'Footer', 'adminify' ),
             'content_before_pro' => __( 'Before Content (Pro)', 'adminify' ),
             'content_after_pro'  => __( 'After Content (Pro)', 'adminify' ),
-        ),
+        ],
             'default' => $this->get_default_field( 'custom_scripts' )['location'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'      => 'device_type_notice',
             'type'    => 'notice',
             'title'   => __( 'Display Device', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'      => 'script_type',
             'type'    => 'button_set',
             'title'   => __( 'Snippet Type', 'adminify' ),
-            'options' => array(
+            'options' => [
             'css' => 'CSS',
             'js'  => 'JS',
-        ),
+        ],
             'default' => $this->get_default_field( 'custom_scripts' )['script_type'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'custom_js',
             'type'       => 'code_editor',
             'title'      => __( 'Custom JavaScript', 'adminify' ),
             'subtitle'   => __( 'Add Custom script inside <strong>&lt;script&gt;&lt;/script&gt;</strong> tag.', 'adminify' ),
-            'settings'   => array(
+            'settings'   => [
             'theme' => 'dracula',
             'mode'  => 'htmlmixed',
-        ),
+        ],
             'sanitize'   => false,
-            'dependency' => array( 'script_type', '==', 'js' ),
+            'dependency' => [ 'script_type', '==', 'js' ],
             'default'    => $this->get_default_field( 'custom_scripts' )['custom_js'],
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'custom_css',
             'type'       => 'code_editor',
             'title'      => __( 'Custom CSS', 'adminify' ),
             'subtitle'   => __( 'Write CSS code inside <strong>&lt;style&gt;&lt;/style&gt;</strong> tag.', 'adminify' ),
-            'settings'   => array(
+            'settings'   => [
             'theme' => 'monokai',
             'mode'  => 'htmlmixed',
-        ),
+        ],
             'sanitize'   => false,
-            'dependency' => array( 'script_type', '==', 'css' ),
+            'dependency' => [ 'script_type', '==', 'css' ],
             'default'    => $this->get_default_field( 'custom_scripts' )['custom_css'],
-        );
+        ];
     }
     
     public function custom_header_footer_settings()
@@ -142,10 +143,10 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             return;
         }
         // WP Adminify Custom Header & Footer Options
-        \ADMINIFY::createOptions( $this->prefix, array(
-            'framework_title'         => 'WP Adminify Custom CSS/JS <small>by WP Adminify</small>',
+        \ADMINIFY::createOptions( $this->prefix, [
+            'framework_title'         => __( 'WP Adminify Custom CSS/JS <small>by WP Adminify</small>', 'adminify' ),
             'framework_class'         => 'adminify-custom-css-js',
-            'menu_title'              => 'Custom CSS / JS',
+            'menu_title'              => __( 'Custom CSS / JS', 'adminify' ),
             'menu_slug'               => 'adminify-custom-css-js',
             'menu_type'               => 'submenu',
             'menu_capability'         => 'manage_options',
@@ -179,11 +180,11 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'nav'                     => 'normal',
             'theme'                   => 'dark',
             'class'                   => 'wp-adminify-custom-css-js',
-        ) );
+        ] );
         $fields = [];
         $this->custom_header_footer_setting_fields( $fields );
         // Custom CSS/JS Settings
-        \ADMINIFY::createSection( $this->prefix, array(
+        \ADMINIFY::createSection( $this->prefix, [
             'title'  => __( 'Others', 'adminify' ),
             'icon'   => 'fas fa-bolt',
             'fields' => [ [
@@ -205,7 +206,7 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'button_title'           => __( 'Add New Snippet', 'adminify' ),
             'fields'                 => $fields,
         ] ],
-        ) );
+        ] );
     }
 
 }

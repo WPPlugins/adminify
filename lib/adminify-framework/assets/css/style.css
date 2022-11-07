@@ -491,9 +491,9 @@
 .adminify-theme-dark .adminify-header-inner {
   background-color: #050505;
 }
-/* .adminify-theme-dark .adminify-header-inner h1 {
+.adminify-theme-dark .adminify-header-inner h1 {
   color: #fff;
-} */
+}
 .adminify-theme-dark .adminify-header-inner h1 small {
   color: #555;
 }
@@ -1351,11 +1351,9 @@
 /**
  * 03. 16. Field: icon
  */
-.adminify-field-icon .button {
-  margin-right: 5px;
-}
 .adminify-field-icon .adminify-icon-select {
   display: flex;
+  grid-gap: 5px;
 }
 .adminify-field-icon .adminify-icon-preview:not(.hidden) {
   display: flex;
@@ -1366,7 +1364,6 @@
   align-items: center;
   width: 30px;
   font-size: 14px;
-  margin-right: 5px;
   text-align: center;
   vertical-align: top;
   color: #555;
@@ -2927,14 +2924,12 @@
   width: 100%;
 }
 .adminify-nav-menu-options > .adminify-fields {
-  margin-left: -10px;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin: 10px -10px;
   border-top: 1px solid #eee;
   border-bottom: 1px solid #eee;
 }
 .adminify-nav-menu-options > .adminify-fields > .adminify-field {
-  padding: 12px 14px 12px 12px;
+  padding: 12px;
 }
 .adminify-nav-menu-options > .adminify-fields > .adminify-field .adminify-title {
   float: none;
@@ -2953,7 +2948,7 @@
 }
 
 .adminify-nav-menu-title {
-  padding: 12px 14px 12px 12px;
+  padding: 12px;
   background-color: #f5f5f5;
   border-top: 1px solid #eee;
   border-bottom: 1px solid #eee;

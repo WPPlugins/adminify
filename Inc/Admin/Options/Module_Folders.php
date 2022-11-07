@@ -30,7 +30,7 @@ if ( !class_exists( 'Module_Folders' ) ) {
          */
         public function folders_user_roles( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
                 __( 'Folders Settings', 'adminify' ),
@@ -39,8 +39,8 @@ if ( !class_exists( 'Module_Folders' ) ) {
                 'https://www.facebook.com/groups/jeweltheme',
                 'https://wpadminify.com/support/folders/'
             ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'          => 'folders_user_roles',
                 'type'        => 'select',
                 'title'       => __( 'Disable for', 'adminify' ),
@@ -49,35 +49,35 @@ if ( !class_exists( 'Module_Folders' ) ) {
                 'multiple'    => true,
                 'chosen'      => true,
                 'default'     => $this->get_default_field( 'folders_user_roles' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'         => 'folders_enable_for',
                 'type'       => 'checkbox',
                 'title'      => __( 'Enable Folders for', 'adminify' ),
                 'subtitle'   => __( 'Select Post Types for enabling Folders Module', 'adminify' ),
                 'options'    => 'post_types',
-                'query_args' => array(
+                'query_args' => [
                 'orderby' => 'post_title',
                 'order'   => 'ASC',
-            ),
+            ],
                 'default'    => $this->get_default_field( 'folders_enable_for' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'type'       => 'notice',
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
-                'dependency' => array( array(
+                'dependency' => [ [
                 'folders_enable_for',
                 'not-any',
                 'post,page',
                 'true'
-            ), array(
+            ], [
                 'folders_enable_for',
                 '!=',
                 '',
                 'true'
-            ) ),
-            );
+            ] ],
+            ];
         }
         
         /**
@@ -87,7 +87,7 @@ if ( !class_exists( 'Module_Folders' ) ) {
          */
         public function folders_for_media( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'id'         => 'folders_media',
                 'type'       => 'switcher',
                 'title'      => __( 'Enable for Media', 'adminify' ),
@@ -95,7 +95,7 @@ if ( !class_exists( 'Module_Folders' ) ) {
                 'text_off'   => __( 'Disabled', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'folders_media' ),
-            );
+            ];
         }
         
         /**
@@ -112,13 +112,13 @@ if ( !class_exists( 'Module_Folders' ) ) {
             $this->folders_user_roles( $fields );
             $this->folders_for_media( $fields );
             // Folders Order Section
-            \ADMINIFY::createSection( $this->prefix, array(
+            \ADMINIFY::createSection( $this->prefix, [
                 'title'  => __( 'Folders', 'adminify' ),
                 'id'     => 'module_folders_section',
                 'parent' => 'module_settings',
                 'icon'   => 'far fa-folder-open',
                 'fields' => $fields,
-            ) );
+            ] );
         }
     
     }

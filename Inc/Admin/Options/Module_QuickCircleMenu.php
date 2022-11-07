@@ -57,7 +57,7 @@ class Module_QuickCircleMenu extends AdminSettingsModel
      */
     public function quick_menu_user_roles( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
             __( 'Quick Menu Settings', 'adminify' ),
@@ -66,8 +66,8 @@ class Module_QuickCircleMenu extends AdminSettingsModel
             'https://www.facebook.com/groups/jeweltheme',
             'https://wpadminify.com/support/quick-circle-menu/'
         ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'          => 'quick_menus_user_roles',
             'type'        => 'select',
             'title'       => __( 'Disable for', 'adminify' ),
@@ -76,7 +76,7 @@ class Module_QuickCircleMenu extends AdminSettingsModel
             'multiple'    => true,
             'chosen'      => true,
             'default'     => $this->get_default_field( 'quick_menus_user_roles' ),
-        );
+        ];
     }
     
     /**
@@ -84,11 +84,11 @@ class Module_QuickCircleMenu extends AdminSettingsModel
      */
     public function quick_menu_default_settings( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => __( 'Add/Remove Quick Menu', 'adminify' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'                     => 'quick_menus',
             'type'                   => 'group',
             'title'                  => '',
@@ -98,26 +98,26 @@ class Module_QuickCircleMenu extends AdminSettingsModel
             'max'                    => 3,
             'max_text'               => __( 'Get <strong>Pro Version</strong> to Unlock this feature. <a href="https://wpadminify.com/pricing" target="_blank">Upgrade to Pro Now!</a>', 'adminify' ),
             'button_title'           => __( 'Add New Quick Menu', 'adminify' ),
-            'fields'                 => array( array(
+            'fields'                 => [ [
             'id'    => 'menu_title',
             'type'  => 'text',
             'title' => __( 'Menu Title', 'adminify' ),
-        ), array(
+        ], [
             'id'           => 'menu_link',
             'type'         => 'link',
             'title'        => __( 'Link', 'adminify' ),
             'add_title'    => __( 'Add Menu Link', 'adminify' ),
             'edit_title'   => __( 'Edit Menu Link', 'adminify' ),
             'remove_title' => __( 'Remove Menu Link', 'adminify' ),
-        ), array(
+        ], [
             'id'           => 'menu_icon',
             'type'         => 'icon',
             'title'        => __( 'Icon', 'adminify' ),
             'button_title' => __( 'Add Menu Icon', 'adminify' ),
             'remove_title' => __( 'Remove Menu Icon', 'adminify' ),
-        ) ),
+        ] ],
             'default'                => $this->get_default_field( 'quick_menus' ),
-        );
+        ];
     }
     
     public function quick_menu_settings()
@@ -129,12 +129,12 @@ class Module_QuickCircleMenu extends AdminSettingsModel
         $this->quick_menu_user_roles( $fields );
         $this->quick_menu_default_settings( $fields );
         // Quick Menu Section
-        \ADMINIFY::createSection( $this->prefix, array(
+        \ADMINIFY::createSection( $this->prefix, [
             'title'  => __( 'Quick Menu', 'adminify' ),
             'icon'   => 'fas fa-plane-departure',
             'parent' => 'module_settings',
             'fields' => $fields,
-        ) );
+        ] );
     }
 
 }

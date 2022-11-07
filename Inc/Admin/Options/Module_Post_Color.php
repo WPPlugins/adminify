@@ -39,7 +39,7 @@ class Module_Post_Color extends AdminSettingsModel
      */
     public function post_status_bg_colors( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
             __( 'Post Status Background Settings', 'adminify' ),
@@ -48,13 +48,13 @@ class Module_Post_Color extends AdminSettingsModel
             'https://www.facebook.com/groups/jeweltheme',
             'https://wpadminify.com/support/'
         ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'type'    => 'notice',
             'title'   => __( 'Post Status Background', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
-        );
+        ];
     }
     
     /**
@@ -62,23 +62,23 @@ class Module_Post_Color extends AdminSettingsModel
      */
     public function post_status_columns( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => __( 'Custom Columns', 'adminify' ),
-        );
+        ];
         
         if ( jltwp_adminify()->can_use_premium_code__premium_only() && jltwp_adminify()->is_plan( 'agency' ) ) {
-            $fields[] = array(
+            $fields[] = [
                 'id'         => 'post_thumb_column',
                 'type'       => 'switcher',
                 'title'      => __( 'Show Thumbnail Column', 'adminify' ),
                 'subtitle'   => __( 'Display a thumbnail column before the title for post and page table lists.', 'adminify' ),
-                'text_on'    => 'Show',
-                'text_off'   => 'Hide',
+                'text_on'    => __( 'Show', 'adminify' ),
+                'text_off'   => __( 'Hide', 'adminify' ),
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'post_thumb_column' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'           => 'post_page_column_thumb_image',
                 'type'         => 'media',
                 'class'        => 'custom-thumb-image',
@@ -88,29 +88,29 @@ class Module_Post_Color extends AdminSettingsModel
                 'button_title' => __( 'Add Thumbnail Image', 'adminify' ),
                 'remove_title' => __( 'Remove Thumbnail Image', 'adminify' ),
                 'default'      => $this->get_default_field( 'post_page_column_thumb_image' ),
-                'dependency'   => array(
+                'dependency'   => [
                 'post_thumb_column',
                 '==',
                 'true',
                 'true'
-            ),
-            );
+            ],
+            ];
         } else {
-            $fields[] = array(
+            $fields[] = [
                 'type'    => 'notice',
                 'title'   => __( 'Show Thumbnail Column', 'adminify' ),
                 'style'   => 'warning',
                 'content' => Utils::adminify_upgrade_pro(),
-            );
+            ];
         }
         
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'notice',
             'title'   => __( 'Show Post/Page ID Column', 'adminify' ),
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'taxonomy_id_column',
             'type'       => 'switcher',
             'title'      => __( 'Show "Taxonomy ID" Column', 'adminify' ),
@@ -119,17 +119,17 @@ class Module_Post_Color extends AdminSettingsModel
             'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => 100,
             'default'    => $this->get_default_field( 'taxonomy_id_column' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'comment_id_column',
             'type'       => 'switcher',
             'title'      => __( 'Show "Comment ID" Column', 'adminify' ),
             'subtitle'   => __( 'Show Comment ID and Parent Comment ID Column', 'adminify' ),
-            'text_on'    => 'Show',
-            'text_off'   => 'Hide',
+            'text_on'    => __( 'Show', 'adminify' ),
+            'text_off'   => __( 'Hide', 'adminify' ),
             'text_width' => 100,
             'default'    => $this->get_default_field( 'comment_id_column' ),
-        );
+        ];
     }
     
     public function general_post_settings()
@@ -140,12 +140,12 @@ class Module_Post_Color extends AdminSettingsModel
         $fields = [];
         $this->post_status_bg_colors( $fields );
         $this->post_status_columns( $fields );
-        \ADMINIFY::createSection( $this->prefix, array(
+        \ADMINIFY::createSection( $this->prefix, [
             'title'  => __( 'Post Status/Column', 'adminify' ),
             'parent' => 'module_settings',
             'icon'   => 'fas fa-paint-roller',
             'fields' => $fields,
-        ) );
+        ] );
     }
 
 }

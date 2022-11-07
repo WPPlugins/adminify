@@ -2,6 +2,7 @@
 
 namespace WPAdminify\Inc\Admin;
 
+use  WPAdminify\Inc\Utils ;
 use  WPAdminify\Inc\Admin\AdminSettings ;
 /**
  * Author Name: Liton Arefin
@@ -30,7 +31,7 @@ class AdminifyPromo
             return;
         }
         $this->options = (array) AdminSettings::get_instance()->get();
-        $this->timenow = strtotime( "now" );
+        $this->timenow = strtotime( 'now' );
         // Admin Notices
         add_action( 'admin_init', [ $this, 'jltwp_adminify_admin_notice_init' ] );
         // Notices
@@ -64,7 +65,7 @@ class AdminifyPromo
             /** Changelog Items
              * Starts from: %3$s
              */
-            '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . WP_ADMINIFY_VER . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
+            '<h3 class="adminify-update-head">' . esc_url( WP_ADMINIFY ) . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu separator added on "Menu Editor"</span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Bar  displaying broken menu items issue fixed </span><br>', 'adminify' ),
@@ -72,7 +73,7 @@ class AdminifyPromo
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added "Disable Register?" for hiding Register Option for Login Customizer </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Off Canvas Menu Show/Hide Option added on Admin Bar Settings </span><br>', 'adminify' )
         );
-        printf( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>', $jltwp_adminify_changelog_message );
+        printf( wp_kses_post( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>' ), wp_kses_post( $jltwp_adminify_changelog_message ) );
     }
     
     public function jltwp_adminify_admin_notice_ask_for_review( $notice_key )
@@ -82,15 +83,15 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( '<p>Enjoying <strong>%1$s ?</strong></p> <p>Seems like you are enjoying <strong>%1$s</strong>. Would you please show us a little love by rating us on <a href="%2$s" target="_blank" style="background:yellow; padding:2px 5px;">%3$s?</a></p>
+            wp_kses_post( '<p>Enjoying <strong>%1$s ?</strong></p> <p>Seems like you are enjoying <strong>%1$s</strong>. Would you please show us a little love by rating us on <a href="%2$s" target="_blank" style="background:yellow; padding:2px 5px;">%3$s?</a></p>
             <ul class="wp-adminify-review-ul">
                 <li><a href="%2$s" target="_blank" class="button adminify-sure-do-btn is-warning mt-4 upgrade-btn pt-1 pb-1 pr-4 pl-4" style="background-color: transparent; color: #fff;"><span class="dashicons dashicons-external" style="line-height:inherit"></span>Sure! I\'d love to!</a></li>
                 <li><a href="#" target="_blank" class="adminify-notice-dismiss button upgrade-btn mt-4 pt-1 pb-1 pr-4 pl-4"><span class="dashicons dashicons-smiley" style="line-height:inherit"></span>I\'ve already left a review</a></li>
                 <li><a href="#" target="_blank" class="adminify-notice-dismiss button is-danger upgrade-btn mt-4 pt-1 pb-1 pr-4 pl-4" style="background-color: #f14668 !important; color:#fff !important; border:1px solid #f14668;"><span class="dashicons dashicons-dismiss" style="line-height:inherit"></span>Never show again</a></li>
-            </ul>', 'adminify' ),
-            WP_ADMINIFY,
+            </ul>' ),
+            esc_html( WP_ADMINIFY ),
             esc_url_raw( 'https://wordpress.org/support/plugin/adminify/reviews/?filter=5' ),
-            __( "WordPress.org", 'adminify' )
+            esc_html__( 'WordPress.org', 'adminify' )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -117,105 +118,90 @@ class AdminifyPromo
         }
         // Place popup image here as well at the alt value.
         $campaign_image_data = [
-            'url' => WP_ADMINIFY_ASSETS_IMAGE . 'popup.jpeg',
-            'alt' => 'WP Adminify Pro',
+            'url' => esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'popup.jpeg',
+            'alt' => esc_html__( 'WP Adminify Pro', 'adminify' ),
         ];
         $this->jltwp_adminify_popup_header( $notice_key, $campaign_image_data );
         ?>
 
-        <h4> <?php 
-        echo  $this->jltwp_adminify_crown_icon() ;
+		<h4> <?php 
+        echo  Utils::wp_kses_custom( $this->jltwp_adminify_crown_icon() ) ;
         ?> <?php 
-        echo  __( 'Upgrade to', 'adminify' ) ;
+        echo  esc_html__( 'Upgrade to', 'adminify' ) ;
         ?> </h4>
-        <h3>
-            <?php 
-        echo  sprintf( __( '%1s <span>%2s</span>', 'adminify' ), __( 'WP Adminify', 'adminify' ), __( 'Pro', 'adminify' ) ) ;
+		<h3>
+			<?php 
+        echo  sprintf( esc_html__( '%1$1s <span>%2$2s</span>', 'adminify' ), esc_html__( 'WP Adminify', 'adminify' ), esc_html__( 'Pro', 'adminify' ) ) ;
         ?>
-        </h3>
+		</h3>
 
-        <p>
-            <?php 
-        echo  __( 'Get Access to exclusive Modules & Unlock all features to Customize the Dashboard.', 'adminify' ) ;
+		<p>
+			<?php 
+        echo  esc_html__( 'Get Access to exclusive Modules & Unlock all features to Customize the Dashboard.', 'adminify' ) ;
         ?>
-        </p>
-        <ul class="list-items">
-            <?php 
-        echo  sprintf(
-            __( '<li><span>System Dark Mode</span> will change Website\'s Color mode based on System Preferences.</li>', 'adminify' ),
-            __( '<li>Change the <span>Login Page URL</span> & Redirect unwanted wp-admin visitors to specific pages.</li>', 'adminify' ),
-            __( '<li><li>Add <span>Custom Admin Menu</span>, Submenu, & <span>Separator</span> by using our Menu Editor Module.</li>', 'adminify' ),
-            __( '<li>More <span>Typography & Color Options</span> to create a better Custom WordPress Dashboard.</li>', 'adminify' )
-        ) ;
+		</p>
+		<ul class="list-items">
+			<?php 
+        echo  sprintf( wp_kses_post( '<li><span>System Dark Mode</span> will change Website\'s Color mode based on System Preferences.</li>
+                <li>Change the <span>Login Page URL</span> & Redirect unwanted wp-admin visitors to specific pages.</li>
+                <li><li>Add <span>Custom Admin Menu</span>, Submenu, & <span>Separator</span> by using our Menu Editor Module.</li>
+                <li>More <span>Typography & Color Options</span> to create a better Custom WordPress Dashboard.</li>' ), '' ) ;
         ?>
-        </ul>
+		</ul>
 
-    <?php 
+		<?php 
         $this->jltwp_adminify_popup_footer();
     }
     
     public function jltwp_adminify_popup_header( $notice_key, $campaign_image_data )
     {
         ?>
-        <div data-dismissible="<?php 
+		<div data-dismissible="<?php 
         echo  esc_attr( $notice_key ) ;
         ?>" id="<?php 
         echo  esc_attr( $notice_key ) ;
         ?>" class="notice is-dismissible upgrade-pro-popup">
-            <div class="upst-body">
-                <div class="col">
-                    <img src="<?php 
+			<div class="upst-body">
+				<div class="col">
+					<img src="<?php 
         echo  esc_url( $campaign_image_data['url'] ) ;
         ?>" alt="<?php 
-        echo  esc_url( $campaign_image_data['alt'] ) ;
+        echo  esc_attr( $campaign_image_data['alt'] ) ;
         ?>">
-                </div>
-                <div class="col">
-                    <div class="content-body">
-                    <?php 
+				</div>
+				<div class="col">
+					<div class="content-body">
+					<?php 
     }
     
     public function jltwp_adminify_popup_footer()
     {
         ?>
-                        <a href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" class="button adminify-sure-do-btn is-warning mt-4 upgrade-btn pt-1 pb-1 pr-4 pl-4 upgrade-button" target="_blank">
-                            <?php 
-        echo  __( 'Upgrade to Pro', 'adminify' ) ;
+						<a href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" class="button adminify-sure-do-btn is-warning mt-4 upgrade-btn pt-1 pb-1 pr-4 pl-4 upgrade-button"><?php 
+        echo  esc_html__( 'Upgrade to Pro', 'adminify' ) ;
         ?>
-                            &nbsp;<?php 
-        //echo $this->jltwp_adminify_crown_icon();
+							&nbsp;<?php 
+        echo  Utils::wp_kses_custom( $this->jltwp_adminify_crown_icon() ) ;
         ?>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="upst-footer">
-                <ul>
-                    <li>
-                        <a href="https://wpadminify.com/support-forum/" target="_blank">
-                            <?php 
-        echo  __( 'Support', 'adminify' ) ;
-        ?>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://wpadminify.com/docs/" target="_blank">
-                            <?php 
-        echo  __( 'Documentation', 'adminify' ) ;
-        ?>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://wpadminify.com/contact/" target="_blank">
-                            <?php 
-        echo  __( 'Request Features', 'adminify' ) ;
-        ?>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    <?php 
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="upst-footer">
+				<ul>
+					<li><a href="https://wpadminify.com/support-forum/"><?php 
+        echo  esc_html__( 'Support', 'adminify' ) ;
+        ?></a></li>
+					<li><a href="https://wpadminify.com/docs/"><?php 
+        echo  esc_html__( 'Documentation', 'adminify' ) ;
+        ?></a></li>
+					<li><a href="https://wpadminify.com/contact/"><?php 
+        echo  esc_html__( 'Request Features', 'adminify' ) ;
+        ?></a></li>
+				</ul>
+			</div>
+		</div>
+		<?php 
     }
     
     public function jltwp_adminify_admin_upgrade_pro_notice( $notice_key )
@@ -225,10 +211,10 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>', 'adminify' ),
-            __( "Unlock all possiblities - Schedule Dark Mode, hide all admin Notices, Pagespeed Insights, unlock Folders etc.. <br>", 'adminify' ),
-            __( '20% Discount on all pricing, enjoy the freedom.<br>', 'adminify' ),
-            __( "Coupon Code: <strong style='background:yellow; padding:1px 5px; color: #0347FF;'>ENJOY25</strong>", 'adminify' )
+            wp_kses_post( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing" target="_blank">Upgrade Now</a></p>' ),
+            wp_kses_post( 'Unlock all possiblities - Schedule Dark Mode, hide all admin Notices, Pagespeed Insights, unlock Folders etc.. <br>' ),
+            wp_kses_post( '20% Discount on all pricing, enjoy the freedom.<br>' ),
+            wp_kses_post( "Coupon Code: <strong style='background:yellow; padding:1px 5px; color: #0347FF;'>ENJOY25</strong>" )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -241,10 +227,10 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>', 'adminify' ),
-            __( "Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard. <br>", 'adminify' ),
-            __( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>', 'adminify' ),
-            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM25</strong>", 'adminify' )
+            wp_kses_post( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>' ),
+            wp_kses_post( 'Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard. <br>' ),
+            wp_kses_post( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>' ),
+            wp_kses_post( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM25</strong>" )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -257,10 +243,10 @@ class AdminifyPromo
         }
         $this->jltwp_adminify_notice_header( $notice_key );
         echo  sprintf(
-            __( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>', 'adminify' ),
-            __( "Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard.<br>", 'adminify' ),
-            __( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Halloween Deals</span><br>', 'adminify' ),
-            __( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>SPOOKY25</strong>", 'adminify' )
+            wp_kses_post( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>' ),
+            wp_kses_post( 'Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard.<br>' ),
+            wp_kses_post( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Halloween Deals</span><br>' ),
+            wp_kses_post( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>SPOOKY25</strong>" )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -268,113 +254,113 @@ class AdminifyPromo
     public function jltwp_adminify_notice_header( $notice_key )
     {
         ?>
-        <div data-dismissible="<?php 
+		<div data-dismissible="<?php 
         echo  esc_attr( $notice_key ) ;
         ?>" id="<?php 
         echo  esc_attr( $notice_key ) ;
         ?>" class="wp-adminify-notice adminify-review-notice-banner updated notice notice-success is-dismissible">
-            <div id="wp-adminify-bfcm-upgrade-notice" class="wp-adminify-review-notice">
-                <div class="wp-adminify-notice-banner">
-                    <div class="wp-adminify-notice-contents columns is-tablet is-align-items-center">
-                        <ul class="adminify-notice-left-nav column is-2-tablet">
-                            <li>
-                                <a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/kb">
-                                    <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-book"></i>
-                                    <?php 
-        echo  __( 'Docs', 'adminify' ) ;
+			<div id="wp-adminify-bfcm-upgrade-notice" class="wp-adminify-review-notice">
+				<div class="wp-adminify-notice-banner">
+					<div class="wp-adminify-notice-contents columns is-tablet is-align-items-center">
+						<ul class="adminify-notice-left-nav column is-2-tablet">
+							<li>
+								<a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/kb">
+									<i class="is-rounded is-pulled-left mr-2 dashicons dashicons-book"></i>
+						<?php 
+        echo  esc_html__( 'Docs', 'adminify' ) ;
         ?>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="is-flex is-align-items-center" target="_blank" href="https://demo.wpadminify.com/">
-                                    <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-fullscreen-alt"></i>
-                                    <?php 
-        echo  __( 'Live Demo', 'adminify' ) ;
+								</a>
+							</li>
+							<li>
+								<a class="is-flex is-align-items-center" target="_blank" href="https://demo.wpadminify.com/">
+									<i class="is-rounded is-pulled-left mr-2 dashicons dashicons-fullscreen-alt"></i>
+						<?php 
+        echo  esc_html__( 'Live Demo', 'adminify' ) ;
         ?>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/faqs/">
-                                    <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-editor-help"></i>
-                                    <?php 
-        echo  __( 'F.A.Q.', 'adminify' ) ;
+								</a>
+							</li>
+							<li>
+								<a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/faqs/">
+									<i class="is-rounded is-pulled-left mr-2 dashicons dashicons-editor-help"></i>
+						<?php 
+        echo  esc_html__( 'F.A.Q.', 'adminify' ) ;
         ?>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/contact/">
-                                    <i class="is-rounded is-pulled-left mr-2 dashicons dashicons-phone"></i>
-                                    <?php 
-        echo  __( 'Contact Us', 'adminify' ) ;
+								</a>
+							</li>
+							<li>
+								<a class="is-flex is-align-items-center" target="_blank" href="https://wpadminify.com/contact/">
+									<i class="is-rounded is-pulled-left mr-2 dashicons dashicons-phone"></i>
+						<?php 
+        echo  esc_html__( 'Contact Us', 'adminify' ) ;
         ?>
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="adminify-notice-middle column is-8-tablet has-text-centered">
+								</a>
+							</li>
+						</ul>
+						<div class="adminify-notice-middle column is-8-tablet has-text-centered">
 
-                        <?php 
+			<?php 
     }
     
     public function jltwp_adminify_notice_footer()
     {
         ?>
-                        </div>
+						</div>
 
-                        <div class="adminify-notice-right column is-2-tablet has-text-centered">
-                            <ul class="adminify-notice-right-nav">
-                                <li>
-                                    <a class="adminify-logo" href="https://wpadminify.com/" target="_blank">
-                                        <img src="<?php 
-        echo  WP_ADMINIFY_ASSETS_IMAGE ;
+						<div class="adminify-notice-right column is-2-tablet has-text-centered">
+							<ul class="adminify-notice-right-nav">
+								<li>
+									<a class="adminify-logo" href="https://wpadminify.com/" target="_blank">
+										<img src="<?php 
+        echo  esc_url( WP_ADMINIFY_ASSETS_IMAGE ) ;
         ?>/logos/logo-text-dark.svg" alt="WP Adminify">
-                                    </a>
-                                </li>
-                                <li class="adminify-notice-social">
-                                    <a class="adminify-notice-social-icon" target="_blank" href="https://www.facebook.com/groups/jeweltheme">
-                                        <i class="is-rounded dashicons dashicons-facebook-alt"></i>
-                                    </a>
-                                    <a class="adminify-notice-social-icon" target="_blank" href="https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8">
-                                        <i class="is-rounded dashicons dashicons-youtube"></i>
-                                    </a>
-                                    <a class="adminify-notice-social-icon" target="_blank" href="https://twitter.com/jwthemeltd">
-                                        <i class="is-rounded dashicons dashicons-twitter"></i>
-                                    </a>
-                                </li>
-                                <li class="adminify-rate-us mt-3">
-                                    <div class="adminify-rate-contents">
-                                        <label class="adminify-rating-label">Rate us:</label>
-                                        <a class="adminify-rating is-inline-block" href="https://wordpress.org/support/plugin/adminify/reviews/?filter=5" target="_blank">
-                                            <span class="star">
-                                                <i class="dashicons dashicons-star-half"></i>
-                                            </span>
-                                            <span class="star">
-                                                <i class="dashicons dashicons-star-filled"></i>
-                                            </span>
-                                            <span class="star">
-                                                <i class="dashicons dashicons-star-filled"></i>
-                                            </span>
-                                            <span class="star">
-                                                <i class="dashicons dashicons-star-filled"></i>
-                                            </span>
-                                            <span class="star">
-                                                <i class="dashicons dashicons-star-filled"></i>
-                                            </span>
-                                        </a>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-<?php 
+									</a>
+								</li>
+								<li class="adminify-notice-social">
+									<a class="adminify-notice-social-icon" target="_blank" href="https://www.facebook.com/groups/jeweltheme">
+										<i class="is-rounded dashicons dashicons-facebook-alt"></i>
+									</a>
+									<a class="adminify-notice-social-icon" target="_blank" href="https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8">
+										<i class="is-rounded dashicons dashicons-youtube"></i>
+									</a>
+									<a class="adminify-notice-social-icon" target="_blank" href="https://twitter.com/jwthemeltd">
+										<i class="is-rounded dashicons dashicons-twitter"></i>
+									</a>
+								</li>
+								<li class="adminify-rate-us mt-3">
+									<div class="adminify-rate-contents">
+										<label class="adminify-rating-label">Rate us:</label>
+										<a class="adminify-rating is-inline-block" href="https://wordpress.org/support/plugin/adminify/reviews/?filter=5" target="_blank">
+											<span class="star">
+												<i class="dashicons dashicons-star-half"></i>
+											</span>
+											<span class="star">
+												<i class="dashicons dashicons-star-filled"></i>
+											</span>
+											<span class="star">
+												<i class="dashicons dashicons-star-filled"></i>
+											</span>
+											<span class="star">
+												<i class="dashicons dashicons-star-filled"></i>
+											</span>
+											<span class="star">
+												<i class="dashicons dashicons-star-filled"></i>
+											</span>
+										</a>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php 
     }
     
     public function jltwp_adminify_dismiss_admin_notice()
     {
-        $option_name = sanitize_text_field( $_POST['option_name'] );
-        $dismissible_length = sanitize_text_field( $_POST['dismissible_length'] );
+        $option_name = ( !empty($_POST['option_name']) ? sanitize_text_field( wp_unslash( $_POST['option_name'] ) ) : '' );
+        $dismissible_length = ( !empty($_POST['dismissible_length']) ? sanitize_text_field( wp_unslash( $_POST['dismissible_length'] ) ) : '' );
         
         if ( 'forever' != $dismissible_length ) {
             // If $dismissible_length is not an integer default to 1
@@ -444,8 +430,8 @@ class AdminifyPromo
     
     public function get_diff_days( $datetime )
     {
-        $date_first = date_create( date( "d-m-Y", $datetime ) );
-        $date_second = date_create( date( "d-m-Y" ) );
+        $date_first = date_create( gmdate( 'd-m-Y', $datetime ) );
+        $date_second = date_create( gmdate( 'd-m-Y' ) );
         $different = date_diff( $date_first, $date_second );
         return $different->format( '%R%a' );
     }
@@ -464,7 +450,7 @@ class AdminifyPromo
         $jltwp_adminify_activation_time = get_option( 'jltwp_adminify_activation_time' );
         $diff_days = $this->get_diff_days( $jltwp_adminify_activation_time );
         if ( $diff_days >= 12 ) {
-            $this->jltwp_adminify_admin_upgrade_pro_notice_popup( 'wp-adminify-offer-popup-12' );
+            $this->jltwp_adminify_admin_upgrade_pro_notice_popup( 'wp-adminify-review-12' );
         }
     }
     
@@ -475,7 +461,7 @@ class AdminifyPromo
     
     public function jltwp_adminify_black_friday_cyber_monday_deals()
     {
-        $today = date( "Y-m-d" );
+        $today = gmdate( 'Y-m-d' );
         $start_date = '2022-11-23';
         $expire_date = '2022-11-30';
         $today_time = strtotime( $today );
@@ -488,7 +474,7 @@ class AdminifyPromo
     
     public function jltwp_adminify_halloween_deals()
     {
-        $today = date( "Y-m-d" );
+        $today = gmdate( 'Y-m-d' );
         $start_date = '2022-10-27';
         $expire_date = '2022-11-07';
         $today_time = strtotime( $today );

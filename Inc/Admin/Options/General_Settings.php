@@ -30,7 +30,7 @@ class General_Settings extends AdminSettingsModel
             '--adminify-notif-bg-color'       => '#FD49A0',
             '--adminify-btn-bg'               => '#48c7fd',
         ],
-            'admin_general_google_font'          => array(
+            'admin_general_google_font'          => [
             'font-family' => 'Nunito Sans',
             'font-weight' => '400',
             'type'        => 'google',
@@ -38,14 +38,14 @@ class General_Settings extends AdminSettingsModel
             'line-height' => '',
             'color'       => '',
             'output'      => 'body',
-        ),
+        ],
             'admin_general_bg'                   => 'color',
             'admin_general_bg_color'             => '',
-            'admin_general_bg_gradient'          => array(
+            'admin_general_bg_gradient'          => [
             'background-color'              => '#0347FF',
             'background-gradient-color'     => '#fd1919',
             'background-gradient-direction' => '135deg',
-        ),
+        ],
             'admin_general_bg_image'             => '',
             'admin_general_bg_slideshow'         => '',
             'admin_general_bg_video_type'        => 'youtube',
@@ -67,7 +67,7 @@ class General_Settings extends AdminSettingsModel
     
     public function general_template_preset_google_fonts( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => Utils::adminfiy_help_urls(
             __( 'Customize Settings', 'adminify' ),
@@ -76,12 +76,12 @@ class General_Settings extends AdminSettingsModel
             'https://www.facebook.com/groups/jeweltheme',
             'https://wpadminify.com/support/'
         ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'      => 'adminify_theme',
             'type'    => 'image_select',
             'title'   => __( 'Adminify UI Templates', 'adminify' ),
-            'options' => array(
+            'options' => [
             'preset1' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-1.png',
             'preset2' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-2.png',
             'preset3' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-3.png',
@@ -92,164 +92,164 @@ class General_Settings extends AdminSettingsModel
             'preset8' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-8.png',
             'preset9' => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-9.png',
             'custom'  => WP_ADMINIFY_ASSETS_IMAGE . 'presets/preset-10.png',
-        ),
+        ],
             'default' => $this->get_default_field( 'adminify_theme' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'title'      => '',
             'type'       => 'notice',
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'adminify_theme|adminify_theme',
             '!=|!=',
             'preset1|preset2',
             'any'
-        ),
-        );
-        $fields[] = array(
+        ],
+        ];
+        $fields[] = [
             'title'   => 'Body Font',
             'type'    => 'notice',
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
-        );
+        ];
     }
     
     public function general_gradient_bg( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'title'      => '',
             'type'       => 'notice',
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_general_bg',
             '==',
             'gradient',
             true
-        ),
-        );
+        ],
+        ];
     }
     
     public function general_image_bg( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'title'      => '',
             'type'       => 'notice',
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_general_bg',
             '==',
             'image',
             true
-        ),
-        );
+        ],
+        ];
     }
     
     public function general_slideshow_bg( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'title'      => '',
             'type'       => 'notice',
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_general_bg',
             '==',
             'slideshow',
             true
-        ),
-        );
+        ],
+        ];
     }
     
     public function general_glass_effect_bg( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'title'   => __( 'Glass Effect', 'adminify' ),
             'type'    => 'notice',
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
-        );
+        ];
     }
     
     public function general_video_bg( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'title'      => '',
             'type'       => 'notice',
             'style'      => 'warning',
             'content'    => Utils::adminify_upgrade_pro(),
-            'dependency' => array(
+            'dependency' => [
             'admin_general_bg',
             '==',
             'video',
             true
-        ),
-        );
+        ],
+        ];
     }
     
     public function general_fields( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => __( 'Body Background', 'adminify' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'      => 'admin_general_bg',
             'type'    => 'button_set',
             'title'   => 'Background Type',
-            'options' => array(
-            'color'     => 'Color',
-            'gradient'  => 'Gradient',
-            'image'     => 'Image',
-            'slideshow' => 'Slideshow',
-            'video'     => 'Video',
-        ),
+            'options' => [
+            'color'     => __( 'Color', 'adminify' ),
+            'gradient'  => __( 'Gradient', 'adminify' ),
+            'image'     => __( 'Image', 'adminify' ),
+            'slideshow' => __( 'Slideshow', 'adminify' ),
+            'video'     => __( 'Video', 'adminify' ),
+        ],
             'default' => 'color',
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'         => 'admin_general_bg_color',
             'type'       => 'color',
-            'title'      => 'Background Color',
+            'title'      => __( 'Background Color', 'adminify' ),
             'default'    => '',
-            'dependency' => array(
+            'dependency' => [
             'admin_general_bg',
             '==',
             'color',
             true
-        ),
-        );
+        ],
+        ];
     }
     
     public function general_customization( &$fields )
     {
-        $fields[] = array(
+        $fields[] = [
             'type'    => 'subheading',
             'content' => __( 'General Customization', 'adminify' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'       => 'admin_general_button_color',
             'type'     => 'color_group',
             'title'    => __( 'Button', 'adminify' ),
             'subtitle' => __( 'Change Admin Button Colors', 'adminify' ),
-            'options'  => array(
+            'options'  => [
             'primary_color'   => __( 'Primary Color', 'adminify' ),
             'secondary_color' => __( 'Secondary Color', 'adminify' ),
-        ),
+        ],
             'default'  => $this->get_default_field( 'admin_general_button_color' ),
-        );
-        $fields[] = array(
+        ];
+        $fields[] = [
             'id'       => 'admin_danger_button_color',
             'type'     => 'color_group',
             'title'    => __( 'Danger Button', 'adminify' ),
             'subtitle' => __( 'Change Admin Delete Button Colors', 'adminify' ),
-            'options'  => array(
+            'options'  => [
             'primary_color'   => __( 'Primary Color', 'adminify' ),
             'secondary_color' => __( 'Secondary Color', 'adminify' ),
-        ),
+        ],
             'default'  => $this->get_default_field( 'admin_danger_button_color' ),
-        );
+        ];
     }
     
     public function general_settings()
@@ -266,11 +266,11 @@ class General_Settings extends AdminSettingsModel
         $this->general_video_bg( $fields );
         // self::general_glass_effect_bg($fields);
         $this->general_customization( $fields );
-        \ADMINIFY::createSection( $this->prefix, array(
+        \ADMINIFY::createSection( $this->prefix, [
             'title'  => __( 'Customize', 'adminify' ),
             'icon'   => 'fas fa-fill-drip',
             'fields' => $fields,
-        ) );
+        ] );
     }
 
 }

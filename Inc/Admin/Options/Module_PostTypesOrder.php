@@ -28,9 +28,9 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
         
         public static function get_all_taxonomies()
         {
-            $taxonomies = get_taxonomies( array(
+            $taxonomies = get_taxonomies( [
                 'show_ui' => true,
-            ), 'objects' );
+            ], 'objects' );
             $taxonomy_names = [];
             foreach ( $taxonomies as $taxonomy ) {
                 if ( $taxonomy->name == 'post_format' ) {
@@ -43,12 +43,12 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
         
         public function adminify_pto_taxonomy_notice( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'type'    => 'notice',
                 'style'   => 'warning',
                 'title'   => __( 'Sortable Taxonomies', 'adminify' ),
                 'content' => Utils::adminify_upgrade_pro(),
-            );
+            ];
         }
         
         /**
@@ -56,17 +56,17 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
          */
         public function post_types_order_roles( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'type'    => 'subheading',
                 'content' => Utils::adminfiy_help_urls(
-                'Post Types Order Settings',
+                __( 'Post Types Order Settings', 'adminify' ),
                 'https://wpadminify.com/kb/post-type-order-module',
                 'https://www.youtube.com/playlist?list=PLqpMw0NsHXV-EKj9Xm1DMGa6FGniHHly8',
                 'https://www.facebook.com/groups/jeweltheme',
                 'https://wpadminify.com/support/post-types-order'
             ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'          => 'pto_user_roles',
                 'type'        => 'select',
                 'title'       => __( 'Disable for', 'adminify' ),
@@ -75,35 +75,35 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
                 'multiple'    => true,
                 'chosen'      => true,
                 'default'     => $this->get_default_field( 'pto_user_roles' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'id'         => 'pto_posts',
                 'type'       => 'checkbox',
                 'title'      => __( 'Sortable Post Types', 'adminify' ),
                 'subtitle'   => __( 'Select Post Types for sorting', 'adminify' ),
                 'options'    => 'post_types',
-                'query_args' => array(
+                'query_args' => [
                 'orderby' => 'post_title',
                 'order'   => 'ASC',
-            ),
+            ],
                 'default'    => $this->get_default_field( 'pto_posts' ),
-            );
-            $fields[] = array(
+            ];
+            $fields[] = [
                 'type'       => 'notice',
                 'style'      => 'warning',
                 'content'    => Utils::adminify_upgrade_pro(),
-                'dependency' => array( array(
+                'dependency' => [ [
                 'pto_posts',
                 'not-any',
                 'post,page',
                 'true'
-            ), array(
+            ], [
                 'pto_posts',
                 '!=',
                 '',
                 'true'
-            ) ),
-            );
+            ] ],
+            ];
         }
         
         /**
@@ -113,7 +113,7 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
          */
         public function post_types_order_media( &$fields )
         {
-            $fields[] = array(
+            $fields[] = [
                 'id'         => 'pto_media',
                 'type'       => 'switcher',
                 'title'      => __( 'Media Sortable', 'adminify' ),
@@ -121,7 +121,7 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
                 'text_off'   => 'Disabled',
                 'text_width' => 100,
                 'default'    => $this->get_default_field( 'pto_media' ),
-            );
+            ];
         }
         
         public function post_types_order_settings()
@@ -134,13 +134,13 @@ if ( !class_exists( 'Module_PostTypesOrder' ) ) {
             $this->adminify_pto_taxonomy_notice( $fields );
             $this->post_types_order_media( $fields );
             // Post Types Order Section
-            \ADMINIFY::createSection( $this->prefix, array(
+            \ADMINIFY::createSection( $this->prefix, [
                 'title'  => __( 'Post Types Order', 'adminify' ),
                 'id'     => 'post_types_order_section',
                 'parent' => 'module_settings',
                 'icon'   => 'fas fa-sort-amount-up-alt',
                 'fields' => $fields,
-            ) );
+            ] );
         }
     
     }

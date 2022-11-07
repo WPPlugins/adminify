@@ -54,7 +54,7 @@ class Utils
             $restrict_for = [ 'administrator' ];
         }
         if ( !function_exists( 'wp_get_current_user' ) ) {
-            include ABSPATH . "wp-includes/pluggable.php";
+            include ABSPATH . 'wp-includes/pluggable.php';
         }
         $current_user = wp_get_current_user();
         $current_name = $current_user->display_name;
@@ -75,11 +75,11 @@ class Utils
         }
         // Normal Super Admin
         // if ($current_user->ID === 1) {
-        //     if (in_array('Super Admin', $restrict_for)) {
-        //         return true;
-        //     } else {
-        //         return false;
-        //     }
+        // if (in_array('Super Admin', $restrict_for)) {
+        // return true;
+        // } else {
+        // return false;
+        // }
         // }
         foreach ( $current_roles as $role ) {
             $role_name = $all_roles[$role];
@@ -119,7 +119,7 @@ class Utils
         $current_user = wp_get_current_user();
         $current_name = $current_user->display_name;
         $current_roles = $current_user->roles;
-        $formattedroles = array();
+        $formattedroles = [];
         foreach ( $disabled_for as $item ) {
             $item = strtolower( $item );
             $item = str_replace( ' ', '_', $item );
@@ -138,10 +138,10 @@ class Utils
     // Get Taxonomies
     public static function get_taxonomies()
     {
-        $args = array(
+        $args = [
             'public'  => true,
             'show_ui' => true,
-        );
+        ];
         $output = 'objects';
         $taxonomies = get_taxonomies( $args, $output );
         $taxonomies = $taxonomies;
@@ -151,10 +151,10 @@ class Utils
     // Get Post Types
     public static function get_post_types()
     {
-        $args = array(
+        $args = [
             'public'  => true,
             'show_ui' => true,
-        );
+        ];
         $output = 'objects';
         $post_types = get_post_types( $args, $output );
         $post_types = $post_types;
@@ -168,10 +168,10 @@ class Utils
         return $meta_key;
     }
     
-    //// verfiy current page id
+    // verfiy current page id
     public static function jltwp_adminify_currentpage_id( $id )
     {
-        if ( !function_exists( "get_current_screen" ) ) {
+        if ( !function_exists( 'get_current_screen' ) ) {
             return true;
         }
         $screen = get_current_screen();
@@ -188,19 +188,19 @@ class Utils
     public static function admin_page_title( $title = '' )
     {
         $title = ( isset( $title ) && !empty($title) ? $title : WP_ADMINIFY );
-        echo  $title ;
+        echo  esc_html( $title ) ;
         
         if ( is_multisite() ) {
             $text = ' | ' . esc_html__( 'Current Blog ID', 'adminify' ) . ': ' . get_current_blog_id();
             ?>
-            <?php 
-            echo  self::admin_page_subtitle( $text ) ;
+			<?php 
+            echo  self::wp_kses_custom( self::admin_page_subtitle( $text ) ) ;
             ?>
-        <?php 
+		<?php 
         }
         
         ?>
-    <?php 
+		<?php 
     }
     
     /**
@@ -210,29 +210,31 @@ class Utils
     {
         ?>
 
-        <span style="color:#8b959e;" <?php 
+		<span style="color:#8b959e;"
+		<?php 
         if ( is_rtl() ) {
             echo  ' dir="rtl"' ;
         }
-        ?>>
-            <?php 
+        ?>
+		>
+			<?php 
         echo  esc_html( $text ) ;
         ?>
-        </span>
+		</span>
 
-    <?php 
+		<?php 
     }
     
     public static function convert_name_to_class( $name )
     {
-        $class = str_replace( array(
+        $class = str_replace( [
             ' ',
             ',',
             '.',
             '"',
             "'",
             '/',
-            "\\",
+            '\\',
             '+',
             '=',
             ')',
@@ -256,20 +258,20 @@ class Utils
             '}',
             '|',
             ':'
-        ), '', $name );
+        ], '', $name );
         return $class;
     }
     
     public static function jltwp_adminify_class_cleanup( $string )
     {
-        //Lower case everything
+        // Lower case everything
         $string = strtolower( $string );
-        //Make alphanumeric (removes all other characters)
-        $string = preg_replace( "/[^a-z0-9_\\s-]/", "", $string );
-        //Clean up multiple dashes or whitespaces
-        $string = preg_replace( "/[\\s-]+/", " ", $string );
-        //Convert whitespaces and underscore to dash
-        $string = preg_replace( "/[\\s_]/", "-", $string );
+        // Make alphanumeric (removes all other characters)
+        $string = preg_replace( '/[^a-z0-9_\\s-]/', '', $string );
+        // Clean up multiple dashes or whitespaces
+        $string = preg_replace( '/[\\s-]+/', ' ', $string );
+        // Convert whitespaces and underscore to dash
+        $string = preg_replace( '/[\\s_]/', '-', $string );
         return $string;
     }
     
@@ -277,19 +279,19 @@ class Utils
     {
         $url = preg_replace( '/^customize.php\\?return=.*$/', 'customize', $url );
         $url = preg_replace( '/(&|&amp;|&#038;)?_wpnonce=([^&]+)/', '', $url );
-        return str_replace( array(
+        return str_replace( [
             '.php',
             '.',
             '/',
             '?',
             '='
-        ), array(
+        ], [
             '',
             '_',
             '_',
             '_',
             '_'
-        ), $url );
+        ], $url );
     }
     
     /**
@@ -318,7 +320,7 @@ class Utils
      */
     public static function string_to_id( $string )
     {
-        $string_replace = str_replace( " ", "_", $string );
+        $string_replace = str_replace( ' ', '_', $string );
         $formatted_string = strtolower( $string_replace );
         return $formatted_string;
     }
@@ -333,7 +335,7 @@ class Utils
      */
     public static function id_to_string( $string )
     {
-        $string_replace = str_replace( "_", " ", $string );
+        $string_replace = str_replace( '_', ' ', $string );
         $formatted_string = ucwords( $string_replace );
         return $formatted_string;
     }
@@ -369,6 +371,7 @@ class Utils
     
     /**
      * Sanitises and strips tags of input from ajax
+     *
      * @since 1.0.0
      * @variables $values = item to clean (array or string)
      */
@@ -401,7 +404,7 @@ class Utils
      */
     public static function ajax_error_message( $message )
     {
-        $returndata = array();
+        $returndata = [];
         $returndata['error'] = true;
         $returndata['error_message'] = $message;
         return json_encode( $returndata );
@@ -507,8 +510,8 @@ class Utils
         }
         
         $help_content = sprintf(
-            __( '%1$s <a class="adminify-docs-url" href="%2$s" target="_blank"> ' . Utils::docs_icon() . ' Docs</a>
-                <a  class="adminify-video-url" href="%3$s" target="_blank">' . Utils::video_tutorials_icon() . ' Video Tutorial</a> <a  class="adminify-fbgroup-url" href="%4$s" target="_blank">' . Utils::fbgroup_icon() . ' Facebook Group</a> <a  class="adminify-support-url" href="%5$s" target="_blank">' . Utils::support_icon() . ' Support</a>', 'adminify' ),
+            __( '%1$s <a class="adminify-docs-url" href="%2$s" target="_blank"> ' . self::docs_icon() . ' Docs</a>
+                <a  class="adminify-video-url" href="%3$s" target="_blank">' . self::video_tutorials_icon() . ' Video Tutorial</a> <a  class="adminify-fbgroup-url" href="%4$s" target="_blank">' . self::fbgroup_icon() . ' Facebook Group</a> <a  class="adminify-support-url" href="%5$s" target="_blank">' . self::support_icon() . ' Support</a>', 'adminify' ),
             $module_name,
             $docs,
             $youtube,
@@ -531,16 +534,16 @@ class Utils
         }
         
         if ( !empty($custom_message) ) {
-            $pro_message = $custom_message;
+            $pro_message = wp_kses_post( $custom_message );
         }
-        $jltwp_pro_notice = sprintf( __( '%s <a href="https://wpadminify.com/pricing" target="_blank">Upgrade to Pro Now!</a>', 'adminify' ), $pro_message );
+        $jltwp_pro_notice = sprintf( __( '%s <a href="https://wpadminify.com/pricing" target="_blank">Upgrade to Pro Now!</a>', 'adminify' ), wp_kses_post( $pro_message ) );
         $pro_content = '<div class="adminify-pro-notice">
             <svg class="adminify-pro-notice-icon is-pulled-left mr-2" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M21.8233 0.18318C21.8541 0.215042 21.8753 0.255055 21.8843 0.298527C22.5767 3.32046 20.085 9.8239 16.4731 13.4209C15.8343 14.064 15.1407 14.6502 14.4002 15.1727C14.4955 16.2787 14.411 17.3846 13.9985 18.3318C12.8302 21.0043 9.75855 21.7824 8.44197 21.9937C8.36979 22.0059 8.29577 22.0012 8.22571 21.9799C8.15566 21.9587 8.09147 21.9215 8.03819 21.8713C7.9849 21.821 7.94397 21.7591 7.9186 21.6904C7.89323 21.6217 7.88411 21.548 7.89196 21.4751L8.36241 17.189C8.04096 17.1858 7.71987 17.1663 7.40039 17.1305C7.17735 17.1087 6.96893 17.0096 6.81109 16.8503L5.15076 15.1924C4.99146 15.0346 4.89242 14.8259 4.87084 14.6026C4.83497 14.281 4.81547 13.9578 4.8124 13.6343L0.524795 14.1076C0.451994 14.1156 0.378341 14.1065 0.309629 14.0811C0.240917 14.0558 0.17902 14.0148 0.128806 13.9615C0.0785915 13.9081 0.0414297 13.8438 0.0202432 13.7736C-0.000943262 13.7035 -0.0055768 13.6293 0.00670721 13.5571C0.223273 12.2368 1.00065 9.16771 3.67065 7.99148C4.61695 7.57859 5.72728 7.4965 6.83761 7.59481C7.35968 6.85546 7.94513 6.16306 8.58733 5.52547C12.1879 1.92304 18.8337 -0.585245 21.7099 0.118627C21.7531 0.128924 21.7924 0.151317 21.8233 0.18318ZM12.224 7.92186C12.3151 8.37957 12.5397 8.79996 12.8695 9.12986C13.0882 9.34908 13.348 9.52298 13.6339 9.64164C13.9198 9.7603 14.2263 9.82137 14.5358 9.82137C14.8453 9.82137 15.1517 9.7603 15.4377 9.64164C15.7236 9.52298 15.9833 9.34908 16.202 9.12986C16.5318 8.79996 16.7565 8.37957 16.8475 7.92186C16.9386 7.46415 16.892 6.98968 16.7137 6.55848C16.5353 6.12727 16.2332 5.7587 15.8455 5.49939C15.4578 5.24007 15.002 5.10166 14.5358 5.10166C14.0695 5.10166 13.6137 5.24007 13.226 5.49939C12.8384 5.7587 12.5362 6.12727 12.3579 6.55848C12.1795 6.98968 12.1329 7.46415 12.224 7.92186ZM5.47798 18.5161C5.99754 18.4262 6.4292 18.321 6.69831 18.0511C6.83974 17.9032 7.0897 18.0256 7.07153 18.2311C6.99299 18.8853 6.69667 19.4941 6.23032 19.9593C5.07579 21.1158 0.785726 21.225 0.785726 21.225C0.785726 21.225 0.894746 16.9334 2.04927 15.7768C2.51439 15.3115 3.12167 15.0153 3.77443 14.9353C3.81912 14.9292 3.86459 14.9374 3.90439 14.9586C3.94419 14.9799 3.97629 15.0131 3.99613 15.0537C4.01597 15.0942 4.02255 15.14 4.01493 15.1845C4.00731 15.229 3.98588 15.2699 3.95368 15.3015C3.80635 15.449 3.56965 16.0767 3.48961 16.5245C3.27991 17.7056 4.31069 18.7152 5.47798 18.5161Z" fill="#00BA88"/>
             </svg>
-            <p> ' . $jltwp_pro_notice . '</p>
+            <p> ' . self::wp_kses_custom( $jltwp_pro_notice ) . '</p>
         </div>';
-        return $pro_content;
+        return self::wp_kses_custom( $pro_content );
     }
     
     /**
@@ -587,35 +590,37 @@ class Utils
     public static function jltwp_adminify_white_label_upgrade()
     {
         ?>
-        <div class="wp-adminify-white-label-notice-content">
-            <div class="wp-adminify-white-label-notice-logo">
-                <img src="<?php 
-        echo  WP_ADMINIFY_ASSETS_IMAGE . 'logos/logo-text-light.svg' ;
+		<div class="wp-adminify-white-label-notice-content">
+			<div class="wp-adminify-white-label-notice-logo">
+				<img src="<?php 
+        echo  esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'logos/logo-text-light.svg' ;
         ?>" alt="<?php 
-        echo  WP_ADMINIFY ;
+        echo  esc_attr( WP_ADMINIFY ) ;
         ?>">
-            </div>
-            <h2>
-                <?php 
-        _e( 'Upgrade <span>Pro</span> for White Labeling', 'adminify' );
+			</div>
+			<h2>
+				<?php 
+        esc_html_e( 'Upgrade <span>Pro</span> for White Labeling', 'adminify' );
         ?>
-            </h2>
-            <p>
-                <?php 
-        echo  sprintf( __( '<strong>%1$s</strong> can be completely re-branded with your own brand Logo, Name and Author Details. Your clients will never know what tools you are using to build their website and will think that this is your own tool set. White-labeling works as long as your license is active. ', 'adminify' ), WP_ADMINIFY ) ;
-        _e( '', 'adminify' );
-        ?><br>
-                <em><?php 
-        _e( 'Note: Agency or Higher Plans Only', 'adminify' );
+			</h2>
+			<p>
+				<?php 
+        echo  sprintf( esc_html_e( '<strong>%1$s</strong> can be completely re-branded with your own brand Logo, Name and Author Details. Your clients will never know what tools you are using to build their website and will think that this is your own tool set. White-labeling works as long as your license is active. ', 'adminify' ), esc_html( WP_ADMINIFY ) ) ;
+        ?>
+				<br>
+				<em><?php 
+        esc_html_e( 'Note: Agency or Higher Plans Only', 'adminify' );
         ?></em>
-            </p>
-            <a class="wp-adminify-btn wp-adminify-get-pro" href="<?php 
+			</p>
+			<a class="wp-adminify-btn wp-adminify-get-pro" href="<?php 
         echo  esc_url( 'https://wpadminify.com/pricing/' ) ;
-        ?>" target="_blank"><?php 
-        _e( 'Upgrade Now', 'adminify' );
-        ?></a>
-        </div>
-        <?php 
+        ?>" target="_blank">
+				<?php 
+        esc_html_e( 'Upgrade Now', 'adminify' );
+        ?>
+			</a>
+		</div>
+		<?php 
     }
     
     public static function get_widget_template_options()
@@ -727,7 +732,7 @@ class Utils
             ] ];
         }
         $page_templates = get_posts( $args );
-        $options = array();
+        $options = [];
         if ( !empty($page_templates) && !is_wp_error( $page_templates ) ) {
             foreach ( $page_templates as $post ) {
                 $options[$post->ID] = $post->post_title;
@@ -742,6 +747,184 @@ class Utils
             return $ext;
         }
         return '.min' . $ext;
+    }
+    
+    public static function wp_kses_atts_map( array $attrs )
+    {
+        return array_fill_keys( array_values( $attrs ), true );
+    }
+    
+    public static function wp_kses_custom( $content )
+    {
+        $allowed_tags = wp_kses_allowed_html( 'post' );
+        $custom_tags = [
+            'select'         => self::wp_kses_atts_map( [
+            'class',
+            'id',
+            'style',
+            'width',
+            'height',
+            'title',
+            'data',
+            'name',
+            'autofocus',
+            'disabled',
+            'multiple',
+            'required',
+            'size'
+        ] ),
+            'input'          => self::wp_kses_atts_map( [
+            'class',
+            'id',
+            'style',
+            'width',
+            'height',
+            'title',
+            'data',
+            'name',
+            'autofocus',
+            'disabled',
+            'required',
+            'size',
+            'type',
+            'checked',
+            'readonly',
+            'placeholder',
+            'value',
+            'maxlength',
+            'min',
+            'max',
+            'multiple',
+            'pattern',
+            'step',
+            'autocomplete'
+        ] ),
+            'textarea'       => self::wp_kses_atts_map( [
+            'class',
+            'id',
+            'style',
+            'width',
+            'height',
+            'title',
+            'data',
+            'name',
+            'autofocus',
+            'disabled',
+            'required',
+            'rows',
+            'cols',
+            'wrap',
+            'maxlength'
+        ] ),
+            'option'         => self::wp_kses_atts_map( [
+            'class',
+            'id',
+            'label',
+            'disabled',
+            'label',
+            'selected',
+            'value'
+        ] ),
+            'optgroup'       => self::wp_kses_atts_map( [
+            'disabled',
+            'label',
+            'class',
+            'id'
+        ] ),
+            'form'           => self::wp_kses_atts_map( [
+            'class',
+            'id',
+            'data',
+            'style',
+            'width',
+            'height',
+            'accept-charset',
+            'action',
+            'autocomplete',
+            'enctype',
+            'method',
+            'name',
+            'novalidate',
+            'rel',
+            'target'
+        ] ),
+            'svg'            => self::wp_kses_atts_map( [
+            'xmlns',
+            'viewbox',
+            'width',
+            'height',
+            'fill',
+            'aria-hidden',
+            'aria-labelledby',
+            'role'
+        ] ),
+            'rect'           => self::wp_kses_atts_map( [
+            'rx',
+            'width',
+            'height',
+            'fill'
+        ] ),
+            'path'           => self::wp_kses_atts_map( [ 'd', 'fill' ] ),
+            'g'              => self::wp_kses_atts_map( [ 'fill' ] ),
+            'defs'           => self::wp_kses_atts_map( [ 'fill' ] ),
+            'linearGradient' => self::wp_kses_atts_map( [
+            'id',
+            'x1',
+            'x2',
+            'y1',
+            'y2',
+            'gradientUnits'
+        ] ),
+            'stop'           => self::wp_kses_atts_map( [ 'stop-color', 'offset', 'stop-opacity' ] ),
+            'style'          => self::wp_kses_atts_map( [ 'type' ] ),
+            'div'            => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'ul'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'li'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'label'          => self::wp_kses_atts_map( [ 'class', 'for' ] ),
+            'span'           => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'h1'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'h2'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'h3'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'h4'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'h5'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'h6'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'a'              => self::wp_kses_atts_map( [
+            'class',
+            'href',
+            'target',
+            'rel'
+        ] ),
+            'p'              => self::wp_kses_atts_map( [
+            'class',
+            'id',
+            'style',
+            'data'
+        ] ),
+            'table'          => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'thead'          => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'tbody'          => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'tr'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'th'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'td'             => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'i'              => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'button'         => self::wp_kses_atts_map( [ 'class', 'id' ] ),
+            'nav'            => self::wp_kses_atts_map( [ 'class', 'id', 'style' ] ),
+            'time'           => self::wp_kses_atts_map( [ 'datetime' ] ),
+            'br'             => [],
+            'strong'         => [],
+            'img'            => self::wp_kses_atts_map( [
+            'class',
+            'src',
+            'alt',
+            'height',
+            'width',
+            'srcset',
+            'id',
+            'loading'
+        ] ),
+        ];
+        $allowed_tags = array_merge_recursive( $allowed_tags, $custom_tags );
+        return wp_kses( stripslashes_deep( $content ), $allowed_tags );
     }
 
 }

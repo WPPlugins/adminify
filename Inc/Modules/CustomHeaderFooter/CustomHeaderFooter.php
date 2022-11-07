@@ -10,6 +10,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 /**
  * WPAdminify
+ *
  * @package Custom CSS/JS
  *
  * @author Jewel Theme <support@jeweltheme.com>
@@ -19,6 +20,12 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
     public  $url ;
     public function __construct()
     {
+        
+        if ( is_multisite() && is_network_admin() ) {
+            return;
+            // only display to network admin if multisite is enbaled
+        }
+        
         $this->url = WP_ADMINIFY_URL . 'Inc/Modules/CustomHeaderFooter';
         $this->options = ( new CustomHeaderFooterSettings() )->get();
         $this->options = ( !empty($this->options['custom_scripts']) ? $this->options['custom_scripts'] : '' );
@@ -62,13 +69,13 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
         if ( $value['script_type'] == 'css' ) {
             
             if ( !empty($value['custom_css']) ) {
-                $stat_tag = "/<style>/m";
-                $end_tag = "#</style>#m";
+                $stat_tag = '/<style>/m';
+                $end_tag = '#</style>#m';
                 $result_start = preg_match( $stat_tag, $value['custom_css'] );
                 $result_end = preg_match( $end_tag, $value['custom_css'] );
                 echo  "\n<!-- Start of WP Adminify Custom CSS - Snippet#{$value['title']} -->\n" ;
                 echo  ( !$result_start && !$result_end ? '<style>' : '' ) ;
-                echo  "\n{$value['custom_css']}\n" ;
+                echo  wp_kses_post( "\n{$value['custom_css']}\n" ) ;
                 echo  ( !$result_start && !$result_end ? '</style>' : '' ) ;
                 echo  "\n<!-- /End of WP Adminify Custom CSS -->\n" ;
             }
@@ -76,13 +83,13 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
         } elseif ( $value['script_type'] === 'js' ) {
             
             if ( !empty($value['custom_js']) ) {
-                $stat_tag = "/<script>/m";
-                $end_tag = "#</script>#m";
+                $stat_tag = '/<script>/m';
+                $end_tag = '#</script>#m';
                 $result_start = preg_match( $stat_tag, $value['custom_js'] );
                 $result_end = preg_match( $end_tag, $value['custom_js'] );
-                echo  "\n<!-- Start of WP Adminify Custom JS - Snippet#{$value['title']} -->\n" ;
+                echo  wp_kses_post( "\n<!-- Start of WP Adminify Custom JS - Snippet#{$value['title']} -->\n" ) ;
                 echo  ( !$result_start && !$result_end ? '<script>' : '' ) ;
-                echo  "\n{$value['custom_js']}\n" ;
+                echo  wp_kses_post( "\n{$value['custom_js']}\n" ) ;
                 echo  ( !$result_start && !$result_end ? '</script>' : '' ) ;
                 echo  "\n<!-- /End of WP Adminify Custom JS -->\n" ;
             }
@@ -148,7 +155,7 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
                 background-color: #fafafa !important;
                 border-bottom: 1px solid #f5f5f5;
             }
-        </>' ;
+        </style>' ;
     }
 
 }

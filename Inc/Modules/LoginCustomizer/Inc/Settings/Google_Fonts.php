@@ -18,10 +18,10 @@ class Google_Fonts extends Customize_Model
     public function get_defaults()
     {
         return [
-            'login_google_font' => array(
+            'login_google_font' => [
             'font-family' => 'Lato',
             'type'        => 'google',
-        ),
+        ],
         ];
     }
     
@@ -34,11 +34,11 @@ class Google_Fonts extends Customize_Model
      */
     public function google_fonts_settings( &$fonts_field )
     {
-        $fonts_field[] = array(
+        $fonts_field[] = [
             'type'    => 'notice',
             'style'   => 'warning',
             'content' => Utils::adminify_upgrade_pro(),
-        );
+        ];
     }
     
     public function google_fonts_customizer()
@@ -51,11 +51,11 @@ class Google_Fonts extends Customize_Model
         /**
          * Section: Google Fonts Section
          */
-        \ADMINIFY::createSection( $this->prefix, array(
+        \ADMINIFY::createSection( $this->prefix, [
             'assign' => 'jltwp_adminify_customizer_fonts_section',
             'title'  => __( 'Google Fonts', 'adminify' ),
             'fields' => $fonts_field,
-        ) );
+        ] );
     }
 
 }

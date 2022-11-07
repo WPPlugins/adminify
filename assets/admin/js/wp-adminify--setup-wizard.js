@@ -34,7 +34,10 @@ jQuery(function ($) {
     },
     mounted: function mounted() {
       var params = new URLSearchParams(window.location.search);
-      if (params.has('step')) this.active_step = params.get('step');
+
+      if (params.has('step')) {
+        this.active_step = params.get('step');
+      }
     },
     methods: {
       getMedia: function getMedia() {
@@ -104,7 +107,10 @@ jQuery(function ($) {
 
                 case 2:
                   res = _context.sent;
-                  if (res && res.redirect) window.location = res.redirect;
+
+                  if (res && res.redirect) {
+                    window.location = res.redirect;
+                  }
 
                 case 4:
                 case "end":

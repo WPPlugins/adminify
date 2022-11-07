@@ -17,14 +17,14 @@ class AdminBar extends AdminSettingsModel
         $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
         $admin_bar_user_roles = ( !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '' );
         // if (Utils::restricted_for($admin_bar_user_roles)) {
-        //     return;
+        // return;
         // }
         // Disable the default admin bar
         // add_filter('show_admin_bar', '__return_false');
         // Add admin-bar support if not already activated
-        add_theme_support( 'admin-bar', array(
+        add_theme_support( 'admin-bar', [
             'callback' => '__return_false',
-        ) );
+        ] );
         // Check Adminify Setup Wizard Page
         if ( !empty($_GET['page']) && 'wp-adminify-setup-wizard' == $_GET['page'] ) {
             return;
@@ -73,18 +73,18 @@ class AdminBar extends AdminSettingsModel
     {
         if ( !empty($this->options['admin_bar_search']) ) {
             ?>
-            <div class="wp-adminify-top-header--search--form">
-                <form class="top-header--search--form" action="$">
-                    <span class="adminify-search-expand"><i class="icon-magnifier icons"></i></span>
-                    <input id="top-header-search-input" class="top-header-search-input" type="search" placeholder="Search here">
-                </form>
+			<div class="wp-adminify-top-header--search--form">
+				<form class="top-header--search--form" action="$">
+					<span class="adminify-search-expand"><i class="icon-magnifier icons"></i></span>
+					<input id="top-header-search-input" class="top-header-search-input" type="search" placeholder="Search here">
+				</form>
 
-                <div id="top-header-search-results" class=" top-header-search-results" style="display: none;">
-                    <div class="top-header-results-wrapper">
-                    </div>
-                </div>
-            </div>
-        <?php 
+				<div id="top-header-search-results" class=" top-header-search-results" style="display: none;">
+					<div class="top-header-results-wrapper">
+					</div>
+				</div>
+			</div>
+				<?php 
         }
     }
     
@@ -124,7 +124,7 @@ class AdminBar extends AdminSettingsModel
         wp_add_inline_style( 'admin-bar', $admin_bar_css );
     }
     
-    //Remove Screen Options
+    // Remove Screen Options
     public function jltwp_adminify_remove_screen_options()
     {
         $enable_screen_tab = Utils::get_user_preference( 'screen_options_tab' );
@@ -187,11 +187,11 @@ class AdminBar extends AdminSettingsModel
     
     public function adminify_create_admin_bar_js_object()
     {
-        return array(
+        return [
             'ajax_url'       => admin_url( 'admin-ajax.php' ),
             'security_nonce' => wp_create_nonce( 'adminify-admin-bar-security-nonce' ),
             'notice_nonce'   => wp_create_nonce( 'adminify-notice-nonce' ),
-        );
+        ];
     }
     
     /**
@@ -203,8 +203,8 @@ class AdminBar extends AdminSettingsModel
     {
         $output_css = '';
         $topbar_wireframe_img = WP_ADMINIFY_ASSETS_IMAGE . 'topbar-wireframe.svg';
-        $output_css .= '.js .wp-adminify-topbar-loader{background: url(' . $topbar_wireframe_img . '); }';
-        echo  '<style>' . $output_css . '</style>' ;
+        $output_css .= '.js .wp-adminify-topbar-loader{background: url(' . esc_url( $topbar_wireframe_img ) . '); }';
+        echo  '<style>' . wp_strip_all_tags( $output_css ) . '</style>' ;
     }
     
     /**
@@ -217,13 +217,17 @@ class AdminBar extends AdminSettingsModel
         
         if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-admin-bar-security-nonce', 'security' ) > 0 ) {
             $admin_bar_mode = AdminSettings::get_instance()->get();
-            $key = Utils::clean_ajax_input( $_POST['key'] );
-            $value = Utils::clean_ajax_input( $_POST['value'] );
             
-            if ( $key == "" ) {
-                $message = __( "No Color Mode supplied to save", 'adminify' );
-                echo  Utils::ajax_error_message( $message ) ;
-                die;
+            if ( !empty($_POST['key']) ) {
+                $key = sanitize_key( $_POST['key'] );
+                $value = Utils::clean_ajax_input( wp_unslash( $_POST['value'] ) );
+                
+                if ( $key == '' ) {
+                    $message = __( 'No Color Mode supplied to save', 'adminify' );
+                    echo  Utils::ajax_error_message( $message ) ;
+                    die;
+                }
+            
             }
             
             // Light/Dark Mode
@@ -244,19 +248,19 @@ class AdminBar extends AdminSettingsModel
                 if ( is_array( $current ) ) {
                     $current[$key] = $value;
                 } else {
-                    $current = array();
+                    $current = [];
                     $current[$key] = $value;
                 }
                 
                 $state = update_user_meta( $userid, '_wpadminify_preferences', $current );
                 
                 if ( $state ) {
-                    $returndata = array();
+                    $returndata = [];
                     $returndata['success'] = true;
                     $returndata['message'] = __( 'Preferences saved', 'adminify' );
                     echo  json_encode( $returndata ) ;
                 } else {
-                    $message = __( "Unable to save user preferences", 'adminify' );
+                    $message = __( 'Unable to save user preferences', 'adminify' );
                     echo  Utils::ajax_error_message( $message ) ;
                     die;
                 }
@@ -276,20 +280,22 @@ class AdminBar extends AdminSettingsModel
     {
         
         if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-admin-bar-security-nonce', 'security' ) > 0 ) {
-            $term = sanitize_text_field( $_POST['search'] );
+            if ( !empty($_POST['search']) ) {
+                $term = sanitize_text_field( wp_unslash( $_POST['search'] ) );
+            }
             // Search Arguments
-            $args = array(
+            $args = [
                 'numberposts' => -1,
                 's'           => $term,
-                'post_status' => array(
+                'post_status' => [
                 'publish',
                 'pending',
                 'draft',
                 'future',
                 'private',
                 'inherit'
-            ),
-            );
+            ],
+            ];
             // All Post Types
             $post_types = $this->get_post_types();
             foreach ( $post_types as $type ) {
@@ -304,9 +310,9 @@ class AdminBar extends AdminSettingsModel
             // All Users
             // $blogusers = get_users();
             // foreach ($blogusers as $type) {
-            //     // $name = $type->user_login;
-            //     // $id = $type->ID;
-            //     $args['author__in'][] = $type->ID;
+            // $name = $type->user_login;
+            // $id = $type->ID;
+            // $args['author__in'][] = $type->ID;
             // }
             // // All Menus
             // $all_admin_menus = self::get_wp_admin_menus();
@@ -318,252 +324,259 @@ class AdminBar extends AdminSettingsModel
             $foundposts = get_posts( $args );
             // $count_items = '';
             // if (count($foundposts) > 0) {
-            //     $count_items .= count($foundposts);
+            // $count_items .= count($foundposts);
             // } elseif (count($all_plugins)) {
-            //     $count_items .= count($all_plugins);
+            // $count_items .= count($all_plugins);
             // }
             ob_start();
             ?>
 
-            <p><span class="count"></span><?php 
-            echo  count( $foundposts ) . __( ' item<span>s</span> found', 'adminify' ) ;
+			<p><span class="count"></span><?php 
+            echo  count( $foundposts ) . wp_kses_post( ' item<span>s</span> found' ) ;
             ?></p>
-            <table class="top-header-result-table" style="height:500px;">
-                <thead>
-                    <tr class="has-text-left">
-                        <th><?php 
-            _e( 'Title', 'adminify' );
-            ?></th>
-                        <th><?php 
-            _e( 'Type', 'adminify' );
-            ?></th>
-                        <th><?php 
-            _e( 'User', 'adminify' );
-            ?></th>
-                        <th><?php 
-            _e( 'Date', 'adminify' );
-            ?></th>
-                    </tr>
-                </thead>
-                <tbody>
 
-                    <?php 
+			<table class="top-header-result-table" style="height:500px;">
+				<thead>
+					<tr class="has-text-left">
+						<th><?php 
+            esc_html_e( 'Title', 'adminify' );
+            ?></th>
+						<th><?php 
+            esc_html_e( 'Type', 'adminify' );
+            ?></th>
+						<th><?php 
+            esc_html_e( 'User', 'adminify' );
+            ?></th>
+						<th><?php 
+            esc_html_e( 'Date', 'adminify' );
+            ?></th>
+					</tr>
+				</thead>
+				<tbody>
+
+				<?php 
             foreach ( $foundposts as $item ) {
                 $author_id = $item->post_author;
                 $editurl = get_edit_post_link( $item );
                 $public = get_permalink( $item );
                 ?>
-                        <tr>
-                            <td><span class="table-title"><a href="<?php 
-                echo  $editurl ;
+						<tr>
+							<td><span class="table-title"><a href="<?php 
+                echo  esc_url( $editurl ) ;
                 ?>"><?php 
-                echo  get_the_title( $item ) ;
+                echo  wp_kses_post( get_the_title( $item ) ) ;
                 ?></a></span></td>
-                            <td><span class="type"><?php 
-                echo  get_post_type( $item ) ;
+							<td><span class="type"><?php 
+                echo  wp_kses_post( get_post_type( $item ) ) ;
                 ?></span></td>
-                            <td><span class="user"><?php 
-                echo  the_author_meta( 'user_login', $author_id ) ;
+							<td><span class="user"><?php 
+                echo  wp_kses_post( the_author_meta( 'user_login', $author_id ) ) ;
                 ?></span></td>
-                            <td><span class="date"><?php 
-                echo  get_the_date( get_option( 'date_format' ), $item ) ;
+							<td><span class="date"><?php 
+                echo  wp_kses_post( get_the_date( get_option( 'date_format' ), $item ) ) ;
                 ?></span></td>
-                        </tr>
-                    <?php 
+						</tr>
+					<?php 
             }
             ?>
 
-                    <?php 
+					<?php 
             foreach ( $all_taxonomies as $tax_name ) {
-                $terms = get_terms( array(
+                $terms = get_terms( [
                     'taxonomy'   => $tax_name,
                     'hide_empty' => 1,
-                ) );
+                ] );
                 foreach ( $terms as $cat ) {
                     if ( strpos( strtolower( $cat->name ), strtolower( $term ) ) === false ) {
                         continue;
                     }
                     // $user = get_userdata($cat->term_id);
                     ?>
-                            <tr>
-                                <td>
-                                    <span class="table-title">
-                                        <a href="<?php 
-                    echo  get_term_link( $cat->slug, $cat->taxonomy ) ;
+							<tr>
+								<td>
+									<span class="table-title">
+										<a href="<?php 
+                    echo  esc_url( get_term_link( $cat->slug, $cat->taxonomy ) ) ;
                     ?>">
-                                            <?php 
-                    echo  $cat->name ;
+											<?php 
+                    echo  esc_html( $cat->name ) ;
                     ?>
-                                        </a>
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="type"><?php 
-                    echo  $cat->taxonomy ;
+										</a>
+									</span>
+								</td>
+								<td>
+									<span class="type"><?php 
+                    echo  esc_html( $cat->taxonomy ) ;
                     ?></span>
-                                </td>
-                                <td>
-                                    <span class="user">
-                                        N/A
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="date">
-                                        N/A
-                                    </span>
-                                </td>
-                                <td>
-                                </td>
-                            </tr>
-                    <?php 
+								</td>
+								<td>
+									<span class="user">
+										<?php 
+                    esc_html_e( 'N/A', 'adminify' );
+                    ?>
+									</span>
+								</td>
+								<td>
+									<span class="date">
+										<?php 
+                    esc_html_e( 'N/A', 'adminify' );
+                    ?>
+									</span>
+								</td>
+								<td>
+								</td>
+							</tr>
+							<?php 
                 }
             }
             ?>
 
 
-                    <!-- Get Comments  -->
-                    <?php 
+					<!-- Get Comments  -->
+					<?php 
             foreach ( $all_comments as $comment ) {
                 if ( strpos( strtolower( $comment->comment_content ), strtolower( $term ) ) === false ) {
                     continue;
                 }
                 ?>
-                        <tr>
-                            <td>
-                                <span class="table-title">
-                                    <a href="<?php 
-                echo  admin_url( 'comment.php?action=editcomment&c=' . $comment->comment_ID ) ;
+						<tr>
+							<td>
+								<span class="table-title">
+									<a href="<?php 
+                echo  esc_url_raw( admin_url( 'comment.php?action=editcomment&c=' . esc_attr( $comment->comment_ID ) ) ) ;
                 ?>">
-                                        <?php 
-                echo  $comment->comment_content ;
+										<?php 
+                echo  wp_kses_post( $comment->comment_content ) ;
                 ?>
-                                    </a>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="type">
-                                    <?php 
-                echo  ucwords( $comment->comment_type ) ;
+									</a>
+								</span>
+							</td>
+							<td>
+								<span class="type">
+									<?php 
+                echo  wp_kses_post( ucwords( $comment->comment_type ) ) ;
                 ?>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="user">
-                                    <?php 
-                echo  the_author_meta( 'display_name', $comment->user_id ) ;
+								</span>
+							</td>
+							<td>
+								<span class="user">
+									<?php 
+                echo  wp_kses_post( the_author_meta( 'display_name', $comment->user_id ) ) ;
                 ?>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="date">
-                                    <?php 
-                echo  get_the_date( get_option( 'date_format' ), $comment->comment_date ) ;
+								</span>
+							</td>
+							<td>
+								<span class="date">
+									<?php 
+                echo  esc_html( get_the_date( get_option( 'date_format' ), $comment->comment_date ) ) ;
                 ?>
-                                </span>
-                            </td>
-                        </tr>
-                    <?php 
+								</span>
+							</td>
+						</tr>
+					<?php 
             }
             ?>
 
 
 
-                    <!-- Get Users  -->
-                    <?php 
+					<!-- Get Users  -->
+						<?php 
             foreach ( $all_users as $user ) {
                 if ( strpos( strtolower( $user->user_login ), strtolower( $term ) ) === false ) {
                     continue;
                 }
                 ?>
-                        <tr>
-                            <td>
-                                <span class="table-title">
-                                    <a href="<?php 
-                echo  admin_url( 'user-edit.php?user_id=' . $user->ID ) ;
+						<tr>
+							<td>
+								<span class="table-title">
+									<a href="<?php 
+                echo  esc_url( admin_url( 'user-edit.php?user_id=' . $user->ID ) ) ;
                 ?>">
-                                        <?php 
-                echo  $user->display_name ;
+										<?php 
+                echo  esc_html( $user->display_name ) ;
                 ?>
-                                    </a>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="type">
-                                    <?php 
-                _e( "User", 'adminify' );
+									</a>
+								</span>
+							</td>
+							<td>
+								<span class="type">
+									<?php 
+                esc_html_e( 'User', 'adminify' );
                 ?>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="user">
-                                    <?php 
-                echo  the_author_meta( 'display_name', $user->ID ) ;
+								</span>
+							</td>
+							<td>
+								<span class="user">
+									<?php 
+                echo  wp_kses_post( the_author_meta( 'display_name', $user->ID ) ) ;
                 ?>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="date">
-                                    <?php 
-                echo  get_the_date( get_option( 'date_format' ), $user->user_registered ) ;
+								</span>
+							</td>
+							<td>
+								<span class="date">
+									<?php 
+                echo  wp_kses_post( get_the_date( get_option( 'date_format' ), $user->user_registered ) ) ;
                 ?>
-                                </span>
-                            </td>
-                        </tr>
-                    <?php 
+								</span>
+							</td>
+						</tr>
+						<?php 
             }
             ?>
 
 
 
-                    <!-- Get Plugins  -->
-                    <?php 
+					<!-- Get Plugins  -->
+						<?php 
             foreach ( $all_plugins as $plugin ) {
                 if ( strpos( strtolower( $plugin['Name'] ), strtolower( $term ) ) === false ) {
                     continue;
                 }
                 ?>
-                        <tr>
-                            <td>
-                                <span class="table-title">
-                                    <a href="<?php 
-                echo  admin_url( 'plugins.php' ) ;
+						<tr>
+							<td>
+								<span class="table-title">
+									<a href="<?php 
+                echo  esc_url( admin_url( 'plugins.php' ) ) ;
                 ?>">
-                                        <?php 
-                echo  $plugin['Name'] ;
+										<?php 
+                echo  esc_html( $plugin['Name'] ) ;
                 ?>
-                                    </a>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="type">
-                                    <?php 
-                _e( "Plugin", 'adminify' );
+									</a>
+								</span>
+							</td>
+							<td>
+								<span class="type">
+									<?php 
+                esc_html_e( 'Plugin', 'adminify' );
                 ?>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="user">
-                                    <?php 
-                echo  $plugin['AuthorName'] ;
+								</span>
+							</td>
+							<td>
+								<span class="user">
+									<?php 
+                echo  esc_html( $plugin['AuthorName'] ) ;
                 ?>
-                                </span>
-                            </td>
-                            <td>
-                                <span class="date">
-                                    N/A
-                                </span>
-                            </td>
-                        </tr>
-                    <?php 
+								</span>
+							</td>
+							<td>
+								<span class="date">
+									<?php 
+                esc_html_e( 'N/A', 'adminify' );
+                ?>
+								</span>
+							</td>
+						</tr>
+						<?php 
             }
             ?>
 
 
-                </tbody>
-            </table>
+				</tbody>
+			</table>
 
 
-        <?php 
+				<?php 
             $output_data = ob_get_clean();
             echo  json_encode( $output_data ) ;
         }
@@ -586,19 +599,19 @@ class AdminBar extends AdminSettingsModel
             
             if ( $admin_bar_container == 'full_container' ) {
                 if ( $light_bg_type === 'color' ) {
-                    $output_css .= '.wp-adminify.adminify-light-mode .adminify-top_bar nav.navbar, .wp-adminify .wp-adminify-horizontal-menu { background-color:' . $light_bg_color . ' ; }';
+                    $output_css .= '.wp-adminify.adminify-light-mode .adminify-top_bar nav.navbar, .wp-adminify .wp-adminify-horizontal-menu { background-color:' . esc_attr( $light_bg_color ) . ' ; }';
                 }
             } elseif ( $admin_bar_container == 'admin_bar_only' ) {
                 // Admin Bar Colors
                 if ( $light_bg_type === 'color' ) {
                     if ( !empty($this->options['admin_bar_light_bg_color']) ) {
-                        $output_css .= '.wp-adminify.adminify-light-mode .adminify-top_bar nav.navbar { background-color:' . $light_bg_color . ' }';
+                        $output_css .= '.wp-adminify.adminify-light-mode .adminify-top_bar nav.navbar { background-color:' . esc_attr( $light_bg_color ) . ' }';
                     }
                 }
             }
             
             if ( !empty($admin_bar_colors['icon_color']) ) {
-                $output_css .= '.adminify-top_bar nav.navbar .navbar-menu .topbar-icon { fill: ' . $admin_bar_colors['icon_color'] . ' }';
+                $output_css .= '.adminify-top_bar nav.navbar .navbar-menu .topbar-icon { fill: ' . esc_attr( $admin_bar_colors['icon_color'] ) . ' }';
             }
         } elseif ( $admin_bar_mode === 'dark' ) {
             $dark_bg_type = ( isset( $this->options['admin_bar_dark_bg'] ) ? $this->options['admin_bar_dark_bg'] : 'color' );
@@ -607,7 +620,7 @@ class AdminBar extends AdminSettingsModel
                 
                 if ( $dark_bg_type === 'color' ) {
                     $dark_bg_color = $this->options['admin_bar_dark_bg_color'];
-                    $output_css .= '.wp-adminify.adminify-dark-mode .adminify-top_bar nav.navbar, .wp-adminify .wp-adminify-horizontal-menu{ background-color:' . $dark_bg_color . ' }';
+                    $output_css .= '.wp-adminify.adminify-dark-mode .adminify-top_bar nav.navbar, .wp-adminify .wp-adminify-horizontal-menu{ background-color:' . esc_attr( $dark_bg_color ) . ' }';
                 } elseif ( $dark_bg_type === 'gradient' ) {
                     $dark_gradient_bg_color = $this->options['admin_bar_dark_bg_gradient']['background-color'];
                     $dark_gradient_color = $this->options['admin_bar_dark_bg_gradient']['background-gradient-color'];
@@ -619,7 +632,7 @@ class AdminBar extends AdminSettingsModel
                 
                 if ( $dark_bg_type === 'color' ) {
                     $dark_bg_color = $this->options['admin_bar_dark_bg_color'];
-                    $output_css .= '.wp-adminify.adminify-dark-mode .adminify-top_bar nav.navbar{ background-color:' . $dark_bg_color . ' }';
+                    $output_css .= '.wp-adminify.adminify-dark-mode .adminify-top_bar nav.navbar{ background-color:' . esc_attr( $dark_bg_color ) . ' }';
                 }
             
             }
@@ -629,46 +642,46 @@ class AdminBar extends AdminSettingsModel
         // "New" Button Colors
         $new_btn_colors = ( !empty($this->options['admin_bar_link_color']) ? $this->options['admin_bar_link_color'] : '' );
         if ( !empty($new_btn_colors['link_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item .ab-label, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content .ab-item .ab-icon:before { color:' . $new_btn_colors['link_color'] . ' }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item .ab-label, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content .ab-item .ab-icon:before { color:' . esc_attr( $new_btn_colors['link_color'] ) . ' }';
         }
         if ( !empty($new_btn_colors['hover_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item:hover .ab-label, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content .ab-item:hover .ab-icon:before{ color:' . $new_btn_colors['hover_color'] . ' }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item:hover .ab-label, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content .ab-item:hover .ab-icon:before{ color:' . esc_attr( $new_btn_colors['hover_color'] ) . ' }';
         }
         if ( !empty($new_btn_colors['bg_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content:hover > .ab-item { background:' . $new_btn_colors['bg_color'] . ';}';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content > .ab-item, .wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-content:hover > .ab-item { background:' . esc_attr( $new_btn_colors['bg_color'] ) . ';}';
         }
         // "New" Button Hover Colors
         $new_btn_dropwon = ( !empty($this->options['admin_bar_link_dropdown_color']) ? $this->options['admin_bar_link_dropdown_color'] : '' );
         if ( !empty($new_btn_dropwon['wrapper_bg']) ) {
-            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper, .wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu, .wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { background-color:' . $new_btn_dropwon['wrapper_bg'] . ' !important;}';
+            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper, .wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu, .wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { background-color:' . esc_attr( $new_btn_dropwon['wrapper_bg'] ) . ' !important;}';
         }
         if ( !empty($new_btn_dropwon['bg_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { background-color:' . $new_btn_dropwon['bg_color'] . ' !important;}';
+            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { background-color:' . esc_attr( $new_btn_dropwon['bg_color'] ) . ' !important;}';
         }
         if ( !empty($new_btn_dropwon['link_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { color:' . $new_btn_dropwon['link_color'] . ' !important }';
+            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item { color:' . esc_attr( $new_btn_dropwon['link_color'] ) . ' !important }';
         }
         if ( !empty($new_btn_dropwon['hover_color']) ) {
-            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { color:' . $new_btn_dropwon['hover_color'] . ' !important }';
+            $output_css .= '.wp-adminify #wpadminbar .ab-top-menu .ab-sub-wrapper .ab-submenu .ab-item:hover { color:' . esc_attr( $new_btn_dropwon['hover_color'] ) . ' !important }';
         }
         // Text Color
         
         if ( !empty($this->options['admin_bar_text_color']) ) {
-            $output_css .= '.adminify-top_bar nav.navbar .navbar-brand .navbar-item .wp-adminify-site-name, .adminify-top_bar nav.navbar .navbar-menu .wp-adminify-user-site-list button { color:' . $this->options['admin_bar_text_color'] . ' }';
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item { color:' . $this->options['admin_bar_text_color'] . ' ; }';
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item .ab-icon:before { color:' . $this->options['admin_bar_text_color'] . ' ; }';
-            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item .ab-label { color:' . $this->options['admin_bar_text_color'] . ' ; }';
+            $output_css .= '.adminify-top_bar nav.navbar .navbar-brand .navbar-item .wp-adminify-site-name, .adminify-top_bar nav.navbar .navbar-menu .wp-adminify-user-site-list button { color:' . esc_attr( $this->options['admin_bar_text_color'] ) . ' }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item { color:' . esc_attr( $this->options['admin_bar_text_color'] ) . ' ; }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item .ab-icon:before { color:' . esc_attr( $this->options['admin_bar_text_color'] ) . ' ; }';
+            $output_css .= '.wp-adminify #wpadminbar #wp-admin-bar-root-default #wp-admin-bar-new-post > .ab-item .ab-label { color:' . esc_attr( $this->options['admin_bar_text_color'] ) . ' ; }';
         }
         
         // Icon Color
         
         if ( !empty($this->options['admin_bar_icon_color']) ) {
-            $output_css .= '.adminify-top_bar nav.navbar .navbar-menu .topbar-icon svg path { fill:' . $this->options['admin_bar_icon_color'] . ' }';
-            $output_css .= '.adminify-top_bar nav.navbar .navbar-end i, .adminify-top_bar nav.navbar .navbar-burger i { color:' . $this->options['admin_bar_icon_color'] . ' }';
+            $output_css .= '.adminify-top_bar nav.navbar .navbar-menu .topbar-icon svg path { fill:' . esc_attr( $this->options['admin_bar_icon_color'] ) . ' }';
+            $output_css .= '.adminify-top_bar nav.navbar .navbar-end i, .adminify-top_bar nav.navbar .navbar-burger i { color:' . esc_attr( $this->options['admin_bar_icon_color'] ) . ' }';
         }
         
         $output_css .= ' </style>';
-        echo  $output_css ;
+        echo  Utils::wp_kses_custom( $output_css ) ;
     }
     
     // Admin Bar Body Class
@@ -676,34 +689,34 @@ class AdminBar extends AdminSettingsModel
     {
         
         if ( is_admin() ) {
-            $classes .= " wp-adminify-admin-bar";
+            $classes .= ' wp-adminify-admin-bar';
             $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
             
             if ( $admin_bar_position === 'top' ) {
-                $classes .= " position-top";
+                $classes .= ' position-top';
             } elseif ( $admin_bar_position === 'bottom' ) {
-                $classes .= " position-bottom";
+                $classes .= ' position-bottom';
             }
             
             if ( !empty($this->options['enable_admin_bar']) ) {
-                $classes .= " topbar-disabled";
+                $classes .= ' topbar-disabled';
             }
         } else {
             global  $pagenow ;
             if ( !is_user_logged_in() && $pagenow != 'wp-login.php' ) {
                 return $classes;
             }
-            $classes[] = "wp-adminify-admin-bar";
+            $classes[] = 'wp-adminify-admin-bar';
             $admin_bar_position = ( !empty($this->options['admin_bar_position']) ? $this->options['admin_bar_position'] : 'top' );
             
             if ( $admin_bar_position === 'top' ) {
-                $classes[] = "admin-bar-position-top";
+                $classes[] = 'admin-bar-position-top';
             } elseif ( $admin_bar_position === 'bottom' ) {
-                $classes[] = "admin-bar-position-bottom";
+                $classes[] = 'admin-bar-position-bottom';
             }
             
             if ( !empty($this->options['enable_admin_bar']) ) {
-                $classes[] = "topbar-disabled";
+                $classes[] = 'topbar-disabled';
             }
         }
         
@@ -716,9 +729,9 @@ class AdminBar extends AdminSettingsModel
         if ( is_array( $this->post_types ) ) {
             return $this->post_types;
         } else {
-            $args = array(
+            $args = [
                 'public' => true,
-            );
+            ];
             $output = 'objects';
             $post_types = get_post_types( $args, $output );
             $this->post_types = $post_types;
@@ -769,215 +782,214 @@ class AdminBar extends AdminSettingsModel
         
         $current_user = wp_get_current_user();
         ob_start();
+        // Temporarily removing Topbar
+        // <div class="wp-adminify-topbar-loader"></div>
         ?>
 
-        <div class="wp-adminify-topbar-loader"></div>
-        <div class="wp-adminify adminify-top_bar" style="opacity: 0;">
-            <nav class="navbar adminify-top-navbar <?php 
+
+		<div class="wp-adminify adminify-top_bar" style="opacity: 0;">
+			<nav class="navbar adminify-top-navbar <?php 
         echo  esc_attr( $admin_bar_position ) ;
         ?>">
 
-                <?php 
+				<?php 
         $this->jltwp_adminify_logo();
         ?>
-                <div class="adminify-admin-wrapper">
-                    <div class="adminify-legacy-admin">
-                        <?php 
+				<div class="adminify-admin-wrapper">
+					<div class="adminify-legacy-admin">
+						<?php 
         if ( !$enable_hide_wp_links ) {
             echo  wp_admin_bar_render() ;
         }
         ?>
-                    </div>
+					</div>
 
-                    <div id="wp-adminify-top-adminbar" class="navbar-menu">
-                        <!-- <div class="navbar-start">
+					<div id="wp-adminify-top-adminbar" class="navbar-menu">
 
-                        </div> -->
+						<div class="navbar-end">
+							<div class="field is-grouped">
 
-                        <div class="navbar-end">
-                            <div class="field is-grouped">
-
-                                <?php 
+								<?php 
         
         if ( !empty($this->options['admin_bar_dark_light_btn']) ) {
             ?>
-                                    <div class="wp-admnify--mode--switcher pr-4">
-                                        <label class="admnify-switcher is-pulled-right">
-                                            <input type="checkbox" id="light-dark-switcher-btn" <?php 
+									<div class="wp-admnify--mode--switcher pr-4">
+										<label class="admnify-switcher is-pulled-right">
+											<input type="checkbox" id="light-dark-switcher-btn" <?php 
             checked( $enable_dark_mode, 1 );
             ?>>
-                                            <span class="slider round"></span>
-                                        </label>
-                                    </div>
-                                <?php 
+											<span class="slider round"></span>
+										</label>
+									</div>
+								<?php 
         }
         
         ?>
 
-                                <?php 
+								<?php 
         
         if ( !empty($this->options['admin_bar_comments']) ) {
             ?>
-                                    <div class="wp-adminify--top--comment ml-4 mr-4">
-                                        <button class="comment-trigger is-clickable">
-                                            <div class="topbar-icon">
-                                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M0.25 13.75V1.75C0.25 0.921573 0.921572 0.25 1.75 0.25H12.25C13.0784 0.25 13.75 0.921573 13.75 1.75V9.25C13.75 10.0784 13.0784 10.75 12.25 10.75H4.75C4.42535 10.7494 4.10936 10.8547 3.85 11.05L0.25 13.75ZM1.75 1.75V10.75L3.3505 9.55C3.60973 9.35448 3.9258 9.24913 4.2505 9.25H12.25V1.75H1.75Z" fill="#4E4B66" />
-                                                </svg>
-                                            </div>
-                                            <span class="comment-counter p-0 tag is-rounded">
-                                                <?php 
+									<div class="wp-adminify--top--comment ml-4 mr-4">
+										<button class="comment-trigger is-clickable">
+											<div class="topbar-icon">
+												<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+													<path d="M0.25 13.75V1.75C0.25 0.921573 0.921572 0.25 1.75 0.25H12.25C13.0784 0.25 13.75 0.921573 13.75 1.75V9.25C13.75 10.0784 13.0784 10.75 12.25 10.75H4.75C4.42535 10.7494 4.10936 10.8547 3.85 11.05L0.25 13.75ZM1.75 1.75V10.75L3.3505 9.55C3.60973 9.35448 3.9258 9.24913 4.2505 9.25H12.25V1.75H1.75Z" fill="#4E4B66" />
+												</svg>
+											</div>
+											<span class="comment-counter p-0 tag is-rounded">
+												<?php 
             $comments_count = wp_count_comments();
-            echo  $comments_count->moderated ;
+            echo  esc_html( $comments_count->moderated ) ;
             ?>
-                                            </span>
-                                        </button>
-                                    </div>
+											</span>
+										</button>
+									</div>
 
-                                <?php 
+									<?php 
         }
         
         
         if ( !empty($this->options['admin_bar_view_website']) ) {
             ?>
-                                    <div class="wp-adminify--preview mr-4">
-                                        <a class="preview-trigger is-clickable" href="<?php 
-            echo  get_home_url() ;
-            ?>" 
-                                        <?php 
+									<div class="wp-adminify--preview mr-4">
+										<a class="preview-trigger is-clickable" href="<?php 
+            echo  esc_url( get_home_url() ) ;
+            ?>"
+										<?php 
             if ( !empty($this->options['admin_bar_view_website_window_type']) && $this->options['admin_bar_view_website_window_type'] == 'new_tab' ) {
                 ?>
-                                            target="_blank"
-                                        <?php 
+											target="_blank"
+										<?php 
             }
             ?>
-                                        >
-                                            <i class="dashicons dashicons-visibility"></i>
-                                        </a>
-                                    </div>
-                                <?php 
+										>
+											<i class="dashicons dashicons-visibility"></i>
+										</a>
+									</div>
+								<?php 
         }
         
         ?>
 
-                                <div class="wp-adminify--user--account">
-                                    <button class="user-avatar is-clickable">
-                                        <div class="image is-45x45">
-                                            <?php 
+								<div class="wp-adminify--user--account">
+									<button class="user-avatar is-clickable">
+										<div class="image is-45x45">
+											<?php 
         echo  get_avatar(
             $current_user->user_email,
             45,
             '',
             '',
-            array(
+            [
             'class' => 'is-rounded',
-        )
+        ]
         ) ;
         ?>
-                                        </div>
-                                        <span class="user-status tag p-0 is-rounded"></span>
-                                    </button>
-                                </div>
+										</div>
+										<span class="user-status tag p-0 is-rounded"></span>
+									</button>
+								</div>
 
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </nav>
+							</div>
+						</div>
+					</div>
+				</div>
+			</nav>
 
-            <?php 
+			<?php 
         
         if ( !empty($this->options['admin_bar_user_offcanvas_menu']) ) {
             ?>
-                <div class="wp-adminify--user--wrapper">
-                    <div class="user-wqrapper-inner">
-                        <button class="user-wrapper-close is-clickable">
-                            <img src="<?php 
-            echo  WP_ADMINIFY_ASSETS ;
+				<div class="wp-adminify--user--wrapper">
+					<div class="user-wqrapper-inner">
+						<button class="user-wrapper-close is-clickable">
+							<img src="<?php 
+            echo  esc_url( WP_ADMINIFY_ASSETS ) ;
             ?>images/header/close.svg" alt="Close Icon">
-                        </button>
+						</button>
 
-                        <div class="user-wrapper-top media">
-                            <figure class="media-left">
-                                <p class="image is-85x85">
-                                    <?php 
+						<div class="user-wrapper-top media">
+							<figure class="media-left">
+								<p class="image is-85x85">
+									<?php 
             echo  get_avatar(
                 $current_user->user_email,
                 85,
                 '',
                 '',
-                array(
+                [
                 'class' => 'is-rounded',
-            )
+            ]
             ) ;
             ?>
-                                </p>
-                            </figure>
-                            <div class="media-content">
-                                <div class="content">
-                                    <h3 class="name">
-                                        <?php 
+								</p>
+							</figure>
+							<div class="media-content">
+								<div class="content">
+									<h3 class="name">
+										<?php 
             echo  esc_html( $current_user->display_name ) ;
             ?>
-                                    </h3>
-                                    <a href="<?php 
-            echo  admin_url( 'profile.php' ) ;
+									</h3>
+									<a href="<?php 
+            echo  esc_url( admin_url( 'profile.php' ) ) ;
             ?>" class="email">
-                                        <?php 
-            echo  is_email( $current_user->user_email ) ;
+										<?php 
+            echo  wp_kses_post( is_email( $current_user->user_email ) ) ;
             ?>
-                                    </a>
-                                    <br>
-                                    <a href="<?php 
-            echo  wp_logout_url() ;
+									</a>
+									<br>
+									<a href="<?php 
+            echo  esc_url( wp_logout_url() ) ;
             ?>" class="logout button">
-                                        <?php 
+										<?php 
             echo  esc_html__( 'Log Out', 'adminify' ) ;
             ?>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+									</a>
+								</div>
+							</div>
+						</div>
 
 
-                        <div class="user-wrapper-content">
-                            <div class="panel-insider">
-                                <h4 class="title"><?php 
+						<div class="user-wrapper-content">
+							<div class="panel-insider">
+								<h4 class="title"><?php 
             esc_html__( 'Overview', 'adminify' );
             ?></h4>
-                                <ul>
-                                    <li>
-                                        <a href="<?php 
-            echo  get_home_url() ;
+								<ul>
+									<li>
+										<a href="<?php 
+            echo  esc_url( get_home_url() ) ;
             ?>" target="_blank">
-                                            <img class="user-panel-icon" src="<?php 
-            echo  WP_ADMINIFY_ASSETS ;
+											<img class="user-panel-icon" src="<?php 
+            echo  esc_url( WP_ADMINIFY_ASSETS ) ;
             ?>images/header/panel/building.svg" alt="<?php 
             echo  esc_html__( 'View Website Icon', 'adminify' ) ;
             ?>">
-                                            <?php 
-            echo  _e( 'View Website', 'adminify' ) ;
+											<?php 
+            echo  esc_html_e( 'View Website', 'adminify' ) ;
             ?>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="<?php 
-            echo  admin_url( 'profile.php' ) ;
+										</a>
+									</li>
+									<li>
+										<a href="<?php 
+            echo  esc_url( admin_url( 'profile.php' ) ) ;
             ?>">
-                                            <img class="user-panel-icon" src="<?php 
-            echo  WP_ADMINIFY_ASSETS ;
+											<img class="user-panel-icon" src="<?php 
+            echo  esc_url( WP_ADMINIFY_ASSETS ) ;
             ?>images/header/panel/users.svg" alt="<?php 
             echo  esc_html__( 'Profile Icon', 'adminify' ) ;
             ?>">
-                                            <?php 
-            _e( 'View Profile', 'adminify' );
+											<?php 
+            esc_html_e( 'View Profile', 'adminify' );
             ?>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
+										</a>
+									</li>
+								</ul>
+							</div>
 
-                            <?php 
+							<?php 
             $all_updates = Utils::get_all_updates();
             $total_updates = $all_updates['total'];
             $plugin_updates = $all_updates['plugin'];
@@ -986,162 +998,164 @@ class AdminBar extends AdminSettingsModel
             ?>
 
 
-                            <div class="panel-insider">
-                                <h4 class="title"><?php 
-            _e( 'Updates', 'adminify' );
+							<div class="panel-insider">
+								<h4 class="title"><?php 
+            esc_html_e( 'Updates', 'adminify' );
             ?></h4>
-                                <?php 
+								<?php 
             
             if ( $total_updates < 1 ) {
                 ?>
-                                    <p class="adminify-meta">
-                                        <?php 
-                _e( 'Everything is up to date', 'adminify' );
+									<p class="adminify-meta">
+										<?php 
+                esc_html_e( 'Everything is up to date', 'adminify' );
                 ?>
-                                    </p>
-                                <?php 
+									</p>
+								<?php 
             } else {
                 ?>
-                                    <ul>
+									<ul>
 
-                                        <li>
-                                            <a href="<?php 
-                echo  admin_url( 'update-core.php' ) ;
+										<li>
+											<a href="<?php 
+                echo  esc_url( admin_url( 'update-core.php' ) ) ;
                 ?>">
-                                                <span class="icon-reload"></span>
-                                                <?php 
-                _e( 'All Updates', 'adminify' );
+												<span class="icon-reload"></span>
+												<?php 
+                esc_html_e( 'All Updates', 'adminify' );
                 ?>
-                                                <span class="count tag is-rounded">
-                                                    <?php 
+												<span class="count tag is-rounded">
+													<?php 
                 echo  esc_html( $total_updates ) ;
                 ?>
-                                                </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="<?php 
-                echo  admin_url( 'update-core.php' ) ;
+												</span>
+											</a>
+										</li>
+										<li>
+											<a href="<?php 
+                echo  esc_url( admin_url( 'update-core.php' ) ) ;
                 ?>">
-                                                <span class="dashicons dashicons-wordpress"></span>
-                                                <?php 
-                _e( ' WordPress Core', 'adminify' );
+												<span class="dashicons dashicons-wordpress"></span>
+												<?php 
+                esc_html_e( ' WordPress Core', 'adminify' );
                 ?>
-                                                <span class="count tag is-rounded">
-                                                    <?php 
+												<span class="count tag is-rounded">
+													<?php 
                 echo  esc_html( $wp_updates ) ;
                 ?>
-                                                </span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="<?php 
-                echo  admin_url( 'plugins.php' ) ;
+												</span>
+											</a>
+										</li>
+										<li>
+											<a href="<?php 
+                echo  esc_url( admin_url( 'plugins.php' ) ) ;
                 ?>">
-                                                <span class="icon-energy"></span>
-                                                <?php 
-                _e( ' Plugins', 'adminify' );
+												<span class="icon-energy"></span>
+												<?php 
+                esc_html_e( ' Plugins', 'adminify' );
                 ?>
-                                                <span class="count tag is-rounded"><?php 
+												<span class="count tag is-rounded"><?php 
                 echo  esc_html( count( $plugin_updates ) ) ;
                 ?></span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="<?php 
-                echo  admin_url( 'themes.php' ) ;
+											</a>
+										</li>
+										<li>
+											<a href="<?php 
+                echo  esc_url( admin_url( 'themes.php' ) ) ;
                 ?>">
-                                                <img class="user-panel-icon" src="<?php 
-                echo  WP_ADMINIFY_ASSETS ;
+												<img class="user-panel-icon" src="<?php 
+                echo  esc_url( WP_ADMINIFY_ASSETS ) ;
                 ?>images/header/panel/plugins.svg" />
-                                                <?php 
-                _e( ' Themes', 'adminify' );
+												<?php 
+                esc_html_e( ' Themes', 'adminify' );
                 ?>
-                                                <span class="count tag is-rounded"><?php 
+												<span class="count tag is-rounded"><?php 
                 echo  esc_html( count( $theme_updates ) ) ;
                 ?></span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                <?php 
+											</a>
+										</li>
+									</ul>
+								<?php 
             }
             
             ?>
-                            </div>
+							</div>
 
-                            <div class="panel-insider">
-                                <h4 class="title"><?php 
-            _e( 'Preferences', 'adminify' );
+							<div class="panel-insider">
+								<h4 class="title"><?php 
+            esc_html_e( 'Preferences', 'adminify' );
             ?></h4>
-                                <ul>
-                                    <li>
-                                        <?php 
-            _e( 'Screen Tab Hide', 'adminify' );
+								<ul>
+									<li>
+										<?php 
+            esc_html_e( 'Screen Tab Hide', 'adminify' );
             ?>
-                                        <label class="admnify-switcher is-pulled-right">
-                                            <input type="checkbox" id="screen-option-switcher-btn" <?php 
+										<label class="admnify-switcher is-pulled-right">
+											<input type="checkbox" id="screen-option-switcher-btn" <?php 
             checked( $enable_screen_tab, 1 );
             ?>>
-                                            <span class="slider round"></span>
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <?php 
-            _e( 'Help Tab Hide ', 'adminify' );
+											<span class="slider round"></span>
+										</label>
+									</li>
+									<li>
+										<?php 
+            esc_html_e( 'Help Tab Hide ', 'adminify' );
             ?>
-                                        <label class="admnify-switcher is-pulled-right">
-                                            <input type="checkbox" id="help-option-switcher-btn" <?php 
+										<label class="admnify-switcher is-pulled-right">
+											<input type="checkbox" id="help-option-switcher-btn" <?php 
             checked( $enable_help_tab, 1 );
             ?>>
-                                            <span class="slider round"></span>
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <?php 
-            _e( 'Hide WP Links', 'adminify' );
+											<span class="slider round"></span>
+										</label>
+									</li>
+									<li>
+										<?php 
+            esc_html_e( 'Hide WP Links', 'adminify' );
             ?>
-                                        <label class="admnify-switcher is-pulled-right">
-                                            <input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
+										<label class="admnify-switcher is-pulled-right">
+											<input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
             checked( $enable_hide_wp_links, 1 );
             ?>>
-                                            <span class="slider round"></span>
-                                        </label>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+											<span class="slider round"></span>
+										</label>
+									</li>
+								</ul>
+							</div>
+						</div>
 
-                        <!-- <div class="user-notification-area pb-5">
-                            <h4><?php 
-            //_e('All Notifications', 'adminify');
-            ?></h4>
-                            <ul class="m-0 p-0">
-                                <li>
-                                    <a href="#">Dashboard: <span class="count has-text-centered is-pulled-right">2</span></a>
-                                </li>
-                                <li>
-                                    <a href="#">Themes: <span class="count has-text-centered is-pulled-right">2</span></a>
-                                </li>
-                                <li>
-                                    <a href="#">Plugins: <span class="count has-text-centered is-pulled-right">2</span></a>
-                                </li>
-                                <li>
-                                    <a href="#">Settings: <span class="count has-text-centered is-pulled-right">2</span></a>
-                                </li>
-                            </ul>
-                        </div> -->
+						<!-- <div class="user-notification-area pb-5">
+							<h4>
+							<?php 
+            // esc_html_e('All Notifications', 'adminify');
+            ?>
+								</h4>
+							<ul class="m-0 p-0">
+								<li>
+									<a href="#">Dashboard: <span class="count has-text-centered is-pulled-right">2</span></a>
+								</li>
+								<li>
+									<a href="#">Themes: <span class="count has-text-centered is-pulled-right">2</span></a>
+								</li>
+								<li>
+									<a href="#">Plugins: <span class="count has-text-centered is-pulled-right">2</span></a>
+								</li>
+								<li>
+									<a href="#">Settings: <span class="count has-text-centered is-pulled-right">2</span></a>
+								</li>
+							</ul>
+						</div> -->
 
-                    </div>
-                </div>
-            <?php 
+					</div>
+				</div>
+			<?php 
         }
         
         ?>
-        </div>
+		</div>
 
-    <?php 
-        $wp_admin_bar = ob_get_clean();
-        echo  $wp_admin_bar ;
+		<?php 
+        $output_wp_admin_bar = ob_get_clean();
+        echo  Utils::wp_kses_custom( $output_wp_admin_bar ) ;
     }
     
     public function jltwp_adminify_logo()
@@ -1210,16 +1224,16 @@ class AdminBar extends AdminSettingsModel
         $dark_height = ( isset( $dark_mode['dark_logo_size']['height'] ) ? $dark_mode['dark_logo_size']['height'] : '45' );
         ?>
 
-        <div class="navbar-brand">
-            <a class="navbar-item p-0" href="<?php 
+		<div class="navbar-brand">
+			<a class="navbar-item p-0" href="<?php 
         echo  esc_url( $homeurl ) ;
         ?>">
-                <?php 
+				<?php 
         
         if ( $admin_bar_logo_type == 'image_logo' ) {
             ?>
-                    <img alt="<?php 
-            echo  get_bloginfo( 'name' ) ;
+					<img alt="<?php 
+            echo  esc_attr( get_bloginfo( 'name' ) ) ;
             ?>" class="logo-light" src="<?php 
             echo  esc_url( $light_logo ) ;
             ?>" width="<?php 
@@ -1227,8 +1241,8 @@ class AdminBar extends AdminSettingsModel
             ?>" height="<?php 
             echo  esc_attr( $light_height ) ;
             ?>">
-                    <img alt="<?php 
-            echo  get_bloginfo( 'name' ) ;
+					<img alt="<?php 
+            echo  esc_attr( get_bloginfo( 'name' ) ) ;
             ?>" class="logo-dark" src="<?php 
             echo  esc_url( $dark_logo ) ;
             ?>" width="<?php 
@@ -1236,28 +1250,28 @@ class AdminBar extends AdminSettingsModel
             ?>" height="<?php 
             echo  esc_attr( $dark_height ) ;
             ?>">
-                <?php 
+				<?php 
         } elseif ( $admin_bar_logo_type == 'text_logo' ) {
             ?>
-                    <span class="wp-adminify-site-name">
-                        <?php 
+					<span class="wp-adminify-site-name">
+						<?php 
             echo  esc_html( $light_logo ) ;
             ?>
-                    </span>
-                <?php 
+					</span>
+				<?php 
         }
         
         ?>
-            </a>
+			</a>
 
 
-            <div class="navbar-burger" data-target="wp-adminify-top-adminbar">
-                <i class="dashicons dashicons-menu-alt"></i>
-            </div>
+			<div class="navbar-burger" data-target="wp-adminify-top-adminbar">
+				<i class="dashicons dashicons-menu-alt"></i>
+			</div>
 
-        </div>
+		</div>
 
-<?php 
+		<?php 
     }
     
     /* Remove from the administration bar */

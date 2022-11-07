@@ -11,6 +11,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 /**
  * WPAdminify
+ *
  * @package Module: Dashboard Widget
  *
  * @author Jewel Theme <support@jeweltheme.com>
@@ -30,7 +31,7 @@ class DashboardWidget extends DashboardWidgetModel
             add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_enqueue_scripts' ] );
             add_action( 'wp_dashboard_setup', [ $this, 'create_dashboard_widgets' ], 999 );
             add_action( 'wp_loaded', [ $this, 'override_elementor_shortcodes' ] );
-            //Welcome Panel Initialize
+            // Welcome Panel Initialize
             add_action( 'admin_init', [ $this, 'jltwp_adminify_welcome_init' ] );
         }
     
@@ -48,9 +49,9 @@ class DashboardWidget extends DashboardWidgetModel
     
     public function override_elementor_template( $atts )
     {
-        extract( shortcode_atts( array(
+        extract( shortcode_atts( [
             'id' => '',
-        ), $atts ) );
+        ], $atts ) );
         $elementor = \Elementor\Plugin::$instance;
         $output = '';
         $output .= $elementor->frontend->register_styles();
@@ -108,39 +109,41 @@ class DashboardWidget extends DashboardWidgetModel
     public function render_welcome_panel()
     {
         ?>
-        <div class="welcome-panel-content adminify-panel-content">
-            <?php 
+		<div class="welcome-panel-content adminify-panel-content">
+			<?php 
         
         if ( !current_user_can( 'edit_theme_options' ) ) {
             ?>
-                <a class="welcome-panel-close" href="<?php 
-            echo  admin_url( 'welcome=0' ) ;
+				<a class="welcome-panel-close" href="<?php 
+            echo  esc_url( admin_url( 'welcome=0' ) ) ;
             ?>"><?php 
-            _e( 'Dismiss' );
+            esc_html_e( 'Dismiss' );
             ?></a>
-            <?php 
+			<?php 
         }
         
         ?>
 
-            <?php 
+			<?php 
         $this->render_welcome_template();
         ?>
-        </div>
+		</div>
 
-        <?php 
+		<?php 
         if ( !current_user_can( 'edit_theme_options' ) ) {
             ?>
-            <script type="text/javascript">
-                ;
-                (function($) {
-                    $(document).ready(function() {
-                        $('<div id="adminify-welcome-panel" class="adminify-welcome-panel"></div>').insertBefore('#dashboard-widgets-wrap').append($('.adminify-panel-content'));
-                    });
-                })(jQuery);
-            </script>
-        <?php 
+			<script type="text/javascript">
+				;
+				(function($) {
+					$(document).ready(function() {
+						$('<div id="adminify-welcome-panel" class="adminify-welcome-panel"></div>').insertBefore('#dashboard-widgets-wrap').append($('.adminify-panel-content'));
+					});
+				})(jQuery);
+			</script>
+		<?php 
         }
+        ?>
+		<?php 
     }
     
     public function render_welcome_template()
@@ -157,15 +160,15 @@ class DashboardWidget extends DashboardWidgetModel
             echo  '<style>' ;
             $css = '';
             // $css .= '.welcome-panel-content{max-width:95%;}';
-            $css = str_replace( array(
+            $css = str_replace( [
                 "\r\n",
                 "\n",
                 "\r\t",
                 "\t",
                 "\r"
-            ), '', $css );
+            ], '', $css );
             $css = preg_replace( '/\\s+/', ' ', $css );
-            echo  $css ;
+            echo  Utils::wp_kses_custom( $css ) ;
             echo  '</style>' ;
             
             if ( $switch_blog ) {
@@ -181,7 +184,7 @@ class DashboardWidget extends DashboardWidgetModel
                         $page = get_page( $page_id );
                         $content = apply_filters( 'the_content', $page->post_content );
                         $content = str_replace( ']]>', ']]&gt;', $content );
-                        echo  $content ;
+                        echo  wp_kses_post( $content ) ;
                     }
                     
                     break;
@@ -193,7 +196,7 @@ class DashboardWidget extends DashboardWidgetModel
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
                             $elementor->frontend->enqueue_styles();
-                            echo  $elementor->frontend->get_builder_content( $template_id, true ) ;
+                            echo  wp_kses_post( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
                             $elementor->frontend->register_scripts();
                             $elementor->frontend->enqueue_scripts();
                         }
@@ -209,7 +212,7 @@ class DashboardWidget extends DashboardWidgetModel
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
                             $elementor->frontend->enqueue_styles();
-                            echo  $elementor->frontend->get_builder_content( $template_id, true ) ;
+                            echo  wp_kses_post( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
                             $elementor->frontend->register_scripts();
                             $elementor->frontend->enqueue_scripts();
                         }
@@ -225,7 +228,7 @@ class DashboardWidget extends DashboardWidgetModel
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
                             $elementor->frontend->enqueue_styles();
-                            echo  $elementor->frontend->get_builder_content( $template_id, true ) ;
+                            echo  wp_kses_post( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
                             $elementor->frontend->register_scripts();
                             $elementor->frontend->enqueue_scripts();
                         }
@@ -261,7 +264,7 @@ class DashboardWidget extends DashboardWidgetModel
         }
         $before_content = '';
         $after_content = '';
-        $dash_widget_data = array();
+        $dash_widget_data = [];
         foreach ( $options as $value ) {
             
             if ( is_array( $value ) && !empty($value) ) {
@@ -270,8 +273,8 @@ class DashboardWidget extends DashboardWidgetModel
                 if ( !Utils::restricted_for( $restricted_for_dash_widget ) ) {
                     return;
                 }
-                $dash_widget_title = ( isset( $value['title'] ) ? $value['title'] : "" );
-                $dash_widget_position = ( isset( $value['widget_pos'] ) ? $value['widget_pos'] : "normal" );
+                $dash_widget_title = ( isset( $value['title'] ) ? $value['title'] : '' );
+                $dash_widget_position = ( isset( $value['widget_pos'] ) ? $value['widget_pos'] : 'normal' );
                 add_meta_box(
                     'adminify_widget_' . Utils::jltwp_adminify_class_cleanup( $dash_widget_title ),
                     $dash_widget_title,
@@ -291,7 +294,7 @@ class DashboardWidget extends DashboardWidgetModel
     {
         switch ( $value['args']['widget_type'] ) {
             case 'editor':
-                echo  $value['args']['dashw_type_editor'] ;
+                echo  wp_kses_post( $value['args']['dashw_type_editor'] ) ;
                 break;
             case 'icon':
                 break;
