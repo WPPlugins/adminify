@@ -35,7 +35,7 @@ class Assets extends AdminSettingsModel
         // Register Styles
         wp_register_style(
             'wp-adminify-admin',
-            WP_ADMINIFY_ASSETS . 'css/wp-adminify' . Utils::assets_ext( '.css' ),
+            WP_ADMINIFY_ASSETS . 'css/wp-adminify.min.css',
             false,
             WP_ADMINIFY_VER
         );

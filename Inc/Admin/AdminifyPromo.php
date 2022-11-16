@@ -65,13 +65,13 @@ class AdminifyPromo
             /** Changelog Items
              * Starts from: %3$s
              */
-            '<h3 class="adminify-update-head">' . esc_url( WP_ADMINIFY ) . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
+            '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu separator added on "Menu Editor"</span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Bar  displaying broken menu items issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added "Disable Register?" option for login customizer </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added "Disable Register?" for hiding Register Option for Login Customizer </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Off Canvas Menu Show/Hide Option added on Admin Bar Settings </span><br>', 'adminify' )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Login Background not changing issue fixed</span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Round Menu background issue</span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Admin Pages menu not showing issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Latest WordPress version 6.1.1 checked </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Metabox Options settings not saving correctly issue fixed </span><br>', 'adminify' )
         );
         printf( wp_kses_post( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>' ), wp_kses_post( $jltwp_adminify_changelog_message ) );
     }
@@ -463,7 +463,7 @@ class AdminifyPromo
     {
         $today = gmdate( 'Y-m-d' );
         $start_date = '2022-11-23';
-        $expire_date = '2022-11-30';
+        $expire_date = '2022-12-5';
         $today_time = strtotime( $today );
         $start_time = strtotime( $start_date );
         $expire_time = strtotime( $expire_date );
@@ -475,8 +475,8 @@ class AdminifyPromo
     public function jltwp_adminify_halloween_deals()
     {
         $today = gmdate( 'Y-m-d' );
-        $start_date = '2022-10-27';
-        $expire_date = '2022-11-07';
+        $start_date = '2023-10-27';
+        $expire_date = '2023-11-07';
         $today_time = strtotime( $today );
         $start_time = strtotime( $start_date );
         $expire_time = strtotime( $expire_date );

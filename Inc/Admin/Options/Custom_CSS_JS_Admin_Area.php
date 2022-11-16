@@ -17,17 +17,13 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel {
 
 	public function get_defaults() {
 		return [
-			'custom_css' => `<style>
-    /* Write Admin Area CSS code here */
-</style>`,
-			'custom_js' => `<script>
-    ;(function($) {
+			'custom_css' => `/* Write Admin Area CSS code here */`,
+			'custom_js' => `;(function($) {
         "use strict";
         $(document).ready( function() {
             // Write your Admin Area JS code here
         });
-    })( jQuery );
-</script>`,
+    })( jQuery );`,
 		];
 	}
 

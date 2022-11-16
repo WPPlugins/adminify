@@ -2,6 +2,8 @@
 
 namespace WPAdminify\Inc\Modules\AdminColumns\Lib\Inc;
 
+use WPAdminify\Inc\Utils;
+
 abstract class Carbon_Admin_Columns_Manager {
 
 

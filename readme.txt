@@ -1,14 +1,14 @@
-=== WP Adminify - Powerful Dashboard Customization Toolkit ===
+=== WP Adminify - Custom Login, Admin Dashboard, Admin Columns | White Label | Media Library Folders ===
 Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
-Tags: custom dashboard, dashboard, Admin panel, WordPress dashboard, WordPress admin, Dashboard widget, customize dashboard,  Login Customizer, folder, WP Admin, disable comments, admin notice, dashboard menu editor, Hide Admin Bar, notification bar, Dashboard CSS, activity logs, admin pages, menu duplicator, admin column, Ultimate Dash, dashboard widget
+Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, Admin login
 Requires at least: 4.0
-Tested up to: 6.1
+Tested up to: 6.1.1
 Requires PHP: 5.3
-Stable tag: 3.0.5
+Stable tag: 3.0.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Customize WordPress dashboard or admin panel, admin Pages and admin login URL. Also get white label WordPress, media library folders and more.
+Customize admin dashboard or admin panel, admin Pages and admin login URL. Also get white label WordPress, media library folders and more
 
 
 == Description ==
@@ -385,6 +385,11 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.0.6 (16-11-2022) =
+* Fixed: Login Background not changing issue fixed
+* Fixed: Round Menu background issue
+* Fixed: Admin Pages menu not showing issue fixed
+
 = 3.0.5 (31-10-2022) =
 * Added: Duplicate Post controler options for post types not working issue fixed
 * Fixed: Security issues has been fixed

@@ -46,12 +46,12 @@ if ( ! class_exists( 'ADMINIFY_Field_select' ) ) {
 				$multiple_attr    = ( $args['multiple'] ) ? ' multiple="multiple"' : '';
 				$chosen_sortable  = ( $args['chosen'] && $args['sortable'] ) ? ' adminify-chosen-sortable' : '';
 				$chosen_ajax      = ( $args['chosen'] && $args['ajax'] ) ? ' adminify-chosen-ajax' : '';
-				$placeholder_attr = ( $args['chosen'] && $args['placeholder'] ) ? ' data-placeholder="' . esc_attr( $args['placeholder'] ) . '"' : '';
-				$field_class      = ( $args['chosen'] ) ? ' class="adminify-chosen' . esc_attr( $chosen_rtl . $chosen_sortable . $chosen_ajax ) . '"' : '';
+				$placeholder_attr = ( $args['chosen'] && $args['placeholder'] ) ? ' data-placeholder="' . $args['placeholder'] . '"' : '';
+				$field_class      = ( $args['chosen'] ) ? ' class="adminify-chosen' . $chosen_rtl . $chosen_sortable . $chosen_ajax . '"' : '';
 				$field_name       = $this->field_name( $multiple_name );
 				$field_attr       = $this->field_attributes();
 				$maybe_options    = $this->field['options'];
-				$chosen_data_attr = ( $args['chosen'] && ! empty( $args['settings'] ) ) ? ' data-chosen-settings="' . esc_attr( json_encode( $args['settings'] ) ) . '"' : '';
+				$chosen_data_attr = ( $args['chosen'] && ! empty( $args['settings'] ) ) ? ' data-chosen-settings="' . json_encode( $args['settings'] ) . '"' : '';
 
 				if ( is_string( $maybe_options ) && ! empty( $args['chosen'] ) && ! empty( $args['ajax'] ) ) {
 					$options = $this->field_wp_query_data_title( $maybe_options, $this->value );
