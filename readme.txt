@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.1.1
 Requires PHP: 5.3
-Stable tag: 3.0.6
+Stable tag: 3.0.7
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,10 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.0.7 (20-11-2022) =
+* Fixed: Admin Area Custom CSS and JS error issue fixed
+* Fixed: Converter for Media plugin (REST API disable) issue fixed: https://wordpress.org/support/topic/adminify-conflicts-with-converter-for-media-plugin-rest-api-disable/
+
 = 3.0.6 (16-11-2022) =
 * Fixed: Login Background not changing issue fixed
 * Fixed: Round Menu background issue

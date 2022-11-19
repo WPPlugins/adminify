@@ -229,8 +229,8 @@ class AdminifyPromo
         echo  sprintf(
             wp_kses_post( ' <p> %1$s <strong>%2$s</strong> %3$s </p> <p><a class="button upgrade-btn mt-4" href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" target="_blank">Upgrade Now</a></p>' ),
             wp_kses_post( 'Get Access to exclusive Modules & Unlock all features to Customize Your WordPress Dashboard. <br>' ),
-            wp_kses_post( 'Limited Time LTD & 25% Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>' ),
-            wp_kses_post( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM25</strong>" )
+            wp_kses_post( 'Lifetime Deals & <strong style="background:yellow; padding:2px 10px; color: #0347FF;">50%</strong> Discounts for <span style="background:#111; padding:2px 10px; color: #fff;">Black Friday and Cyber Monday Deals</span><br>' ),
+            wp_kses_post( "Coupon Code: <strong style='background:yellow; padding:2px 10px; color: #0347FF;'>BFCM50</strong>" )
         ) ;
         $this->jltwp_adminify_notice_footer();
     }
@@ -462,13 +462,13 @@ class AdminifyPromo
     public function jltwp_adminify_black_friday_cyber_monday_deals()
     {
         $today = gmdate( 'Y-m-d' );
-        $start_date = '2022-11-23';
+        $start_date = '2022-11-22';
         $expire_date = '2022-12-5';
         $today_time = strtotime( $today );
         $start_time = strtotime( $start_date );
         $expire_time = strtotime( $expire_date );
         if ( $today_time >= $start_time && $today_time <= $expire_time ) {
-            $this->jltwp_adminify_admin_black_friday_cyber_monday_notice( 'wp-adminify-bfcm-2022' );
+            $this->jltwp_adminify_admin_black_friday_cyber_monday_notice( 'wp-adminify-bfcm-2022-22-5' );
         }
     }
     

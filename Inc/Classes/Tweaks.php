@@ -49,6 +49,9 @@ class Tweaks extends AdminSettingsModel {
 
 		/** Disable REST API */
 		if ( ! empty( $this->options['disable_rest_api'] ) ) {
+
+            $this->disable_all_api();
+
 			// Filters for WP-API version 1.x
 			add_filter( 'json_enabled', '__return_false' );
 			add_filter( 'json_jsonp_enabled', '__return_false' );
@@ -446,7 +449,6 @@ class Tweaks extends AdminSettingsModel {
 		if ( ! empty( $this->options['remove_api_head'] ) ) {
 			$this->remove_api_head();
 		}
-		$this->disable_all_api();
 
 		if ( ! empty( $this->options['remove_api_server'] ) ) {
 			$this->remove_api_server();

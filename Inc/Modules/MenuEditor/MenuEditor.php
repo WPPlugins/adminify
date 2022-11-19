@@ -374,14 +374,14 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $new_array = [
                         $menu_s['name'],
                         'read',
-                        $menu_s['link'] ?? '',
+                        ( $menu_s['link'] ? $menu_s['link'] : '' ),
                         '',
                         'menu-top menu-icon-custom',
                         $key,
-                        $menu_s['icon'] ?? '',
+                        ( $menu_s['icon'] ? $menu_s['icon'] : '' ),
                         'order' => $menu_s['order'],
-                        'separator' => $menu_s['separator'] ?? 0,
-                        'hidden_for' => $menu_s['hidden_for'] ?? []
+                        'separator' => ( $menu_s['separator'] ? $menu_s['separator'] : 0 ),
+                        'hidden_for' => ( $menu_s['hidden_for'] ? $menu_s['hidden_for'] : [] )
                     ];
                     
                     if ( empty($this->options['admin_ui']) ) {
@@ -493,14 +493,14 @@ if ( !class_exists( 'MenuEditor' ) ) {
                             if ( strpos( $k, 'adminify-custom-submenu' ) === false ) {
                                 continue;
                             }
-                            $order = $sub_menu['order'] ?? $i;
+                            $order = ( $sub_menu['order'] ? $sub_menu['order'] : $i );
                             $new_array = [
-                                $sub_menu['name'] ?? '',
+                                ( $sub_menu['name'] ? $sub_menu['name'] : '' ),
                                 'read',
-                                $sub_menu['link'] ?? '',
+                                ( $sub_menu['link'] ? $sub_menu['link'] : '' ),
                                 'order' => $order,
                                 'key' => $k,
-                                'hidden_for' => $sub_menu['hidden_for'] ?? []
+                                'hidden_for' => ( $sub_menu['hidden_for'] ? $sub_menu['hidden_for'] : [] )
                             ];
                             // processing submenu array
                             $tmp_sub_menu[$order] = $new_array;
