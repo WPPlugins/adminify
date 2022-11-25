@@ -259,12 +259,12 @@ if ( ! class_exists( 'ADMINIFY_Options' ) ) {
 
 		// set options
 		public function set_options( $ajax = false ) {
-
-            if ( $ajax && ! empty( $_POST['data'] ) ) {
-                $response = json_decode( sanitize_text_field( wp_unslash( $_POST['data'] ) ), true );
-            } else {
-                $response = wp_unslash( $_POST );
-            }
+			if ( $ajax && ! empty( $_POST['data'] ) ) {
+				// sanitized after decode
+				$response = wp_kses_post_deep( json_decode( wp_unslash( $_POST['data'] ), true ) );
+			} else {
+				$response = wp_kses_post_deep( wp_unslash( $_POST ) );
+			}
 
 			// Set variables.
 			$data      = [];

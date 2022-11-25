@@ -98,7 +98,8 @@ if ( ! function_exists( 'adminify_import_ajax' ) ) {
 		}
 
 		if ( ! empty( $_POST['data'] ) ) {
-			$data = json_decode( sanitize_text_field( wp_unslash( $_POST['data'] ) ), true );
+			// sanitized after decode
+			$data = wp_kses_post_deep( json_decode( wp_unslash( $_POST['data'] ), true ) );
 		} else {
 			$data = [];
 		}

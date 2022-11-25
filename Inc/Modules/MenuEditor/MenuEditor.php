@@ -380,8 +380,8 @@ if ( !class_exists( 'MenuEditor' ) ) {
                         $key,
                         ( $menu_s['icon'] ? $menu_s['icon'] : '' ),
                         'order' => $menu_s['order'],
-                        'separator' => ( $menu_s['separator'] ? $menu_s['separator'] : 0 ),
-                        'hidden_for' => ( $menu_s['hidden_for'] ? $menu_s['hidden_for'] : [] )
+                        'separator' => ( !empty($menu_s['separator']) ? $menu_s['separator'] : 0 ),
+                        'hidden_for' => ( !empty($menu_s['hidden_for']) ? $menu_s['hidden_for'] : [] )
                     ];
                     
                     if ( empty($this->options['admin_ui']) ) {

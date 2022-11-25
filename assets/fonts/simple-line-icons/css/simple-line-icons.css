@@ -399,7 +399,7 @@
 .icon-social-dropbox:before,
 .icon-social-vkontakte:before,
 .icon-social-steam:before{
-  font-family: 'simple-line-icons !important';
+  font-family: 'simple-line-icons' !important;
 }
 
 .icon-user:before {

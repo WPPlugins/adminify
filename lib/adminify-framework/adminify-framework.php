@@ -3,15 +3,15 @@
 /**
  *
  * @package   Adminify Framework - WordPress Options Framework
- * @author    Adminify <info@adminifythemes.com>
- * @link      http://adminifyframework.com
+ * @author    Adminify <support@jeweltheme.com>
+ * @link      http://wpadminify.com
  * @copyright 2015-2022 Adminify
  *
  *
  * Plugin Name: Adminify Framework
- * Plugin URI: http://adminifyframework.com/
+ * Plugin URI: https://wpadminify.com/
  * Author: Adminify
- * Author URI: http://adminifythemes.com/
+ * Author URI: https://jeweltheme.com/
  * Version: 2.2.8
  * Description: A Simple and Lightweight WordPress Option Framework for Themes and Plugins
  * Text Domain: adminify
