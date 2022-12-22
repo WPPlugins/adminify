@@ -37,17 +37,8 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'location'          => 'header',
             'device_type'       => 'all_devices',
             'script_type'       => 'css',
-            'custom_js'         => '<script>
-    ;(function($) {
-        "use strict";
-        $(document).ready( function() {
-            // Write your Dashboard Widget JS code here
-        });
-    })( jQuery );
-</script>',
-            'custom_css'        => '<style>
-    /* Write your Dashboard Widget CSS code here */
-</style>',
+            'custom_js'         => '',
+            'custom_css'        => '',
         ],
         ];
     }
@@ -113,7 +104,8 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'id'         => 'custom_js',
             'type'       => 'code_editor',
             'title'      => __( 'Custom JavaScript', 'adminify' ),
-            'subtitle'   => __( 'Add Custom script inside <strong>&lt;script&gt;&lt;/script&gt;</strong> tag.', 'adminify' ),
+            'subtitle'   => __( 'Write your own Custom JS script.', 'adminify' ),
+            'desc'       => __( 'Don\'t place &lt;script&gt;&lt;/script&gt; tag inside editor.', 'adminify' ),
             'settings'   => [
             'theme' => 'dracula',
             'mode'  => 'htmlmixed',
@@ -126,7 +118,8 @@ class CustomHeaderFooterSettings extends CustomHeaderFooterModel
             'id'         => 'custom_css',
             'type'       => 'code_editor',
             'title'      => __( 'Custom CSS', 'adminify' ),
-            'subtitle'   => __( 'Write CSS code inside <strong>&lt;style&gt;&lt;/style&gt;</strong> tag.', 'adminify' ),
+            'subtitle'   => __( 'Write your own Custom CSS.', 'adminify' ),
+            'desc'       => __( 'Don\'t place &lt;style&gt;&lt;/style&gt; tag inside editor.', 'adminify' ),
             'settings'   => [
             'theme' => 'monokai',
             'mode'  => 'htmlmixed',

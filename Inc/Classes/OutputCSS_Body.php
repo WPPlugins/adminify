@@ -15,6 +15,7 @@ class OutputCSS_Body extends AdminSettingsModel {
 	public $url;
 	public function __construct() {
 		$this->options = (array) AdminSettings::get_instance()->get();
+
 		add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_output_body_styles' ], 9999 );
 
 		// Customize Colors Preset
@@ -120,7 +121,7 @@ class OutputCSS_Body extends AdminSettingsModel {
 				$jltwp_adminify_output_body_css .= 'color: ' . esc_attr( $button_primary_color ) . ' !important;';
 			}
 			$jltwp_adminify_output_body_css .= '}';
-			
+
 		}
 
 		// Danger Button Settings

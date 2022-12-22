@@ -196,7 +196,7 @@ class DashboardWidget extends DashboardWidgetModel
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
                             $elementor->frontend->enqueue_styles();
-                            echo  wp_kses_post( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
+                            echo  Utils::wp_kses_custom( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
                             $elementor->frontend->register_scripts();
                             $elementor->frontend->enqueue_scripts();
                         }
@@ -212,7 +212,7 @@ class DashboardWidget extends DashboardWidgetModel
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
                             $elementor->frontend->enqueue_styles();
-                            echo  wp_kses_post( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
+                            echo  Utils::wp_kses_custom( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
                             $elementor->frontend->register_scripts();
                             $elementor->frontend->enqueue_scripts();
                         }
@@ -228,7 +228,7 @@ class DashboardWidget extends DashboardWidgetModel
                         if ( $template_id ) {
                             $elementor->frontend->register_styles();
                             $elementor->frontend->enqueue_styles();
-                            echo  wp_kses_post( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
+                            echo  Utils::wp_kses_custom( $elementor->frontend->get_builder_content( $template_id, true ) ) ;
                             $elementor->frontend->register_scripts();
                             $elementor->frontend->enqueue_scripts();
                         }

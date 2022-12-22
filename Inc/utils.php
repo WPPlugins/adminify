@@ -605,7 +605,7 @@ class Utils
 			</h2>
 			<p>
 				<?php 
-        echo  sprintf( esc_html_e( '<strong>%1$s</strong> can be completely re-branded with your own brand Logo, Name and Author Details. Your clients will never know what tools you are using to build their website and will think that this is your own tool set. White-labeling works as long as your license is active. ', 'adminify' ), esc_html( WP_ADMINIFY ) ) ;
+        echo  sprintf( esc_html__( '<strong>%1$s</strong> can be completely re-branded with your own brand Logo, Name and Author Details. Your clients will never know what tools you are using to build their website and will think that this is your own tool set. White-labeling works as long as your license is active. ', 'adminify' ), esc_html( WP_ADMINIFY ) ) ;
         ?>
 				<br>
 				<em><?php 
@@ -912,6 +912,7 @@ class Utils
             'time'           => self::wp_kses_atts_map( [ 'datetime' ] ),
             'br'             => [],
             'strong'         => [],
+            'style'          => [],
             'img'            => self::wp_kses_atts_map( [
             'class',
             'src',

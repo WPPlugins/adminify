@@ -18,6 +18,7 @@ class Upgrade {
 	 */
 	protected $upgrades = [
 		'3.0.2' => 'Upgrades/upgrade-3.0.2.php',
+		'3.0.9' => 'Upgrades/upgrade-3.0.9.php',
 	];
 
 	/**

@@ -97,22 +97,14 @@ if ( isset( $this->options['login_google_font'] ) ) {
 
 <?php
 if ( ! empty( $this->options['jltwp_adminify_customizer_custom_css'] ) ) :
-	$stat_tag     = '/<style>/m';
-	$end_tag      = '#</style>#m';
-	$result_start = preg_match( $stat_tag, $this->options['jltwp_adminify_customizer_custom_css'] );
-	$result_end   = preg_match( $end_tag, $this->options['jltwp_adminify_customizer_custom_css'] );
-	echo ( ! $result_start && ! $result_end ) ? '<style>' : '';
+	echo '<style>';
 	echo "\n" . wp_strip_all_tags( $this->options['jltwp_adminify_customizer_custom_css'] ) . "\n";
-	echo ( ! $result_start && ! $result_end ) ? '</style>' : '';
+	echo '</style>';
 endif;
 ?>
 
 <?php if ( ! empty( $this->options['jltwp_adminify_customizer_custom_js'] ) ) :
-	$stat_tag     = '/<script>/m';
-	$end_tag      = '#</script>#m';
-	$result_start = preg_match( $stat_tag, $this->options['jltwp_adminify_customizer_custom_js'] );
-	$result_end   = preg_match( $end_tag, $this->options['jltwp_adminify_customizer_custom_js'] );
-	echo ( ! $result_start && ! $result_end ) ? '<script>' : '';
+	echo '<script>';
 	echo "\n" . wp_strip_all_tags( $this->options['jltwp_adminify_customizer_custom_js'] ) . "\n";
-	echo ( ! $result_start && ! $result_end ) ? '</script>' : '';
+	echo '</script>';
 endif; ?>

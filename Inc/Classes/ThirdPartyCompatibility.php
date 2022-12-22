@@ -99,6 +99,10 @@ class ThirdPartyCompatibility
         }
         if ( Utils::is_plugin_active( 'updraftplus/updraftplus.php' ) ) {
             echo  '<style>
+				.wp-adminify.settings_page_updraftplus input{
+					border-radius: 4px !important;
+					border: 1px solid #CCC !important;
+				}
                 .wp-adminify.adminify-dark-mode .updraft_feat_table,
                 .wp-adminify.adminify-dark-mode .updraft_feat_table td,
                 .wp-adminify.adminify-dark-mode .updraft_next_scheduled_backups_wrapper > div,

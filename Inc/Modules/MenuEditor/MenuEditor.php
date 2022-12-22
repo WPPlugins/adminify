@@ -78,7 +78,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 wp_mkdir_p( $targeted_dir );
             }
             add_filter( 'upload_dir', [ $this, 'adminify_icon_custom_upload_dir' ] );
-            $files = sanitize_text_field( wp_unslash( $_FILES['my_file_upload'] ) );
+            $files = wp_kses_post_deep( wp_unslash( $_FILES['my_file_upload'] ) );
             foreach ( $files['name'] as $key => $value ) {
                 
                 if ( $files['name'][$key] ) {

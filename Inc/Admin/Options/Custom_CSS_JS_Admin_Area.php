@@ -17,13 +17,8 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel {
 
 	public function get_defaults() {
 		return [
-			'custom_css' => `/* Write Admin Area CSS code here */`,
-			'custom_js' => `;(function($) {
-        "use strict";
-        $(document).ready( function() {
-            // Write your Admin Area JS code here
-        });
-    })( jQuery );`,
+			'custom_css' => '',
+			'custom_js' => '',
 		];
 	}
 
@@ -48,11 +43,11 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel {
 			'id'       => 'custom_css',
 			'type'     => 'code_editor',
 			'title'    => __( 'Custom CSS (Admin Area)', 'adminify' ),
-			'subtitle' => __( 'Place cusotm css inside <strong>&lt;style&gt;&lt;/style&gt;</strong> tag.', 'adminify' ),
-			'desc'     => __( 'Write your own <strong>Custom CSS</strong> for WordPress Admin.', 'adminify' ),
+			'subtitle' => __( 'Write your own <strong>Custom CSS</strong> for WordPress Admin.', 'adminify' ),
+			'desc'     => __( 'Don\'t place &lt;style&gt;&lt;/style&gt; tag inside editor.', 'adminify' ),
 			'settings' => array(
 				'theme' => 'monokai',
-				'mode'  => 'htmlmixed',
+				'mode'  => 'css',
 			),
 			'sanitize' => false,
 			'default'  => $this->get_default_field( 'custom_css' ),
@@ -62,11 +57,11 @@ class Custom_CSS_JS_Admin_Area extends AdminSettingsModel {
 			'id'       => 'custom_js',
 			'type'     => 'code_editor',
 			'title'    => __( 'Custom JavaScript  (Admin Area)', 'adminify' ),
-			'subtitle' => __( 'Place custom script inside <strong>&lt;script&gt;&lt;/script&gt;</strong> tag.', 'adminify' ),
-			'desc'     => __( 'Write your own <strong>Custom Script</strong> for WordPress Admin.', 'adminify' ),
+			'subtitle' => __( 'Write your own <strong>Custom Script</strong> for WordPress Admin.', 'adminify' ),
+			'desc'     => __( 'Don\'t place &lt;script&gt;&lt;/script&gt; tag inside editor.', 'adminify' ),
 			'settings' => array(
 				'theme' => 'dracula',
-				'mode'  => 'htmlmixed',
+				'mode'  => 'javascript',
 			),
 			'sanitize' => false,
 			'default'  => $this->get_default_field( 'custom_js' ),

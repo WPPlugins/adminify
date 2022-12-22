@@ -11,7 +11,7 @@ body.wp-adminify {
     padding-left: 1rem;
   }
   .wp-adminify.adminify-round-open-menu #adminmenu .wp_adminify_admin-menu li:hover {
-    background-color: transparent;
+    background-color: var(--adminify-menu-bg);
   }
   .wp-adminify.adminify-round-open-menu #adminmenu .wp_adminify_admin-menu li.wp-adminify-active {
     background-color: transparent;
@@ -1312,9 +1312,13 @@ body.wp-adminify {
   }
   .wp-adminify.has-folder-options #wp-adminify--folder-app .wp-adminify--folder-widget {
     width: 100%;
+    z-index: 2;
   }
   .wp-adminify.has-folder-options #wp-adminify--folder-app .wp-adminify--folder-widget .wp-adminify--folder-app {
     padding: 15px;
+  }
+  .wp-adminify.has-folder-options #wp-adminify--folder-app .wp-adminify--popup-area .wp-adminify--popup-container_inner {
+    max-width: 450px;
   }
 }
 

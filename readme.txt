@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.1.1
 Requires PHP: 5.3
-Stable tag: 3.0.8
+Stable tag: 3.0.9
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,24 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+
+= 3.0.9 (22-12-2022) =
+Fixed: Admin Area Custom CSS and JS "shell_exec" warning issued fixed
+Fixed: Login Customizer Custom CSS and JS saving issue fixed
+Fixed: Menu editor custom icon upload issue fixed and phpcbf ran
+Update: fixed php 8.1 compatibility issue
+Fixed: fixed Block Editor Background color palete button transparent issue
+Fixed: admin footer text displaying issue fixed
+Fixed: php warning fixed from dismis_notic
+Fixed: removed tags from code editor and upgrade feature added
+Fixed: upgrade functionality added for LoginCustomizer
+Fixed: updraftplus modal input field style conflict issue fixed
+Fixed: folder responsive issue fixed
+Fixed: Typo fixed of a settings under Schedule Dark Mode
+Fixed: User role based admin page display issue fixed
+Fixed: Welcome Widget by Elementor broken issue fixed
+Updated: Freemius SDK updated
+
 = 3.0.8 (25-11-2022) =
 Fixed: Security bug fixed
 Fixed: Login Customizer CSS & JS not saving issue fixed

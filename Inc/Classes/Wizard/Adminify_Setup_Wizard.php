@@ -328,7 +328,7 @@ class Adminify_Setup_Wizard
         ?></title>
 
 		<?php 
-        $admin_body_class = preg_replace( '/[^a-z0-9_-]+/i', '-', $hook_suffix );
+        $admin_body_class = preg_replace( '/[^a-z0-9_-]+/i', '-', $hook_suffix ?? '' );
         ?>
 
 		<script type="text/javascript">

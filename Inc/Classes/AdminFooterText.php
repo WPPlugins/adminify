@@ -80,7 +80,7 @@ class AdminFooterText extends AdminSettingsModel {
 	public function jltwp_adminify_change_admin_footer_text() {
 		$this->options = (array) AdminSettings::get_instance()->get();
 		if ( ! empty( $this->options['footer_text'] ) ) {
-			echo esc_textarea( $this->options['footer_text'] );
+			echo wp_kses_post( $this->options['footer_text'] );
 			return;
 		}
 		// Change the content of the left admin footer text.

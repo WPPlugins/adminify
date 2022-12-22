@@ -415,9 +415,12 @@ if ( ! class_exists( 'Dismiss_Admin_Notices' ) ) {
 			usort( $aNotices, [ $this, 'sort_notices' ] );
 
 			$count = 0;
-			foreach ( $aNotices as $k => $v ) {
-				$aNotices[ $k ]['reversed_key'] = $count;
-				$count++;
+
+			if( !empty($aNotices) && (count($aNotices) > 0) && !empty($aNotices[0]) ){
+				foreach ( $aNotices as $k => $v ) {
+					$aNotices[ $k ]['reversed_key'] = $count;
+					$count++;
+				}
 			}
 
 			// finally sort newest to oldest

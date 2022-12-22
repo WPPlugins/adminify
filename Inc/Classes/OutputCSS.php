@@ -423,14 +423,10 @@ class OutputCSS extends AdminSettingsModel
         // Custom CSS
         
         if ( !empty($this->custom_css_js['custom_css']) ) {
-            $stat_tag = '/<style>/m';
-            $end_tag = '#</style>#m';
-            $result_start = preg_match( $stat_tag, $this->custom_css_js['custom_css'] );
-            $result_end = preg_match( $end_tag, $this->custom_css_js['custom_css'] );
             echo  "\n<!-- Start of WP Adminify - Admin Area Custom CSS -->\n" ;
-            echo  ( !$result_start && !$result_end ? "<style>\n" : "\n" ) ;
+            echo  "<style>\n" ;
             echo  wp_strip_all_tags( $this->custom_css_js['custom_css'] ) ;
-            echo  ( !$result_start && !$result_end ? "\n</style>" : "\n" ) ;
+            echo  "\n</style>" ;
             echo  "\n<!-- /End of WP Adminify - Admin Area Custom CSS -->\n" ;
         }
     
@@ -441,14 +437,10 @@ class OutputCSS extends AdminSettingsModel
         // Custom JS
         
         if ( !empty($this->custom_css_js['custom_js']) ) {
-            $stat_tag = '/<script>/m';
-            $end_tag = '#</script>#m';
-            $result_start = preg_match( $stat_tag, $this->custom_css_js['custom_js'] );
-            $result_end = preg_match( $end_tag, $this->custom_css_js['custom_js'] );
             echo  "\n<!-- Start of WP Adminify - Admin Area Custom JS -->\n" ;
-            echo  ( !$result_start && !$result_end ? "<script>\n" : "\n" ) ;
+            echo  "<script>\n" ;
             echo  wp_strip_all_tags( $this->custom_css_js['custom_js'] ) ;
-            echo  ( !$result_start && !$result_end ? "\n</script>" : "\n" ) ;
+            echo  "\n</script>" ;
             echo  "\n<!-- /End of WP Adminify - Admin Area Custom JS -->\n" ;
         }
     
