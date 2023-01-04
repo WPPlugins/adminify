@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.1.1
 Requires PHP: 5.3
-Stable tag: 3.0.9
+Stable tag: 3.1.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,23 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+
+= 3.1.0 (04-01-2023) =
+Fixed: Dashboard left menu hover color issue fixed in dark mode
+Fixed: Dashboard dismiss notice icon padding issue fixed
+Fixed: Network site broken html and style issue fixed with free version
+Fixed: Adminar search menu icon position issue related to dark mode is fixed
+Fixed: Adminar Menu freezing issue fixed that's created by profile settings.
+Fixed: Dashboard body font selection not working issue fixed
+Fixed: Rounded vertical menu color & bg color issue fixed
+Fixed: Dark mode color picker issue fixed
+Fixed: Adminify logo alignment issue fixed
+Fixed: Adminbar & Menu Settings default options value saving to DB issue is fixed.
+Fixed: welcome header link color issue fixed for v6.1.
+Fixed: Dashboard menu hover color issue fixed in Dark mode.
+Fixed: Woocommerce menu hide after scroll issue fixed
+Fixed: Adminbar items alignment issue fixed
+New: Sticky option added to AdminBar settings.
 
 = 3.0.9 (22-12-2022) =
 Fixed: Admin Area Custom CSS and JS "shell_exec" warning issued fixed

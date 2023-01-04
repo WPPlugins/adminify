@@ -1,4 +1,4 @@
-# Copyright (C) 2022 WP_Adminify
+# Copyright (C) 2023 WP_Adminify
 # This file is distributed under the same license as the WP_Adminify package.
 msgid ""
 msgstr ""

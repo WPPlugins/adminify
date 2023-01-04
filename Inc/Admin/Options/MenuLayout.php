@@ -513,16 +513,17 @@ class MenuLayout extends AdminSettingsModel
             'https://wpadminify.com/support/'
         ),
         ], [
-            'id'    => 'menu_layout_settings',
-            'type'  => 'tabbed',
-            'title' => '',
-            'tabs'  => [ [
+            'id'      => 'menu_layout_settings',
+            'type'    => 'tabbed',
+            'title'   => '',
+            'tabs'    => [ [
             'title'  => __( 'Settings', 'adminify' ),
             'fields' => $settings_tab,
         ], [
             'title'  => __( 'Styles', 'adminify' ),
             'fields' => $styles_tab,
         ] ],
+            'default' => $this->get_defaults()['menu_layout_settings'],
         ] ],
         ] );
     }

@@ -374,11 +374,11 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     $new_array = [
                         $menu_s['name'],
                         'read',
-                        ( $menu_s['link'] ? $menu_s['link'] : '' ),
+                        ( !empty($menu_s['link']) ? $menu_s['link'] : '' ),
                         '',
                         'menu-top menu-icon-custom',
                         $key,
-                        ( $menu_s['icon'] ? $menu_s['icon'] : '' ),
+                        ( !empty($menu_s['icon']) ? $menu_s['icon'] : '' ),
                         'order' => $menu_s['order'],
                         'separator' => ( !empty($menu_s['separator']) ? $menu_s['separator'] : 0 ),
                         'hidden_for' => ( !empty($menu_s['hidden_for']) ? $menu_s['hidden_for'] : [] )

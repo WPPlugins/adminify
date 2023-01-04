@@ -232,6 +232,16 @@ class AdminBar extends AdminSettingsModel
             'true'
         ],
         ];
+        // $fields[] = [
+        // 	'id'         => 'admin_bar_sticky',
+        // 	'type'       => 'switcher',
+        // 	'title'      => __( 'Sticky Admin Bar', 'adminify' ),
+        // 	'text_on'    => __( 'Enabled', 'adminify' ),
+        // 	'text_off'   => __( 'Disabled', 'adminify' ),
+        // 	'text_width' => '100',
+        // 	'default'    => $this->get_default_field( 'admin_bar_settings' )['admin_bar_sticky'],
+        // 	'dependency' => [ 'admin_ui|enable_admin_bar', '==|==', 'true|true', 'true' ],
+        // ];
     }
     
     /**
@@ -441,16 +451,17 @@ class AdminBar extends AdminSettingsModel
             'https://wpadminify.com/support/'
         ),
         ], [
-            'id'    => 'admin_bar_settings',
-            'type'  => 'tabbed',
-            'title' => '',
-            'tabs'  => [ [
+            'id'      => 'admin_bar_settings',
+            'type'    => 'tabbed',
+            'title'   => '',
+            'tabs'    => [ [
             'title'  => __( 'Settings', 'adminify' ),
             'fields' => $settings_tab_fields,
         ], [
             'title'  => 'Styles',
             'fields' => $style_tab_fields,
         ] ],
+            'default' => $this->get_defaults()['admin_bar_settings'],
         ] ],
         ] );
     }

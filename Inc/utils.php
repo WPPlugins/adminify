@@ -849,6 +849,7 @@ class Utils
             'target'
         ] ),
             'svg'            => self::wp_kses_atts_map( [
+            'class',
             'xmlns',
             'viewbox',
             'width',

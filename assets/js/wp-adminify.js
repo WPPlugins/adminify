@@ -4,6 +4,16 @@
 {
 	'use strict';
 
+	// adminbar sticky class add/remove
+	$(window).scroll(function() {    
+		var scroll = $(window).scrollTop();
+		if (scroll >= 1) {
+			$(".adminify-top_bar").addClass("is-sticky");
+		}else{
+			$(".adminify-top_bar").removeClass("is-sticky");
+		}
+	});
+
 	// wp adminify adminbar menu displaying issue fixed START
 	if ( ! $( "#wp-admin-bar-top-secondary" ).length) {
 		$( "#wp-toolbar.quicklinks" ).append( ` <ul id = "wp-adminify-default-top-secondary" > </ul> ` )

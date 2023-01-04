@@ -100,7 +100,7 @@ if ( !class_exists( 'AdminSettings' ) ) {
         
         public function network_panel_display()
         {
-            echo  sprintf( esc_html__( '<h2>%1$1s</h2> <div>%2$2s</div>', 'adminify' ), esc_html__( 'Network Settings', 'adminify' ), Utils::adminify_upgrade_pro( 'Upgrade to Pro', 'adminify' ) ) ;
+            echo  sprintf( wp_kses_post( '<h2>%1$1s</h2> <div>%2$2s</div>', 'adminify' ), esc_html__( 'Network Settings', 'adminify' ), Utils::adminify_upgrade_pro( ' ', 'adminify' ) ) ;
         }
         
         public function option_modules()

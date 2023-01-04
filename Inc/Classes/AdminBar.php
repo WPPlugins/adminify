@@ -769,7 +769,7 @@ class AdminBar extends AdminSettingsModel
         // Screen Option && Hide WP Links
         $enable_screen_tab = Utils::get_user_preference( 'screen_options_tab' );
         $enable_help_tab = Utils::get_user_preference( 'adminify_help_tab' );
-        $enable_hide_wp_links = Utils::get_user_preference( 'hide_wp_links' );
+        // $enable_hide_wp_links = Utils::get_user_preference( 'hide_wp_links' );
         // Admin Bar Position
         
         if ( !empty($this->options['admin_bar_position']) === 'top' ) {
@@ -798,9 +798,7 @@ class AdminBar extends AdminSettingsModel
 				<div class="adminify-admin-wrapper">
 					<div class="adminify-legacy-admin">
 						<?php 
-        if ( !$enable_hide_wp_links ) {
-            echo  wp_admin_bar_render() ;
-        }
+        echo  wp_admin_bar_render() ;
         ?>
 					</div>
 
@@ -1108,17 +1106,27 @@ class AdminBar extends AdminSettingsModel
 											<span class="slider round"></span>
 										</label>
 									</li>
+									<?php 
+            $on = false;
+            // temporary hide this menu
+            
+            if ( $on == true ) {
+                ?>
 									<li>
 										<?php 
-            esc_html_e( 'Hide WP Links', 'adminify' );
-            ?>
+                esc_html_e( 'Hide WP Links', 'adminify' );
+                ?>
 										<label class="admnify-switcher is-pulled-right">
 											<input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
-            checked( $enable_hide_wp_links, 1 );
-            ?>>
+                checked( $enable_hide_wp_links, 1 );
+                ?>>
 											<span class="slider round"></span>
 										</label>
 									</li>
+									<?php 
+            }
+            
+            ?>
 								</ul>
 							</div>
 						</div>

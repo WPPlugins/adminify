@@ -1,5 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
+
+use WPAdminify\Inc\Utils;
 /**
  *
  * Field: typography
@@ -96,7 +98,7 @@ if ( ! class_exists( 'ADMINIFY_Field_typography' ) ) {
 			if ( ! empty( $args['font_family'] ) ) {
 				echo '<div class="adminify--block">';
 				echo '<div class="adminify--title">' . esc_html__( 'Font Family', 'adminify' ) . '</div>';
-				echo wp_kses_post( $this->create_select( [ $this->value['font-family'] => $this->value['font-family'] ], 'font-family', esc_html__( 'Select a font', 'adminify' ) ) );
+				echo Utils::wp_kses_custom( $this->create_select( [ $this->value['font-family'] => $this->value['font-family'] ], 'font-family', esc_html__( 'Select a font', 'adminify' ) ) );
 				echo '</div>';
 			}
 

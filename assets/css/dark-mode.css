@@ -503,7 +503,6 @@ body.wp-adminify {
 .wp-adminify.adminify-dark-mode #adminmenu .wp_adminify_admin-menu li.menu-top > a.menu-top .wp-adminify-icon-button:before {
   -webkit-filter: brightness(1);
           filter: brightness(1);
-  background: #020407;
 }
 .wp-adminify.adminify-dark-mode #screen-meta-links button {
   background-color: #020407;
@@ -1001,7 +1000,10 @@ body.wp-adminify {
   background-color: #020407;
   color: #cfcfcf;
 }
-.wp-adminify.adminify-dark-mode.adminify-default-v-menu #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu, .wp-adminify.adminify-dark-mode.adminify-rounded-v-menu #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu, .wp-adminify.adminify-dark-mode.adminify-default-v-menu.auto-fold.block-editor-page #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu, .wp-adminify.adminify-dark-mode.adminify-rounded-v-menu.auto-fold.block-editor-page #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu,
+.wp-adminify.adminify-dark-mode.adminify-default-v-menu #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu {
+  background-color: #1d1d1d;
+}
+.wp-adminify.adminify-dark-mode.adminify-rounded-v-menu #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu, .wp-adminify.adminify-dark-mode.adminify-default-v-menu.auto-fold.block-editor-page #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu, .wp-adminify.adminify-dark-mode.adminify-rounded-v-menu.auto-fold.block-editor-page #adminmenu .wp_adminify_admin-menu li.wp-not-current-submenu .wp-submenu,
 .wp-adminify.adminify-dark-mode #adminmenu .wp_adminify_admin-menu li.menu-top.wp-menu-open .wp-submenu,
 .wp-adminify.adminify-dark-mode #adminmenu .wp_adminify_admin-menu li.menu-top.wp-menu-open, .wp-adminify.adminify-dark-mode.folded #adminmenu .wp_adminify_admin-menu li.menu-top > a, .wp-adminify.adminify-dark-mode.folded #adminmenu .wp_adminify_admin-menu li.menu-top.wp-menu-open > a.menu-top, .wp-adminify.adminify-dark-mode.auto-fold.block-editor-page #adminmenu .wp_adminify_admin-menu li.menu-top > a, .wp-adminify.adminify-dark-mode.auto-fold.block-editor-page #adminmenu .wp_adminify_admin-menu li.menu-top.wp-menu-open > a.menu-top,
 .wp-adminify.adminify-dark-mode .wp-adminify--folder-widget .folder--stats li a,

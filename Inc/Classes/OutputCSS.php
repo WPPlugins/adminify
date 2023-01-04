@@ -18,6 +18,7 @@ class OutputCSS extends AdminSettingsModel
     public  $custom_css_js ;
     public function __construct()
     {
+        new OutputCSS_Body();
         
         if ( is_multisite() && is_network_admin() ) {
             return;
@@ -32,7 +33,6 @@ class OutputCSS extends AdminSettingsModel
         add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_output_styles' ], 100 );
         add_action( 'admin_footer', [ $this, 'jltwp_adminify_output_scripts' ], 100 );
         add_filter( 'admin_body_class', [ $this, 'add_body_classes' ] );
-        new OutputCSS_Body();
     }
     
     public function add_body_classes( $classes )
@@ -95,6 +95,9 @@ class OutputCSS extends AdminSettingsModel
             $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel-header { padding: 80px 408px 80px 48px; }';
         }
         
+        if ( $latest_wordpress_version >= '6.1' ) {
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel .welcome-panel-header p a{ color:#fff !important; }';
+        }
         // Logo Text Light
         if ( !empty($this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-size']) ) {
             $jltwp_adminify_output_css .= '.wp-adminify .navbar .wp-adminify-site-name { font-size: ' . esc_attr( $this->admin_bar_logo_light['admin_bar_light_logo_text_typo']['font-size'] ) . 'px !important; }';
