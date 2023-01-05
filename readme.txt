@@ -386,6 +386,10 @@ Paste on your Local Computer
 
 == Changelog ==
 
+= 3.1.0.1 (05-01-2023) =
+Fixed: schedule post broken issue fixed
+Fixed: Style and Script tag missing on Custom Header & Footer script issue fixed
+
 = 3.1.0 (04-01-2023) =
 Fixed: Dashboard left menu hover color issue fixed in dark mode
 Fixed: Dashboard dismiss notice icon padding issue fixed

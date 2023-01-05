@@ -70,7 +70,9 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
             
             if ( !empty($value['custom_css']) ) {
                 echo  wp_kses_post( "\n<!-- Start of WP Adminify Custom CSS - Snippet#{$value['title']} -->\n" ) ;
+                echo  "<style>\n" ;
                 echo  wp_kses_post( "\n{$value['custom_css']}\n" ) ;
+                echo  "\n</style>" ;
                 echo  "\n<!-- /End of WP Adminify Custom CSS -->\n" ;
             }
         
@@ -78,7 +80,9 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
             
             if ( !empty($value['custom_js']) ) {
                 echo  wp_kses_post( "\n<!-- Start of WP Adminify Custom JS - Snippet#{$value['title']} -->\n" ) ;
+                echo  "<script>\n" ;
                 echo  wp_kses_post( "\n{$value['custom_js']}\n" ) ;
+                echo  "\n</script>" ;
                 echo  "\n<!-- /End of WP Adminify Custom JS -->\n" ;
             }
         
@@ -143,7 +147,7 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
                 background-color: #fafafa !important;
                 border-bottom: 1px solid #f5f5f5;
             }
-        </style>' ;
+        </s>' ;
     }
 
 }
