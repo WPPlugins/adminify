@@ -27,12 +27,18 @@ if ( !class_exists( 'WP_Adminify' ) ) {
             $this->jltwp_is_plugin_row_meta();
             $this->jltwp_adminify_include_files();
             jltwp_adminify()->add_filter( 'freemius_pricing_js_path', [ $this, 'jltwp_new_freemius_pricing_js' ] );
+            // jltwp_adminify()->add_filter( 'plugin_icon' , [ $this, 'jltwp_adminify_logo_icon' ] );
             
             if ( apply_filters( 'jltwp_adminify_show_setup_wizard', true ) ) {
                 new \WPAdminify\Inc\Classes\Setup_Wizard();
                 set_transient( '_adminify_activation_redirect', 1, 30 );
             }
         
+        }
+        
+        public function jltwp_adminify_logo_icon()
+        {
+            return dirname( __FILE__ ) . '/local/path/to/your/icon.{png|jpg|gif|svg}';
         }
         
         public function jltwp_is_plugin_row_meta()

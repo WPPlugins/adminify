@@ -38,6 +38,14 @@ class ThirdPartyCompatibility
                 WP_ADMINIFY_VER
             );
         }
+        // Phlox WordPress Theme
+        if ( 'Phlox' == $theme->name || 'Phlox' == $theme->parent_theme ) {
+            echo  '<style>
+            .wp-adminify.adminify-ui #wpcontent .wp-adminify.adminify-top_bar {
+                opacity: 1 !important;
+            }
+            </style>' ;
+        }
         // Third Party Plugin CSS Conflict
         // $jltwp_adminify_plugin_conflict_css = '';
         // if (Utils::is_plugin_active('quillforms/quillforms.php')) {
@@ -52,6 +60,13 @@ class ThirdPartyCompatibility
         // } else {
         // wp_add_inline_style('wp-adminify-default-ui', wp_strip_all_tags($jltwp_adminify_plugin_conflict_css));
         // }
+        if ( Utils::is_plugin_active( 'stackable-ultimate-gutenberg-blocks-premium/plugin.php' ) ) {
+            echo  '<style>
+            .wp-adminify.adminify-ui #wpcontent .wp-adminify.adminify-top_bar {
+                opacity: 1 !important;
+            }
+            </style>' ;
+        }
         if ( Utils::is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
             echo  '<style>
             body.woocommerce-page #wpwrap #wpcontent,

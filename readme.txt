@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.1.1
 Requires PHP: 5.3
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,7 +66,7 @@ This plugin gives you access to the following feature:
 
 18. **[Post Type order module](https://wpadminify.com/post-types-order/)**: Post type order is a very simple WordPress plugin that allows you to order any post, page or post type via drag and drop sortable JavaScript. There is no extra configuration except the post type selector. You have to select all post types where you like to enable the post types order system.
 
-19. **[Server Information](https://wpadminify.com/server-information/)**: WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file. Get Information – phpinfo, mysql, php, server, serverinfo, info, information, memcached, memcache etc.
+19. **[Server Information](https://wpadminify.com/server-information/)**: WP Adminify presents some necessary information about your server. The amazing feature is, you can check your WordPress website debug log here. Not only check but also you can refresh and clean your debug file. It will show you a lot of WordPress Constants for the wp-config.php file. Get Information – phpinfo, mysql, php, server, serverinfo, info, information, memcached, memcache, lightspeed cache, Redis Cache etc.
 
 20. **[Disable Comments for WordPress](https://wpadminify.com/disable-comments/)**: Spammers always love the comment form. You can disable the comment form website URL field and disable link in the comment form, author URL too. With a single click, you can get rid of all comment forms on your website.
 
@@ -385,6 +385,17 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+
+= 3.1.1 (13-03-2023) =
+Fixed: User restriction issue fixed for Multisite.
+Fixed: wp_localize_script object name conflict issue fixed on error-log.js
+Fixed: WP Memory Usage dashboard widget 'failed to read' issue fixed
+Fixed: "Phlox WordPress Theme" & "Stackable – Page Builder Gutenberg Blocks" plugins support for hidden adminbar issue fixed
+Fixed: Freemius SDK updated
+Fixed: Freemius color issues fixed both on light and dark mode wp
+Fixed: All in One WP Migration plugin conflict with Sub Menu hover background issue fixed
+Fixed: WP Beta 6.2 welcome widget display fixed
+Fixed: Logo text in dark/light mode issue fixed
 
 = 3.1.0.1 (05-01-2023) =
 Fixed: schedule post broken issue fixed

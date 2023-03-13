@@ -7,7 +7,7 @@ use  WPAdminify\Inc\Admin\AdminSettings ;
 /**
  * Author Name: Liton Arefin
  * Author URL: https://jeweltheme.com
- * Date: 25/07/2021
+ * Date: 12/03/2023
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -67,11 +67,11 @@ class AdminifyPromo
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Style and Script Tags missing issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Schedule Posts style issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Network site broken html and style issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Dashboard body font selection not working issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Rounded vertical menu color & bg color issue fixed </span><br>', 'adminify' )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> User restriction issue fixed for Multisite </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> wp_localize_script object name conflict issue fixed on error-log.js </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WP Memory Usage dashboard widget "failed to read" issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> "Phlox WordPress Theme" & "Stackable – Page Builder Gutenberg Blocks" plugins support for hidden adminbar issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Logo text in dark/light mode issue fixed </span><br>', 'adminify' )
         );
         printf( wp_kses_post( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>' ), wp_kses_post( $jltwp_adminify_changelog_message ) );
     }

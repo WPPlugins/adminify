@@ -1198,7 +1198,9 @@ class AdminBar extends AdminSettingsModel
         
         } elseif ( $admin_bar_logo_type == 'text_logo' ) {
             // Text Logo
-            $light_logo = $light_mode['admin_bar_light_logo_text'];
+            if ( $admin_bar_mode['admin_bar_mode'] == 'light' ) {
+                $text_logo = $light_mode['admin_bar_light_logo_text'];
+            }
         }
         
         // Logo Size
@@ -1224,7 +1226,9 @@ class AdminBar extends AdminSettingsModel
         
         } elseif ( $admin_bar_logo_type == 'text_logo' ) {
             // Text Logo
-            $dark_logo = $dark_mode['admin_bar_dark_logo_text'];
+            if ( $admin_bar_mode['admin_bar_mode'] == 'dark' ) {
+                $text_logo = $dark_mode['admin_bar_dark_logo_text'];
+            }
         }
         
         // Dark Logo Size
@@ -1263,7 +1267,7 @@ class AdminBar extends AdminSettingsModel
             ?>
 					<span class="wp-adminify-site-name">
 						<?php 
-            echo  esc_html( $light_logo ) ;
+            echo  esc_html( $text_logo ) ;
             ?>
 					</span>
 				<?php 

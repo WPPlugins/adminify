@@ -78,6 +78,12 @@ class OutputCSS extends AdminSettingsModel
         $jltwp_adminify_output_css = '';
         // Welcome Panel Styles.
         $latest_wordpress_version = get_bloginfo( 'version' );
+        
+        if ( $latest_wordpress_version >= '6.2' ) {
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .adminify-panel-content { min-height: inherit !important }';
+            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel-header * { color: #fff !important }';
+        }
+        
         if ( $latest_wordpress_version >= '5.0' && $latest_wordpress_version <= '5.8.4' ) {
             $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .button { text-shadow: none !important }';
         }

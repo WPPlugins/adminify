@@ -66,7 +66,7 @@ class Utils
         // Super Admin for Multisite
         if ( is_super_admin() && is_multisite() ) {
             
-            if ( in_array( 'Super Admin', $restrict_for ) ) {
+            if ( in_array( 'Super Admin', $restrict_for ) || in_array( 'administrator', $restrict_for ) ) {
                 return true;
             } else {
                 return false;

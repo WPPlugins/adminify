@@ -186,8 +186,8 @@ class Adminify_Memory_Usage {
 	public function jltwp_adminify_memory_usage_dir_size( $path ) {
 
 		// Add trailing slash to path if missing
-		if ( substr( $path, -1 ) != ' / ' ) {
-			$path .= ' / ';
+		if ( substr( $path, -1 ) != '/' ) {
+			$path .= '/';
 		}
 
 		$readable = @is_readable( $path );
