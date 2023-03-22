@@ -65,11 +65,11 @@ class AdminifyPromo
             /** Changelog Items
              * Starts from: %3$s
              */
-            '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some Major updates..', 'adminify' ) . '</span></h3><br>',
+            '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> User restriction issue fixed for Multisite </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> wp_localize_script object name conflict issue fixed on error-log.js </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WP Memory Usage dashboard widget "failed to read" issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Call to undefined method Freemius_Api_WordPress::RemoteRequest() PHP fatal error issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Tested on WordPress version 6.2 </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Custom CSS active sub menu color and menu background color not working issue fixed </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> "Phlox WordPress Theme" & "Stackable – Page Builder Gutenberg Blocks" plugins support for hidden adminbar issue fixed </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Logo text in dark/light mode issue fixed </span><br>', 'adminify' )
         );

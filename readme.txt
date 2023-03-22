@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
 Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, Admin login
 Requires at least: 4.0
-Tested up to: 6.1.1
+Tested up to: 6.2
 Requires PHP: 5.3
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -386,61 +386,65 @@ Paste on your Local Computer
 
 == Changelog ==
 
+= 3.1.2 (22-03-2023) =
+* Fixed: Call to undefined method Freemius_Api_WordPress::RemoteRequest() PHP fatal error issue fixed
+* Fixed: Custom CSS active sub menu color and menu background color not working issue fixed
+
 = 3.1.1 (13-03-2023) =
-Fixed: User restriction issue fixed for Multisite.
-Fixed: wp_localize_script object name conflict issue fixed on error-log.js
-Fixed: WP Memory Usage dashboard widget 'failed to read' issue fixed
-Fixed: "Phlox WordPress Theme" & "Stackable – Page Builder Gutenberg Blocks" plugins support for hidden adminbar issue fixed
-Fixed: Freemius SDK updated
-Fixed: Freemius color issues fixed both on light and dark mode wp
-Fixed: All in One WP Migration plugin conflict with Sub Menu hover background issue fixed
-Fixed: WP Beta 6.2 welcome widget display fixed
-Fixed: Logo text in dark/light mode issue fixed
+* Fixed: User restriction issue fixed for Multisite.
+* Fixed: wp_localize_script object name conflict issue fixed on error-log.js
+* Fixed: WP Memory Usage dashboard widget 'failed to read' issue fixed
+* Fixed: "Phlox WordPress Theme" & "Stackable – Page Builder Gutenberg Blocks" plugins support for hidden adminbar issue fixed
+* Fixed: Freemius SDK updated
+* Fixed: Freemius color issues fixed both on light and dark mode wp
+* Fixed: All in One WP Migration plugin conflict with Sub Menu hover background issue fixed
+* Fixed: WP Beta 6.2 welcome widget display fixed
+* Fixed: Logo text in dark/light mode issue fixed
 
 = 3.1.0.1 (05-01-2023) =
-Fixed: schedule post broken issue fixed
-Fixed: Style and Script tag missing on Custom Header & Footer script issue fixed
+* Fixed: schedule post broken issue fixed
+* Fixed: Style and Script tag missing on Custom Header & Footer script issue fixed
 
 = 3.1.0 (04-01-2023) =
-Fixed: Dashboard left menu hover color issue fixed in dark mode
-Fixed: Dashboard dismiss notice icon padding issue fixed
-Fixed: Network site broken html and style issue fixed with free version
-Fixed: Adminar search menu icon position issue related to dark mode is fixed
-Fixed: Adminar Menu freezing issue fixed that's created by profile settings.
-Fixed: Dashboard body font selection not working issue fixed
-Fixed: Rounded vertical menu color & bg color issue fixed
-Fixed: Dark mode color picker issue fixed
-Fixed: Adminify logo alignment issue fixed
-Fixed: Adminbar & Menu Settings default options value saving to DB issue is fixed.
-Fixed: welcome header link color issue fixed for v6.1.
-Fixed: Dashboard menu hover color issue fixed in Dark mode.
-Fixed: Woocommerce menu hide after scroll issue fixed
-Fixed: Adminbar items alignment issue fixed
-New: Sticky option added to AdminBar settings.
+* Fixed: Dashboard left menu hover color issue fixed in dark mode
+* Fixed: Dashboard dismiss notice icon padding issue fixed
+* Fixed: Network site broken html and style issue fixed with free version
+* Fixed: Adminar search menu icon position issue related to dark mode is fixed
+* Fixed: Adminar Menu freezing issue fixed that's created by profile settings.
+* Fixed: Dashboard body font selection not working issue fixed
+* Fixed: Rounded vertical menu color & bg color issue fixed
+* Fixed: Dark mode color picker issue fixed
+* Fixed: Adminify logo alignment issue fixed
+* Fixed: Adminbar & Menu Settings default options value saving to DB issue is fixed.
+* Fixed: welcome header link color issue fixed for v6.1.
+* Fixed: Dashboard menu hover color issue fixed in Dark mode.
+* Fixed: Woocommerce menu hide after scroll issue fixed
+* Fixed: Adminbar items alignment issue fixed
+* New: Sticky option added to AdminBar settings.
 
 = 3.0.9 (22-12-2022) =
-Fixed: Admin Area Custom CSS and JS "shell_exec" warning issued fixed
-Fixed: Login Customizer Custom CSS and JS saving issue fixed
-Fixed: Menu editor custom icon upload issue fixed and phpcbf ran
-Update: fixed php 8.1 compatibility issue
-Fixed: fixed Block Editor Background color palete button transparent issue
-Fixed: admin footer text displaying issue fixed
-Fixed: php warning fixed from dismis_notic
-Fixed: removed tags from code editor and upgrade feature added
-Fixed: upgrade functionality added for LoginCustomizer
-Fixed: updraftplus modal input field style conflict issue fixed
-Fixed: folder responsive issue fixed
-Fixed: Typo fixed of a settings under Schedule Dark Mode
-Fixed: User role based admin page display issue fixed
-Fixed: Welcome Widget by Elementor broken issue fixed
-Updated: Freemius SDK updated
+* Fixed: Admin Area Custom CSS and JS "shell_exec" warning issued fixed
+* Fixed: Login Customizer Custom CSS and JS saving issue fixed
+* Fixed: Menu editor custom icon upload issue fixed and phpcbf ran
+* Update: fixed php 8.1 compatibility issue
+* Fixed: fixed Block Editor Background color palete button transparent issue
+* Fixed: admin footer text displaying issue fixed
+* Fixed: php warning fixed from dismis_notic
+* Fixed: removed tags from code editor and upgrade feature added
+* Fixed: upgrade functionality added for LoginCustomizer
+* Fixed: updraftplus modal input field style conflict issue fixed
+* Fixed: folder responsive issue fixed
+* Fixed: Typo fixed of a settings under Schedule Dark Mode
+* Fixed: User role based admin page display issue fixed
+* Fixed: Welcome Widget by Elementor broken issue fixed
+* Updated: Freemius SDK updated
 
 = 3.0.8 (25-11-2022) =
-Fixed: Security bug fixed
-Fixed: Login Customizer CSS & JS not saving issue fixed
-Fixed: Freemius SDK updated
-Fixed: Simple Line Icons not loading issue fixed
-Fixed: Undefined index "hidden_for" error issue fixed on Menu Editor
+* Fixed: Security bug fixed
+* Fixed: Login Customizer CSS & JS not saving issue fixed
+* Fixed: Freemius SDK updated
+* Fixed: Simple Line Icons not loading issue fixed
+* Fixed: Undefined index "hidden_for" error issue fixed on Menu Editor
 
 = 3.0.7 (20-11-2022) =
 * Fixed: Admin Area Custom CSS and JS error issue fixed

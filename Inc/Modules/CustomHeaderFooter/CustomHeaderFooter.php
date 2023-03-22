@@ -147,7 +147,7 @@ class CustomHeaderFooter extends CustomHeaderFooterModel
                 background-color: #fafafa !important;
                 border-bottom: 1px solid #f5f5f5;
             }
-        </s>' ;
+        </style>' ;
     }
 
 }
