@@ -1,10 +1,10 @@
 === WP Adminify - Custom Login, Admin Dashboard, Admin Columns | White Label | Media Library Folders ===
-Contributors: jwthemeltd, litonice13, masteraddons, stalukder03
+Contributors: jwthemeltd, litonice13, masteraddons
 Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, Admin login
 Requires at least: 4.0
-Tested up to: 6.2
+Tested up to: 6.2.2
 Requires PHP: 5.3
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,25 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+
+= 3.1.3 (02-06-2023) =
+* Updated: Freemius Library Updated to latest version
+* Fixed: Topbar Comment icon counter css issue fixed
+* Updated: WooCommerce Button Text Shadow removed
+* Updated: Plugin Details Modal popup Close Button Text Shadow removed
+* Updated: Welcome Dashboard Close button color issue fixed
+* Updated: Posts/Page Button, input Search background color issue fixed
+* Updated: All Input Button fields background color and Text color issue fixed
+* Updated: Danger Button Background Color and Hover Background Color issue fixed
+* Updated: WooCommerce - homepage dark mode issue fixed
+* Updated: WooCommerce - dropdown menu color issue fixed
+* Updated: WooCommerce - notice, button color issue fixed
+* Updated: WooCommerce - Button, Contents Text Shadow removed
+* Updated: Option Settings > Customization Dark Mode Text Colors issue fixed
+* Updated: WooCommerce - Analytics Dark Mode style issue fixed
+* Updated: WooCommerce - Marketing Dark Mode style issue fixed
+* Updated: Server Info - undefined method shell_exec() not found issue fixed
+* Updated: Undefined array key "hidden_for" in MenuEditor.php issue fixed
 
 = 3.1.2 (22-03-2023) =
 * Fixed: Call to undefined method Freemius_Api_WordPress::RemoteRequest() PHP fatal error issue fixed

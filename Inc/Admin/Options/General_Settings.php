@@ -54,10 +54,6 @@ class General_Settings extends AdminSettingsModel
             'admin_general_bg_video_loop'        => true,
             'admin_general_bg_video_poster'      => '',
             'admin_glass_effect'                 => true,
-            'admin_general_button_color'         => [
-            'primary_color'   => '#0347FF',
-            'secondary_color' => '#fff',
-        ],
             'admin_danger_button_color'          => [
             'primary_color'   => '#c30052',
             'secondary_color' => '#fff',
@@ -226,27 +222,27 @@ class General_Settings extends AdminSettingsModel
     {
         $fields[] = [
             'type'    => 'subheading',
-            'content' => __( 'General Customization', 'adminify' ),
+            'content' => __( 'Button Customization', 'adminify' ),
         ];
-        $fields[] = [
-            'id'       => 'admin_general_button_color',
-            'type'     => 'color_group',
-            'title'    => __( 'Button', 'adminify' ),
-            'subtitle' => __( 'Change Admin Button Colors', 'adminify' ),
-            'options'  => [
-            'primary_color'   => __( 'Primary Color', 'adminify' ),
-            'secondary_color' => __( 'Secondary Color', 'adminify' ),
-        ],
-            'default'  => $this->get_default_field( 'admin_general_button_color' ),
-        ];
+        // $fields[] = [
+        //     'id'       => 'admin_general_button_color',
+        //     'type'     => 'color_group',
+        //     'title'    => __('Button', 'adminify'),
+        //     'subtitle' => __('Change Admin Button Colors', 'adminify'),
+        //     'options'  => [
+        //         'primary_color'   => __('Primary Color', 'adminify'),
+        //         'secondary_color' => __('Secondary Color', 'adminify'),
+        //     ],
+        //     'default'  => $this->get_default_field('admin_general_button_color'),
+        // ];
         $fields[] = [
             'id'       => 'admin_danger_button_color',
             'type'     => 'color_group',
             'title'    => __( 'Danger Button', 'adminify' ),
             'subtitle' => __( 'Change Admin Delete Button Colors', 'adminify' ),
             'options'  => [
-            'primary_color'   => __( 'Primary Color', 'adminify' ),
-            'secondary_color' => __( 'Secondary Color', 'adminify' ),
+            'primary_color'   => __( 'Background Color', 'adminify' ),
+            'secondary_color' => __( 'Hover Background Color', 'adminify' ),
         ],
             'default'  => $this->get_default_field( 'admin_danger_button_color' ),
         ];

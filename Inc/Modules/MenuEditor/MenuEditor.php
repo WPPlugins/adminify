@@ -500,7 +500,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                                 ( $sub_menu['link'] ? $sub_menu['link'] : '' ),
                                 'order' => $order,
                                 'key' => $k,
-                                'hidden_for' => ( $sub_menu['hidden_for'] ? $sub_menu['hidden_for'] : [] )
+                                'hidden_for' => ( isset( $sub_menu['hidden_for'] ) ? $sub_menu['hidden_for'] : [] )
                             ];
                             // processing submenu array
                             $tmp_sub_menu[$order] = $new_array;

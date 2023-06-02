@@ -30,6 +30,7 @@ class DashboardWidget extends DashboardWidgetModel
         if ( is_admin() ) {
             add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_enqueue_scripts' ] );
             add_action( 'wp_dashboard_setup', [ $this, 'create_dashboard_widgets' ], 999 );
+            add_action( 'wp_network_dashboard_setup', [ $this, 'create_dashboard_widgets' ], 999 );
             add_action( 'wp_loaded', [ $this, 'override_elementor_shortcodes' ] );
             // Welcome Panel Initialize
             add_action( 'admin_init', [ $this, 'jltwp_adminify_welcome_init' ] );

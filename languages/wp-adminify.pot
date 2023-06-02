@@ -13,6 +13,6 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../Inc/Modules/LoginCustomizer/Inc/wp-adminify-login-template.php:3, ../Inc/Modules/LoginCustomizer/Inc/templates/login-both-half.php:3
+#: ../built/adminify/Inc/Modules/LoginCustomizer/Inc/wp-adminify-login-template.php:3, ../built/adminify/Inc/Modules/LoginCustomizer/Inc/templates/login-both-half.php:3, ../Inc/Modules/LoginCustomizer/Inc/wp-adminify-login-template.php:3, ../Inc/Modules/LoginCustomizer/Inc/templates/login-both-half.php:3
 msgid "Login Customizer"
 msgstr ""
