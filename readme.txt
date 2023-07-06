@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.2.2
 Requires PHP: 5.3
-Stable tag: 3.1.3
+Stable tag: 3.1.4
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,10 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.1.4 (06-07-2023) =
+* Updated: Updated Freemius SDK to the latest version
+* Updated: SVG Menu Icon color issue fixed
+* Fixed: Network sites "New" button text color issue fixed
 
 = 3.1.3 (02-06-2023) =
 * Updated: Freemius Library Updated to latest version

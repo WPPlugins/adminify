@@ -33,24 +33,24 @@ class AdminifyPromo
         $this->options = (array) AdminSettings::get_instance()->get();
         $this->timenow = strtotime( 'now' );
         // Admin Notices
-        add_action( 'admin_init', [ $this, 'jltwp_adminify_admin_notice_init' ] );
+        add_action( 'admin_init', array( $this, 'jltwp_adminify_admin_notice_init' ) );
         // Notices
-        add_action( 'admin_notices', [ $this, 'jltwp_adminify_latest_update_details' ], 10 );
-        add_action( 'network_admin_notices', [ $this, 'jltwp_adminify_latest_update_details' ], 10 );
-        add_action( 'admin_notices', [ $this, 'jltwp_adminify_review_notice_generator' ], 10 );
-        add_action( 'admin_notices', [ $this, 'jltwp_adminify_upgrade_pro_notice_generator' ], 10 );
-        add_action( 'admin_notices', [ $this, 'jltwp_adminify_upgrade_pro_notice_popup' ], 10 );
+        add_action( 'admin_notices', array( $this, 'jltwp_adminify_latest_update_details' ), 10 );
+        add_action( 'network_admin_notices', array( $this, 'jltwp_adminify_latest_update_details' ), 10 );
+        add_action( 'admin_notices', array( $this, 'jltwp_adminify_review_notice_generator' ), 10 );
+        add_action( 'admin_notices', array( $this, 'jltwp_adminify_upgrade_pro_notice_generator' ), 10 );
+        add_action( 'admin_notices', array( $this, 'jltwp_adminify_upgrade_pro_notice_popup' ), 10 );
         // Black Friday & Cyber Monday Offer
-        add_action( 'admin_notices', [ $this, 'jltwp_adminify_black_friday_cyber_monday_deals' ] );
+        add_action( 'admin_notices', array( $this, 'jltwp_adminify_black_friday_cyber_monday_deals' ) );
         // Halloween Offer
-        add_action( 'admin_notices', [ $this, 'jltwp_adminify_halloween_deals' ] );
+        add_action( 'admin_notices', array( $this, 'jltwp_adminify_halloween_deals' ) );
         // Styles
-        add_action( 'admin_print_styles', [ $this, 'jltwp_adminify_admin_notice_styles' ] );
+        add_action( 'admin_print_styles', array( $this, 'jltwp_adminify_admin_notice_styles' ) );
     }
     
     public function jltwp_adminify_admin_notice_init()
     {
-        add_action( 'wp_ajax_adminify_dismiss_admin_notice', [ $this, 'jltwp_adminify_dismiss_admin_notice' ] );
+        add_action( 'wp_ajax_adminify_dismiss_admin_notice', array( $this, 'jltwp_adminify_dismiss_admin_notice' ) );
     }
     
     public function jltwp_adminify_latest_update_details()
@@ -67,9 +67,9 @@ class AdminifyPromo
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Posts/Page Button, input Search background color issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Welcome Dashboard Close button color issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> All Input Button fields background color and Text color issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Updated Freemius SDK to the latest version </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> SVG Menu Icon color issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Network sites "New" button text color issue fixed </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WooCommerce - dark mode issues fixed </span><br>', 'adminify' ),
             __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Option Settings > Customization Dark Mode Text Colors issue fixed </span><br>', 'adminify' )
         );
@@ -117,10 +117,10 @@ class AdminifyPromo
             return;
         }
         // Place popup image here as well at the alt value.
-        $campaign_image_data = [
+        $campaign_image_data = array(
             'url' => esc_url( WP_ADMINIFY_ASSETS_IMAGE ) . 'popup.jpeg',
             'alt' => esc_html__( 'WP Adminify Pro', 'adminify' ),
-        ];
+        );
         $this->jltwp_adminify_popup_header( $notice_key, $campaign_image_data );
         ?>
 
