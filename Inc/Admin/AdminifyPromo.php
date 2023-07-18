@@ -67,11 +67,11 @@ class AdminifyPromo
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Updated Freemius SDK to the latest version </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> SVG Menu Icon color issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Network sites "New" button text color issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WooCommerce - dark mode issues fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Option Settings > Customization Dark Mode Text Colors issue fixed </span><br>', 'adminify' )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor - Export/Import menu editor settings updated </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> For Network Admin - unnecessary Admin menu showing issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WP Adminify Options Export and Import issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> CSS issue with "Sassy Social Share" & "Dokan" plugin issue fixed </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Option Settings > Yoast SEO< Duplicate Post, Contact Form 7 Dark Mode color issue fixed </span><br>', 'adminify' )
         );
         printf( wp_kses_post( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>' ), wp_kses_post( $jltwp_adminify_changelog_message ) );
     }

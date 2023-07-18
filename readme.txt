@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.2.2
 Requires PHP: 5.3
-Stable tag: 3.1.4
+Stable tag: 3.1.5
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -385,6 +385,16 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.1.5 (18-07-2023) =
+* Fixed: Menu Editor - Export/Import menu editor settings updated.
+* Updated: For Network Admin - unnecessary Admin menu showing issue fixed
+* Fixed: WP Adminify Options Export and Import issue fixed
+* Fixed: Conflicting with "Sassy Social Share" plugin issue fixed
+* Support: "Dokan – Best WooCommerce Multivendor Marketplace Solution – Build Your Own Amazon, eBay, Etsy" plugin support given for Admin columns
+* Fixed; Contact Form 7 Dark Mode color issue fixed. Key Switch Editor, Text Backgrounds, Checkbox color issues fixed
+* Fixed: Elementor Role manager dark mode text color issue fixed
+* Fixed: Yoast SEO, Yoast Duplicator style issues fixed on Dark Mode
+
 = 3.1.4 (06-07-2023) =
 * Updated: Updated Freemius SDK to the latest version
 * Updated: SVG Menu Icon color issue fixed

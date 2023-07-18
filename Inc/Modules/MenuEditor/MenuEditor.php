@@ -260,7 +260,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
         {
             
             if ( defined( 'DOING_AJAX' ) && DOING_AJAX && check_ajax_referer( 'adminify-menu-editor-security-nonce', 'security' ) > 0 ) {
-                $new_options = $this->clean_ajax_input( sanitize_text_field( wp_unslash( $_POST['settings'] ) ) );
+                $new_options = wp_kses_post_deep( $_POST['settings'] );
                 
                 if ( $new_options == '' || !is_array( $new_options ) ) {
                     $message = __( 'No options supplied to save', 'adminify' );
@@ -529,6 +529,10 @@ if ( !class_exists( 'MenuEditor' ) ) {
          */
         public function apply_menu( $parent_file )
         {
+            // Not applicable for Network Admin
+            if ( is_multisite() && is_network_admin() ) {
+                return;
+            }
             global  $menu, $submenu ;
             $tempmenu = [];
             $tempsub = [];

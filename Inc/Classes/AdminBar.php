@@ -784,10 +784,13 @@ class AdminBar extends AdminSettingsModel
         ob_start();
         // Temporarily removing Topbar
         // <div class="wp-adminify-topbar-loader"></div>
+        // 17-7-23, removed opacity for Conflicting Opacity Issue
+        // <div class="wp-adminify adminify-top_bar" style="opacity: 0;">
         ?>
 
 
-		<div class="wp-adminify adminify-top_bar" style="opacity: 0;">
+
+		<div class="wp-adminify adminify-top_bar">
 			<nav class="navbar adminify-top-navbar <?php 
         echo  esc_attr( $admin_bar_position ) ;
         ?>">
