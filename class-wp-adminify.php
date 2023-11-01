@@ -36,9 +36,10 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         
         }
         
-        public function jltwp_adminify_logo_icon()
+        public function jltwp_adminify_logo_icon( $logo )
         {
-            return WP_ADMINIFY_ASSETS_IMAGE . 'adminify.svg';
+            $logo = WP_ADMINIFY_PATH . '/assets/images/adminify.svg';
+            return $logo;
         }
         
         public function jltwp_is_plugin_row_meta()

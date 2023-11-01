@@ -22,6 +22,19 @@ class Folders
         add_action( 'ajax_query_attachments_args', [ $this, 'filter_grid' ] );
         add_filter( 'pre_get_posts', [ $this, 'filter_list' ] );
         add_action( 'admin_init', [ $this, 'modify_columns_actions' ] );
+        add_action( 'print_media_templates', [ $this, 'modify_media_templates' ] );
+        add_filter( 'wp_prepare_attachment_for_js', [ $this, 'modify_attachment_for_js' ] );
+    }
+    
+    public function modify_attachment_for_js( $response )
+    {
+        if ( !(bool) $this->options['folders_media'] ) {
+            return $response;
+        }
+        $folders = wp_get_post_terms( $response['id'], 'media_folder' );
+        $folder_ids = wp_list_pluck( $folders, 'term_id' );
+        $response['media_folder'] = implode( ',', $folder_ids );
+        return $response;
     }
     
     public function get_post_types()
@@ -183,6 +196,21 @@ class Folders
         $data = array_merge( $data, $this->refreshed_folder_data( $post_type, $post_type_tax ) );
         wp_localize_script( 'wp-adminify--folder', 'wp_adminify__folder_data', $data );
         wp_enqueue_script( 'wp-adminify--folder' );
+    }
+    
+    public function modify_media_templates()
+    {
+        ?>
+
+		<script>
+			var attachment_template = jQuery('#tmpl-attachment');
+            if ( attachment_template.length ) {
+                var template = attachment_template.html().replace( 'data.orientation }}">', 'data.orientation }}" data-folders="{{ data.media_folder }}">' );
+                attachment_template.html( template );
+            }
+		</script>
+		
+		<?php 
     }
     
     public function handle_adminify_folder()

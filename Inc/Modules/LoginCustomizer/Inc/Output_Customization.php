@@ -355,7 +355,7 @@ if ( !class_exists( 'Output_Customization' ) ) {
         {
             $logo_link = $this->options['logo_login_url'];
             if ( !empty($logo_link) && !empty($logo_link['url']) ) {
-                return $logo_link['url'];
+                return esc_url( $logo_link['url'] );
             }
             return $logo_url;
         }

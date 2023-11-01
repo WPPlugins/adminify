@@ -1,6 +1,7 @@
 <?php
 
 namespace WPAdminify\Inc\Modules\NotificationBar\Inc;
+use WPAdminify\Inc\Utils;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
@@ -79,30 +80,30 @@ class Notificationbar_Output {
 	public function adminify_enqueue_scripts() {
 		wp_enqueue_script( 'wp-adminify-notification-bar', $this->url . '/assets/js/wp-adminify-notification-bar.min.js', [ 'jquery' ], WP_ADMINIFY_VER, true );
 
-		$notification_content = ! empty( $this->options['notif_bar_content_section']['notif_bar_content'] ) ? $this->options['notif_bar_content_section']['notif_bar_content'] : '';
-		$text_color           = ! empty( $this->options['text_color'] ) ? sanitize_hex_color( $this->options['text_color'] ) : '#fff';
+		$notification_content = ! empty( $this->options['notif_bar_content_section']['notif_bar_content'] ) ? Utils::wp_kses_custom( $this->options['notif_bar_content_section']['notif_bar_content'] ) : '';
+		$text_color           = ! empty( $this->options['text_color'] ) ? esc_html( $this->options['text_color'] ) : '#fff';
 
-		$notif_bar_typography  = $this->options['typography_sets'];
-		$notif_bar_color       = ! empty( $notif_bar_typography['color'] ) ? $notif_bar_typography['color'] : '';
-		$notif_bar_unit        = ! empty( $notif_bar_typography['unit'] ) ? $notif_bar_typography['unit'] : '';
-		$notif_bar_font_size   = ! empty( $notif_bar_typography['font-size'] ) ? $notif_bar_typography['font-size'] . $notif_bar_unit : '12px';
-		$notif_bar_font_family = ! empty( $notif_bar_typography['font-family'] ) ? $notif_bar_typography['font-family'] : '';
-		$notif_bar_font_style  = ! empty( $notif_bar_typography['font-style'] ) ? $notif_bar_typography['font-style'] : 'inherit';
+		$notif_bar_typography  = wp_kses_post_deep( $this->options['typography_sets'] );
+		$notif_bar_color       = ! empty( $notif_bar_typography['color'] ) ? esc_html( $notif_bar_typography['color'] ) : '';
+		$notif_bar_unit        = ! empty( $notif_bar_typography['unit'] ) ? esc_html( $notif_bar_typography['unit'] ) : '';
+		$notif_bar_font_size   = ! empty( $notif_bar_typography['font-size'] ) ? esc_html( $notif_bar_typography['font-size'] . $notif_bar_unit ) : '12px';
+		$notif_bar_font_family = ! empty( $notif_bar_typography['font-family'] ) ? esc_html( $notif_bar_typography['font-family'] ) : '';
+		$notif_bar_font_style  = ! empty( $notif_bar_typography['font-style'] ) ? esc_html( $notif_bar_typography['font-style'] ) : 'inherit';
 
-		$notice_bg_color = ! empty( $this->options['bg_color'] ) ? sanitize_hex_color( $this->options['bg_color'] ) : '#000';
+		$notice_bg_color = ! empty( $this->options['bg_color'] ) ? esc_html( $this->options['bg_color'] ) : '#000';
 
 		$show_notif_bar_btn = ! empty( $this->options['notif_bar_content_section']['show_notif_bar_btn'] ) ? true : false;
-		$btn_url            = ! empty( $this->options['notif_bar_content_section']['notif_btn_url']['url'] ) ? $this->options['notif_bar_content_section']['notif_btn_url']['url'] : '';
-		$btn_text           = ! empty( $this->options['notif_bar_content_section']['notif_btn'] ) ? $this->options['notif_bar_content_section']['notif_btn'] : '';
-		$btn_target         = ! empty( $this->options['notif_bar_content_section']['notif_btn_url']['target'] ) ? $this->options['notif_bar_content_section']['notif_btn_url']['target'] : '';
-		$btn_text_color     = ! empty( $this->options['btn_text_color'] ) ? $this->options['btn_text_color'] : '#fff';
-		$btn_bg_color       = ! empty( $this->options['btn_color'] ) ? $this->options['btn_color'] : '#d35400';
-		$link_color         = ! empty( $this->options['link_color'] ) ? $this->options['link_color'] : '#009fdd';
-		$link_bg_color      = ! empty( $this->options['link_bg_color'] ) ? $this->options['link_bg_color'] : '';
+		$btn_url            = ! empty( $this->options['notif_bar_content_section']['notif_btn_url']['url'] ) ? esc_url( $this->options['notif_bar_content_section']['notif_btn_url']['url'] ) : '';
+		$btn_text           = ! empty( $this->options['notif_bar_content_section']['notif_btn'] ) ? esc_html( $this->options['notif_bar_content_section']['notif_btn'] ) : '';
+		$btn_target         = ! empty( $this->options['notif_bar_content_section']['notif_btn_url']['target'] ) ? esc_html( $this->options['notif_bar_content_section']['notif_btn_url']['target'] ) : '';
+		$btn_text_color     = ! empty( $this->options['btn_text_color'] ) ? esc_html( $this->options['btn_text_color'] ) : '#fff';
+		$btn_bg_color       = ! empty( $this->options['btn_color'] ) ? esc_html( $this->options['btn_color'] ) : '#d35400';
+		$link_color         = ! empty( $this->options['link_color'] ) ? esc_html( $this->options['link_color'] ) : '#009fdd';
+		$link_bg_color      = ! empty( $this->options['link_bg_color'] ) ? esc_html( $this->options['link_bg_color'] ) : '';
 
-		$display_position = ! empty( $this->options['display_position'] ) ? $this->options['display_position'] : 'bottom';
-		$expires_in       = ! empty( $this->options['expires_in'] ) ? $this->options['expires_in'] : 30;
-		$close_btn_text   = ! empty( $this->options['close_btn_text'] ) ? $this->options['close_btn_text'] : 'bottom';
+		$display_position = ! empty( $this->options['display_position'] ) ? esc_html( $this->options['display_position'] ) : 'bottom';
+		$expires_in       = ! empty( $this->options['expires_in'] ) ? esc_html( $this->options['expires_in'] ) : 30;
+		$close_btn_text   = ! empty( $this->options['close_btn_text'] ) ? esc_html( $this->options['close_btn_text'] ) : 'bottom';
 
 		wp_add_inline_script(
 			'wp-adminify-notification-bar',
@@ -176,18 +177,18 @@ class Notificationbar_Output {
 	public function inline_css() {
 		$output_css = $main_css = '';
 
-		$background_color = ! empty( $this->options['bg_color'] ) ? $this->options['bg_color'] : '#000';
+		$background_color = ! empty( $this->options['bg_color'] ) ? esc_html( $this->options['bg_color'] ) : '#000';
 		if ( $background_color ) {
-			$main_css .= 'background:' . sanitize_hex_color( $background_color ) . ';';
+			$main_css .= 'background:' . $background_color . ';';
 		}
 
 		if ( $text_color = $this->options['text_color'] ) {
-			$main_css .= 'color:' . sanitize_hex_color( $text_color ) . ';';
+			$main_css .= 'color:' . esc_html( $text_color ) . ';';
 		}
 
 		if ( $font_size = isset( $this->options['typography']['font-size'] ) && $this->options['typography']['font-size'] ) {
 			$font_size_escaped = is_numeric( $font_size ) ? absint( $font_size ) . 'px' : esc_attr( $font_size );
-			$main_css         .= 'font-size:' . $font_size_escaped . ';';
+			$main_css         .= 'font-size:' . Utils::wp_kses_custom( $font_size_escaped ) . ';';
 		}
 
 		if ( $main_css ) {

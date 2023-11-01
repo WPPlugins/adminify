@@ -412,6 +412,17 @@ function adminify_get_column_meta( $post_type, $column, $column_label ) {
 	return array_merge_recursive( $column_default_meta, $column_meta );
 }
 
+function adminify_columns_validation( $columns_meta ) {
+	foreach ( $columns_meta as &$column_meta ) {
+		$column_meta['label'] = wp_kses_post( $column_meta['label'] );
+		$column_meta['name'] = sanitize_key( $column_meta['name'] );
+		if ( ! empty( $column_meta['width'] ) ) {
+			$column_meta['width'] = array_map( 'sanitize_text_field', $column_meta['width'] );
+		}
+	}
+	return $columns_meta;
+}
+
 /*
  * Get post_type columns meta
  */
@@ -419,7 +430,8 @@ function adminify_prepare_post_type_column_meta( $post_type ) {
 	$columns_meta = get_option( '_adminify_admin_columns_meta_' . $post_type, null );
 
 	if ( ! is_null( $columns_meta ) ) {
-		return (array) $columns_meta;
+		$columns_meta = adminify_columns_validation( $columns_meta );
+		return $columns_meta;
 	}
 
 	$columns = adminify_columns_group_to_options( adminify__get_post_type_all_columns( $post_type ) );
@@ -440,6 +452,7 @@ function adminify_prepare_taxonomy_column_meta( $taxonomy ) {
 	$columns_meta = get_option( '_adminify_admin_taxonomy_columns_meta_' . $taxonomy, null );
 
 	if ( ! is_null( $columns_meta ) ) {
+		$columns_meta = adminify_columns_validation( $columns_meta );
 		return (array) $columns_meta;
 	}
 

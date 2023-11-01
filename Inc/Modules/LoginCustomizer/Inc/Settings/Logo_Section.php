@@ -23,8 +23,8 @@ class Logo_Section extends Customize_Model
             'logo_image'        => '',
             'logo_text'         => get_bloginfo( 'name' ),
             'logo_login_url'    => [
-            'url'    => site_url( '/' ),
-            'text'   => get_bloginfo( 'name' ),
+            'url'    => esc_url( site_url( '/' ) ),
+            'text'   => esc_attr( get_bloginfo( 'name' ) ),
             'target' => '_blank',
         ],
             'login_page_title'  => '',
@@ -103,7 +103,7 @@ class Logo_Section extends Customize_Model
             'id'         => 'logo_login_url',
             'type'       => 'link',
             'title'      => 'Logo Link',
-            'default'    => $this->get_default_field( 'logo_login_url' ),
+            'default'    => sanitize_text_field( $this->get_default_field( 'logo_login_url' ) ),
             'dependency' => [ [ 'show_logo|logo_settings', '==|!=', 'true|none' ] ],
         ];
         $logo_settings[] = [

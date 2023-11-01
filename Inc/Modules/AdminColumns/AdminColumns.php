@@ -203,11 +203,13 @@ class AdminColumns {
 
 		foreach ( $post_types as $post_type ) {
 			$display_columns = empty( $post_type['display_columns'] ) ? [] : $post_type['display_columns'];
+			$display_columns = adminify_columns_validation( $display_columns );
 			update_option( '_adminify_admin_columns_meta_' . esc_attr( $post_type['name'] ), $display_columns );
 		}
-
+		
 		foreach ( $taxonomies as $taxonomy ) {
 			$display_columns = empty( $taxonomy['display_columns'] ) ? [] : $taxonomy['display_columns'];
+			$display_columns = adminify_columns_validation( $display_columns );
 			update_option( '_adminify_admin_taxonomy_columns_meta_' . esc_attr( $taxonomy['name'] ), $display_columns );
 		}
 

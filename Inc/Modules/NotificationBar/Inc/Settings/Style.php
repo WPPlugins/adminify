@@ -23,6 +23,7 @@ class Style extends Notification_Customize {
 			'text_color'     => '#fff',
 			'btn_color'      => '#d35400',
 			'btn_text_color' => '#fff',
+			'link_bg_color'  => '',
 			'link_color'     => '#009fdd',
 		];
 	}
@@ -85,7 +86,7 @@ class Style extends Notification_Customize {
 			'type'    => 'color',
 			'title'   => __( 'Learn More BG Color', 'adminify' ),
 			'class'   => 'wp-adminify-cs',
-			'default' => $this->get_default_field( 'link_color' ),
+			'default' => $this->get_default_field( 'link_bg_color' ),
 		];
 
 		$style_fields[] = [

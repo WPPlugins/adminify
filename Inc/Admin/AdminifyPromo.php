@@ -67,11 +67,11 @@ class AdminifyPromo
              */
             '<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some updates..', 'adminify' ) . '</span></h3><br>',
             // %3$s
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor - Export/Import menu editor settings updated </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> For Network Admin - unnecessary Admin menu showing issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WP Adminify Options Export and Import issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> CSS issue with "Sassy Social Share" & "Dokan" plugin issue fixed </span><br>', 'adminify' ),
-            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Option Settings > Yoast SEO< Duplicate Post, Contact Form 7 Dark Mode color issue fixed </span><br>', 'adminify' )
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Updated Freemius SDK to the latest version </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Security Updates </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Rafflepress plugin support given </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WordPress v6.3 compatibility checked </span><br>', 'adminify' ),
+            __( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Notification Customization Settings updated </span><br>', 'adminify' )
         );
         printf( wp_kses_post( '<div data-dismissible="wp-adminify-update-notice-forever" id="wp-adminify-notice-forever" class="wp-adminify-notice updated notice notice-success is-dismissible"><p>%1$s</p></div>' ), wp_kses_post( $jltwp_adminify_changelog_message ) );
     }
@@ -131,7 +131,7 @@ class AdminifyPromo
         ?> </h4>
 		<h3>
 			<?php 
-        echo  sprintf( esc_html__( '%1$1s <span>%2$2s</span>', 'adminify' ), esc_html__( 'WP Adminify', 'adminify' ), esc_html__( 'Pro', 'adminify' ) ) ;
+        echo  sprintf( __( '%1$1s <span>%2$2s</span>', 'adminify' ), esc_html__( 'WP Adminify', 'adminify' ), esc_html__( 'Pro', 'adminify' ) ) ;
         ?>
 		</h3>
 
@@ -179,9 +179,6 @@ class AdminifyPromo
         ?>
 						<a href="https://wpadminify.com/pricing?utm_source=WPDashboard&utm_medium=users&utm_campaign=promo" class="button adminify-sure-do-btn is-warning mt-4 upgrade-btn pt-1 pb-1 pr-4 pl-4 upgrade-button"><?php 
         echo  esc_html__( 'Upgrade to Pro', 'adminify' ) ;
-        ?>
-							&nbsp;<?php 
-        echo  Utils::wp_kses_custom( $this->jltwp_adminify_crown_icon() ) ;
         ?>
 						</a>
 					</div>

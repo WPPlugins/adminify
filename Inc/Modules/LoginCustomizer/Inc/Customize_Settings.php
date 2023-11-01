@@ -32,8 +32,9 @@ if ( ! class_exists( 'Customize_Settings' ) ) {
 
 			// this should be first so the default values get stored
 			$this->login_customizer_options();
-
-			parent::__construct( (array) get_option( $this->prefix ) );
+			$options = (array) get_option( $this->prefix );
+			// $options = $this->validation_options( $options );
+			parent::__construct( $options );
 		}
 
 		protected function get_defaults() {

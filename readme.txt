@@ -1,10 +1,10 @@
-=== WP Adminify - Custom Login, Admin Dashboard, Admin Columns | White Label | Media Library Folders ===
+=== WP Adminify - WordPress Dashboard Customization | Custom Login | Admin Columns | Dashboard Widget | Media Library Folders ===
 Contributors: jwthemeltd, litonice13, masteraddons
-Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, Admin login
+Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, custom login page
 Requires at least: 4.0
-Tested up to: 6.2.2
+Tested up to: 6.3
 Requires PHP: 5.3
-Stable tag: 3.1.5
+Stable tag: 3.1.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,14 +13,21 @@ Customize admin dashboard or admin panel, admin Pages and admin login URL. Also 
 
 == Description ==
 
-[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 20+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more. It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
+[youtube https://www.youtube.com/watch?v=6WWFTOk6xVo]
+
+[WP Adminify](https://wpadminify.com/) enhances the [WordPress Dashboard Customization](https://wpadminify.com/wordpress-dashboard-customization/) journey. It comes with 20+ modules, such as Media Folder, Login Customizer, Menu Editor, Admin Columns, Activity Logs, Disable Admin Notice, WordPress White Label, Admin Page, Google Pagespeed Insights, Custom CSS/JS, and many more.
+
+It can be your best choice because of its Multiple Dashboard UI Templates and lightweight size (4MB).
 
 
 >[Live Demo](https://demo.wpadminify.com/) | [Docs](https://wpadminify.com/docs) | [Support](https://wpadminify.com/support/) | [Request Feature](https://wpadminify.com/contact/) | [Upgrade Pro](https://wpadminify.com/pricing/)
 
-[youtube https://www.youtube.com/watch?v=6WWFTOk6xVo]
 
-WP Adminify comes with some pre-built Template for your Dashboard. With a single click, you can change the entire color scheme of your WordPress Admin area. It has a perfect setup wizard, where you can enable or disable all necessary modules, define your website's logo, and more.
+WP Adminify comes with some pre-built Template for your Dashboard. With a single click, you can change the entire color scheme of your WordPress Admin area.
+
+It has a perfect setup wizard, where you can enable or disable all necessary modules, define your website's logo, and more.
+
+[youtube https://www.youtube.com/watch?v=tFALOaWguIQ&t=56s]
 
 ***Some modules to customize WordPress Dashboard by WP Adminify***
 
@@ -333,7 +340,7 @@ Rate us on [WordPress Forum](https://wordpress.org/support/plugin/adminify/revie
 
 == ✋Want More - ==
 
-If you like our Master Addons plugin then why not check some other plugins that developed by us:
+If you like our WP Adminify plugin then why not check some other plugins that developed by us:
 
 🚀 [Master Addons:](https://wordpress.org/plugins/master-addons/) - One of the best Elementor Addon plugin that packed with 70+ elements and extensions. You will get all essential elements to design any type Website.
 
@@ -385,6 +392,12 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.1.6 (7-08-2023) =
+* Fixed: Security issues Updated
+* Updated: Network admin support given for Memory Usage Dashboard widget
+* Added: Rafflepress plugin support given
+
+
 = 3.1.5 (18-07-2023) =
 * Fixed: Menu Editor - Export/Import menu editor settings updated.
 * Updated: For Network Admin - unnecessary Admin menu showing issue fixed

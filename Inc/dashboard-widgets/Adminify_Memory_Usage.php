@@ -25,6 +25,7 @@ class Adminify_Memory_Usage {
 
 	public function __construct() {
 		add_action( 'wp_dashboard_setup', [ $this, 'jltwp_adminify_memory_usage_widget' ] );
+		add_action( 'wp_network_dashboard_setup', [ $this, 'jltwp_adminify_memory_usage_widget' ] );
 		// add_action( 'admin_enqueue_scripts', array( $this, 'jltwp_adminify_memory_usage_admin_css' ) );
 	}
 
