@@ -5,7 +5,7 @@
  * Description: Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Completely WordPress White Label, Professional & Clean UI, Analytics, Charts, Menu UI, Light & Dark Mode, Menu Editor, Google Pagespeed Insights, Multisite Support and many more to get amazed.
  * Plugin URI: https://wpadminify.com
  * Author: Jewel Theme
- * Version: 3.1.6
+ * Version: 3.1.7
  * Author URI: https://wpadminify.com
  * License:     GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
@@ -33,6 +33,9 @@ if ( !defined( 'WP_ADMINIFY_VER' ) ) {
 }
 if ( !defined( 'WP_ADMINIFY_FILE' ) ) {
     define( 'WP_ADMINIFY_FILE', __FILE__ );
+}
+if ( !defined( 'WP_ADMINIFY_SLUG' ) ) {
+    define( 'WP_ADMINIFY_SLUG', dirname( plugin_basename( __FILE__ ) ) );
 }
 if ( !defined( 'WP_ADMINIFY_BASE' ) ) {
     define( 'WP_ADMINIFY_BASE', plugin_basename( __FILE__ ) );
@@ -67,60 +70,56 @@ if ( !defined( 'WP_ADMINIFY_URI' ) ) {
 
 if ( function_exists( 'jltwp_adminify' ) ) {
     jltwp_adminify()->set_basename( false, __FILE__ );
-} else {
-    
-    if ( !function_exists( 'jltwp_adminify' ) ) {
-        // Create a helper function for easy SDK access.
-        function jltwp_adminify()
-        {
-            global  $jltwp_adminify ;
-            
-            if ( !isset( $jltwp_adminify ) ) {
-                // Activate multisite network integration.
-                if ( !defined( 'WP_FS__PRODUCT_7829_MULTISITE' ) ) {
-                    define( 'WP_FS__PRODUCT_7829_MULTISITE', true );
-                }
-                // Include Freemius SDK.
-                require_once dirname( __FILE__ ) . '/lib/freemius/start.php';
-                $jltwp_adminify = fs_dynamic_init( array(
-                    'id'              => '7829',
-                    'slug'            => 'adminify',
-                    'premium_slug'    => 'adminify-pro',
-                    'type'            => 'plugin',
-                    'public_key'      => 'pk_a0ea61beae7126eb845f7e58a03e5',
-                    'premium_suffix'  => 'Pro',
-                    'has_affiliation' => 'all',
-                    'has_addons'      => false,
-                    'has_paid_plans'  => true,
-                    'menu'            => array(
-                    'slug'       => 'wp-adminify-settings',
-                    'first-path' => 'admin.php?page=wp-adminify-settings',
-                    'account'    => true,
-                    'support'    => true,
-                    'network'    => true,
-                ),
-                    'is_live'         => true,
-                    'is_premium'      => false,
-                ) );
+} elseif ( !function_exists( 'jltwp_adminify' ) ) {
+    // Create a helper function for easy SDK access.
+    function jltwp_adminify()
+    {
+        global  $jltwp_adminify ;
+        
+        if ( !isset( $jltwp_adminify ) ) {
+            // Activate multisite network integration.
+            if ( !defined( 'WP_FS__PRODUCT_7829_MULTISITE' ) ) {
+                define( 'WP_FS__PRODUCT_7829_MULTISITE', true );
             }
-            
-            return $jltwp_adminify;
+            // Include Freemius SDK.
+            require_once __DIR__ . '/Libs/freemius/start.php';
+            $jltwp_adminify = fs_dynamic_init( array(
+                'id'              => '7829',
+                'slug'            => 'adminify',
+                'premium_slug'    => 'adminify-pro',
+                'type'            => 'plugin',
+                'public_key'      => 'pk_a0ea61beae7126eb845f7e58a03e5',
+                'premium_suffix'  => 'Pro',
+                'has_affiliation' => 'all',
+                'has_addons'      => false,
+                'has_paid_plans'  => true,
+                'menu'            => array(
+                'slug'       => 'wp-adminify-settings',
+                'first-path' => 'admin.php?page=wp-adminify-settings',
+                'account'    => true,
+                'support'    => true,
+                'network'    => true,
+            ),
+                'is_live'         => true,
+                'is_premium'      => false,
+            ) );
         }
         
-        // Init Freemius.
-        jltwp_adminify();
-        // Signal that SDK was initiated.
-        do_action( 'jltwp_adminify_loaded' );
+        return $jltwp_adminify;
     }
-
+    
+    // Init Freemius.
+    jltwp_adminify();
+    // Signal that SDK was initiated.
+    do_action( 'jltwp_adminify_loaded' );
 }
 
 
 if ( !class_exists( '\\WPAdminify\\WP_Adminify' ) ) {
     // Autoload
-    require_once dirname( __FILE__ ) . '/vendor/autoload.php';
+    require_once __DIR__ . '/vendor/autoload.php';
     // Instantiate WP Adminify Class
-    require_once dirname( __FILE__ ) . '/class-wp-adminify.php';
+    require_once __DIR__ . '/class-wp-adminify.php';
 }
 
 // Activation and Deactivation hooks

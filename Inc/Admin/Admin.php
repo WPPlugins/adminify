@@ -68,7 +68,6 @@ if ( ! class_exists( 'Admin' ) ) {
 
 			// Version Rollback
 			Adminify_Rollback::get_instance();
-			AdminifyPromo::get_instance();
 		}
 
 
@@ -109,7 +108,7 @@ if ( ! class_exists( 'Admin' ) ) {
 					'options-permalink',
 				]
 			) ) {
-				echo Utils::wp_kses_custom( '<style>#wpbody-content .wrap h1,#wpbody-content .wrap h1.wp-heading-inline{display:none;}</style>' );
+				echo '<style>#wpbody-content .wrap > h1,#wpbody-content .wrap > h1.wp-heading-inline{display:none;}</style>';
 			}
 		}
 

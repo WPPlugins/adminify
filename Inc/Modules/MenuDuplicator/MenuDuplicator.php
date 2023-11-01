@@ -215,7 +215,7 @@ class MenuDuplicator {
 					};
 
 					$.post(ajaxurl, form_data, function(menuMarkup) {
-						console.log($(menuMarkup));
+						// console.log($(menuMarkup));
 
 						var newElement = $(menuMarkup);
 

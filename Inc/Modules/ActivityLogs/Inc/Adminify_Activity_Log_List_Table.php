@@ -527,12 +527,12 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table {
 					' . $this->_get_where_by_role()
 		);
 
-		$items_orderby = filter_input( INPUT_GET, 'orderby', FILTER_SANITIZE_STRING );
+		$items_orderby = sanitize_key( $_REQUEST['orderby'] );
 		if ( empty( $items_orderby ) ) {
 			$items_orderby = 'log_time'; // Sort by time by default.
 		}
 
-		$items_order = strtoupper( sanitize_text_field( wp_unslash( $_REQUEST['order'] ) ) );
+		$items_order = strtoupper( sanitize_key( $_REQUEST['order'] ) );
 		if ( empty( $items_order ) || ! in_array( $items_order, [ 'DESC', 'ASC' ] ) ) {
 			$items_order = 'DESC'; // Descending order by default.
 		}

@@ -14,8 +14,8 @@ class Assets extends AdminSettingsModel
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get();
-        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 100 );
-        add_action( 'wp_enqueue_scripts', [ $this, 'jltwp_adminify_enqueue_scripts' ], 100 );
+        add_action( 'admin_enqueue_scripts', array( $this, 'jltwp_adminify_admin_scripts' ), 100 );
+        add_action( 'wp_enqueue_scripts', array( $this, 'jltwp_adminify_enqueue_scripts' ), 100 );
     }
     
     // Google Fonts
@@ -110,35 +110,35 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify-circle-menu',
             WP_ADMINIFY_ASSETS . 'vendors/circle-menu/jQuery.circleMenu.js',
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             false
         );
         wp_register_script(
             'wp-adminify-tokenize2',
             WP_ADMINIFY_ASSETS . 'vendors/tokenize/tokenize2.min.js',
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             false
         );
         wp_register_script(
             'wp-adminify-admin',
             WP_ADMINIFY_ASSETS . 'js/wp-adminify.js',
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             true
         );
         wp_register_script(
             'wp-adminify-menu-editor',
             WP_ADMINIFY_ASSETS . 'js/wp-adminify-menu-editor.js',
-            [ 'jquery', 'jquery-ui-sortable', 'wp-adminify-icon-picker' ],
+            array( 'jquery', 'jquery-ui-sortable', 'wp-adminify-icon-picker' ),
             WP_ADMINIFY_VER,
             true
         );
         wp_register_script(
             'wp-adminify-realtime-server',
             WP_ADMINIFY_ASSETS . 'js/adminify-realtime-server.js',
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             true
         );
@@ -159,7 +159,7 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify-icon-picker',
             WP_ADMINIFY_ASSETS . 'vendors/adminify-icon-picker/js/adminify-icon-picker.js',
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             true
         );
@@ -167,14 +167,14 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify-vue-manifest',
             WP_ADMINIFY_ASSETS . 'admin/js/manifest.js',
-            [],
+            array(),
             WP_ADMINIFY_VER,
             true
         );
         wp_register_script(
             'wp-adminify-vue-vendors',
             WP_ADMINIFY_ASSETS . 'admin/js/vendor' . Utils::assets_ext( '.js' ),
-            [ 'wp-adminify-vue-manifest' ],
+            array( 'wp-adminify-vue-manifest' ),
             WP_ADMINIFY_VER,
             true
         );
@@ -182,13 +182,13 @@ class Assets extends AdminSettingsModel
         wp_enqueue_style(
             'wp-adminify-admin-columns',
             WP_ADMINIFY_ASSETS . 'admin/css/wp-adminify--admin-columns' . Utils::assets_ext( '.css' ),
-            [ 'wp-adminify-themify-icons' ],
+            array( 'wp-adminify-themify-icons' ),
             WP_ADMINIFY_VER
         );
         wp_register_script(
             'wp-adminify-admin-columns',
             WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify--admin-columns' . Utils::assets_ext( '.js' ),
-            [ 'jquery', 'wp-adminify-vue-vendors' ],
+            array( 'jquery', 'wp-adminify-vue-vendors' ),
             WP_ADMINIFY_VER,
             true
         );
@@ -196,7 +196,7 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify--page-speed',
             WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify--page-speed' . Utils::assets_ext( '.js' ),
-            [ 'jquery', 'wp-adminify-vue-vendors' ],
+            array( 'jquery', 'wp-adminify-vue-vendors' ),
             WP_ADMINIFY_VER,
             true
         );
@@ -204,12 +204,12 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify--folder',
             WP_ADMINIFY_ASSETS . 'admin/js/wp-adminify--folder' . Utils::assets_ext( '.js' ),
-            [
+            array(
             'jquery',
             'jquery-ui-droppable',
             'jquery-ui-draggable',
             'wp-adminify-vue-vendors'
-        ],
+        ),
             WP_ADMINIFY_VER,
             true
         );
@@ -238,7 +238,7 @@ class Assets extends AdminSettingsModel
                 wp_enqueue_style(
                     'adminify-fa',
                     'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome' . Utils::assets_ext( '.css' ),
-                    [],
+                    array(),
                     '4.7.0',
                     'all'
                 );
@@ -246,14 +246,14 @@ class Assets extends AdminSettingsModel
                 wp_enqueue_style(
                     'adminify-fa5',
                     'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all' . Utils::assets_ext( '.css' ),
-                    [],
+                    array(),
                     '5.15.5',
                     'all'
                 );
                 wp_enqueue_style(
                     'adminify-fa5-v4-shims',
                     'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims' . Utils::assets_ext( '.css' ),
-                    [],
+                    array(),
                     '5.15.5',
                     'all'
                 );
@@ -265,6 +265,18 @@ class Assets extends AdminSettingsModel
             // Admin Notice Dismiss
             $this->jltwp_adminify_admin_script();
         }
+        // JS Files .
+        wp_enqueue_script(
+            'wp-adminify-admin-common',
+            WP_ADMINIFY_ASSETS . 'js/wp-adminify-admin.js',
+            array( 'jquery' ),
+            WP_ADMINIFY_VER,
+            true
+        );
+        wp_localize_script( 'wp-adminify-admin-common', 'WP_ADMINIFYCORE', array(
+            'admin_ajax'        => admin_url( 'admin-ajax.php' ),
+            'recommended_nonce' => wp_create_nonce( 'jltwp_adminify_recommended_nonce' ),
+        ) );
     }
     
     // WP Adminify Options Page Style
@@ -301,14 +313,14 @@ class Assets extends AdminSettingsModel
         wp_register_script(
             'wp-adminify-vegas',
             WP_ADMINIFY_ASSETS . 'vendors/vegas/vegas' . Utils::assets_ext( '.js' ),
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             true
         );
         wp_register_script(
             'wp-adminify-vidim',
             WP_ADMINIFY_ASSETS . 'vendors/vidim/vidim' . Utils::assets_ext( '.js' ),
-            [ 'jquery' ],
+            array( 'jquery' ),
             WP_ADMINIFY_VER,
             true
         );

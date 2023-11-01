@@ -15,13 +15,14 @@ class ComposerStaticInit8744fc635bac09f8831ffa55e80f863b
         'ca167cab93ff3cf6fc874acdbd9b748e' => __DIR__ . '/../..' . '/Inc/Modules/NotificationBar/Inc/add-sections.php',
         '2b8b4231b9882a18a3129cf1965dc77c' => __DIR__ . '/../..' . '/Inc/Modules/LoginCustomizer/Inc/add-sections.php',
         'a91098cfdcbdbd8da19916d7128d1585' => __DIR__ . '/../..' . '/Inc/Modules/AdminColumns/AdminColumnsData.php',
-        'e14e1f34e7f1db83f96fda0e25790dee' => __DIR__ . '/../..' . '/lib/adminify-framework/adminify-framework.php',
+        'b80a3f2556466ffcb988444a89b6f4c8' => __DIR__ . '/../..' . '/Libs/adminify-framework/adminify-framework.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'W' => 
         array (
             'WPAdminify\\Pro\\' => 15,
+            'WPAdminify\\Libs\\' => 16,
             'WPAdminify\\Inc\\Modules\\' => 23,
             'WPAdminify\\Inc\\DashboardWidgets\\' => 32,
             'WPAdminify\\Inc\\Classes\\' => 23,
@@ -35,6 +36,10 @@ class ComposerStaticInit8744fc635bac09f8831ffa55e80f863b
         'WPAdminify\\Pro\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Pro',
+        ),
+        'WPAdminify\\Libs\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Libs',
         ),
         'WPAdminify\\Inc\\Modules\\' => 
         array (

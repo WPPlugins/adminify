@@ -39,10 +39,12 @@ class ServerInfo {
 				$cmd   = '/proc/stat';
 				$lines = [];
 				$fh    = fopen( $cmd, 'r' );
-				while ( $line = fgets( $fh ) ) {
-					$lines[] = $line;
+				if ($fh) {
+					while ( $line = fgets( $fh ) ) {
+						$lines[] = $line;
+					}
+					fclose( $fh );
 				}
-				fclose( $fh );
 				foreach ( $lines as $line ) {
 					$ma = [];
 					if ( ! preg_match( '/^cpu  (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)$/', $line, $ma ) ) {
@@ -273,18 +275,19 @@ class ServerInfo {
 		// Linux server
 		if ( $os == 'Linux' ) {
 			$fh = fopen( '/proc/meminfo', 'r' );
-			while ( $line = fgets( $fh ) ) {
-				$pieces = [];
-				if ( preg_match( '/^MemTotal:\s+(\d+)\skB$/', $line, $pieces ) ) {
-					$result = $pieces[1];
-					// KB to Bytes
-					$result = round( $result / 1024 / 1024, 2 );
-					break;
+			if ($fh) {
+				while ( $line = fgets( $fh ) ) {
+					$pieces = [];
+					if ( preg_match( '/^MemTotal:\s+(\d+)\skB$/', $line, $pieces ) ) {
+						$result = $pieces[1];
+						// KB to Bytes
+						$result = round( $result / 1024 / 1024, 2 );
+						break;
+					}
 				}
+				fclose( $fh );
+				return $result;
 			}
-			fclose( $fh );
-
-			return $result;
 		}
 
 		return 'N/A';
@@ -305,17 +308,19 @@ class ServerInfo {
 		// Linux server
 		if ( $os == 'Linux' ) {
 			$fh = fopen( '/proc/meminfo', 'r' );
-			while ( $line = fgets( $fh ) ) {
-				$pieces = [];
-				if ( preg_match( '/^MemFree:\s+(\d+)\skB$/', $line, $pieces ) ) {
-					// KB to Bytes
-					$result = round( $pieces[1] / 1024 / 1024, 2 );
-					break;
+			if ($fh) {
+				while ( $line = fgets( $fh ) ) {
+					$pieces = [];
+					if ( preg_match( '/^MemFree:\s+(\d+)\skB$/', $line, $pieces ) ) {
+						// KB to Bytes
+						$result = round( $pieces[1] / 1024 / 1024, 2 );
+						break;
+					}
 				}
-			}
-			fclose( $fh );
+				fclose( $fh );
 
-			return $result;
+				return $result;
+			}
 		}
 
 		return 'N/A';

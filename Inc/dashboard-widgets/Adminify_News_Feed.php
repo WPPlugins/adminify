@@ -87,7 +87,7 @@ class Adminify_News_Feed {
 		echo '<div class="wp-adminify-news-feed-posts">';
 		wp_widget_rss_output(
 			[
-				'url'          => 'https://jeweltheme.com/feed',
+				'url'          => 'https://jeweltheme.com/feed.xml',
 				'title'        => esc_html__( 'Jewel Theme News & Updates', 'adminify' ),
 				'items'        => 5,
 				'show_summary' => 0,

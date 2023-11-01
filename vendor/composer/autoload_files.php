@@ -14,5 +14,5 @@ return array(
     'ca167cab93ff3cf6fc874acdbd9b748e' => $baseDir . '/Inc/Modules/NotificationBar/Inc/add-sections.php',
     '2b8b4231b9882a18a3129cf1965dc77c' => $baseDir . '/Inc/Modules/LoginCustomizer/Inc/add-sections.php',
     'a91098cfdcbdbd8da19916d7128d1585' => $baseDir . '/Inc/Modules/AdminColumns/AdminColumnsData.php',
-    'e14e1f34e7f1db83f96fda0e25790dee' => $baseDir . '/lib/adminify-framework/adminify-framework.php',
+    'b80a3f2556466ffcb988444a89b6f4c8' => $baseDir . '/Libs/adminify-framework/adminify-framework.php',
 );

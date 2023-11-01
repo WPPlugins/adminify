@@ -101,6 +101,16 @@ class ThirdPartyCompatibility
                 }
             </style>' ;
         }
+        if ( Utils::is_plugin_active( 'wpforms-lite/wpforms.php' ) ) {
+            if ( Utils::jltwp_adminify_currentpage_id( 'dashboard' ) ) {
+                wp_enqueue_style(
+                    'wpforms-full',
+                    WPFORMS_PLUGIN_URL . 'assets/css/frontend/classic/wpforms-full.css',
+                    [],
+                    WPFORMS_VERSION
+                );
+            }
+        }
         if ( Utils::is_plugin_active( 'classic-editor/classic-editor.php' ) ) {
             echo  '<style>
                 #ed_toolbar{

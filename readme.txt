@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, custom login page
 Requires at least: 4.0
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 5.3
-Stable tag: 3.1.6
+Stable tag: 3.1.7
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,6 +392,23 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.1.8 (01-11-2023) =
+* Updated: Support Forum URL Updated
+* Updated: Notification system updated and
+* Updated: Dashboard Widgets supports for WP Forms
+* Updated: Dashboard Welcome Widgets close button not working issue fixed
+* Updated: Dashboard Welcome Widgets - Kadence Theme supports given
+* Updated: Completely revamped Dashboard Welcome Widget
+* Updated: Added Panel Height option for Dashbaord Welcome Widget
+
+
+= 3.1.7 (7-08-2023) =
+* Fixed: Gravity Forms broken style updated
+* Fixed: Gravity Forms not working with Admin Notices issue fixed
+* Updated: Admin Columns Checkbox switcher style updated
+* Updated: Admin Columns Select2 Search field updated
+* Updated: WooCommerce Product page long scroll issue fixed
+
 = 3.1.6 (7-08-2023) =
 * Fixed: Security issues Updated
 * Updated: Network admin support given for Memory Usage Dashboard widget

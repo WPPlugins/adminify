@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'WPAdminify\\Pro\\' => array($baseDir . '/Pro'),
+    'WPAdminify\\Libs\\' => array($baseDir . '/Libs'),
     'WPAdminify\\Inc\\Modules\\' => array($baseDir . '/Inc/Modules'),
     'WPAdminify\\Inc\\DashboardWidgets\\' => array($baseDir . '/Inc/dashboard-widgets'),
     'WPAdminify\\Inc\\Classes\\' => array($baseDir . '/Inc/classes'),

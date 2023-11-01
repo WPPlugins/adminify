@@ -76,6 +76,7 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'enable_custom_welcome_dash_widget' => false,
                 'widget_template_type'              => 'specific_page',
                 'custom_page'                       => '',
+                'panel_height'                      => 600,
                 'elementor_section_id'              => '',
                 'elementor_widget_id'               => '',
                 'elementor_template_id'             => '',
@@ -167,6 +168,20 @@ if ( !class_exists( 'DashboardWidget_Setttings' ) ) {
                 'options'     => 'pages',
                 'default'     => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['custom_page'],
                 'dependency'  => [
+                'widget_template_type|enable_custom_welcome_dash_widget',
+                '==|==',
+                'specific_page|true',
+                true
+            ],
+            ];
+            $welcome_widget_fields[] = [
+                'id'         => 'panel_height',
+                'type'       => 'number',
+                'title'      => __( 'Panel Height', 'adminify' ),
+                'unit'       => 'px',
+                'default'    => 100,
+                'default'    => $this->get_default_field( 'dashboard_widget_types' )['welcome_dash_widget']['panel_height'],
+                'dependency' => [
                 'widget_template_type|enable_custom_welcome_dash_widget',
                 '==|==',
                 'specific_page|true',

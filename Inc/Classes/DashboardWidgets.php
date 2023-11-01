@@ -82,6 +82,7 @@ class DashboardWidgets extends AdminSettingsModel
             
             if ( $value != strip_tags( html_entity_decode( $value ) ) ) {
                 $dom->loadHTML( html_entity_decode( $value ) );
+                libxml_use_internal_errors( true );
                 $value = $dom->getElementsByTagName( 'span' )->item( 0 )->nodeValue;
             }
             

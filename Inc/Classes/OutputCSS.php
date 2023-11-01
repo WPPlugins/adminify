@@ -81,7 +81,7 @@ class OutputCSS extends AdminSettingsModel
         
         if ( $latest_wordpress_version >= '6.2' ) {
             $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .adminify-panel-content { min-height: inherit !important }';
-            $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel-header * { color: #fff !important }';
+            // $jltwp_adminify_output_css .= '.wp-adminify #wpbody-content .welcome-panel-header * { color: #fff !important }';
         }
         
         if ( $latest_wordpress_version >= '5.0' && $latest_wordpress_version <= '5.8.4' ) {

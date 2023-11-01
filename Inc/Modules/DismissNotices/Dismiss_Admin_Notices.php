@@ -257,7 +257,6 @@ if ( ! class_exists( 'Dismiss_Admin_Notices' ) ) {
 
 		public function show_count() {
 			$this->get_count();
-
 			if ( $this->iNoticesAvoided == 0 ) {
 				return;
 			}
@@ -316,8 +315,8 @@ if ( ! class_exists( 'Dismiss_Admin_Notices' ) ) {
 					<?php
 					$iNew = 0;
 					foreach ( $aStored as $key => $aNotice ) {
-						if ( isset( $aNotice['dismissed'] ) && $aNotice['dismissed'] ) {
-							continue;
+						if ( empty( $aNotice['dismissed'] )) {
+							return;
 						}
 
 						$iNew++;
