@@ -43,6 +43,63 @@ class Helper {
 	}
 
 
+
+	/**
+	 * Check if Gutenberg Block Editor Page
+	 *
+	 * WordPress v5+
+	 *
+	 * @return boolean
+	 */
+	public static function is_block_editor_page()
+	{
+		if (function_exists('is_gutenberg_page') && is_gutenberg_page()) {
+			// The Gutenberg plugin is on.
+			return true;
+		}
+
+		if (!function_exists('get_current_screen')) {
+			require_once ABSPATH . '/wp-admin/includes/screen.php';
+			$current_screen = get_current_screen();
+			// pretty_log('screen', $current_screen);
+			if (function_exists('get_current_screen')) {
+				if (!is_null($current_screen) && $current_screen->is_block_editor()) {
+					// pretty_log('inside editor');
+					// Gutenberg page on 5+.
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+
+	/**
+	 * Classic Editor Page
+	 *
+	 * @return boolean
+	 */
+	public static function is_classic_editor_page()
+	{
+		if (function_exists('get_current_screen')) {
+			$current_screen = get_current_screen();
+			if ($current_screen->base == 'post' && empty($current_screen->is_block_editor)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Check if Elementor Page
+	 *
+	 * @return boolean
+	 */
+	public static function is_elementor_editor_page()
+	{
+		return !empty($_GET['elementor-preview']);
+	}
+
 	/**
 	 * Image sanitization callback.
 	 *

@@ -26,7 +26,7 @@ if ( ! class_exists( 'ADMINIFY_Field_switcher' ) ) {
 			echo '<span class="adminify--on">' . wp_kses_post( $text_on ) . '</span>';
 			echo '<span class="adminify--off">' . wp_kses_post( $text_off ) . '</span>';
 			echo '<span class="adminify--ball"></span>';
-			echo '<input type="hidden" name="' . esc_attr( $this->field_name() ) . '" value="' . wp_kses_post( $this->value ) . '"' . wp_kses_post( $this->field_attributes() ) . ' />';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $this->value ) . '"' . wp_kses_post( $this->field_attributes() ) . ' />';
 			echo '</div>';
 
 			echo ( ! empty( $this->field['label'] ) ) ? '<span class="adminify--label">' . wp_kses_post( $this->field['label'] ) . '</span>' : '';

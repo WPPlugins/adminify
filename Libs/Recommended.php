@@ -345,7 +345,18 @@ if ( ! class_exists( 'Recommended' ) ) {
 					if ( ! wp_verify_nonce( $nonce, 'jltwp_adminify_recommended_nonce' ) ) {
 						wp_send_json_error( array( 'mess' => __( 'Nonce is invalid', 'adminify' ) ) );
 					}
-					$plugin   = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+
+					if ( ( is_multisite() && ! is_network_admin() ) || ! current_user_can( 'install_plugins' ) ) {
+						wp_send_json_error( array( 'mess' => __( 'Invalid access', 'adminify' ) ) );
+					}
+
+					$plugin = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+					$plugin_links = array_values( wp_list_pluck( $this->plugins_list, 'download_link' ) );
+
+					if ( ! in_array( $plugin, $plugin_links ) ) {
+						wp_send_json_error( array( 'mess' => __( 'Invalid plugin', 'adminify' ) ) );
+					}
+
 					$type     = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : 'install';
 					$skin     = new \WP_Ajax_Upgrader_Skin();
 					$upgrader = new \Plugin_Upgrader( $skin );

@@ -37,8 +37,8 @@ if ( ! class_exists( 'Latest_Updates' ) ) {
 
 				'<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html( WP_ADMINIFY_VER ) . '</em></small>' . __( ' has some updates..', 'adminify' ) . '</span></h3><br>', // %3$s
 				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Security issue fixed </span><br>', 'adminify' ),
-				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Updated Freemius SDK to the latest version </span><br>', 'adminify' ),
-				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Dashboard Notices updated </span><br>', 'adminify' ),
+				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Login Customizer - Back to Website link not working issue fixed </span><br>', 'adminify' ),
+				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> SQuirrly SEO - Navigation error issue fixed </span><br>', 'adminify' ),
 				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Dashboard Widget updated </span><br>', 'adminify' ),
 				__( '<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Dashboard Welcome Widgets - close button updated and Kadence Theme supports given </span><br>', 'adminify' )
 			);

@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.4
 Requires PHP: 5.3
-Stable tag: 3.1.7
+Stable tag: 3.1.8
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,7 +392,10 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
-= 3.1.8 (01-11-2023) =
+= 3.1.8 (7-11-2023) =
+* Fixed: Security issue fixed
+* Fixed: Login Customizer - Back to Website link not working issue fixed
+* Fixed: SQuirrly SEO - Navigation error issue fixed
 * Updated: Support Forum URL Updated
 * Updated: Notification system updated and
 * Updated: Dashboard Widgets supports for WP Forms
@@ -402,7 +405,7 @@ Paste on your Local Computer
 * Updated: Added Panel Height option for Dashbaord Welcome Widget
 
 
-= 3.1.7 (7-08-2023) =
+= 3.1.7 (28-10-2023) =
 * Fixed: Gravity Forms broken style updated
 * Fixed: Gravity Forms not working with Admin Notices issue fixed
 * Updated: Admin Columns Checkbox switcher style updated

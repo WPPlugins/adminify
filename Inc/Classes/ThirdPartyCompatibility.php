@@ -23,7 +23,7 @@ class ThirdPartyCompatibility
         add_action( 'init', [ $this, 'register_actions_on_init' ], 0 );
         add_action( 'admin_init', [ $this, 'register_actions_on_admin_init' ], 0 );
         $this->enqueue_scripts();
-        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_reset_theme_conflicts' ], 100 );
+        add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_reset_theme_conflicts' ], 999999 );
     }
     
     public function jltwp_adminify_reset_theme_conflicts()

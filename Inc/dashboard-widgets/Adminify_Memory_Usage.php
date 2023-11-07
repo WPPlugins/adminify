@@ -145,8 +145,8 @@ class Adminify_Memory_Usage {
 
 		// wp-admin and wp-includes folders
 		$folders = [
-			'wp - admin'    => $wpadmin,
-			'wp - includes' => $wpincludes,
+			'wp-admin'    => $wpadmin,
+			'wp-includes' => $wpincludes,
 		];
 
 		foreach ( $folders as $name => $value ) {

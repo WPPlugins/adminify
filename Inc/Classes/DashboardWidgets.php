@@ -80,13 +80,13 @@ class DashboardWidgets extends AdminSettingsModel
         $new_list = [];
         foreach ( $widgets as $key => $value ) {
             
-            if ( $value != strip_tags( html_entity_decode( $value ) ) ) {
-                $dom->loadHTML( html_entity_decode( $value ) );
+            if ( $value != $value ) {
                 libxml_use_internal_errors( true );
+                $dom->loadHTML( $value );
                 $value = $dom->getElementsByTagName( 'span' )->item( 0 )->nodeValue;
             }
             
-            $new_list[$key] = strip_tags( $value );
+            $new_list[$key] = $value;
         }
         return $new_list;
     }
