@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.4
 Requires PHP: 5.3
-Stable tag: 3.1.8
+Stable tag: 3.1.9
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,6 +392,10 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.1.9 (11-11-2023) =
+* Updated: Admin bar Removed from Block Editor Page
+* Updated: SQuirrly SEO meta tags not showing on Admin Bar issue fixed
+
 = 3.1.8 (7-11-2023) =
 * Fixed: Security issue fixed
 * Fixed: Login Customizer - Back to Website link not working issue fixed

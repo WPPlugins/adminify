@@ -1,8 +1,9 @@
 <?php
+
 namespace WPAdminify\Libs;
 
 // No, Direct access Sir !!!
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 
@@ -10,14 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Recommended global class
  */
 
-if ( ! class_exists( 'Recommended' ) ) {
+if (!class_exists('Recommended')) {
 
 	/**
 	 * Recommended Class
 	 *
 	 * Jewel Theme <support@jeweltheme.com>
 	 */
-	class Recommended {
+	class Recommended
+	{
 
 
 		public $menu_items;
@@ -32,16 +34,17 @@ if ( ! class_exists( 'Recommended' ) ) {
 		 * @param integer $menu_order .
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
-		public function __construct( $menu_order = 99 ) {
+		public function __construct($menu_order = 99)
+		{
 			$this->menu_order   = $menu_order;
 			$this->menu_items   = $this->menu_items();
 			$this->plugins_list = $this->plugins_list();
 
 			$this->includes();
 
-			add_action( 'admin_menu', array( $this, 'admin_menu' ), $this->menu_order );
-			add_action( 'wp_ajax_jltwp_adminify_recommended_upgrade_plugin', array( $this, 'jltwp_adminify_recommended_upgrade_plugin' ) );
-			add_action( 'wp_ajax_jltwp_adminify_recommended_activate_plugin', array( $this, 'jltwp_adminify_recommended_activate_plugin' ) );
+			add_action('admin_menu', array($this, 'admin_menu'), $this->menu_order);
+			add_action('wp_ajax_jltwp_adminify_recommended_upgrade_plugin', array($this, 'jltwp_adminify_recommended_upgrade_plugin'));
+			add_action('wp_ajax_jltwp_adminify_recommended_activate_plugin', array($this, 'jltwp_adminify_recommended_activate_plugin'));
 		}
 
 		/**
@@ -49,8 +52,9 @@ if ( ! class_exists( 'Recommended' ) ) {
 		 *
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
-		public function includes() {
-			if ( ! function_exists( 'install_plugin_install_status' ) ) {
+		public function includes()
+		{
+			if (!function_exists('install_plugin_install_status')) {
 				require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 			}
 		}
@@ -60,7 +64,8 @@ if ( ! class_exists( 'Recommended' ) ) {
 		 *
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
-		public function menu_items() {
+		public function menu_items()
+		{
 			return array();
 		}
 
@@ -69,52 +74,56 @@ if ( ! class_exists( 'Recommended' ) ) {
 		 *
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
-		public function plugins_list() {
+		public function plugins_list()
+		{
 			return array();
 		}
 
 		/**
 		 * Admin submenu
 		 */
-		public function admin_menu() {
+		public function admin_menu()
+		{
 		}
 
 		/**
 		 * Render recommended plugins body
 		 */
-		public function render_recommended_plugins() {
-			?>
+		public function render_recommended_plugins()
+		{
+?>
 			<div class='wp-adminify-recommended-wrapper'>
 				<?php $this->header(); ?>
 				<?php $this->body(); ?>
 			</div>
-			<?php
+		<?php
 		}
 
 		/**
 		 * Header
 		 */
-		public function header() {
-			?>
+		public function header()
+		{
+		?>
 			<div class='wp-adminify-recommended-header'>
 				<div class='wp-adminify-recommended-title'>
 					<h2>
-						<?php echo esc_html__( 'Recommended Plugins', 'adminify' ); ?>
+						<?php echo esc_html__('Recommended Plugins', 'adminify'); ?>
 					</h2>
 				</div>
 				<div class='wp-adminify-recommended-menu'>
 					<div class="wp-filter">
 						<ul class="filter-links">
 							<?php
-								$i = 0;
+							$i = 0;
 
-							foreach ( $this->menu_items as $menu ) {
-								$class = str_replace( ' ', '-', strtolower( $menu['key'] ) );
-								?>
-								<li class="plugin-install-<?php echo esc_attr( $class ); ?>">
-									<a href="#" class="<?php echo esc_attr( 0 === $i ? 'current' : '' ); ?>" data-type="<?php echo esc_attr( $menu['key'] ); ?>"><?php echo esc_html( $menu['label'] ); ?></a>
+							foreach ($this->menu_items as $menu) {
+								$class = str_replace(' ', '-', strtolower($menu['key']));
+							?>
+								<li class="plugin-install-<?php echo esc_attr($class); ?>">
+									<a href="#" class="<?php echo esc_attr(0 === $i ? 'current' : ''); ?>" data-type="<?php echo esc_attr($menu['key']); ?>"><?php echo esc_html($menu['label']); ?></a>
 								</li>
-								<?php
+							<?php
 								++$i;
 							}
 							?>
@@ -123,26 +132,27 @@ if ( ! class_exists( 'Recommended' ) ) {
 						<form class="search-form wp-adminify-search-plugins mr-0" method="get">
 							<input type="hidden" name="tab" value="search">
 							<label class="screen-reader-text" for="search-plugins">
-								<?php echo esc_html__( 'Search Plugins', 'adminify' ); ?>
+								<?php echo esc_html__('Search Plugins', 'adminify'); ?>
 							</label>
-							<input type="search" name="s" id="search-plugins" value="" class="wp-filter-search" placeholder="<?php echo esc_html__( 'Search plugins...', 'adminify' ); ?>">
-							<input type="submit" id="search-submit" class="button hide-if-js" value="<?php echo esc_html__( 'Search Plugins', 'adminify' ); ?>">
+							<input type="search" name="s" id="search-plugins" value="" class="wp-filter-search" placeholder="<?php echo esc_html__('Search plugins...', 'adminify'); ?>">
+							<input type="submit" id="search-submit" class="button hide-if-js" value="<?php echo esc_html__('Search Plugins', 'adminify'); ?>">
 						</form>
 					</div>
 				</div>
 			</div>
-			<?php
+		<?php
 		}
 
 		/**
 		 * Body
 		 */
-		public function body() {
-			?>
+		public function body()
+		{
+		?>
 			<div class="wp-list-table widefat plugin-install">
 				<div id="the-list">
 					<?php
-						$this->plugins();
+					$this->plugins();
 					?>
 				</div>
 			</div>
@@ -152,73 +162,74 @@ if ( ! class_exists( 'Recommended' ) ) {
 		/**
 		 * Body
 		 */
-		public function plugins() {
-			foreach ( $this->plugins_list as $key => $plugin ) {
-				$install_status = \install_plugin_install_status( $plugin );
-				$classes        = implode( ' ', $plugin['type'] );
+		public function plugins()
+		{
+			foreach ($this->plugins_list as $key => $plugin) {
+				$install_status = \install_plugin_install_status($plugin);
+				$classes        = implode(' ', $plugin['type']);
 
 				$more_details = self_admin_url(
-					'plugin-install.php?tab=plugin-information&amp;plugin=' . esc_attr( $plugin['slug'] ) .
+					'plugin-install.php?tab=plugin-information&amp;plugin=' . esc_attr($plugin['slug']) .
 						'&amp;TB_iframe=true&amp;width=600&amp;height=550'
 				);
-				?>
-				<div class="plugin-card plugin-card-<?php echo esc_attr( $key ); ?> <?php echo esc_attr( $classes ); ?>">
+			?>
+				<div class="plugin-card plugin-card-<?php echo esc_attr($key); ?> <?php echo esc_attr($classes); ?>">
 					<div class="plugin-card-top">
 						<div class="name column-name">
 							<h3>
-								<a href="<?php echo esc_url( $more_details ); ?>" class="thickbox open-plugin-details-modal">
-									<?php echo esc_html( $plugin['name'] ); ?>
-									<img src="<?php echo esc_url( $plugin['icon'] ); ?>" class="plugin-icon" alt="">
+								<a href="<?php echo esc_url($more_details); ?>" class="thickbox open-plugin-details-modal">
+									<?php echo esc_html($plugin['name']); ?>
+									<img src="<?php echo esc_url($plugin['icon']); ?>" class="plugin-icon" alt="">
 								</a>
 							</h3>
 						</div>
 						<div class="desc column-description">
-							<p><?php echo wp_kses_post( $plugin['short_description'] ); ?></p>
+							<p><?php echo wp_kses_post($plugin['short_description']); ?></p>
 						</div>
 					</div>
 					<div class="plugin-card-bottom">
 						<div class="column-downloaded">
 							<span class="plugin-status">
 								<?php
-								echo esc_html__( 'Status:', 'adminify' );
+								echo esc_html__('Status:', 'adminify');
 
-								if ( 'install' === $install_status['status'] ) {
-									?>
-									<span class="plugin-status-not-install" data-plugin-url="<?php echo esc_attr( $plugin['download_link'] ); ?>"><?php echo esc_html__( 'No Installed', 'adminify' ); ?></span>
+								if ('install' === $install_status['status']) {
+								?>
+									<span class="plugin-status-not-install" data-plugin-url="<?php echo esc_attr($plugin['download_link']); ?>"><?php echo esc_html__('No Installed', 'adminify'); ?></span>
 									<?php
-								} elseif ( 'update_available' === $install_status['status'] ) {
-									if ( is_plugin_active( $install_status['file'] ) ) {
-										?>
+								} elseif ('update_available' === $install_status['status']) {
+									if (is_plugin_active($install_status['file'])) {
+									?>
 										<span class="plugin-status-active">
-											<?php echo esc_html__( 'Active', 'adminify' ); ?>
+											<?php echo esc_html__('Active', 'adminify'); ?>
 										</span>
-										<?php
+									<?php
 									} else {
-										?>
-										<span class="plugin-status-inactive" data-plugin-file="<?php echo esc_attr( esc_attr( $install_status['file'] ) ); ?>">
-											<?php echo esc_html__( 'Inactive', 'adminify' ); ?>
+									?>
+										<span class="plugin-status-inactive" data-plugin-file="<?php echo esc_attr(esc_attr($install_status['file'])); ?>">
+											<?php echo esc_html__('Inactive', 'adminify'); ?>
 										</span>
-										<?php
+									<?php
 									}
-								} elseif ( ( 'latest_installed' === $install_status['status'] ) || ( 'newer_installed' === $install_status['status'] ) ) {
-									if ( is_plugin_active( $install_status['file'] ) ) {
-										?>
+								} elseif (('latest_installed' === $install_status['status']) || ('newer_installed' === $install_status['status'])) {
+									if (is_plugin_active($install_status['file'])) {
+									?>
 										<span class="plugin-status-active">
-											<?php echo esc_html__( 'Active', 'adminify' ); ?>
+											<?php echo esc_html__('Active', 'adminify'); ?>
 										</span>
-										<?php
-									} elseif ( current_user_can( 'activate_plugin', $install_status['file'] ) ) {
-										?>
-										<span class="plugin-status-inactive" data-plugin-file="<?php echo esc_attr( $install_status['file'] ); ?>">
-											<?php echo esc_html__( 'Inactive', 'adminify' ); ?>
+									<?php
+									} elseif (current_user_can('activate_plugin', $install_status['file'])) {
+									?>
+										<span class="plugin-status-inactive" data-plugin-file="<?php echo esc_attr($install_status['file']); ?>">
+											<?php echo esc_html__('Inactive', 'adminify'); ?>
 										</span>
-										<?php
+									<?php
 									} else {
-										?>
-										<span class="plugin-status-inactive" data-plugin-file="<?php echo esc_attr( $install_status['file'] ); ?>">
-											<?php echo esc_html__( 'Inactive', 'adminify' ); ?>
+									?>
+										<span class="plugin-status-inactive" data-plugin-file="<?php echo esc_attr($install_status['file']); ?>">
+											<?php echo esc_html__('Inactive', 'adminify'); ?>
 										</span>
-										<?php
+								<?php
 									}
 								}
 								?>
@@ -227,45 +238,45 @@ if ( ! class_exists( 'Recommended' ) ) {
 						<div class="column-compatibility">
 							<ul class="plugin-action-buttons mr-0">
 								<?php
-								if ( 'install' === $install_status['status'] ) {
-									?>
+								if ('install' === $install_status['status']) {
+								?>
 									<li class="mr-0">
-										<button class="install-now button button-primary" data-install-url="<?php echo esc_attr( $plugin['download_link'] ); ?>">
-											<?php echo esc_html__( 'Install Now', 'adminify' ); ?>
+										<button class="install-now button button-primary" data-install-url="<?php echo esc_attr($plugin['download_link']); ?>">
+											<?php echo esc_html__('Install Now', 'adminify'); ?>
+										</button>
+									</li>
+								<?php
+								} elseif ('update_available' === $install_status['status']) {
+								?>
+									<li class="mr-0">
+										<button class="update-now button" data-plugin="<?php echo esc_attr($install_status['file']); ?>" data-slug="<?php echo esc_attr($plugin['slug']); ?>" data-update-url="<?php echo esc_attr($install_status['url']); ?>">
+											<?php echo esc_html__('Update Now', 'adminify'); ?>
 										</button>
 									</li>
 									<?php
-								} elseif ( 'update_available' === $install_status['status'] ) {
+								} elseif (('latest_installed' === $install_status['status']) || ('newer_installed' === $install_status['status'])) {
+									if (is_plugin_active($install_status['file'])) {
 									?>
-									<li class="mr-0">
-										<button class="update-now button" data-plugin="<?php echo esc_attr( $install_status['file'] ); ?>" data-slug="<?php echo esc_attr( $plugin['slug'] ); ?>" data-update-url="<?php echo esc_attr( $install_status['url'] ); ?>">
-											<?php echo esc_html__( 'Update Now', 'adminify' ); ?>
-										</button>
-									</li>
-									<?php
-								} elseif ( ( 'latest_installed' === $install_status['status'] ) || ( 'newer_installed' === $install_status['status'] ) ) {
-									if ( is_plugin_active( $install_status['file'] ) ) {
-										?>
 										<li class="mr-0">
 											<button type="button" class="button button-disabled" disabled="disabled">
-												<?php echo esc_html__( 'Activated', 'adminify' ); ?>
+												<?php echo esc_html__('Activated', 'adminify'); ?>
 											</button>
 										</li>
-										<?php
-									} elseif ( current_user_can( 'activate_plugin', $install_status['file'] ) ) {
-										?>
-										<button class="button activate-now" data-plugin-file="<?php echo esc_attr( $install_status['file'] ); ?>">
-											<?php echo esc_html__( 'Activate', 'adminify' ); ?>
+									<?php
+									} elseif (current_user_can('activate_plugin', $install_status['file'])) {
+									?>
+										<button class="button activate-now" data-plugin-file="<?php echo esc_attr($install_status['file']); ?>">
+											<?php echo esc_html__('Activate', 'adminify'); ?>
 										</button>
-										<?php
+									<?php
 									} else {
-										?>
+									?>
 										<li class="mr-0">
 											<button type="button" class="button button-disabled" disabled="disabled">
-												<?php echo esc_html__( 'Installed', 'adminify' ); ?>
+												<?php echo esc_html__('Installed', 'adminify'); ?>
 											</button>
 										</li>
-										<?php
+								<?php
 									}
 								}
 								?>
@@ -273,7 +284,7 @@ if ( ! class_exists( 'Recommended' ) ) {
 						</div>
 					</div>
 				</div>
-				<?php
+<?php
 			}
 		}
 
@@ -282,18 +293,31 @@ if ( ! class_exists( 'Recommended' ) ) {
 		 *
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
-		public function jltwp_adminify_recommended_activate_plugin() {
+		public function jltwp_adminify_recommended_activate_plugin()
+		{
 			try {
-				if ( isset( $_POST['file'] ) ) {
-					$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+				if (isset($_POST['file'])) {
+					$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
 
-					if ( ! wp_verify_nonce( $nonce, 'jltwp_adminify_recommended_nonce' ) ) {
-						wp_send_json_error( array( 'mess' => __( 'Nonce is invalid', 'adminify' ) ) );
+					if (!wp_verify_nonce($nonce, 'jltwp_adminify_recommended_nonce')) {
+						wp_send_json_error(array('mess' => __('Nonce is invalid', 'adminify')));
 					}
-					$file   = sanitize_text_field( wp_unslash( $_POST['file'] ) );
-					$result = activate_plugin( $file );
 
-					if ( is_wp_error( $result ) ) {
+					if ((is_multisite() && !is_network_admin()) || !current_user_can('install_plugins')) {
+						wp_send_json_error(array('mess' => __('Invalid access', 'adminify')));
+					}
+
+					$plugin = sanitize_text_field(wp_unslash($_POST['plugin']));
+					$plugin_links = array_values(wp_list_pluck($this->plugins_list, 'download_link'));
+
+					if (!in_array($plugin, $plugin_links)) {
+						wp_send_json_error(array('mess' => __('Invalid plugin', 'adminify')));
+					}
+
+					$file   = sanitize_text_field(wp_unslash($_POST['file']));
+					$result = activate_plugin($file);
+
+					if (is_wp_error($result)) {
 						wp_send_json_error(
 							array(
 								'mess' => $result->get_error_message(),
@@ -302,23 +326,23 @@ if ( ! class_exists( 'Recommended' ) ) {
 					}
 					wp_send_json_success(
 						array(
-							'mess' => __( 'Activate success', 'adminify' ),
+							'mess' => __('Activate success', 'adminify'),
 						)
 					);
 				}
-			} catch ( \Exception $ex ) {
+			} catch (\Exception $ex) {
 				wp_send_json_error(
 					array(
-						'mess' => __( 'Error exception.', 'adminify' ),
+						'mess' => __('Error exception.', 'adminify'),
 						array(
 							'error' => $ex,
 						),
 					)
 				);
-			} catch ( \Error $ex ) {
+			} catch (\Error $ex) {
 				wp_send_json_error(
 					array(
-						'mess' => __( 'Error.', 'adminify' ),
+						'mess' => __('Error.', 'adminify'),
 						array(
 							'error' => $ex,
 						),
@@ -332,39 +356,40 @@ if ( ! class_exists( 'Recommended' ) ) {
 		 *
 		 * @author Jewel Theme <support@jeweltheme.com>
 		 */
-		public function jltwp_adminify_recommended_upgrade_plugin() {
+		public function jltwp_adminify_recommended_upgrade_plugin()
+		{
 			try {
 				require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 				require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 				require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
 				require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-				if ( isset( $_POST['plugin'] ) ) {
-					$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+				if (isset($_POST['plugin'])) {
+					$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
 
-					if ( ! wp_verify_nonce( $nonce, 'jltwp_adminify_recommended_nonce' ) ) {
-						wp_send_json_error( array( 'mess' => __( 'Nonce is invalid', 'adminify' ) ) );
+					if (!wp_verify_nonce($nonce, 'jltwp_adminify_recommended_nonce')) {
+						wp_send_json_error(array('mess' => __('Nonce is invalid', 'adminify')));
 					}
 
-					if ( ( is_multisite() && ! is_network_admin() ) || ! current_user_can( 'install_plugins' ) ) {
-						wp_send_json_error( array( 'mess' => __( 'Invalid access', 'adminify' ) ) );
+					if ((is_multisite() && !is_network_admin()) || !current_user_can('install_plugins')) {
+						wp_send_json_error(array('mess' => __('Invalid access', 'adminify')));
 					}
 
-					$plugin = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
-					$plugin_links = array_values( wp_list_pluck( $this->plugins_list, 'download_link' ) );
+					$plugin = sanitize_text_field(wp_unslash($_POST['plugin']));
+					$plugin_links = array_values(wp_list_pluck($this->plugins_list, 'download_link'));
 
-					if ( ! in_array( $plugin, $plugin_links ) ) {
-						wp_send_json_error( array( 'mess' => __( 'Invalid plugin', 'adminify' ) ) );
+					if (!in_array($plugin, $plugin_links)) {
+						wp_send_json_error(array('mess' => __('Invalid plugin', 'adminify')));
 					}
 
-					$type     = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : 'install';
+					$type     = isset($_POST['type']) ? sanitize_text_field(wp_unslash($_POST['type'])) : 'install';
 					$skin     = new \WP_Ajax_Upgrader_Skin();
-					$upgrader = new \Plugin_Upgrader( $skin );
+					$upgrader = new \Plugin_Upgrader($skin);
 
-					if ( 'install' === $type ) {
-						$result = $upgrader->install( $plugin );
+					if ('install' === $type) {
+						$result = $upgrader->install($plugin);
 
-						if ( is_wp_error( $result ) ) {
+						if (is_wp_error($result)) {
 							wp_send_json_error(
 								array(
 									'mess' => $result->get_error_message(),
@@ -392,13 +417,13 @@ if ( ! class_exists( 'Recommended' ) ) {
 								'donate_link'       => false,
 							),
 						);
-						$plugin_data = plugins_api( 'plugin_information', $args );
+						$plugin_data = plugins_api('plugin_information', $args);
 
-						if ( $plugin_data && ! is_wp_error( $plugin_data ) ) {
-							$install_status = \install_plugin_install_status( $plugin_data );
-							$active_plugin  = activate_plugin( $install_status['file'] );
+						if ($plugin_data && !is_wp_error($plugin_data)) {
+							$install_status = \install_plugin_install_status($plugin_data);
+							$active_plugin  = activate_plugin($install_status['file']);
 
-							if ( is_wp_error( $active_plugin ) ) {
+							if (is_wp_error($active_plugin)) {
 								wp_send_json_error(
 									array(
 										'mess' => $active_plugin->get_error_message(),
@@ -407,7 +432,7 @@ if ( ! class_exists( 'Recommended' ) ) {
 							} else {
 								wp_send_json_success(
 									array(
-										'mess' => __( 'Install success', 'adminify' ),
+										'mess' => __('Install success', 'adminify'),
 									)
 								);
 							}
@@ -419,39 +444,39 @@ if ( ! class_exists( 'Recommended' ) ) {
 							);
 						}
 					} else {
-						$is_active = is_plugin_active( $plugin );
-						$result    = $upgrader->upgrade( $plugin );
+						$is_active = is_plugin_active($plugin);
+						$result    = $upgrader->upgrade($plugin);
 
-						if ( is_wp_error( $result ) ) {
+						if (is_wp_error($result)) {
 							wp_send_json_error(
 								array(
 									'mess' => $result->get_error_message(),
 								)
 							);
 						} else {
-							activate_plugin( $plugin );
+							activate_plugin($plugin);
 							wp_send_json_success(
 								array(
-									'mess'   => __( 'Update success', 'adminify' ),
+									'mess'   => __('Update success', 'adminify'),
 									'active' => $is_active,
 								)
 							);
 						}
 					}
 				}
-			} catch ( \Exception $ex ) {
+			} catch (\Exception $ex) {
 				wp_send_json_error(
 					array(
-						'mess' => __( 'Error exception.', 'adminify' ),
+						'mess' => __('Error exception.', 'adminify'),
 						array(
 							'error' => $ex,
 						),
 					)
 				);
-			} catch ( \Error $ex ) {
+			} catch (\Error $ex) {
 				wp_send_json_error(
 					array(
-						'mess' => __( 'Error.', 'adminify' ),
+						'mess' => __('Error.', 'adminify'),
 						array(
 							'error' => $ex,
 						),

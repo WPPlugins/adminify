@@ -84,7 +84,7 @@ class AdminBar extends AdminSettingsModel
 					</div>
 				</div>
 			</div>
-				<?php 
+		<?php 
         }
     }
     
@@ -354,7 +354,7 @@ class AdminBar extends AdminSettingsModel
 				</thead>
 				<tbody>
 
-				<?php 
+					<?php 
             foreach ( $foundposts as $item ) {
                 $author_id = $item->post_author;
                 $editurl = get_edit_post_link( $item );
@@ -426,7 +426,7 @@ class AdminBar extends AdminSettingsModel
 								<td>
 								</td>
 							</tr>
-							<?php 
+					<?php 
                 }
             }
             ?>
@@ -480,7 +480,7 @@ class AdminBar extends AdminSettingsModel
 
 
 					<!-- Get Users  -->
-						<?php 
+					<?php 
             foreach ( $all_users as $user ) {
                 if ( strpos( strtolower( $user->user_login ), strtolower( $term ) ) === false ) {
                     continue;
@@ -520,14 +520,14 @@ class AdminBar extends AdminSettingsModel
 								</span>
 							</td>
 						</tr>
-						<?php 
+					<?php 
             }
             ?>
 
 
 
 					<!-- Get Plugins  -->
-						<?php 
+					<?php 
             foreach ( $all_plugins as $plugin ) {
                 if ( strpos( strtolower( $plugin['Name'] ), strtolower( $term ) ) === false ) {
                     continue;
@@ -567,7 +567,7 @@ class AdminBar extends AdminSettingsModel
 								</span>
 							</td>
 						</tr>
-						<?php 
+					<?php 
             }
             ?>
 
@@ -576,7 +576,7 @@ class AdminBar extends AdminSettingsModel
 			</table>
 
 
-				<?php 
+		<?php 
             $output_data = ob_get_clean();
             echo  json_encode( $output_data ) ;
         }
@@ -586,10 +586,14 @@ class AdminBar extends AdminSettingsModel
     
     public function jltwp_adminify_admin_bar_css()
     {
+        $current_screen = get_current_screen();
         $admin_bar_mode = AdminSettings::get_instance()->get();
         $admin_bar_mode = ( !empty($admin_bar_mode['admin_bar_mode']) ? $admin_bar_mode['admin_bar_mode'] : '' );
         $output_css = '';
         $output_css .= '<style type="text/css">';
+        if ( !empty($current_screen->is_block_editor) ) {
+            $output_css .= '.wp-adminify.block-editor-page .interface-interface-skeleton { top: 0 !important; border-top: 0 !important; border-left: 0 !important; }';
+        }
         $admin_bar_container = ( !empty($this->options['admin_bar_container']) ? $this->options['admin_bar_container'] : 'full_container' );
         
         if ( $admin_bar_mode === 'light' ) {
@@ -758,6 +762,19 @@ class AdminBar extends AdminSettingsModel
         if ( !is_admin_bar_showing() ) {
             return false;
         }
+        // Remove Adminbar from Gutenberg Block Editor Page
+        if ( function_exists( 'is_gutenberg_page' ) && is_gutenberg_page() ) {
+            // The Gutenberg plugin is on.
+            return;
+        }
+        
+        if ( function_exists( 'get_current_screen' ) ) {
+            $current_screen = get_current_screen();
+            if ( !empty($current_screen->is_block_editor) ) {
+                return;
+            }
+        }
+        
         global  $wp_admin_bar ;
         if ( empty($wp_admin_bar) ) {
             return false;
@@ -847,7 +864,7 @@ class AdminBar extends AdminSettingsModel
 										</button>
 									</div>
 
-									<?php 
+								<?php 
         }
         
         
@@ -856,15 +873,11 @@ class AdminBar extends AdminSettingsModel
 									<div class="wp-adminify--preview mr-4">
 										<a class="preview-trigger is-clickable" href="<?php 
             echo  esc_url( get_home_url() ) ;
-            ?>"
-										<?php 
+            ?>" <?php 
             if ( !empty($this->options['admin_bar_view_website_window_type']) && $this->options['admin_bar_view_website_window_type'] == 'new_tab' ) {
-                ?>
-											target="_blank"
-										<?php 
+                ?> target="_blank" <?php 
             }
-            ?>
-										>
+            ?>>
 											<i class="dashicons dashicons-visibility"></i>
 										</a>
 									</div>
@@ -1115,17 +1128,17 @@ class AdminBar extends AdminSettingsModel
             
             if ( $on == true ) {
                 ?>
-									<li>
-										<?php 
+										<li>
+											<?php 
                 esc_html_e( 'Hide WP Links', 'adminify' );
                 ?>
-										<label class="admnify-switcher is-pulled-right">
-											<input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
+											<label class="admnify-switcher is-pulled-right">
+												<input type="checkbox" id="hide-wp-links-switcher-btn" <?php 
                 checked( $enable_hide_wp_links, 1 );
                 ?>>
-											<span class="slider round"></span>
-										</label>
-									</li>
+												<span class="slider round"></span>
+											</label>
+										</li>
 									<?php 
             }
             
@@ -1164,7 +1177,7 @@ class AdminBar extends AdminSettingsModel
         ?>
 		</div>
 
-		<?php 
+	<?php 
         $output_wp_admin_bar = ob_get_clean();
         echo  Utils::wp_kses_custom( $output_wp_admin_bar ) ;
     }
@@ -1286,7 +1299,7 @@ class AdminBar extends AdminSettingsModel
 
 		</div>
 
-		<?php 
+<?php 
     }
     
     /* Remove from the administration bar */
