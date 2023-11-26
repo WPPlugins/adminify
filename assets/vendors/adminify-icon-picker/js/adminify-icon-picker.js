@@ -1,12 +1,16 @@
-(function($) {
+(function ($)
+{
 	"use strict";
 
-	function debounce(func, wait, immediate) {
+	function debounce(func, wait, immediate)
+	{
 		var timeout;
-		return function () {
+		return function ()
+		{
 			var context = this,
 				args = arguments;
-			var later = function () {
+			var later = function ()
+			{
 				timeout = null;
 				if (!immediate) func.apply(context, args);
 			};
@@ -22,7 +26,7 @@
 			"": {
 				"prefix": "dashicons dashicons-",
 				"icon-style": "dashicons-dashboard",
-				"list-icon":"dashicons dashicons-dashboard		",
+				"list-icon": "dashicons dashicons-dashboard		",
 				"icons": [
 					"dashicons dashicons-menu",
 					"dashicons dashicons-admin-site",
@@ -268,16 +272,17 @@
 		iconSelector: '.select-icon i'
 	}
 
-	var AI_Icon_Picker = function ( $picker, options ) {
+	var AI_Icon_Picker = function ($picker, options)
+	{
 
 		this.$picker = $picker;
 
-		this.config = $.extend( {}, defaults, options );
+		this.config = $.extend({}, defaults, options);
 
-		if ( ! this.config.valueSelector ) return;
-		if ( ! this.$picker.find( this.config.valueSelector ).length ) return;
+		if (!this.config.valueSelector) return;
+		if (!this.$picker.find(this.config.valueSelector).length) return;
 
-		this.iconLibrary = $.extend( {}, iconLibrary, this.config.iconLibrary );
+		this.iconLibrary = $.extend({}, iconLibrary, this.config.iconLibrary);
 
 		this.addPickerToDom();
 
@@ -285,17 +290,18 @@
 
 	}
 
-	AI_Icon_Picker.prototype.addPickerToDom = function() {
+	AI_Icon_Picker.prototype.addPickerToDom = function ()
+	{
 
-		if ( this.isPickerInDom() ) return;
+		if (this.isPickerInDom()) return;
 
-		$('body').append( '<div class="aim-modal aim-close" id="aim-modal"><div class="aim-modal--content"><div class="aim-modal--header"><div class="aim-modal--header-logo-area"><span class="aim-modal--header-logo-title"><img src="'+ WPAdminifyMenuEditor.icon_picker_logo +'"> WP Adminify Icon Picker</span></div><div class="aim-modal--header-close-btn"><i class="dashicons dashicons-no-alt" title="Close"></i></div></div><div class="aim-modal--body"><div id="aim-modal--sidebar" class="aim-modal--sidebar"><div class="aim-modal--sidebar-tabs"></div></div><div id="aim-modal--icon-preview-wrap" class="aim-modal--icon-preview-wrap"><div class="aim-modal--icon-search"><input name="" value="" placeholder="Filter by name..."><i class="fas fa-search"></i></div><div class="aim-modal--icon-preview-inner"><div id="aim-modal--icon-preview"></div></div></div></div><div class="aim-modal--footer"><button class="aim-insert-icon-button">Insert</button></div></div></div>' );
+		$('body').append('<div class="aim-modal aim-close" id="aim-modal"><div class="aim-modal--content"><div class="aim-modal--header"><div class="aim-modal--header-logo-area"><span class="aim-modal--header-logo-title"><img src="' + WPAdminifyMenuEditor.icon_picker_logo + '"> WP Adminify Icon Picker</span></div><div class="aim-modal--header-close-btn"><i class="dashicons dashicons-no-alt" title="Close"></i></div></div><div class="aim-modal--body"><div id="aim-modal--sidebar" class="aim-modal--sidebar"><div class="aim-modal--sidebar-tabs"></div></div><div id="aim-modal--icon-preview-wrap" class="aim-modal--icon-preview-wrap"><div class="aim-modal--icon-search"><input name="" value="" placeholder="Filter by name..."><i class="fas fa-search"></i></div><div class="aim-modal--icon-preview-inner"><div id="aim-modal--icon-preview"></div></div></div></div><div class="aim-modal--footer"><button class="aim-insert-icon-button">Insert</button></div></div></div>');
 
-		this.$pickerDom 	  = $('body').children( '#aim-modal' );
-		this.$previewDomWrap  = this.$pickerDom.find('.aim-modal--icon-preview-wrap');
-		this.$sidebarTabs 	  = this.$pickerDom.find('.aim-modal--sidebar-tabs');
-		this.$previewWrap 	  = this.$pickerDom.find('#aim-modal--icon-preview');
-		this.$searchInput 	  = this.$pickerDom.find('.aim-modal--icon-search input');
+		this.$pickerDom = $('body').children('#aim-modal');
+		this.$previewDomWrap = this.$pickerDom.find('.aim-modal--icon-preview-wrap');
+		this.$sidebarTabs = this.$pickerDom.find('.aim-modal--sidebar-tabs');
+		this.$previewWrap = this.$pickerDom.find('#aim-modal--icon-preview');
+		this.$searchInput = this.$pickerDom.find('.aim-modal--icon-search input');
 
 		this.sideBarList = [{
 			"title": " all icons",
@@ -307,8 +313,8 @@
 
 		this.setIconAndSidebarList();
 
-		this.$previewWrap.html( this.iconMarkup );
-		this.$sidebarTabs.html( this.sideBarListMarkup() );
+		this.$previewWrap.html(this.iconMarkup);
+		this.$sidebarTabs.html(this.sideBarListMarkup());
 
 		this.customIconSidebarMenu();
 		this.customIconUploader();
@@ -317,45 +323,55 @@
 
 	}
 
-	AI_Icon_Picker.prototype.addPickerEvent = function() {
+	AI_Icon_Picker.prototype.addPickerEvent = function ()
+	{
 
 		var _this = this;
 
-		this.$searchInput.on( 'keyup', debounce(function() {
+		this.$searchInput.on('keyup', debounce(function ()
+		{
 			_this.searchFilterFunc();
-		}, 100) );
+		}, 100));
 
-		this.$sidebarTabs.children().on( 'click', function() {
+		this.$sidebarTabs.children().on('click', function ()
+		{
 			$(this).addClass('aesthetic-active').siblings().removeClass('aesthetic-active');
 			_this.searchFilterFunc();
 			_this.customIconSidebarMenuSettings($(this));
 		});
 
-		this.$previewWrap.children().on( 'click', function() {
+		this.$previewWrap.children().on('click', function ()
+		{
 			$(this).addClass('aesthetic-selected').siblings().removeClass('aesthetic-selected');
 			_this.selected_icon = $(this).find('i').attr('class');
 		});
 
-		this.$pickerDom.find('.aim-insert-icon-button').on('click', function (e) {
-			if ( _this.selected_icon ) {
-				_this.$currentPicker.find( _this.config.valueSelector ).val( _this.selected_icon );
-				if ( Array.isArray(_this.selected_icon) ) {
-					_this.$currentPicker.find( _this.config.iconSelector ).parent('.select-icon').addClass('custom-icon');
-					_this.$currentPicker.find( _this.config.iconSelector ).empty().removeAttr('class').html( '<img src="'+_this.selected_icon[1]+'" />' );
-				}else{
-					_this.$currentPicker.find( _this.config.iconSelector ).parent('.select-icon').removeClass('custom-icon');
-					_this.$currentPicker.find( _this.config.iconSelector ).empty().removeAttr('class').addClass( _this.selected_icon );
+		this.$pickerDom.find('.aim-insert-icon-button').on('click', function (e)
+		{
+			if (_this.selected_icon)
+			{
+				_this.$currentPicker.find(_this.config.valueSelector).val(_this.selected_icon);
+				if (Array.isArray(_this.selected_icon))
+				{
+					_this.$currentPicker.find(_this.config.iconSelector).parent('.select-icon').addClass('custom-icon');
+					_this.$currentPicker.find(_this.config.iconSelector).empty().removeAttr('class').html('<img src="' + _this.selected_icon[1] + '" />');
+				} else
+				{
+					_this.$currentPicker.find(_this.config.iconSelector).parent('.select-icon').removeClass('custom-icon');
+					_this.$currentPicker.find(_this.config.iconSelector).empty().removeAttr('class').addClass(_this.selected_icon);
 				}
 			}
 			_this.hidePicker();
 		});
 
-		this.$pickerDom.find('.aim-modal--header-close-btn').on('click', function (e) {
+		this.$pickerDom.find('.aim-modal--header-close-btn').on('click', function (e)
+		{
 			_this.hidePicker();
 		});
 
 		// this.$picker.on('click', function() {
-		$('body').on('click','.select-icon', function() {
+		$('body').on('click', '.select-icon', function ()
+		{
 			_this.$currentPicker = $(this).parents('.wp-adminify-menu-icon-picker');
 			_this.openPicker();
 
@@ -363,60 +379,73 @@
 		});
 
 		// this.$picker.find('.icon-none').on('click', function(e) {
-		$('body').on('click','.icon-none', function(e) {
+		$('body').on('click', '.icon-none', function (e)
+		{
 			e.stopPropagation();
 			_this.selected_icon = '';
-			$(this).parent().find( _this.config.valueSelector ).val('');
-			$(this).parent().find( _this.config.iconSelector ).parent('.select-icon').removeClass('custom-icon');
-			$(this).parent().find( _this.config.iconSelector ).removeAttr('class').text('Select Icon');
+			$(this).parent().find(_this.config.valueSelector).val('');
+			$(this).parent().find(_this.config.iconSelector).parent('.select-icon').removeClass('custom-icon');
+			$(this).parent().find(_this.config.iconSelector).removeAttr('class').text('Select Icon');
 		});
 
 	}
 
-	AI_Icon_Picker.prototype.openPicker = function() {
+	AI_Icon_Picker.prototype.openPicker = function ()
+	{
 
 		this.$pickerDom.removeClass('aim-close').addClass('aim-open');
 
 	}
 
-	AI_Icon_Picker.prototype.hidePicker = function() {
+	AI_Icon_Picker.prototype.hidePicker = function ()
+	{
 
 		this.$pickerDom.addClass('aim-close').removeClass('aim-open');
 
 	}
 
-	AI_Icon_Picker.prototype.isPickerInDom = function() {
+	AI_Icon_Picker.prototype.isPickerInDom = function ()
+	{
 
 		return $('body').children('#aim-modal').length;
 
 	}
 
-	AI_Icon_Picker.prototype.searchFilterFunc = function( searchText ) {
+	AI_Icon_Picker.prototype.searchFilterFunc = function (searchText)
+	{
 
 		var searchText = this.$searchInput.val().toLowerCase();
 		var libraryID = this.$sidebarTabs.find('.aesthetic-active').data('library-id');
 
-		this.$previewWrap.find('.aim-icon-item').hide().filter(function() {
-			return ( 'all' === libraryID || libraryID === $(this).data('library-id') ) && ( -1 !== $(this).data( 'filter' ).indexOf(searchText) );
+		this.$previewWrap.find('.aim-icon-item').hide().filter(function ()
+		{
+			return ('all' === libraryID || libraryID === $(this).data('library-id')) && (-1 !== $(this).data('filter').indexOf(searchText));
 		}).show();
 
 	}
 
-	AI_Icon_Picker.prototype.sideBarListMarkup = function() {
+	AI_Icon_Picker.prototype.sideBarListMarkup = function ()
+	{
 
 		var markup = '';
 		var elementorActive = WPAdminifyIconPicker.is_elementor_active;
-		this.sideBarList.filter(item => {
-			if( !elementorActive && ('Elementor Icons' == item.title) ) {
+		this.sideBarList.filter(item =>
+		{
+			if (!elementorActive && ('Elementor Icons' == item.title))
+			{
 				return;
-			}else{
+			} else
+			{
 				return item;
 			}
-		}).forEach(function( item, index ) {
-			if ( 'all' !== item['library-id'] ) {
-				markup += '<div class="aim-modal--sidebar-tab-item" data-library-id="'+item['library-id']+'"><i class="'+item['list-icon']+'"></i>'+item['title']+'</div>';
-			} else {
-				markup += '<div class="aim-modal--sidebar-tab-item aesthetic-active" data-library-id="'+item['library-id']+'"><i class="'+item['list-icon']+'"></i>'+item['title']+'</div>';
+		}).forEach(function (item, index)
+		{
+			if ('all' !== item['library-id'])
+			{
+				markup += '<div class="aim-modal--sidebar-tab-item" data-library-id="' + item['library-id'] + '"><i class="' + item['list-icon'] + '"></i>' + item['title'] + '</div>';
+			} else
+			{
+				markup += '<div class="aim-modal--sidebar-tab-item aesthetic-active" data-library-id="' + item['library-id'] + '"><i class="' + item['list-icon'] + '"></i>' + item['title'] + '</div>';
 			}
 		});
 
@@ -424,70 +453,82 @@
 
 	}
 
-	AI_Icon_Picker.prototype.iconItemMarkup = function( libraryItem ) {
+	AI_Icon_Picker.prototype.iconItemMarkup = function (libraryItem)
+	{
 		var markup = '',
 			library = libraryItem['icon-style'],
 			prefix = libraryItem['prefix'];
 
-		libraryItem['icons'].forEach(function (item, index) {
+		libraryItem['icons'].forEach(function (item, index)
+		{
 			markup += '<div class="aim-icon-item" data-library-id="' + library + '" data-filter="' + item.replace(prefix, "") + '"><div class="aim-icon-item-inner"><i class="' + item + '"></i><div class="aim-icon-item-name" title="' + item.replace(prefix, "") + '">' + item.replace(prefix, "").replace("-", " ") + '</div></div></div>';
 		})
 
 		return markup;
 	}
 
-	AI_Icon_Picker.prototype.getLibraryName = function( string ) {
-		return string.replace( "-", " " );
+	AI_Icon_Picker.prototype.getLibraryName = function (string)
+	{
+		return string.replace("-", " ");
 	}
 
-	AI_Icon_Picker.prototype.setSideBarList = function( library, object ) {
-		object.forEach(function (item, index) {
-			var icon_title = (item[0] !=='') ? library + ' - ' + item[0] : library,
+	AI_Icon_Picker.prototype.setSideBarList = function (library, object)
+	{
+		object.forEach(function (item, index)
+		{
+			var icon_title = (item[0] !== '') ? library + ' - ' + item[0] : library,
 				listItem = {
 					"title": icon_title,
 					"list-icon": item[1]['list-icon'].length ? item[1]['list-icon'] : "far fa-dot-circle",
 					"library-id": item[1]['icon-style'].length ? item[1]['icon-style'] : "all",
-			};
+				};
 
-			this.sideBarList.push( listItem )
+			this.sideBarList.push(listItem)
 
-		}.bind(this) );
+		}.bind(this));
 	}
 
-	AI_Icon_Picker.prototype.setIconAndSidebarList = function() {
+	AI_Icon_Picker.prototype.setIconAndSidebarList = function ()
+	{
 
-		Object.entries(this.iconLibrary).forEach(function (item, index) {
+		Object.entries(this.iconLibrary).forEach(function (item, index)
+		{
 
 			var libraryName = this.getLibraryName(item[0]);
-			this.setSideBarList(libraryName, Object.entries( item[1] ));
+			this.setSideBarList(libraryName, Object.entries(item[1]));
 
-			Object.entries(item[1]).forEach(function (item, index) {
+			Object.entries(item[1]).forEach(function (item, index)
+			{
 				this.iconMarkup += this.iconItemMarkup(item[1])
-			}.bind(this) );
+			}.bind(this));
 
-		}.bind(this) );
+		}.bind(this));
 
 	}
 
-	AI_Icon_Picker.prototype.customIconSidebarMenu = function() {
+	AI_Icon_Picker.prototype.customIconSidebarMenu = function ()
+	{
 
 		var markup = '<div class="aim-modal--sidebar-tab-item" data-library-id="custom-icon"><i class="icon-cloud-upload"></i>Custom Icons</div>';
-		this.$sidebarTabs.append( markup );
+		this.$sidebarTabs.append(markup);
 
 	}
 
-	AI_Icon_Picker.prototype.customIconSidebarMenuSettings = function(_this) {
+	AI_Icon_Picker.prototype.customIconSidebarMenuSettings = function (_this)
+	{
 
 		this.$searchForm = this.$pickerDom.find('.aim-modal--icon-search');
-		this.$iconList   = this.$pickerDom.find('.aim-modal--icon-preview-inner');
+		this.$iconList = this.$pickerDom.find('.aim-modal--icon-preview-inner');
 		this.$iconCustom = this.$pickerDom.find('.custom-icon-uploader-wrap');
 
-		if( _this.data('library-id') == 'custom-icon' ){
+		if (_this.data('library-id') == 'custom-icon')
+		{
 			this.$previewDomWrap.addClass('y-scroll');
 			this.$searchForm.addClass('hide');
 			this.$iconList.addClass('hide');
 			this.$iconCustom.removeClass('hide');
-		}else{
+		} else
+		{
 			this.$previewDomWrap.removeClass('y-scroll');
 			this.$searchForm.removeClass('hide');
 			this.$iconList.removeClass('hide');
@@ -495,49 +536,57 @@
 		}
 	}
 
-	AI_Icon_Picker.prototype.customIconsListLoad = function() {
+	AI_Icon_Picker.prototype.customIconsListLoad = function ()
+	{
 		var _this = this;
-		var value = _this.$currentPicker.find( _this.config.valueSelector ).val().split(',');
-		let id = value[0]; 
-    	var displayIconsWrapper = $('#display-custom-icons ul');
-		
+		var value = _this.$currentPicker.find(_this.config.valueSelector).val().split(',');
+		let id = value[0];
+		var displayIconsWrapper = $('#display-custom-icons ul');
+
 		$.ajax({
-            url: WPAdminifyMenuEditor.ajax_url,
-            type: 'POST',
-            data: {
+			url: WPAdminifyMenuEditor.ajax_url,
+			type: 'POST',
+			data: {
 				action: 'adminify_load_custom_icons'
 			},
-            success: function (response) {
+			success: function (response)
+			{
 				let data = JSON.parse(response);
-				if( data.images != null ){
+				if (data.images != null)
+				{
 					let images = data.images;
 					let item = '';
-					for(var key in images){
-						if (images.hasOwnProperty(key)) {
+					for (var key in images)
+					{
+						if (images.hasOwnProperty(key))
+						{
 							let image_url = images[key]
-							item += `<li data-id="${key}" ${id==key && 'class="selected"'}><img src="${image_url}"/></li>`;
+							item += `<li data-id="${key}" ${id == key && 'class="selected"'}><img src="${image_url}"/></li>`;
 						}
 					}
 					displayIconsWrapper.html(item);
 				}
-            }
-        });
+			}
+		});
 
 		this.customIconSeleced();
 	}
 
 
-	AI_Icon_Picker.prototype.customIconSeleced = function() {
+	AI_Icon_Picker.prototype.customIconSeleced = function ()
+	{
 		var _this = this;
-		$('#display-custom-icons ul').on("click",'li', function(){
+		$('#display-custom-icons ul').on("click", 'li', function ()
+		{
 			$(this).addClass('selected').siblings().removeClass('selected');
-			var id  = $(this).data('id');
+			var id = $(this).data('id');
 			var url = $(this).find('img').attr('src');
 			_this.selected_icon = [id, url];
 		});
 	}
 
-	AI_Icon_Picker.prototype.customIconUploader = function() {
+	AI_Icon_Picker.prototype.customIconUploader = function ()
+	{
 		var markup = `<div class="custom-icon-uploader-wrap hide">
 				<div id="icon-upload-bar"></div>
 				<div id="adminify-drag-drop-area">
@@ -553,13 +602,14 @@
 			</div>
 			<div id="display-custom-icons"><ul></ul></div>
 		</div>`;
-		this.$previewDomWrap.append( markup );
+		this.$previewDomWrap.append(markup);
 
 	}
 
-	$.fn.ai_icon_picker = function( options ) {
+	$.fn.ai_icon_picker = function (options)
+	{
 
-		new AI_Icon_Picker( $(this), options );
+		new AI_Icon_Picker($(this), options);
 
 		return $(this);
 

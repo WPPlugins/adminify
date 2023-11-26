@@ -115,7 +115,6 @@ class AdminBar extends AdminSettingsModel
         .admin-bar-position-bottom  #wpadminbar .menupop .ab-sub-wrapper{
             bottom: 32px;
         }
-
         @media all and (max-width:600px){
             body.logged-in.admin-bar-position-bottom {
                 position: relative;

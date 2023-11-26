@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, custom login page
 Requires at least: 4.0
-Tested up to: 6.4
+Tested up to: 6.4.1
 Requires PHP: 5.3
-Stable tag: 3.1.9
+Stable tag: 3.2.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,6 +392,11 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.2.0 (26-11-2023) =
+* Supported: Enfold Theme support given for Avia Page Builder
+* Updated: Slow Admin issue improved
+* Fixed: "Back to Website" not hide issue fixed
+
 = 3.1.9 (11-11-2023) =
 * Updated: Admin bar Removed from Block Editor Page
 * Updated: SQuirrly SEO meta tags not showing on Admin Bar issue fixed

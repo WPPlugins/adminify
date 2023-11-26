@@ -176,8 +176,14 @@ if ( !class_exists( 'Output_Customization' ) ) {
                     }
                 
                 } else {
+                    if ( !empty($this->options['login_form_button_remember_me']) ) {
+                        $css .= 'body.wp-adminify-login-customizer .forgetmenot { display:none !important;}';
+                    }
                     if ( !empty($this->options['login_form_disable_lost_pass']) ) {
                         $css .= 'body.wp-adminify-login-customizer p#nav { display:none;}';
+                    }
+                    if ( !empty($this->options['login_form_disable_back_to_site']) ) {
+                        $css .= 'body.wp-adminify-login-customizer #login #backtoblog, body.wp-adminify-login-customizer #login #nav { display:none !important;}';
                     }
                 }
             

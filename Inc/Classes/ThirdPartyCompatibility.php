@@ -46,6 +46,14 @@ class ThirdPartyCompatibility
             }
             </style>' ;
         }
+        // Enfold WordPress Theme
+        if ( 'Enfold' == $theme->name || 'Enfold' == $theme->parent_theme ) {
+            echo  '<style>
+				.wp-adminify.avia-advanced-editor-enabled #wpadminbar{
+					display: none !important;
+				}
+            </style>' ;
+        }
         // Third Party Plugin CSS Conflict
         // $jltwp_adminify_plugin_conflict_css = '';
         // if (Utils::is_plugin_active('quillforms/quillforms.php')) {

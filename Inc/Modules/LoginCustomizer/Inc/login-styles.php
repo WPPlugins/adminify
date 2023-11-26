@@ -1,5 +1,6 @@
 <?php
-defined( 'ABSPATH' ) || die( "Can't access directly" );
+defined('ABSPATH') || die("Can't access directly");
+
 use WPAdminify\Inc\Utils;
 
 /**
@@ -391,5 +392,6 @@ use WPAdminify\Inc\Utils;
 		text-align: center;
 	}
 
-	<?php echo Utils::wp_kses_custom( apply_filters( 'wp_adminify_login_styles', ob_get_clean() ) ); ?>
+
+	<?php echo Utils::wp_kses_custom(apply_filters('wp_adminify_login_styles', ob_get_clean())); ?>
 </style>

@@ -200,7 +200,7 @@ class Utils
         }
         
         ?>
-		<?php 
+	<?php 
     }
     
     /**
@@ -210,19 +210,17 @@ class Utils
     {
         ?>
 
-		<span style="color:#8b959e;"
-		<?php 
+		<span style="color:#8b959e;" <?php 
         if ( is_rtl() ) {
             echo  ' dir="rtl"' ;
         }
-        ?>
-		>
+        ?>>
 			<?php 
         echo  esc_html( $text ) ;
         ?>
 		</span>
 
-		<?php 
+	<?php 
     }
     
     public static function convert_name_to_class( $name )
@@ -600,12 +598,12 @@ class Utils
 			</div>
 			<h2>
 				<?php 
-        esc_html_e( 'Upgrade <span>Pro</span> for White Labeling', 'adminify' );
+        echo  sprintf( __( 'Upgrade <span>Pro</span> for White Labeling', 'adminify' ) ) ;
         ?>
 			</h2>
 			<p>
 				<?php 
-        echo  sprintf( esc_html__( '<strong>%1$s</strong> can be completely re-branded with your own brand Logo, Name and Author Details. Your clients will never know what tools you are using to build their website and will think that this is your own tool set. White-labeling works as long as your license is active. ', 'adminify' ), esc_html( WP_ADMINIFY ) ) ;
+        echo  sprintf( __( '<strong>%1$s</strong> can be completely re-branded with your own brand Logo, Name and Author Details. Your clients will never know what tools you are using to build their website and will think that this is your own tool set. White-labeling works as long as your license is active. ', 'adminify' ), esc_html( WP_ADMINIFY ) ) ;
         ?>
 				<br>
 				<em><?php 
@@ -620,7 +618,7 @@ class Utils
         ?>
 			</a>
 		</div>
-		<?php 
+<?php 
     }
     
     public static function get_widget_template_options()

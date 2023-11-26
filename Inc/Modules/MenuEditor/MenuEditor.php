@@ -952,7 +952,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 
 					});
 				</script>
-				<?php 
+			<?php 
             }
         
         }
@@ -1160,7 +1160,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 ?>><?php 
                 echo  esc_html( $rolename ) ;
                 ?></option>
-													<?php 
+												<?php 
             }
             foreach ( $this->users as $user ) {
                 $username = $user->display_name;
@@ -1176,7 +1176,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 ?>><?php 
                 echo  esc_attr( $username ) ;
                 ?></option>
-													<?php 
+												<?php 
             }
             ?>
 											</select>
@@ -1221,7 +1221,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 															<i class="<?php 
                     echo  esc_attr( $this->get_icon( esc_attr( $icon ), '' ) ) ;
                     ?>"></i>
-															<?php 
+														<?php 
                 }
             
             } else {
@@ -1234,7 +1234,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 															<i class="<?php 
                     echo  wp_kses_post( $this->get_icon( esc_attr( $icon ), $icons[$default_icons] ) ) ;
                     ?>"></i>
-															<?php 
+													<?php 
                 }
             
             }
@@ -1289,7 +1289,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 								<span><?php 
                 esc_html_e( 'No sub menu items', 'adminify' );
                 ?></span>
-								<?php 
+							<?php 
             }
             
             $this->render_add_new_menu_item( true );
@@ -1302,7 +1302,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 				</div>
 			</div>
 
-			<?php 
+		<?php 
         }
         
         public function render_menu_separator( $current_menu_item )
@@ -1400,7 +1400,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 ?>><?php 
                 echo  esc_html( $rolename ) ;
                 ?></option>
-												<?php 
+											<?php 
             }
             foreach ( $this->users as $user ) {
                 $username = $user->display_name;
@@ -1416,7 +1416,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 ?>><?php 
                 echo  esc_html( $username ) ;
                 ?></option>
-												<?php 
+											<?php 
             }
             ?>
 										</select>
@@ -1450,7 +1450,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 				</div>
 			</div>
 
-			<?php 
+		<?php 
         }
         
         public function build_sub_menu_item( $current_menu_item, $optiongroup, $name_attr )
@@ -1576,7 +1576,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 ?>><?php 
                 echo  esc_html( $rolename ) ;
                 ?></option>
-													<?php 
+												<?php 
             }
             foreach ( $this->users as $user ) {
                 $username = $user->display_name;
@@ -1592,7 +1592,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                 ?>><?php 
                 echo  esc_html( $username ) ;
                 ?></option>
-													<?php 
+												<?php 
             }
             ?>
 											</select>
@@ -1682,7 +1682,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 				</div>
 			</div>
 
-			<?php 
+		<?php 
         }
         
         /**
@@ -1706,7 +1706,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
             echo  Utils::adminify_upgrade_pro( ' ' ) ;
             ?>
 			</div>
-			<?php 
+		<?php 
         }
         
         /**
@@ -1789,7 +1789,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 			</div>
 
 
-			<?php 
+		<?php 
         }
         
         public function jltwp_adminify_menu_editor_contents()
@@ -1816,7 +1816,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 				</div>
 			</div>
 			<a href="#" id="adminify_download_settings" style="display: none;" ?></a>
-			<?php 
+<?php 
         }
     
     }
