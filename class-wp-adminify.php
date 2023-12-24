@@ -28,7 +28,7 @@ if ( !class_exists( 'WP_Adminify' ) ) {
             add_action( 'plugins_loaded', array( $this, 'jltwp_adminify_plugins_loaded' ), 999 );
             add_filter( 'plugin_action_links_' . WP_ADMINIFY_BASE, array( $this, 'plugin_action_links' ) );
             add_filter( 'network_admin_plugin_action_links_' . WP_ADMINIFY_BASE, array( $this, 'plugin_action_links' ) );
-            add_filter( 'admin_body_class', array( $this, 'jltwp_adminify_body_class' ) );
+            add_filter( 'admin_body_class', array( $this, 'jltwp_adminify_body_class' ), 99 );
             $this->jltwp_is_plugin_row_meta();
             $this->jltwp_adminify_include_files();
             jltwp_adminify()->add_filter( 'freemius_pricing_js_path', array( $this, 'jltwp_new_freemius_pricing_js' ) );

@@ -28,7 +28,7 @@ class General_Settings extends AdminSettingsModel
             '--adminify-admin-bar-input-bg'   => '#594caf',
             '--adminify-admin-bar-input-text' => '#ffffff',
             '--adminify-notif-bg-color'       => '#FD49A0',
-            '--adminify-btn-bg'               => '#48c7fd',
+            '--adminify-btn-bg'               => '#0347FF',
         ],
             'admin_general_google_font'          => [
             'font-family' => 'Nunito Sans',

@@ -329,7 +329,7 @@ $login_form_border = $this->options['login_form_border'];
 $login_form_border_radius = $this->options['login_form_border_radius'];
 $login_form_box_shadow = $this->options['login_form_box_shadow'];
 $selector_login = 'body.wp-adminify-login-customizer #login';
-$selector_login_form = 'body.wp-adminify-login-customizer #loginform';
+$selector_login_form = 'body.wp-adminify-login-customizer #loginform, body.wp-adminify-login-customizer #lostpasswordform, body.wp-adminify-login-customizer #registerform';
 $selector = ( in_array( $template, getBoxedFormTemplates() ) ? $selector_login : $selector_login_form );
 // Background Color
 if ( $login_form_bg_type == 'color' ) {

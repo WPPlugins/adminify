@@ -41,6 +41,7 @@ class General_Layout_Mode extends AdminSettingsModel
         ],
         ],
             'enable_schedule_dark_mode'     => false,
+            'gutenberg_editor_logo'         => '',
             'schedule_dark_mode_type'       => 'system',
             'schedule_dark_mode_start_time' => '',
             'schedule_dark_mode_end_time'   => '',
@@ -243,6 +244,16 @@ class General_Layout_Mode extends AdminSettingsModel
             'true|dark',
             'true'
         ],
+        ];
+        $fields[] = [
+            'id'           => 'gutenberg_editor_logo',
+            'type'         => 'media',
+            'title'        => __( 'Gutenberg Editor Logo', 'adminify' ),
+            'library'      => 'image',
+            'preview_size' => 'thumbnail',
+            'button_title' => __( 'Add Gutenberg Editor Logo', 'adminify' ),
+            'remove_title' => __( 'Remove Gutenberg Editor Logo', 'adminify' ),
+            'default'      => $this->get_default_field( 'gutenberg_editor_logo' ),
         ];
     }
     

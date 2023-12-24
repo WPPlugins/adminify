@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, custom login page
 Requires at least: 4.0
-Tested up to: 6.4.1
+Tested up to: 6.4.2
 Requires PHP: 5.3
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,10 +392,25 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.2.1 (24-12-2023) =
+* Added: User Login and Logout Redirection based on Username, User Roles & User Capabilities
+* Added: WordPress Logo on Gutenberg Post/Page Editor change options added on "Logo Options > Gutenberg Logo". Thanks to @peopleinside, Support URL: https://wordpress.org/support/topic/replace-w-logo-when-edit-an-article-or-page/
+* Fixed: Admin URL not redirecting issue fixed
+* Fixed: Plugin Details Thickbox style issue fixed
+* Fixed: All Plugins page checkbox hover background issue fixed
+* Fixed: Forminator plugin admin UI broken issue fixed
+* Fixed: Forminator plugin menu icon color issue fixed
+* Fixed: Login Customizer - Register, Lost Password background color issue fixed
+* Fixed: WooCommerce Product Gallery "Delete" button hover cross button issue fixed
+* Fixed: All Buttons BG Color issue fixed
+* Fixed: "Reset All" button color issue fixed
+* Fixed: Conflict with "Admin Menu Editor" plugin issue fixed
+
 = 3.2.0 (26-11-2023) =
 * Supported: Enfold Theme support given for Avia Page Builder
 * Updated: Slow Admin issue improved
 * Fixed: "Back to Website" not hide issue fixed
+
 
 = 3.1.9 (11-11-2023) =
 * Updated: Admin bar Removed from Block Editor Page

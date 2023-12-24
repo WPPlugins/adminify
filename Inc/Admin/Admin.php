@@ -17,7 +17,7 @@ use WPAdminify\Inc\Classes\Adminify_Rollback;
 use WPAdminify\Inc\Admin\AdminSettings;
 
 // no direct access allowed
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 /**
@@ -27,34 +27,69 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author Jewel Theme <support@jeweltheme.com>
  */
 
-if ( ! class_exists( 'Admin' ) ) {
-	class Admin {
+if (!class_exists('Admin')) {
+	class Admin
+	{
 
-		public function __construct() {
+		public function __construct()
+		{
 			$this->jltwp_adminify_modules_manager();
 
 			// Remove Page Header like - Dashboard, Plugins, Users etc
-			add_action( 'admin_head', [ $this, 'remove_page_headline' ], 99 );
+			add_action('admin_head', [$this, 'remove_page_headline'], 99);
+			add_action('admin_head', [$this, 'change_gutenberg_editor_logo'], 99);
 
-			jltwp_adminify()->add_filter( 'support_forum_url', [ $this, 'jltwp_adminify_support_forum_url' ] );
+			jltwp_adminify()->add_filter('support_forum_url', [$this, 'jltwp_adminify_support_forum_url']);
 
 			// Disable deactivation feedback form
-			jltwp_adminify()->add_filter( 'show_deactivation_feedback_form', '__return_false' );
+			jltwp_adminify()->add_filter('show_deactivation_feedback_form', '__return_false');
 
 			// Disable after deactivation subscription cancellation window
-			jltwp_adminify()->add_filter( 'show_deactivation_subscription_cancellation', '__return_false' );
+			jltwp_adminify()->add_filter('show_deactivation_subscription_cancellation', '__return_false');
+		}
+
+
+		// Gutenberg Editor WordPress Logo Change
+		public function change_gutenberg_editor_logo()
+		{
+
+			// it is not a necessary thing but it prevents this CSS to be added on every WordPress admin page
+			$screen = get_current_screen();
+			if (!$screen->is_block_editor) {
+				return;
+			}
+
+			$gutenberg_editor_logo = (array) AdminSettings::get_instance()->get('gutenberg_editor_logo');
+
+			echo '<style>
+				/* hides the logo */
+				body.is-fullscreen-mode .edit-post-header a.components-button svg{
+					display: none;
+				}
+				/* adds a custom image */
+				body.is-fullscreen-mode .edit-post-header a.components-button:before{
+					background-image: url( ' . esc_url($gutenberg_editor_logo['url']) . ' );
+					background-size: cover;
+					/* you can the image paddings with the parameters below*/
+					top: 10px;
+					right: 10px;
+					bottom: 10px;
+					left: 10px;
+				}
+			</style>';
 		}
 
 
 		/**
 		 * WP Adminify: Modules
 		 */
-		public function jltwp_adminify_modules_manager() {
+		public function jltwp_adminify_modules_manager()
+		{
 			$this->options = (array) AdminSettings::get_instance()->get();
 			new Modules();
 			new CustomAdminColumns();
-			new MenuStyle( $this->options );
-			if ( ! empty( $this->options['admin_ui'] ) ) {
+			new MenuStyle($this->options);
+			if (!empty($this->options['admin_ui'])) {
 				new AdminBar();
 			}
 			new Tweaks();
@@ -76,13 +111,14 @@ if ( ! class_exists( 'Admin' ) ) {
 		 *
 		 * @return void
 		 */
-		public function remove_page_headline() {
+		public function remove_page_headline()
+		{
 			$screen = get_current_screen();
-			if ( empty( $screen->id ) ) {
+			if (empty($screen->id)) {
 				return;
 			}
 
-			if ( in_array(
+			if (in_array(
 				$screen->id,
 				[
 					'dashboard',
@@ -107,7 +143,7 @@ if ( ! class_exists( 'Admin' ) ) {
 					'options-media',
 					'options-permalink',
 				]
-			) ) {
+			)) {
 				echo '<style>#wpbody-content .wrap > h1,#wpbody-content .wrap > h1.wp-heading-inline{display:none;}</style>';
 			}
 		}
@@ -120,8 +156,9 @@ if ( ! class_exists( 'Admin' ) ) {
 		 *
 		 * @return void
 		 */
-		public function jltwp_adminify_support_forum_url( $support_url ) {
-			if ( jltwp_adminify()->is_premium() ) {
+		public function jltwp_adminify_support_forum_url($support_url)
+		{
+			if (jltwp_adminify()->is_premium()) {
 				$support_url = 'https://wpadminify.com/support';
 			} else {
 				$support_url = 'https://wordpress.org/support/plugin/adminify/';

@@ -153,6 +153,110 @@ class Helper
 		return esc_url_raw(($file['ext'] ? $image : $setting->default));
 	}
 
+	/**
+	 * Get User Capabilities
+	 *
+	 * @param [type] $user
+	 *
+	 * @return void
+	 */
+	public static function get_user_capabilities($user = null)
+	{
+		$user = $user ? new \WP_User($user) : wp_get_current_user();
+
+		return array_keys($user->allcaps);
+	}
+
+	/**
+	 * Get User Roles
+	 *
+	 * @param [type] $user
+	 *
+	 * @return void
+	 */
+	static function get_user_roles($user)
+	{
+		return $user->roles;
+	}
+
+	static function nocache_headers()
+	{
+		if (headers_sent()) {
+			return;
+		}
+
+		$headers = wp_get_nocache_headers();
+
+		unset($headers['Last-Modified']);
+
+		header_remove('Last-Modified');
+
+		foreach ($headers as $name => $field_value) {
+			header("{$name}: {$field_value}");
+		}
+	}
+
+
+	/**
+	 * Set allowed Hosts
+	 *
+	 * @param [type] $url
+	 *
+	 * @return void
+	 */
+	public static function allowed_host($url)
+	{
+		$url_parsed = parse_url($url);
+		if (isset($url_parsed['host'])) {
+			$allowed_hosts[] = $url_parsed['host'];
+			add_filter('allowed_redirect_hosts', function ($hosts) use ($allowed_hosts) {
+				return array_merge($hosts, $allowed_hosts);
+			});
+		}
+	}
+
+
+	/**
+	 * Get Capabilites
+	 *
+	 * @return void
+	 */
+	public static function get_capabilities()
+	{
+		global $wp_roles;
+
+		$caps = array();
+
+		foreach ($wp_roles->roles as $wp_role) {
+			if (isset($wp_role['capabilities']) && is_array($wp_role['capabilities'])) {
+				$caps = array_merge($caps, array_keys($wp_role['capabilities']));
+			}
+		}
+
+		$caps = array_unique($caps);
+
+		$caps = (array) apply_filters('adminify_capabilities', $caps);
+
+		sort($caps);
+
+		return array_combine($caps, $caps);
+	}
+
+	/**
+	 * Get User Capability Options
+	 *
+	 * @return void
+	 */
+	public static function get_capability_options()
+	{
+		$capabilities = self::get_capabilities();
+		$_capabilities = [];
+
+		foreach ($capabilities as $capability) {
+			$_capabilities[] = $capability;
+		}
+		return $_capabilities;
+	}
 
 
 	/**

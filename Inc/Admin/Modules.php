@@ -167,7 +167,7 @@ class Modules extends AdminSettingsModel
 
 		</div>
 
-		<?php 
+<?php 
         $adminSettings = AdminSettings::get_instance();
         $options = get_option( $adminSettings->prefix );
         $options['folders'] = false;
