@@ -2,8 +2,10 @@
 
 namespace WPAdminify\Inc\Modules\MenuDuplicator;
 
+use WPAdminify\Inc\Utils;
+
 // no direct access allowed
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 
@@ -14,14 +16,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author Jewel Theme <support@jeweltheme.com>
  */
 
-class MenuDuplicator {
+class MenuDuplicator
+{
 
-	public function __construct() {
-		add_action( 'admin_footer', [ $this, 'jltwp_adminify_add_duplicate_button' ], 11 );
-		add_action( 'admin_footer', [ $this, 'jltwp_adminify_creating_menu_duplicate' ], 6 );
+	public function __construct()
+	{
+		add_action('admin_footer', [$this, 'jltwp_adminify_add_duplicate_button'], 11);
+		add_action('admin_footer', [$this, 'jltwp_adminify_creating_menu_duplicate'], 6);
 
 		// Duplicate Nav Menu Item
-		add_action( 'admin_footer', [ $this, 'jltwp_adminify_duplicate_nav_menu_item' ], 12 );
+		add_action('admin_footer', [$this, 'jltwp_adminify_duplicate_nav_menu_item'], 12);
 	}
 
 	/**
@@ -29,18 +33,19 @@ class MenuDuplicator {
 	 *
 	 * @return void
 	 */
-	public function jltwp_adminify_add_duplicate_button() {
+	public function jltwp_adminify_add_duplicate_button()
+	{
 		$current_screen = get_current_screen();
-		$current_menu   = get_user_option( 'nav_menu_recently_edited' );
-		if ( $current_screen->id == 'nav-menus' && $_GET['menu'] != '0' ) {
+		$current_menu   = get_user_option('nav_menu_recently_edited');
+		if ($current_screen->id == 'nav-menus' && $_GET['menu'] != '0') {
 			$return  = '';
-			$return .= '<div style="display:none;" class="AdminifyDuplicateMenuSpinenr spinner is-active"></div><a class="AdminifyDuplicateMenuClick button button-primary button-large menu-save" href="?adminify-menu-duplicate=' . $current_menu . '">' . __( 'Duplicate Menu', 'adminify' ) . '</a>';
-			?>
+			$return .= '<div class="AdminifyDuplicateMenuSpinenr spinner"></div><a class="AdminifyDuplicateMenuClick button button-primary button-large menu-save" href="?adminify-menu-duplicate=' . $current_menu . '">' . __('Duplicate Menu', 'adminify') . '</a>';
+?>
 			<script type="text/javascript">
 				var update_menu_form = jQuery('#update-nav-menu');
-				update_menu_form.find('.publishing-action').append('<?php echo esc_js( addslashes_gpc( $return ) ); ?>');
+				update_menu_form.find('.publishing-action').append('<?php echo Utils::wp_kses_custom($return); ?>');
 				jQuery('.AdminifyDuplicateMenuClick').click(function() {
-					jQuery('.AdminifyDuplicateMenuSpinenr').show();
+					jQuery('.AdminifyDuplicateMenuSpinenr').addClass('is-active').show();
 				});
 			</script>
 
@@ -53,25 +58,26 @@ class MenuDuplicator {
 	 *
 	 * @return void
 	 */
-	public function jltwp_adminify_creating_menu_duplicate() {
+	public function jltwp_adminify_creating_menu_duplicate()
+	{
 		$current_screen = get_current_screen();
-		if ( $current_screen->id == 'nav-menus' ) {
-			if ( isset( $_GET['adminify-menu-duplicate'] ) ) {
-				$id        = intval( wp_unslash( $_GET['adminify-menu-duplicate'] ) );
-				$source    = wp_get_nav_menu_object( $id );
-				$duplicate = $this->render_menu_duplicate( sanitize_text_field( wp_unslash( $_GET['adminify-menu-duplicate'] ) ), $source->name . ' ' . __( '(Copy)', 'adminify' ) );
-				if ( $duplicate ) {
-					?>
+		if ($current_screen->id == 'nav-menus') {
+			if (isset($_GET['adminify-menu-duplicate'])) {
+				$id        = intval(wp_unslash($_GET['adminify-menu-duplicate']));
+				$source    = wp_get_nav_menu_object($id);
+				$duplicate = $this->render_menu_duplicate(sanitize_text_field(wp_unslash($_GET['adminify-menu-duplicate'])), $source->name . ' ' . __('(Copy)', 'adminify'));
+				if ($duplicate) {
+			?>
 					<script type="text/javascript">
-						window.location.replace("<?php echo esc_url( admin_url( 'nav-menus.php?action=edit&menu=' . $duplicate ) ); ?>");
+						window.location.replace("<?php echo esc_url(admin_url('nav-menus.php?action=edit&menu=' . $duplicate)); ?>");
 					</script>
-					<?php
+				<?php
 				} else {
-					?>
+				?>
 					<script type="text/javascript">
-						window.location.replace("<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>");
+						window.location.replace("<?php echo esc_url(admin_url('nav-menus.php')); ?>");
 					</script>
-					<?php
+		<?php
 				}
 			}
 		}
@@ -83,27 +89,28 @@ class MenuDuplicator {
 	 *
 	 * @return void
 	 */
-	public function render_menu_duplicate( $id = null, $name = null ) {
+	public function render_menu_duplicate($id = null, $name = null)
+	{
 
 		// Sanity check
-		if ( empty( $id ) || empty( $name ) ) {
+		if (empty($id) || empty($name)) {
 			return false;
 		}
 
-		$id           = intval( $id );
-		$name         = sanitize_text_field( $name );
-		$source       = wp_get_nav_menu_object( $id );
-		$source_items = wp_get_nav_menu_items( $id );
+		$id           = intval($id);
+		$name         = sanitize_text_field($name);
+		$source       = wp_get_nav_menu_object($id);
+		$source_items = wp_get_nav_menu_items($id);
 
-		$menu_exists = wp_get_nav_menu_object( $name );
+		$menu_exists = wp_get_nav_menu_object($name);
 
-		if ( ! $menu_exists ) {
-			$new_id = wp_create_nav_menu( $name );
+		if (!$menu_exists) {
+			$new_id = wp_create_nav_menu($name);
 		} else {
-			return $new_id = $this->render_menu_duplicate( $id, $name . ' ' . __( '(Copy)', 'adminify' ) );
+			return $new_id = $this->render_menu_duplicate($id, $name . ' ' . __('(Copy)', 'adminify'));
 		}
 
-		if ( ! $new_id || is_array( $new_id ) ) {
+		if (!$new_id || is_array($new_id)) {
 			return false;
 		}
 
@@ -111,7 +118,7 @@ class MenuDuplicator {
 		$rel = [];
 
 		$i = 1;
-		foreach ( $source_items as $menu_item ) {
+		foreach ($source_items as $menu_item) {
 			$args = [
 				'menu-item-db-id'       => $menu_item->db_id,
 				'menu-item-object-id'   => $menu_item->object_id,
@@ -123,23 +130,23 @@ class MenuDuplicator {
 				'menu-item-description' => $menu_item->description,
 				'menu-item-attr-title'  => $menu_item->attr_title,
 				'menu-item-target'      => $menu_item->target,
-				'menu-item-classes'     => implode( ' ', $menu_item->classes ),
+				'menu-item-classes'     => implode(' ', $menu_item->classes),
 				'menu-item-xfn'         => $menu_item->xfn,
 				'menu-item-status'      => $menu_item->post_status,
 			];
 
-			$parent_id = wp_update_nav_menu_item( $new_id, 0, $args );
+			$parent_id = wp_update_nav_menu_item($new_id, 0, $args);
 
-			$rel[ $menu_item->db_id ] = $parent_id;
+			$rel[$menu_item->db_id] = $parent_id;
 
 			// did it have a parent? if so, we need to update with the NEW ID
-			if ( $menu_item->menu_item_parent ) {
-				$args['menu-item-parent-id'] = $rel[ $menu_item->menu_item_parent ];
-				$parent_id                   = wp_update_nav_menu_item( $new_id, $parent_id, $args );
+			if ($menu_item->menu_item_parent) {
+				$args['menu-item-parent-id'] = $rel[$menu_item->menu_item_parent];
+				$parent_id                   = wp_update_nav_menu_item($new_id, $parent_id, $args);
 			}
 
 			// allow developers to run any custom functionality they'd like
-			do_action( 'duplicate_menu_item', $menu_item, $args );
+			do_action('duplicate_menu_item', $menu_item, $args);
 
 			$i++;
 		}
@@ -153,10 +160,11 @@ class MenuDuplicator {
 	 *
 	 * @return void
 	 */
-	public function jltwp_adminify_duplicate_nav_menu_item() {
+	public function jltwp_adminify_duplicate_nav_menu_item()
+	{
 		global $pagenow;
 
-		if ( $pagenow != 'nav-menus.php' || ! current_user_can( 'edit_theme_options' ) ) {
+		if ($pagenow != 'nav-menus.php' || !current_user_can('edit_theme_options')) {
 			return;
 		}
 
@@ -244,6 +252,6 @@ class MenuDuplicator {
 
 			})(jQuery)
 		</script>
-		<?php
+<?php
 	}
 }

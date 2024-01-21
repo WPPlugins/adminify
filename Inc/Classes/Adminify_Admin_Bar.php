@@ -30,12 +30,12 @@ class Adminify_Admin_Bar extends \WP_Admin_Bar {
 				}
 
 				?>
-				 
+
 					<?php
 					if ( is_admin() ) {
 						do_action( 'adminify/before/secondary_menu' );}
 					?>
-					 
+
 				<?php
 
 				foreach ( $root->children as $group ) {

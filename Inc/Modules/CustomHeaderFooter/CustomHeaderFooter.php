@@ -18,6 +18,7 @@ if ( !defined( 'ABSPATH' ) ) {
 class CustomHeaderFooter extends CustomHeaderFooterModel
 {
     public  $url ;
+    public  $options = array() ;
     public function __construct()
     {
         

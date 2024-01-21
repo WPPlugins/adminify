@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, 
 Requires at least: 4.0
 Tested up to: 6.4.2
 Requires PHP: 5.3
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,6 +392,12 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.2.2 (21-01-2024) =
+* Fixed: Menu Duplicator not working issue fixed
+* Updated: Options Data Types issues updates
+* Updated: Upgrade Notice Updated
+* Fixed: Menu Editor User Roles not working issue fixed
+
 = 3.2.1 (24-12-2023) =
 * Added: User Login and Logout Redirection based on Username, User Roles & User Capabilities
 * Added: WordPress Logo on Gutenberg Post/Page Editor change options added on "Logo Options > Gutenberg Logo". Thanks to @peopleinside, Support URL: https://wordpress.org/support/topic/replace-w-logo-when-edit-an-article-or-page/

@@ -40,10 +40,10 @@ if (!class_exists('Latest_Updates')) {
 				 */
 
 				'<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html(WP_ADMINIFY_VER) . '</em></small>' . __(' has some updates..', 'adminify') . '</span></h3><br>', // %3$s
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> User Login and Logout Redirection based on Username, User Roles & User Capabilities </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> WordPress Logo on Gutenberg Post/Page Editor change options added on "Logo Options > Gutenberg Logo". </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Plugin Details Thickbox style issue fixed </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Forminator plugin admin UI broken issue fixed </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Duplicator not working issue fixed </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Upgrade Notice Updated </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Options Data Type issues updates </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor User Roles not working issue fixed </span><br>', 'adminify'),
 				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Login Customizer - Register, Lost Password background color issue fixed </span><br>', 'adminify')
 			);
 

@@ -12,6 +12,7 @@ class Adminify_Setup_Wizard
 {
     private  $step = '' ;
     private  $steps = array() ;
+    public  $options ;
     public function __construct()
     {
         
@@ -429,7 +430,7 @@ class Adminify_Setup_Wizard
 		</body>
 
 		</html>
-		<?php 
+	<?php 
     }
     
     public function item_class( $step_key )
@@ -449,7 +450,7 @@ class Adminify_Setup_Wizard
         array_shift( $output_steps );
         ?>
 		<ol class="wp-adminify-sw-setup-steps">
-		<?php 
+			<?php 
         foreach ( $output_steps as $step_key => $step ) {
             ?>
 				<li class="<?php 
@@ -465,7 +466,7 @@ class Adminify_Setup_Wizard
         }
         ?>
 		</ol>
-		<?php 
+	<?php 
     }
     
     public function setup_wizard_content()
@@ -488,7 +489,7 @@ class Adminify_Setup_Wizard
         ?>" class="button button-large button-next"><?php 
         esc_html_e( 'Skip this step', 'adminify' );
         ?></a>
-		<?php 
+			<?php 
         
         if ( $first == false ) {
             echo  '<a href="' . esc_url( $this->get_prev_step_link() ) . '" class="button button-large button-next">' . esc_html__( 'Back', 'adminify' ) . '</a>' ;
@@ -498,7 +499,7 @@ class Adminify_Setup_Wizard
         
         ?>
 		</p>
-		<?php 
+	<?php 
     }
     
     // Step: Introduction
@@ -509,7 +510,7 @@ class Adminify_Setup_Wizard
         esc_html_e( 'Welcome to the future of configuring WordPress!', 'adminify' );
         ?></h1>
 		<p>
-		<?php 
+			<?php 
         $intro_content = sprintf( __( 'Thank you for choosing <a href="%1$s" target="_blank>%2$s</a>. An easier way to set up and manage your WordPress website! This quick setup wizard will help you configure the basic settings for your site. It’s completely optional and shouldn’t take longer than five minutes.', 'adminify' ), esc_url( 'https://wpadminify.com' ), __( 'WP Adminify', 'adminify' ) );
         echo  wp_kses_post( $intro_content ) ;
         ?>
@@ -545,7 +546,7 @@ class Adminify_Setup_Wizard
         ?>
 			</a>
 		</p>
-		<?php 
+	<?php 
     }
     
     // Step: Module Settings
@@ -562,7 +563,7 @@ class Adminify_Setup_Wizard
 				<tr>
 					<th scope="row">
 						<label for="admin_ui">
-						<?php 
+							<?php 
         esc_html_e( 'Dashboard Design UI', 'adminify' );
         ?>
 						</label>
@@ -579,7 +580,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Select which design you want - WordPress UI / Adminify UI', 'adminify' );
         ?>
 						</span>
@@ -604,7 +605,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Folders Module for Post/Page/Media', 'adminify' );
         ?>
 						</span>
@@ -629,7 +630,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Login Customizer Module', 'adminify' );
         ?>
 						</span>
@@ -653,7 +654,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Admin Columns Module', 'adminify' );
         ?>
 						</span>
@@ -677,7 +678,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Menu Editor Module', 'adminify' );
         ?>
 						</span>
@@ -701,7 +702,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Dashboard & Welcome Widget Module', 'adminify' );
         ?>
 						</span>
@@ -725,7 +726,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Pagespeed Insights Module', 'adminify' );
         ?>
 						</span>
@@ -749,7 +750,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Header/Footer Scripts Module', 'adminify' );
         ?>
 						</span>
@@ -773,7 +774,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Quick Menu Module', 'adminify' );
         ?>
 						</span>
@@ -797,7 +798,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Menu Duplicator Module', 'adminify' );
         ?>
 						</span>
@@ -821,7 +822,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Notification Bar Module', 'adminify' );
         ?>
 						</span>
@@ -845,7 +846,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Activity Logs Module', 'adminify' );
         ?>
 						</span>
@@ -869,7 +870,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Post Duplicator Module', 'adminify' );
         ?>
 						</span>
@@ -893,7 +894,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Admin Pages Module', 'adminify' );
         ?>
 						</span>
@@ -917,7 +918,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Sidebar Generator Module', 'adminify' );
         ?>
 						</span>
@@ -941,7 +942,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Post Types Order Module', 'adminify' );
         ?>
 						</span>
@@ -965,7 +966,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Server Info Module', 'adminify' );
         ?>
 						</span>
@@ -989,7 +990,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Enable/Disable Disable Comments Module', 'adminify' );
         ?>
 						</span>
@@ -998,20 +999,20 @@ class Adminify_Setup_Wizard
 
 			</table>
 
-		<?php 
+			<?php 
         $this->next_step_buttons( true );
         ?>
 		</form>
 		<span>
-		<?php 
+			<?php 
         esc_html_e( 'For more settings, check the WP Adminify\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=modules' ) ) . '" target="_blank">' ;
         esc_html_e( 'Module Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
-				</span>
+		</span>
 		<br /><br />
-		<?php 
+	<?php 
     }
     
     // Customize Step
@@ -1027,7 +1028,7 @@ class Adminify_Setup_Wizard
 			<table class="form-table">
 				<tr>
 					<th scope="row"><label for="admin_bar_mode">
-						<?php 
+							<?php 
         esc_html_e( 'Color Mode', 'adminify' );
         ?></label>
 					</th>
@@ -1042,7 +1043,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'You can choose Light/Dark Mode', 'adminify' );
         ?>
 						</span>
@@ -1065,7 +1066,7 @@ class Adminify_Setup_Wizard
         ?></option>
 						</select>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Select Admin Logo Type.', 'adminify' );
         ?>
 						</span>
@@ -1083,13 +1084,13 @@ class Adminify_Setup_Wizard
 						<div>
 							<input type="text" name="admin_bar_light_logo" class="adminify--url" readonly="readonly" placeholder="Not selected" v-model="settings.admin_bar_light_mode.admin_bar_light_logo.url">
 							<a href="#" class="button button-primary adminify--button" @click.prevent="handle_media( settings.admin_bar_light_mode.admin_bar_light_logo )">
-							<?php 
+								<?php 
         esc_html_e( 'Add Light Logo', 'adminify' );
         ?>
 							</a>
 						</div>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Set Logo Image for Light Mode.', 'adminify' );
         ?>
 						</span>
@@ -1110,7 +1111,7 @@ class Adminify_Setup_Wizard
         ?>" name="admin_bar_light_logo_text" v-model="settings.admin_bar_light_mode.admin_bar_light_logo_text" id="admin_bar_light_logo_text" class="wp-adminify-sw-date-field">
 						</div>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Light Logo Text', 'adminify' );
         ?>
 						</span>
@@ -1128,13 +1129,13 @@ class Adminify_Setup_Wizard
 						<div>
 							<input type="text" name="admin_bar_dark_logo" class="adminify--url" readonly="readonly" placeholder="Not selected" v-model="settings.admin_bar_dark_mode.admin_bar_dark_logo.url">
 							<a href="#" class="button button-primary adminify--button" @click.prevent="handle_media( settings.admin_bar_dark_mode.admin_bar_dark_logo )">
-							<?php 
+								<?php 
         esc_html_e( 'Add Dark Logo', 'adminify' );
         ?>
 							</a>
 						</div>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Set Logo Image for Dark Mode', 'adminify' );
         ?>
 						</span>
@@ -1157,7 +1158,7 @@ class Adminify_Setup_Wizard
         ?>" id="admin_bar_dark_logo_text" class="wp-adminify-sw-text-field">
 						</div>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Light Logo Text', 'adminify' );
         ?>
 						</span>
@@ -1175,7 +1176,7 @@ class Adminify_Setup_Wizard
 							<textarea name="footer_text" id="footer_text" cols="30" rows="4" v-model="settings.footer_text"></textarea>
 						</div>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Set the Admin Footer Text.', 'adminify' );
         ?>
 						</span>
@@ -1183,12 +1184,12 @@ class Adminify_Setup_Wizard
 				</tr>
 			</table>
 
-		<?php 
+			<?php 
         $this->next_step_buttons();
         ?>
 		</form>
 		<span>
-		<?php 
+			<?php 
         esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=dark-light-mode' ) ) . '" target="_blank">' ;
         esc_html_e( 'Customize Settings', 'adminify' );
@@ -1196,7 +1197,7 @@ class Adminify_Setup_Wizard
         ?>
 		</span>
 		<br /><br />
-		<?php 
+	<?php 
     }
     
     // Step: Menu Settings
@@ -1223,7 +1224,7 @@ class Adminify_Setup_Wizard
 							<option value="vertical"><?php 
         esc_html_e( 'Vertical Menu', 'adminify' );
         ?></option>
-						<?php 
+							<?php 
         ?>
 								<option value="pro_menu_type"><?php 
         esc_html_e( 'Horizontal Menu(Pro)', 'adminify' );
@@ -1232,7 +1233,7 @@ class Adminify_Setup_Wizard
         ?>
 						</select>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Select Menu Layout Type.', 'adminify' );
         ?>
 						</span>
@@ -1320,20 +1321,20 @@ class Adminify_Setup_Wizard
 
 			</table>
 
-		<?php 
+			<?php 
         $this->next_step_buttons();
         ?>
 		</form>
 		<span>
-		<?php 
+			<?php 
         esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=menu-settings' ) ) . '" target="_blank">' ;
         esc_html_e( 'Menu Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
-				</span>
+		</span>
 		<br /><br />
-		<?php 
+	<?php 
     }
     
     public function setup_step_admin_notices()
@@ -1345,7 +1346,7 @@ class Adminify_Setup_Wizard
 		<form method="post" @submit.prevent="handleSubmit">
 			<table class="form-table">
 
-			<?php 
+				<?php 
         ?>
 
 				<tr>
@@ -1365,14 +1366,14 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Remove Dashboard Welcome Panel', 'adminify' );
         ?>
 						</span>
 					</td>
 				</tr>
 
-			<?php 
+				<?php 
         ?>
 
 				<tr>
@@ -1392,33 +1393,33 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Remove "Try Gutenberg" Panel', 'adminify' );
         ?>
 						</span>
 					</td>
 				</tr>
 
-			<?php 
+				<?php 
         ?>
 
 
 			</table>
 
-		<?php 
+			<?php 
         $this->next_step_buttons();
         ?>
 		</form>
 		<span>
-		<?php 
+			<?php 
         esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=admin-notices' ) ) . '" target="_blank">' ;
         esc_html_e( 'Admin Notices Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
-				</span>
+		</span>
 		<br /><br />
-		<?php 
+	<?php 
     }
     
     public function setup_step_admin_bar()
@@ -1433,13 +1434,13 @@ class Adminify_Setup_Wizard
 
 			<table class="form-table">
 
-			<?php 
+				<?php 
         ?>
 
 				<tr>
 					<th scope="row">
 						<label for="admin_bar_menu">
-						<?php 
+							<?php 
         esc_html_e( '"WP Adminify" Menu', 'adminify' );
         ?>
 						</label>
@@ -1455,7 +1456,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Hide Admin "WP Adminify" Menu on Admin bar', 'adminify' );
         ?>
 						</span>
@@ -1465,7 +1466,7 @@ class Adminify_Setup_Wizard
 				<tr>
 					<th scope="row">
 						<label for="admin_bar_search">
-						<?php 
+							<?php 
         esc_html_e( 'Search Form', 'adminify' );
         ?>
 						</label>
@@ -1481,7 +1482,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Hide Admin Bar Search Form', 'adminify' );
         ?>
 						</span>
@@ -1491,7 +1492,7 @@ class Adminify_Setup_Wizard
 				<tr>
 					<th scope="row">
 						<label for="admin_bar_comments">
-						<?php 
+							<?php 
         esc_html_e( 'Comments Icon', 'adminify' );
         ?>
 						</label>
@@ -1507,7 +1508,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Hide Admin Bar Comments Icon', 'adminify' );
         ?>
 						</span>
@@ -1517,7 +1518,7 @@ class Adminify_Setup_Wizard
 				<tr>
 					<th scope="row">
 						<label for="admin_bar_view_website">
-						<?php 
+							<?php 
         esc_html_e( 'View Website Icon', 'adminify' );
         ?>
 						</label>
@@ -1533,7 +1534,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Hide Admin Bar View Website Icon', 'adminify' );
         ?>
 						</span>
@@ -1543,7 +1544,7 @@ class Adminify_Setup_Wizard
 				<tr>
 					<th scope="row">
 						<label for="admin_bar_dark_light_btn">
-						<?php 
+							<?php 
         esc_html_e( 'Light/Dark Switcher', 'adminify' );
         ?>
 						</label>
@@ -1559,7 +1560,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Show/Hide Admin Bar Light/Dark Switcher', 'adminify' );
         ?>
 						</span>
@@ -1568,20 +1569,20 @@ class Adminify_Setup_Wizard
 
 			</table>
 
-		<?php 
+			<?php 
         $this->next_step_buttons();
         ?>
 		</form>
 		<span>
-		<?php 
+			<?php 
         esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=admin-bar' ) ) . '" target="_blank">' ;
         esc_html_e( 'Admin Bar Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
-				</span>
+		</span>
 		<br /><br />
-		<?php 
+	<?php 
     }
     
     // Step: Tweaks
@@ -1612,7 +1613,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove WordPress Generator WordPress Version from Frontend and RSS Feed', 'adminify' );
         ?>
 						</span>
@@ -1636,7 +1637,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove Version Number from Styles/Scripts', 'adminify' );
         ?>
 						</span>
@@ -1660,7 +1661,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove Dashicons from Admin Bar for non logged in users', 'adminify' );
         ?>
 						</span>
@@ -1684,7 +1685,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove "<link rel=\'shortlink\'..." from head section', 'adminify' );
         ?>
 						</span>
@@ -1708,7 +1709,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove &lt;link rel="canonical" href="http://www.site.com/some-url" /&gt; from head section', 'adminify' );
         ?>
 						</span>
@@ -1732,7 +1733,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove Emoji styles and scripts from head section', 'adminify' );
         ?>
 						</span>
@@ -1756,7 +1757,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Disable XML-RPC from head section', 'adminify' );
         ?>
 						</span>
@@ -1780,7 +1781,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'It will not disable feed functionality, just cleans head section', 'adminify' );
         ?>
 						</span>
@@ -1804,7 +1805,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove "X-Pingback:..." from server response HTTP headers', 'adminify' );
         ?>
 						</span>
@@ -1828,7 +1829,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove "X-Pingback:..." from server response HTTP headers', 'adminify' );
         ?>
 						</span>
@@ -1852,7 +1853,7 @@ class Adminify_Setup_Wizard
         ?></span>
 						</label>
 						<span class="description">
-						<?php 
+							<?php 
         esc_html_e( 'Remove Query Strings from Gravatar', 'adminify' );
         ?>
 						</span>
@@ -1862,19 +1863,19 @@ class Adminify_Setup_Wizard
 
 			</table>
 
-		<?php 
+			<?php 
         $this->next_step_buttons();
         ?>
 		</form>
 		<span>
-		<?php 
+			<?php 
         esc_html_e( 'For more settings, check the plugin\'s ', 'adminify' );
         echo  '"<a href="' . esc_url( admin_url( 'admin.php?page=wp-adminify-settings#tab=tweaks' ) ) . '" target="_blank">' ;
         esc_html_e( 'Tweaks Settings', 'adminify' );
         echo  '</a>".' ;
         ?>
 		</span>
-		<?php 
+	<?php 
     }
     
     public function setup_step_ready()
@@ -1893,14 +1894,14 @@ class Adminify_Setup_Wizard
 					<a class="button button-primary button-large" href="<?php 
         echo  esc_url( admin_url( 'admin.php?page=wp-adminify-settings&adminify_setup_done_config=1' ) ) ;
         ?>">
-					<?php 
+						<?php 
         esc_html_e( 'Go to WP Adminify Dashboard!', 'adminify' );
         ?>
 					</a>
 				</div>
 			</div>
 		</div>
-		<?php 
+<?php 
     }
 
 }

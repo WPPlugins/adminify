@@ -1,26 +1,40 @@
 <?php
+
 namespace WPAdminify\Libs;
 
 // No, Direct access Sir !!!
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 
-if ( ! class_exists( 'Featured' ) ) {
+if (!class_exists('Featured')) {
 
 	/**
 	 * Featured global class
 	 *
 	 * Jewel Theme <support@jeweltheme.com>
 	 */
-	class Featured {
+	class Featured
+	{
 
 		/**
 		 * Constructor
 		 */
-		public function __construct() {
-			if ( is_admin() ) {
-				add_filter( 'install_plugins_table_api_args_featured', array( $this, 'jltwp_adminify_featured_plugins_tab' ) );
+		public function __construct()
+		{
+			add_action('plugins_loaded', [$this, 'jltwp_adminify_loaded_plgins']);
+		}
+
+
+		/**
+		 * Plugins Loaded Function
+		 *
+		 * @return void
+		 */
+		public function jltwp_adminify_loaded_plgins()
+		{
+			if (is_admin()) {
+				add_filter('install_plugins_table_api_args_featured', array($this, 'jltwp_adminify_featured_plugins_tab'));
 			}
 		}
 
@@ -29,8 +43,9 @@ if ( ! class_exists( 'Featured' ) ) {
 		 *
 		 * @param [type] $args .
 		 */
-		public function jltwp_adminify_featured_plugins_tab( $args ) {
-			add_filter( 'plugins_api_result', array( $this, 'jltwp_adminify_plugins_api_result' ), 10, 3 );
+		public function jltwp_adminify_featured_plugins_tab($args)
+		{
+			add_filter('plugins_api_result', array($this, 'jltwp_adminify_plugins_api_result'), 10, 3);
 
 			return $args;
 		}
@@ -42,15 +57,16 @@ if ( ! class_exists( 'Featured' ) ) {
 		 * @param [type] $action .
 		 * @param [type] $args .
 		 */
-		public function jltwp_adminify_plugins_api_result( $res, $action, $args ) {
-			remove_filter( 'plugins_api_result', array( $this, 'jltwp_adminify_plugins_api_result' ), 10, 1 );
+		public function jltwp_adminify_plugins_api_result($res, $action, $args)
+		{
+			remove_filter('plugins_api_result', array($this, 'jltwp_adminify_plugins_api_result'), 10, 1);
 
 			// Plugin list which you want to show as feature in dashboard.
 			// $res = $this->jltwp_adminify_add_plugin_favs('image-hover-effects-elementor-addon', $res); .
-            $res = $this->jltwp_adminify_add_plugin_favs( 'ultimate-blocks-for-gutenberg', $res );
-            $res = $this->jltwp_adminify_add_plugin_favs( 'adminify', $res );
-            $res = $this->jltwp_adminify_add_plugin_favs( 'master-addons', $res );
-            
+			$res = $this->jltwp_adminify_add_plugin_favs('ultimate-blocks-for-gutenberg', $res);
+			$res = $this->jltwp_adminify_add_plugin_favs('adminify', $res);
+			$res = $this->jltwp_adminify_add_plugin_favs('master-addons', $res);
+
 			return $res;
 		}
 
@@ -60,18 +76,19 @@ if ( ! class_exists( 'Featured' ) ) {
 		 * @param [type] $plugin_slug .
 		 * @param [type] $res .
 		 */
-		public function jltwp_adminify_add_plugin_favs( $plugin_slug, $res ) {
-			if ( ! empty( $res->plugins ) && is_array( $res->plugins ) ) {
-				foreach ( $res->plugins as $plugin ) {
-					if ( is_object( $plugin ) && ! empty( $plugin->slug ) && $plugin_slug === $plugin->slug ) {
+		public function jltwp_adminify_add_plugin_favs($plugin_slug, $res)
+		{
+			if (!empty($res->plugins) && is_array($res->plugins)) {
+				foreach ($res->plugins as $plugin) {
+					if (is_object($plugin) && !empty($plugin->slug) && $plugin_slug === $plugin->slug) {
 						return $res;
 					}
 				} // foreach
 			}
 
 			$plugin_info = new \stdClass();
-			if ( get_transient( 'jltwp_adminify-plugin-info-' . $plugin_slug == $plugin_info ) ) {
-				array_unshift( $res->plugins, $plugin_info );
+			if (get_transient('jltwp_adminify-plugin-info-' . $plugin_slug == $plugin_info)) {
+				array_unshift($res->plugins, $plugin_info);
 			} else {
 				$plugin_info = plugins_api(
 					'plugin_information',
@@ -89,9 +106,9 @@ if ( ! class_exists( 'Featured' ) ) {
 					)
 				);
 
-				if ( ! is_wp_error( $plugin_info ) ) {
+				if (!is_wp_error($plugin_info)) {
 					$res->plugins[] = $plugin_info;
-					set_transient( 'jltwp_adminify-plugin-info-' . $plugin_slug, $plugin_info, DAY_IN_SECONDS * 7 );
+					set_transient('jltwp_adminify-plugin-info-' . $plugin_slug, $plugin_info, DAY_IN_SECONDS * 7);
 				}
 			}
 

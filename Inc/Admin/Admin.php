@@ -30,6 +30,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('Admin')) {
 	class Admin
 	{
+		public $options;
 
 		public function __construct()
 		{

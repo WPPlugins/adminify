@@ -17,6 +17,7 @@ if ( !defined( 'ABSPATH' ) ) {
  */
 class ThirdPartyCompatibility
 {
+    public  $menu_settings ;
     public function __construct()
     {
         $this->menu_settings = ( new MenuEditorOptions() )->get();

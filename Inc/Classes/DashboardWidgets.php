@@ -25,6 +25,8 @@ if ( !defined( 'ABSPATH' ) ) {
  */
 class DashboardWidgets extends AdminSettingsModel
 {
+    public  $widget_list ;
+    public  $restrict_for ;
     public function __construct()
     {
         $this->widget_list = (array) AdminSettings::get_instance()->get( 'dashboard_widgets_list' );

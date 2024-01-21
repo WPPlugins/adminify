@@ -21,7 +21,11 @@ if ( !class_exists( 'MenuEditor' ) ) {
     {
         public  $url ;
         public  $menu ;
+        public  $users ;
+        public  $roles ;
         public  $submenu ;
+        public  $options = array() ;
+        public  $menu_settings = array() ;
         public function __construct()
         {
             $this->url = WP_ADMINIFY_URL . 'Inc/Modules/MenuEditor';
@@ -1145,6 +1149,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
             ?>><?php 
             esc_html_e( 'Super Admin', 'adminify' );
             ?></option>
+
 												<?php 
             foreach ( $this->roles as $role ) {
                 $rolename = $role['name'];
@@ -1520,7 +1525,9 @@ if ( !class_exists( 'MenuEditor' ) ) {
 						<path d="M19 21C20.1046 21 21 20.1046 21 19C21 17.8954 20.1046 17 19 17C17.8954 17 17 17.8954 17 19C17 20.1046 17.8954 21 19 21Z" fill="#4E4B66" fill-opacity="0.72" />
 					</svg>
 					<?php 
-            echo  wp_kses_post( preg_replace( '/\\<span.*?>.*?\\<\\/span><\\/span>/s', '', $current_menu_item[0] ) ) ;
+            if ( !empty($current_menu_item[0]) ) {
+                echo  wp_kses_post( preg_replace( '/\\<span.*?>.*?\\<\\/span><\\/span>/s', '', $current_menu_item[0] ) ) ;
+            }
             ?>
 				</a>
 

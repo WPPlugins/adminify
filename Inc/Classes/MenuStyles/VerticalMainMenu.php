@@ -15,7 +15,9 @@ if (!defined('ABSPATH')) {
 class VerticalMainMenu extends MenuStyleBase
 {
 
-	protected $options;
+	public $options;
+	public $menu_settings;
+	public $original_submenu;
 
 	public function __construct()
 	{
@@ -133,6 +135,24 @@ class VerticalMainMenu extends MenuStyleBase
 		return $parent_file;
 	}
 
+	/**
+	 * User Roles Slug from Names
+	 *
+	 * @param [type] $user_roles
+	 *
+	 * @return void
+	 */
+	public function jltwp_adminify_menu_roles($user_roles = [])
+	{
+
+		$disabled_for_roles = [];
+		if ($user_roles) {
+			foreach ($user_roles as $usr_key) {
+				$disabled_for_roles = strtolower(str_replace(' ', '_', $usr_key));
+			}
+		}
+		return $disabled_for_roles;
+	}
 
 	/**
 	 * Render Top Level Menu Items
@@ -149,12 +169,18 @@ class VerticalMainMenu extends MenuStyleBase
 			$menu_link = $menu_item[2];
 			$divider   = false;
 
+
+
 			$disabled_for = array();
 			if (is_array($menu_options)) {
 				if (isset($menu_options[$menu_item[2]])) {
 					$optiongroup = $menu_options[$menu_item[2]];
-					if (isset($optiongroup['hidden_for'])) {
-						$disabled_for = $optiongroup['hidden_for'];
+
+					if (!empty($optiongroup['hidden_for'])) {
+						$disabled_for = $this->jltwp_adminify_menu_roles($optiongroup['hidden_for']);
+						if (!Utils::restricted_for($disabled_for)) {
+							continue;
+						}
 					}
 				}
 			}
@@ -163,10 +189,11 @@ class VerticalMainMenu extends MenuStyleBase
 				if (isset($menu_options[$menu_item[5]]['hidden_for'])) {
 					$disabled_for = $menu_options[$menu_item[5]]['hidden_for'];
 				}
-				$disabled_for = array_flip($disabled_for);
-				$disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
-				$disabled_for = array_flip($disabled_for);
-				if (Utils::restricted_for($disabled_for)) {
+				// $disabled_for = array_flip($disabled_for);
+				// $disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
+				// $disabled_for = array_flip($disabled_for);
+				$disabled_for = $this->jltwp_adminify_menu_roles($disabled_for);
+				if (!Utils::restricted_for($disabled_for)) {
 					continue;
 				}
 			}
@@ -351,17 +378,20 @@ class VerticalMainMenu extends MenuStyleBase
 				$parent_menu_id = preg_replace('/[^A-Za-z0-9 ]/', '', $sub_menu_link);
 
 				$disabled_for   = array();
+
 				$custom_submenu = isset($sub_item['key']) ? $sub_item['key'] : '';
 				if (strpos($parent_menu[5], 'adminify-custom-menu-') !== false) {
 					if (strpos($custom_submenu, 'adminify-custom-submenu-') !== false) {
 						$submenu_options = $menu_options[$parent_menu[5]]['submenu'][$custom_submenu];
 						if (!empty($submenu_options['hidden_for'])) {
 							$disabled_for = $submenu_options['hidden_for'];
+							$disabled_for = $this->jltwp_adminify_menu_roles($submenu_options['hidden_for']);
 						}
 						$disabled_for = array_flip($disabled_for);
 						$disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
 						$disabled_for = array_flip($disabled_for);
-						if (Utils::restricted_for($disabled_for)) {
+
+						if (!Utils::restricted_for($disabled_for)) {
 							continue;
 						}
 					}
@@ -371,6 +401,7 @@ class VerticalMainMenu extends MenuStyleBase
 				if (($sub_menu_link === 'wp-adminify-settings-pricing') && jltwp_adminify()->can_use_premium_code__premium_only()) {
 					// Do not display the menu item
 				} else {
+					// pretty_log('$disabled_for', $sub_menu_name);
 			?>
 					<li class="<?php echo esc_attr($class); ?>">
 						<a class="<?php echo esc_attr($class); ?>" href="<?php echo esc_url($link); ?>" id="adminify-main-submenu-<?php echo esc_attr($parent_menu_id); ?>">

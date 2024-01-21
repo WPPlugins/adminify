@@ -15,6 +15,8 @@ class OutputCSS extends AdminSettingsModel
     public  $url ;
     public  $options ;
     public  $admin_bar_options ;
+    public  $admin_bar_logo_light ;
+    public  $admin_bar_logo_dark ;
     public  $custom_css_js ;
     public function __construct()
     {
