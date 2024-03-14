@@ -2,6 +2,7 @@
 
 namespace WPAdminify\Inc;
 
+use  ReturnTypeWillChange ;
 use  WPAdminify\Inc\Classes\Helper ;
 // no direct access allowed
 if ( !defined( 'ABSPATH' ) ) {
@@ -42,24 +43,24 @@ class Utils
     }
     
     /**
-     * Check given value empty or not
+     * Check hidden for rules or not
      *
      * @param [type] $value
      *
-     * @return void
+     * @return bool
      */
     public static function restricted_for( $restrict_for )
     {
-        if ( !is_array( $restrict_for ) ) {
-            $restrict_for = [ 'administrator' ];
-        }
         if ( !function_exists( 'wp_get_current_user' ) ) {
             include ABSPATH . 'wp-includes/pluggable.php';
+        }
+        if ( !is_array( $restrict_for ) ) {
+            $restrict_for = [ 'administrator' ];
         }
         $current_user = wp_get_current_user();
         $current_name = $current_user->display_name;
         $current_roles = $current_user->roles;
-        $all_roles = wp_roles()->get_names();
+        // $all_roles     = wp_roles()->get_names();
         if ( in_array( $current_name, $restrict_for ) ) {
             return true;
         }
@@ -82,8 +83,8 @@ class Utils
         // }
         // }
         foreach ( $current_roles as $role ) {
-            $role_name = $all_roles[$role];
-            if ( in_array( strtolower( $role_name ), $restrict_for ) ) {
+            // $role_name = $all_roles[$role];
+            if ( in_array( strtolower( $role ), $restrict_for ) ) {
                 return true;
             }
         }

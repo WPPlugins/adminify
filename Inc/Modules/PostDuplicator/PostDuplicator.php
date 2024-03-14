@@ -56,25 +56,55 @@ class PostDuplicator
 		add_action('admin_action_adminify_duplicate', [$this, 'adminify_duplicate_post_as_draft']);
 		foreach ($post_types as $key => $post_type) {
 			if (in_array($post_type, $all_post_types)) {
-				add_filter($post_type . '_row_actions', [$this, 'jltma_duplicator_row_actions'], 10, 2);
+				add_filter($post_type . '_row_actions', [$this, 'jltwp_adminify_duplicator_row_actions'], 10, 2);
 			}
 		}
 	}
 
+
+	/**
+	 * Check if current user can clone
+	 *
+	 * @return bool
+	 */
+	public function user_can_clone($post)
+	{
+		if (!current_user_can('edit_posts')) {
+			return false;
+		}
+
+		if (current_user_can('editor') || current_user_can('administrator')) {
+			return true;
+		}
+
+		if (current_user_can('contributor') || current_user_can('author')) {
+			$get_current_user_id = get_current_user_id();
+			$post = get_post($post);
+			$author_id = $post->post_author;
+			if ($get_current_user_id == $author_id) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+
 	/*
 	 * Add the duplicate link to action list for post_row_actions
 	 */
-	public function jltma_duplicator_row_actions($actions, $post)
+	public function jltwp_adminify_duplicator_row_actions($actions, $post)
 	{
-		if (current_user_can('edit_posts')) {
-			$adminify_duplicate_link = admin_url('admin.php?action=adminify_duplicate&post=' . $post->ID);
-			$adminify_duplicate_link = wp_nonce_url($adminify_duplicate_link, 'jltma_post_duplicator_nonce');
-
-			$clone_title                   = !empty($this->clone_title) ? $this->clone_title : 'Adminify';
-			$clone_title                   = preg_replace('/wp/i', '', $clone_title) . ' Clone';
-			$duplicate_title               = 'Duplicate this item ' . $post->post_title;
-			$actions['adminify_duplicate'] = sprintf(__('<a href="%1$s" title="%2$s" rel="permalink">%3$s</a>', 'adminify'), $adminify_duplicate_link, $duplicate_title, $clone_title);
+		if (!$this->user_can_clone($post)) {
+			return $actions;
 		}
+
+		$adminify_duplicate_link = admin_url('admin.php?action=adminify_duplicate&post=' . $post->ID);
+		$adminify_duplicate_link = wp_nonce_url($adminify_duplicate_link, 'jltwp_adminify_post_duplicator_nonce');
+
+		$clone_title                   = !empty($this->clone_title) ? $this->clone_title : 'Adminify';
+		$clone_title                   = preg_replace('/wp/i', '', $clone_title) . ' Clone';
+		$duplicate_title               = 'Duplicate this item ' . $post->post_title;
+		$actions['adminify_duplicate'] = sprintf(__('<a href="%1$s" title="%2$s" rel="permalink">%3$s</a>', 'adminify'), $adminify_duplicate_link, $duplicate_title, $clone_title);
 		return $actions;
 	}
 
@@ -94,7 +124,7 @@ class PostDuplicator
 		 * Nonce verification
 		 * Return if nonce is not valid
 		 */
-		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])), 'jltma_post_duplicator_nonce')) {
+		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_REQUEST['_wpnonce'])), 'jltwp_adminify_post_duplicator_nonce')) {
 			return;
 		}
 
@@ -107,12 +137,9 @@ class PostDuplicator
 		 */
 		$post = get_post($post_id);
 
-		/*
-		 * if you don't want current user to be the new post author,
-		 * then change next couple of lines to this: $new_post_author = $post->post_author;
-		 */
-		$current_user    = wp_get_current_user();
-		$new_post_author = $current_user->ID;
+		if (!$this->user_can_clone($post)) {
+			return;
+		}
 
 		/*
 		 * if post data exists, create the post duplicate
@@ -127,7 +154,7 @@ class PostDuplicator
 				'post_type'      => $post->post_type,
 				'post_content'   => $post->post_content,
 				'post_excerpt'   => $post->post_excerpt,
-				'post_author'    => $new_post_author,
+				'post_author'    => get_current_user_id(),
 				'comment_status' => $post->comment_status,
 				'ping_status'    => $post->ping_status,
 				'post_name'      => $post->post_name,

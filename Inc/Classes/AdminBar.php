@@ -171,7 +171,9 @@ class AdminBar extends AdminSettingsModel
     public function jltwp_adminify_admin_scripts()
     {
         global  $pagenow ;
-        if ( !is_user_logged_in() && $pagenow != 'wp-login.php' ) {
+        // 21-2-24
+        // if (!is_user_logged_in() && $pagenow != 'wp-login.php') {
+        if ( $pagenow == 'wp-login.php' || $pagenow == 'wp-register.php' || $pagenow == 'customize.php' ) {
             return;
         }
         if ( is_admin_bar_showing() ) {

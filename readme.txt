@@ -2,9 +2,9 @@
 Contributors: jwthemeltd, litonice13, masteraddons
 Tags: Custom Dashboard, White Label, Custom Admin Panel, Media Library Folders, Dashboard widgets, custom login page
 Requires at least: 4.0
-Tested up to: 6.4.2
+Tested up to: 6.4.3
 Requires PHP: 5.3
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -392,6 +392,14 @@ We're adding new Features everyday. You'll get regular Updates also !
 Paste on your Local Computer
 
 == Changelog ==
+= 3.2.3 (14-03-2024) =
+* Updated: Horizontal Menu code bug fixed
+* Updated: Menu Editor - User Roles functionality updated
+* Updated: Menu Editor - User Roles for Sub Menu not working issue fixed
+* Updated: Menu Editor - Top Level Custom Menu not showing issue fixed
+* Updated: Menu Editor - User Roles for Custom Menu and Custom Sub Menu not working issue fixed
+* Updated: Screen Options style issue fixed
+
 = 3.2.2 (21-01-2024) =
 * Fixed: Menu Duplicator not working issue fixed
 * Updated: Options Data Types issues updates

@@ -392,7 +392,7 @@ jQuery(
 				$.ajax(
 					{
 						url: WPAdminifyMenuEditor.ajax_url,
-						type: "post",
+						type: "POST",
 						dataType: "json",
 						data: {
 							action: "adminify_save_menu_settings",

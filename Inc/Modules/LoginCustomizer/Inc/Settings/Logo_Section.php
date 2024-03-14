@@ -30,8 +30,8 @@ class Logo_Section extends Customize_Model
             'login_page_title'  => '',
             'login_title_style' => [
             'logo_heigh_width'       => [
-            'width'  => '100',
-            'height' => '50',
+            'width'  => '',
+            'height' => '',
             'unit'   => '%',
         ],
             'login_title_typography' => [

@@ -31,42 +31,12 @@ if ( !class_exists( 'WP_Adminify' ) ) {
             add_filter( 'admin_body_class', array( $this, 'jltwp_adminify_body_class' ), 99 );
             $this->jltwp_is_plugin_row_meta();
             $this->jltwp_adminify_include_files();
-            jltwp_adminify()->add_filter( 'freemius_pricing_js_path', array( $this, 'jltwp_new_freemius_pricing_js' ) );
-            jltwp_adminify()->add_filter( 'plugin_icon', array( $this, 'jltwp_adminify_logo_icon' ) );
             
             if ( apply_filters( 'jltwp_adminify_show_setup_wizard', true ) ) {
                 new \WPAdminify\Inc\Classes\Setup_Wizard();
                 set_transient( '_adminify_activation_redirect', 1, 30 );
             }
-            
-            jltwp_adminify()->add_filter( 'support_forum_url', array( $this, 'jltwp_adminify_support_forum_url' ) );
-            // Disable deactivation feedback form
-            jltwp_adminify()->add_filter( 'show_deactivation_feedback_form', '__return_false' );
-        }
         
-        /**
-         * Adminify Logo
-         *
-         * @param [type] $logo
-         *
-         * @return void
-         */
-        public function jltwp_adminify_logo_icon( $logo )
-        {
-            $logo = WP_ADMINIFY_PATH . '/assets/images/adminify.svg';
-            return $logo;
-        }
-        
-        /**
-         * Support URL Changed
-         *
-         * @param [type] $wp_org_support_forum_url
-         *
-         * @return void
-         */
-        public function jltwp_adminify_support_forum_url()
-        {
-            return 'https://wpadminify.com/contact';
         }
         
         public function jltwp_is_plugin_row_meta()
@@ -199,11 +169,6 @@ if ( !class_exists( 'WP_Adminify' ) ) {
         {
             delete_option( 'jltwp_adminify_activation_time' );
             delete_option( 'jltwp_adminify_customizer_flush_url' );
-        }
-        
-        public function jltwp_new_freemius_pricing_js( $default_pricing_js_path )
-        {
-            return WP_ADMINIFY_PATH . '/Libs/freemius-pricing/freemius-pricing.js';
         }
         
         /**

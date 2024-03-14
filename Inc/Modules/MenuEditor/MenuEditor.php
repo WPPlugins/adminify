@@ -556,6 +556,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     } else {
                         // Build Top Level
                         $newitem = $this->apply_top_level_settings( $menu_item, $key );
+                        // pretty_log('$newitem', $newitem);
                         
                         if ( $newitem ) {
                             array_push( $tempmenu, $newitem );
@@ -579,12 +580,15 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             $submenu = $tempsub;
             $menu = $this->sort_array( $tempmenu );
+            // pretty_log("Menu: ", $menu);
             return $parent_file;
         }
         
         /**
-         * Applies top level menu item settings
+         * Applies sub level menu item settings
          *
+         * @return $tempsub | false
+         * 
          * @since 1.4
          */
         public function apply_sub_level_settings( $subitems, $parentname )
@@ -738,6 +742,9 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             
             $current_menu_item['order'] = $order;
+            // if(9 == $key){
+            // 	pretty_log('$menu', $current_menu_item);
+            // }
             
             if ( isset( $current_menu_item['hidden'] ) ) {
                 
@@ -970,6 +977,73 @@ if ( !class_exists( 'MenuEditor' ) ) {
         }
         
         /**
+         * Generate User Rules Select box
+         */
+        public function generate_user_rules_select_field( $menu_id, $disabled_for, $menu_type = 'menu' )
+        {
+            ob_start();
+            ?>
+			<select class="adminify-menu-settings <?php 
+            echo  $menu_type ;
+            ?>_setting" name="hidden_for" id="<?php 
+            echo  esc_attr( $menu_id ) ;
+            ?>-user-role-types" multiple>
+				<?php 
+            $sel = '';
+            // if (in_array('Super Admin', $disabled_for)) {
+            // 	$sel = 'selected';
+            // }
+            ?>
+
+				<!-- <option value="Super Admin" <?php 
+            // echo esc_attr($sel);
+            ?>><?php 
+            // esc_html_e('Super Admin', 'adminify');
+            ?></option> -->
+
+				<?php 
+            foreach ( $this->roles as $role ) {
+                $rolename = $role['name'];
+                if ( 'administrator' == strtolower( $rolename ) ) {
+                    continue;
+                }
+                $sel = '';
+                if ( in_array( $rolename, $disabled_for ) ) {
+                    $sel = 'selected';
+                }
+                ?>
+					<option value="<?php 
+                echo  esc_attr( $rolename ) ;
+                ?>" <?php 
+                echo  esc_attr( $sel ) ;
+                ?>><?php 
+                echo  esc_html( $rolename ) ;
+                ?></option>
+				<?php 
+            }
+            foreach ( $this->users as $user ) {
+                $username = $user->display_name;
+                $sel = '';
+                if ( in_array( $username, $disabled_for ) ) {
+                    $sel = 'selected';
+                }
+                ?>
+					<option value="<?php 
+                echo  esc_attr( $username ) ;
+                ?>" <?php 
+                echo  esc_attr( $sel ) ;
+                ?>><?php 
+                echo  esc_html( $username ) ;
+                ?></option>
+				<?php 
+            }
+            ?>
+			</select>
+		<?php 
+            return ob_get_clean();
+        }
+        
+        /**
          * Render Top Level menu Item
          *
          * @return void
@@ -1135,56 +1209,10 @@ if ( !class_exists( 'MenuEditor' ) ) {
 										</label>
 
 										<div class="select is-small">
-											<select class="adminify-menu-settings menu_setting" name="hidden_for" id="<?php 
-            echo  esc_attr( $menu_id ) ;
-            ?>-user-role-types" multiple>
-												<?php 
-            $sel = '';
-            if ( in_array( 'Super Admin', $disabled_for ) ) {
-                $sel = 'selected';
-            }
+											
+											<?php 
+            echo  $this->generate_user_rules_select_field( $menu_id, $disabled_for ) ;
             ?>
-												<option value="Super Admin" <?php 
-            echo  esc_attr( $sel ) ;
-            ?>><?php 
-            esc_html_e( 'Super Admin', 'adminify' );
-            ?></option>
-
-												<?php 
-            foreach ( $this->roles as $role ) {
-                $rolename = $role['name'];
-                $sel = '';
-                if ( in_array( $rolename, $disabled_for ) ) {
-                    $sel = 'selected';
-                }
-                ?>
-													<option value="<?php 
-                echo  esc_attr( $rolename ) ;
-                ?>" <?php 
-                echo  esc_attr( $sel ) ;
-                ?>><?php 
-                echo  esc_html( $rolename ) ;
-                ?></option>
-												<?php 
-            }
-            foreach ( $this->users as $user ) {
-                $username = $user->display_name;
-                $sel = '';
-                if ( in_array( $username, $disabled_for ) ) {
-                    $sel = 'selected';
-                }
-                ?>
-													<option value="<?php 
-                echo  esc_attr( $username ) ;
-                ?>" <?php 
-                echo  esc_attr( $sel ) ;
-                ?>><?php 
-                echo  esc_attr( $username ) ;
-                ?></option>
-												<?php 
-            }
-            ?>
-											</select>
 
 										</div>
 									</div>
@@ -1376,55 +1404,9 @@ if ( !class_exists( 'MenuEditor' ) ) {
             ?></label>
 
 									<div class="select is-small">
-										<select class="adminify-menu-settings menu_setting" name="hidden_for" id="<?php 
-            echo  esc_attr( $menu_id ) ;
-            ?>-user-role-types" multiple>
-											<?php 
-            $sel = '';
-            if ( in_array( 'Super Admin', $disabled_for ) ) {
-                $sel = 'selected';
-            }
+									<?php 
+            echo  $this->generate_user_rules_select_field( $menu_id, $disabled_for ) ;
             ?>
-											<option value="Super Admin" <?php 
-            echo  esc_attr( $sel ) ;
-            ?>><?php 
-            esc_html_e( 'Super Admin', 'adminify' );
-            ?></option>
-											<?php 
-            foreach ( $this->roles as $role ) {
-                $rolename = $role['name'];
-                $sel = '';
-                if ( in_array( $rolename, $disabled_for ) ) {
-                    $sel = 'selected';
-                }
-                ?>
-												<option value="<?php 
-                echo  esc_attr( $rolename ) ;
-                ?>" <?php 
-                echo  esc_attr( $sel ) ;
-                ?>><?php 
-                echo  esc_html( $rolename ) ;
-                ?></option>
-											<?php 
-            }
-            foreach ( $this->users as $user ) {
-                $username = $user->display_name;
-                $sel = '';
-                if ( in_array( $username, $disabled_for ) ) {
-                    $sel = 'selected';
-                }
-                ?>
-												<option value="<?php 
-                echo  esc_attr( $username ) ;
-                ?>" <?php 
-                echo  esc_attr( $sel ) ;
-                ?>><?php 
-                echo  esc_html( $username ) ;
-                ?></option>
-											<?php 
-            }
-            ?>
-										</select>
 
 										<script>
 											jQuery('#<?php 
@@ -1554,55 +1536,10 @@ if ( !class_exists( 'MenuEditor' ) ) {
             ?></label>
 
 										<div class="select is-small">
-											<select class="adminify-menu-settings sub_menu_setting" name="hidden_for" id="<?php 
-            echo  esc_attr( $menu_id ) ;
-            ?>-user-role-types" multiple>
-												<?php 
-            $sel = '';
-            if ( in_array( 'Super Admin', $disabled_for ) ) {
-                $sel = 'selected';
-            }
+
+										<?php 
+            echo  $this->generate_user_rules_select_field( $menu_id, $disabled_for, 'sub_menu' ) ;
             ?>
-												<option value="Super Admin" <?php 
-            echo  esc_attr( $sel ) ;
-            ?>><?php 
-            esc_html_e( 'Super Admin', 'adminify' );
-            ?></option>
-												<?php 
-            foreach ( $this->roles as $role ) {
-                $rolename = $role['name'];
-                $sel = '';
-                if ( in_array( $rolename, $disabled_for ) ) {
-                    $sel = 'selected';
-                }
-                ?>
-													<option value="<?php 
-                echo  esc_attr( $rolename ) ;
-                ?>" <?php 
-                echo  esc_attr( $sel ) ;
-                ?>><?php 
-                echo  esc_html( $rolename ) ;
-                ?></option>
-												<?php 
-            }
-            foreach ( $this->users as $user ) {
-                $username = $user->display_name;
-                $sel = '';
-                if ( in_array( $username, $disabled_for ) ) {
-                    $sel = 'selected';
-                }
-                ?>
-													<option value="<?php 
-                echo  esc_attr( $username ) ;
-                ?>" <?php 
-                echo  esc_attr( $sel ) ;
-                ?>><?php 
-                echo  esc_html( $username ) ;
-                ?></option>
-												<?php 
-            }
-            ?>
-											</select>
 
 											<script>
 												jQuery('#wp-adminify-sub-menu-<?php 

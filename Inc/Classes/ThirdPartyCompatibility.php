@@ -29,6 +29,10 @@ class ThirdPartyCompatibility
     
     public function jltwp_adminify_reset_theme_conflicts()
     {
+        global  $pagenow ;
+        if ( $pagenow == 'wp-login.php' || $pagenow == 'wp-register.php' || $pagenow == 'customize.php' ) {
+            return;
+        }
         $theme = wp_get_theme();
         // Neve WordPress Theme
         if ( 'Neve' == $theme->name || 'Neve' == $theme->parent_theme ) {

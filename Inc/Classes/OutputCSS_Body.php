@@ -28,6 +28,11 @@ class OutputCSS_Body extends AdminSettingsModel
 
     public function jltwp_adminify_output_body_preset_vars()
     {
+        global  $pagenow;
+        if ($pagenow == 'wp-login.php' || $pagenow == 'wp-register.php' || $pagenow == 'customize.php') {
+            return;
+        }
+
         if (array_key_exists('adminify_theme', $this->options) && !empty($this->options['adminify_theme'])) {
             $theme = $this->options['adminify_theme'];
         } else {

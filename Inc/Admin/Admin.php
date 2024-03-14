@@ -40,6 +40,10 @@ if (!class_exists('Admin')) {
 			add_action('admin_head', [$this, 'remove_page_headline'], 99);
 			add_action('admin_head', [$this, 'change_gutenberg_editor_logo'], 99);
 
+			// Freemius Hooks
+			jltwp_adminify()->add_filter('freemius_pricing_js_path', array($this, 'jltwp_new_freemius_pricing_js'));
+			jltwp_adminify()->add_filter('plugin_icon', array($this, 'jltwp_adminify_logo_icon'));
+
 			jltwp_adminify()->add_filter('support_forum_url', [$this, 'jltwp_adminify_support_forum_url']);
 
 			// Disable deactivation feedback form
@@ -47,6 +51,25 @@ if (!class_exists('Admin')) {
 
 			// Disable after deactivation subscription cancellation window
 			jltwp_adminify()->add_filter('show_deactivation_subscription_cancellation', '__return_false');
+		}
+
+
+		/**
+		 * Adminify Logo
+		 *
+		 * @param [type] $logo
+		 *
+		 * @return void
+		 */
+		public function jltwp_adminify_logo_icon($logo)
+		{
+			$logo = WP_ADMINIFY_PATH . '/assets/images/adminify.svg';
+			return $logo;
+		}
+
+		public function jltwp_new_freemius_pricing_js($default_pricing_js_path)
+		{
+			return WP_ADMINIFY_PATH . '/Libs/freemius-pricing/freemius-pricing.js';
 		}
 
 
@@ -151,7 +174,7 @@ if (!class_exists('Admin')) {
 
 
 		/**
-		 * Support Forum URL
+		 * Support Contact URL
 		 *
 		 * @param [type] $support_url and Pro Support
 		 *
@@ -160,7 +183,7 @@ if (!class_exists('Admin')) {
 		public function jltwp_adminify_support_forum_url($support_url)
 		{
 			if (jltwp_adminify()->is_premium()) {
-				$support_url = 'https://wpadminify.com/support';
+				$support_url = 'https://wpadminify.com/contact';
 			} else {
 				$support_url = 'https://wordpress.org/support/plugin/adminify/';
 			}

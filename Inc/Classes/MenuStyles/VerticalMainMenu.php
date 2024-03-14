@@ -17,6 +17,7 @@ class VerticalMainMenu extends MenuStyleBase
 
 	public $options;
 	public $menu_settings;
+	public $sub_menu_setting;
 	public $original_submenu;
 
 	public function __construct()
@@ -67,11 +68,8 @@ class VerticalMainMenu extends MenuStyleBase
 		$menu = array();
 		ob_start();
 ?>
-
 		<div class="wp_adminify_sidebar_admin-menu menu-default-light">
-
 			<ul class="wp_adminify_admin-menu">
-
 				<?php
 				// User Info Section
 				if (!empty($this->options['menu_layout_settings']['user_info'])) {
@@ -144,7 +142,6 @@ class VerticalMainMenu extends MenuStyleBase
 	 */
 	public function jltwp_adminify_menu_roles($user_roles = [])
 	{
-
 		$disabled_for_roles = [];
 		if ($user_roles) {
 			foreach ($user_roles as $usr_key) {
@@ -170,7 +167,6 @@ class VerticalMainMenu extends MenuStyleBase
 			$divider   = false;
 
 
-
 			$disabled_for = array();
 			if (is_array($menu_options)) {
 				if (isset($menu_options[$menu_item[2]])) {
@@ -187,14 +183,13 @@ class VerticalMainMenu extends MenuStyleBase
 			$custom_menu = isset($menu_item[5]) ? $menu_item[5] : '';
 			if (strpos($custom_menu, 'adminify-custom-menu-') !== false) {
 				if (isset($menu_options[$menu_item[5]]['hidden_for'])) {
-					$disabled_for = $menu_options[$menu_item[5]]['hidden_for'];
-				}
-				// $disabled_for = array_flip($disabled_for);
-				// $disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
-				// $disabled_for = array_flip($disabled_for);
-				$disabled_for = $this->jltwp_adminify_menu_roles($disabled_for);
-				if (!Utils::restricted_for($disabled_for)) {
-					continue;
+					$hidden_for = $menu_options[$menu_item[5]]['hidden_for'];
+					if (!empty($hidden_for)) {
+						$disabled_for = $this->jltwp_adminify_menu_roles($hidden_for);
+						if (!Utils::restricted_for($disabled_for)) {
+							continue;
+						}
+					}
 				}
 			}
 
@@ -365,11 +360,13 @@ class VerticalMainMenu extends MenuStyleBase
 	 */
 	public function render_sub_level_menu_items($sub_menu, $parent_menu, $menu_options)
 	{
+		$sub_menu_setting = isset($menu_options[$parent_menu[2]]['submenu']) ? $menu_options[$parent_menu[2]]['submenu'] : array();
+
 		?>
 		<ul class="wp-adminify-nav-sub wp-submenu wp-submenu-wrap">
-
 			<?php
 			foreach ($sub_menu as $sub_item) {
+				$restrict_submenu = false;
 				$sub_menu_name = $sub_item[0];
 				$sub_menu_link = $sub_item[2];
 				$link          = $this->get_menu_link($sub_item);
@@ -379,29 +376,38 @@ class VerticalMainMenu extends MenuStyleBase
 
 				$disabled_for   = array();
 
+				// Custom Submenu
 				$custom_submenu = isset($sub_item['key']) ? $sub_item['key'] : '';
+
 				if (strpos($parent_menu[5], 'adminify-custom-menu-') !== false) {
 					if (strpos($custom_submenu, 'adminify-custom-submenu-') !== false) {
 						$submenu_options = $menu_options[$parent_menu[5]]['submenu'][$custom_submenu];
-						if (!empty($submenu_options['hidden_for'])) {
-							$disabled_for = $submenu_options['hidden_for'];
-							$disabled_for = $this->jltwp_adminify_menu_roles($submenu_options['hidden_for']);
-						}
-						$disabled_for = array_flip($disabled_for);
-						$disabled_for = array_change_key_case($disabled_for, CASE_LOWER);
-						$disabled_for = array_flip($disabled_for);
 
-						if (!Utils::restricted_for($disabled_for)) {
-							continue;
+						$hidden_for = isset($submenu_options['hidden_for']) ? $submenu_options['hidden_for'] : array();
+
+						if (!empty($hidden_for)) {
+							$disabled_for[] = $this->jltwp_adminify_menu_roles($hidden_for);
 						}
 					}
+				} else {
+					$disabled_for[] = !empty($sub_menu_setting[$sub_item[2]]['hidden_for']) ? $this->jltwp_adminify_menu_roles($sub_menu_setting[$sub_item[2]]['hidden_for']) : array();
 				}
 
 				// hide pricing menu when user is using pro version
 				if (($sub_menu_link === 'wp-adminify-settings-pricing') && jltwp_adminify()->can_use_premium_code__premium_only()) {
 					// Do not display the menu item
 				} else {
-					// pretty_log('$disabled_for', $sub_menu_name);
+					$sub_menu_name = $sub_item[0];
+					$sub_menu_link = $sub_item[2];
+					$link          = $this->get_menu_link($sub_item);
+
+					if (!empty($disabled_for)) {
+						$restrict_submenu = Utils::restricted_for($disabled_for);
+
+						if ($restrict_submenu) {
+							continue;
+						}
+					}
 			?>
 					<li class="<?php echo esc_attr($class); ?>">
 						<a class="<?php echo esc_attr($class); ?>" href="<?php echo esc_url($link); ?>" id="adminify-main-submenu-<?php echo esc_attr($parent_menu_id); ?>">
@@ -412,7 +418,6 @@ class VerticalMainMenu extends MenuStyleBase
 				}
 			}
 			?>
-
 		</ul>
 		<?php
 	}

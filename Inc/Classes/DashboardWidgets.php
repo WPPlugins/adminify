@@ -44,7 +44,7 @@ class DashboardWidgets extends AdminSettingsModel
             return;
         }
         add_action( 'wp_dashboard_setup', [ $this, 'disable_dashboard_widgets' ], 100 );
-        add_action( 'wp_network_dashboard_setup', [ $this, 'disable_dashboard_widgets' ], 100 );
+        // add_action('wp_network_dashboard_setup', [$this, 'disable_dashboard_widgets'], 100);
     }
     
     public static function get_dashboard_widgets_checkbox()
@@ -178,8 +178,10 @@ class DashboardWidgets extends AdminSettingsModel
         new Adminify_UserActivities();
         // System Info
         new Adminify_SystemInfo();
-        // Memory Usage
-        new Adminify_Memory_Usage();
+        if ( !is_multisite() && !is_network_admin() ) {
+            // Memory Usage
+            new Adminify_Memory_Usage();
+        }
         // Search Engine Visibility
         new Adminify_Search_Engine_Visibility();
         // Activity Logs
