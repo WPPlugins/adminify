@@ -113,9 +113,7 @@ if (!class_exists('Admin')) {
 			new Modules();
 			new CustomAdminColumns();
 			new MenuStyle($this->options);
-			if (!empty($this->options['admin_ui'])) {
-				new AdminBar();
-			}
+			new AdminBar();
 			new Tweaks();
 			new Sidebar_Widgets();
 			new OutputCSS();

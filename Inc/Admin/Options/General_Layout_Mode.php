@@ -280,7 +280,7 @@ class General_Layout_Mode extends AdminSettingsModel
         $this->layout_mode_setting_fields( $fields );
         $this->schedule_dark_mode_fields( $fields );
         \ADMINIFY::createSection( $this->prefix, [
-            'title'  => __( 'Logo Options', 'adminify' ),
+            'title'  => __( 'Dark/Light Mode', 'adminify' ),
             'icon'   => 'fas fa-adjust',
             'fields' => $fields,
         ] );

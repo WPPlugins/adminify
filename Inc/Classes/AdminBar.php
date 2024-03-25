@@ -4,6 +4,7 @@ namespace WPAdminify\Inc\Classes;
 
 use  WPAdminify\Inc\Utils ;
 use  WPAdminify\Inc\Admin\AdminSettings ;
+use  WPAdminify\Inc\Classes\DarkModeConflicts ;
 use  WPAdminify\Inc\Admin\AdminSettingsModel ;
 // no direct access allowed
 if ( !defined( 'ABSPATH' ) ) {
@@ -11,11 +12,18 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 class AdminBar extends AdminSettingsModel
 {
+    public  $options ;
     public  $post_types ;
+    public  $adminify_ui ;
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get( 'admin_bar_settings' );
-        $admin_bar_user_roles = ( !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '' );
+        $this->adminify_ui = AdminSettings::get_instance()->get( 'admin_ui' );
+        $admin_bar_mode = AdminSettings::get_instance()->get( 'admin_bar_mode' );
+        if ( $admin_bar_mode != 'light' ) {
+            new DarkModeConflicts();
+        }
+        // $admin_bar_user_roles = !empty($this->options['admin_bar_user_roles']) ? $this->options['admin_bar_user_roles'] : '';
         // if (Utils::restricted_for($admin_bar_user_roles)) {
         // return;
         // }
@@ -32,6 +40,58 @@ class AdminBar extends AdminSettingsModel
         add_action( 'plugins_loaded', [ $this, 'initialize' ] );
         add_action( 'wp_admin_bar_class', [ $this, 'load_wp_admin_bar_class' ] );
         add_action( 'adminify/before/secondary_menu', [ $this, 'before_secondary_menu' ] );
+        // Switcher for Default UI
+        if ( empty($this->adminify_ui) ) {
+            add_action( 'admin_bar_menu', [ $this, 'jltwp_adminify_dark_mode_switcher_icon' ] );
+        }
+    }
+    
+    // Add Switcher Icon on Admin Bar Secondary
+    public function jltwp_adminify_dark_mode_switcher_icon( $wp_admin_bar )
+    {
+        $this->options = (array) AdminSettings::get_instance()->get();
+        $color_mode = ( !empty($this->options['admin_bar_mode']) ? $this->options['admin_bar_mode'] : 'light' );
+        $adminbar_switcher_icon = '<div id="wp-adminify-color-mode-wrapper">
+			<div class="mode-icon adminify-color-mode-' . esc_attr( $color_mode ) . '-active">
+                <svg viewBox="0 0 24 24" width="24" height="24" class="darkIcon" ><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" class="lightIcon"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg>
+				<svg width="16" height="16" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg" class="systemIcon">
+					<path d="M20 13V4.2C20 3.0799 20 2.51984 19.782 2.09202C19.5903 1.71569 19.2843 1.40973 18.908 1.21799C18.4802 1 17.9201 1 16.8 1H5.2C4.07989 1 3.51984 1 3.09202 1.21799C2.71569 1.40973 2.40973 1.71569 2.21799 2.09202C2 2.51984 2 3.0799 2 4.2V13M3.66667 17H18.3333C18.9533 17 19.2633 17 19.5176 16.9319C20.2078 16.7469 20.7469 16.2078 20.9319 15.5176C21 15.2633 21 14.9533 21 14.3333C21 14.0233 21 13.8683 20.9659 13.7412C20.8735 13.3961 20.6039 13.1265 20.2588 13.0341C20.1317 13 19.9767 13 19.6667 13H2.33333C2.02334 13 1.86835 13 1.74118 13.0341C1.39609 13.1265 1.12654 13.3961 1.03407 13.7412C1 13.8683 1 14.0233 1 14.3333C1 14.9533 1 15.2633 1.06815 15.5176C1.25308 16.2078 1.79218 16.7469 2.48236 16.9319C2.73669 17 3.04669 17 3.66667 17Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+            </div>
+            <div class="light-dark-dropdown">
+                <div class="light">
+                    <svg viewBox="0 0 24 24" width="24" height="24" class="lightIcon"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg>
+                    <span>Light</span>
+                </div>
+                <div class="dark">
+                    <svg viewBox="0 0 24 24" width="24" height="24" class="darkIcon"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg>
+                    <span>Dark</span>
+                </div>
+                <div class="system">
+					<svg width="16" height="16" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg" class="systemIcon">
+						<path d="M20 13V4.2C20 3.0799 20 2.51984 19.782 2.09202C19.5903 1.71569 19.2843 1.40973 18.908 1.21799C18.4802 1 17.9201 1 16.8 1H5.2C4.07989 1 3.51984 1 3.09202 1.21799C2.71569 1.40973 2.40973 1.71569 2.21799 2.09202C2 2.51984 2 3.0799 2 4.2V13M3.66667 17H18.3333C18.9533 17 19.2633 17 19.5176 16.9319C20.2078 16.7469 20.7469 16.2078 20.9319 15.5176C21 15.2633 21 14.9533 21 14.3333C21 14.0233 21 13.8683 20.9659 13.7412C20.8735 13.3961 20.6039 13.1265 20.2588 13.0341C20.1317 13 19.9767 13 19.6667 13H2.33333C2.02334 13 1.86835 13 1.74118 13.0341C1.39609 13.1265 1.12654 13.3961 1.03407 13.7412C1 13.8683 1 14.0233 1 14.3333C1 14.9533 1 15.2633 1.06815 15.5176C1.25308 16.2078 1.79218 16.7469 2.48236 16.9319C2.73669 17 3.04669 17 3.66667 17Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+					<span>System</span>
+                </div>
+            </div>
+		</div>';
+        // $user_id = get_current_user_id();
+        // if ( ! $user_id ) {
+        // 	return;
+        // }
+        // $adminbar_switcher_icon_toggle = get_user_meta( $user_id, 'adminbar_switcher_icon_toggle', true );
+        // $admin_bar_mode = !empty($this->options['admin_bar_mode']) ? $this->options['admin_bar_mode'] : '';
+        // if ( $adminbar_switcher_icon_toggle == 'off' ) {
+        // 	return;
+        // }
+        $args = [
+            'parent' => 'top-secondary',
+            'id'     => 'wp-adminify-admin-bar-switcher',
+            'title'  => $adminbar_switcher_icon,
+            'meta'   => false,
+        ];
+        $wp_admin_bar->add_node( $args );
     }
     
     public function initialize()
@@ -40,15 +100,21 @@ class AdminBar extends AdminSettingsModel
         
         if ( is_admin() ) {
             if ( $admin_bar_position == 'top' || $admin_bar_position == 'bottom' ) {
-                add_action( 'admin_init', [ $this, 'jltwp_adminify_add_admin_bar' ] );
+                
+                if ( !empty($this->adminify_ui) ) {
+                    add_action( 'admin_init', [ $this, 'jltwp_adminify_add_admin_bar' ] );
+                } else {
+                    add_action( 'admin_head', [ $this, 'jltwp_adminify_legacy_admin_bar_positon' ] );
+                }
+            
             }
+            add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 100 );
             // Remove Unnecessary Menus from Admin bar
             // add_action('wp_before_admin_bar_render', [$this, 'jltma_adminify_remove_admin_bar_menus'], 0);
             add_filter( 'admin_body_class', [ $this, 'admin_bar_body_class' ] );
             add_action( 'admin_head', [ $this, 'jltwp_adminify_admin_bar_css' ], 999 );
             add_action( 'wp_ajax_adminify_all_search', [ $this, 'adminify_all_search' ] );
             add_action( 'wp_ajax_wp_adminify_color_mode', [ $this, 'wp_adminify_color_mode' ] );
-            add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_scripts' ], 100 );
             // Screen Option and Help Tab
             add_action(
                 'admin_head',
@@ -176,11 +242,14 @@ class AdminBar extends AdminSettingsModel
         if ( $pagenow == 'wp-login.php' || $pagenow == 'wp-register.php' || $pagenow == 'customize.php' ) {
             return;
         }
-        if ( is_admin_bar_showing() ) {
+        // if (is_admin_bar_showing()) { }
+        
+        if ( !empty($this->adminify_ui) ) {
+            wp_enqueue_style( 'wp-adminify-admin-bar' );
+            $this->admin_topbar_loader_css();
         }
-        wp_enqueue_style( 'wp-adminify-admin-bar' );
+        
         wp_localize_script( 'wp-adminify-admin', 'WPAdminify', $this->adminify_create_admin_bar_js_object() );
-        $this->admin_topbar_loader_css();
         // wp_enqueue_style('wp-adminify-admin-bar', WP_ADMINIFY_ASSETS . 'css/admin-bar.css', false, WP_ADMINIFY_VER);
         // wp_enqueue_script('wp-adminify-admin', WP_ADMINIFY_ASSETS . 'js/wp-adminify.js',  ['jquery'], WP_ADMINIFY_VER, true);
         // wp_localize_script('wp-adminify-admin', 'WPAdminify', $this->adminify_create_admin_bar_js_object());
@@ -236,6 +305,12 @@ class AdminBar extends AdminSettingsModel
             if ( $key === 'color_mode' ) {
                 $admin_bar_mode['admin_bar_mode'] = $value;
                 $admin_bar_mode['enable_schedule_dark_mode'] = false;
+                
+                if ( $value == 'system' ) {
+                    $admin_bar_mode['enable_schedule_dark_mode'] = true;
+                    $admin_bar_mode['schedule_dark_mode_type'] = 'system';
+                }
+                
                 update_option( '_wpadminify', $admin_bar_mode );
                 die;
             }
@@ -745,6 +820,42 @@ class AdminBar extends AdminSettingsModel
     
     }
     
+    public function jltwp_adminify_legacy_admin_bar_positon()
+    {
+        $admin_bar_position = $this->options['admin_bar_position'];
+        
+        if ( $admin_bar_position == 'bottom' ) {
+            $jltwp_adminify_thirdparty_css = '';
+            $jltwp_adminify_thirdparty_css .= 'body.wp-adminify.position-bottom {
+					margin-top: -28px;
+					padding-bottom: 28px;
+				}
+
+				body.wp-adminify.position-bottom.admin-bar #wphead {
+					padding-top: 0;
+				}
+
+				body.wp-adminify.position-bottom.admin-bar #footer {
+					padding-bottom: 28px;
+				}
+
+				body.wp-adminify.position-bottom #wpadminbar {
+					top: auto !important;
+					bottom: 0;
+				}
+
+				body.wp-adminify.position-bottom #wpadminbar .quicklinks .ab-top-menu .menupop .ab-sub-wrapper {
+					bottom: 32px;
+				}
+
+				body.wp-adminify.position-bottom #wpadminbar .quicklinks .ab-top-menu .menupop .ab-sub-wrapper .ab-submenu .menupop .ab-sub-wrapper {
+					bottom: -9px;
+				}';
+            echo  '<style>' . wp_strip_all_tags( $jltwp_adminify_thirdparty_css ) . '</style>' ;
+        }
+    
+    }
+    
     public function jltwp_adminify_add_admin_bar()
     {
         // For Testing Admin Bar on Setup Wizard
@@ -790,9 +901,9 @@ class AdminBar extends AdminSettingsModel
         // $enable_hide_wp_links = Utils::get_user_preference( 'hide_wp_links' );
         // Admin Bar Position
         
-        if ( !empty($this->options['admin_bar_position']) === 'top' ) {
+        if ( !empty($this->options['admin_bar_position']) && $this->options['admin_bar_position'] === 'top' ) {
             $admin_bar_position = 'top_bar';
-        } elseif ( !empty($this->options['admin_bar_position']) === 'bottom' ) {
+        } elseif ( !empty($this->options['admin_bar_position']) && $this->options['admin_bar_position'] === 'bottom' ) {
             $admin_bar_position = 'bottom_bar is-fixed-bottom';
         } else {
             $admin_bar_position = 'top_bar';

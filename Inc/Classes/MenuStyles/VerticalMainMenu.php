@@ -33,6 +33,7 @@ class VerticalMainMenu extends MenuStyleBase
 		}
 
 		add_filter('parent_file', array($this, 'render_adminify_admin_menu'), 9999);
+
 		add_action('adminmenu', array($this, 'render_output_adminify_admin_menu'));
 	}
 
@@ -119,7 +120,13 @@ class VerticalMainMenu extends MenuStyleBase
 					</li>
 				<?php } ?>
 
-				<?php $this->render_top_level_menu_items($this->original_menu); ?>
+
+
+				<?php
+
+				$this->render_top_level_menu_items($this->original_menu);
+
+				?>
 
 
 			</ul>
@@ -168,25 +175,30 @@ class VerticalMainMenu extends MenuStyleBase
 
 
 			$disabled_for = array();
+
 			if (is_array($menu_options)) {
 				if (isset($menu_options[$menu_item[2]])) {
 					$optiongroup = $menu_options[$menu_item[2]];
 
 					if (!empty($optiongroup['hidden_for'])) {
+
 						$disabled_for = $this->jltwp_adminify_menu_roles($optiongroup['hidden_for']);
-						if (!Utils::restricted_for($disabled_for)) {
+
+						if (Utils::restricted_for($disabled_for)) {
 							continue;
 						}
 					}
 				}
 			}
+
 			$custom_menu = isset($menu_item[5]) ? $menu_item[5] : '';
 			if (strpos($custom_menu, 'adminify-custom-menu-') !== false) {
 				if (isset($menu_options[$menu_item[5]]['hidden_for'])) {
 					$hidden_for = $menu_options[$menu_item[5]]['hidden_for'];
 					if (!empty($hidden_for)) {
+
 						$disabled_for = $this->jltwp_adminify_menu_roles($hidden_for);
-						if (!Utils::restricted_for($disabled_for)) {
+						if (Utils::restricted_for($disabled_for)) {
 							continue;
 						}
 					}
@@ -214,8 +226,8 @@ class VerticalMainMenu extends MenuStyleBase
 			if ('edit.php?post_type=elementor_library' === $link) {
 				$link .= '&tabs_group=library';
 			}
-			$classes = $this->get_menu_clases($menu_item, $submenu);
 
+			$classes = $this->get_menu_clases($menu_item, $submenu);
 		?>
 
 			<li class="<?php echo esc_attr($classes); ?>" id="<?php echo esc_attr($menu_item[5]); ?>">
@@ -392,6 +404,7 @@ class VerticalMainMenu extends MenuStyleBase
 				} else {
 					$disabled_for[] = !empty($sub_menu_setting[$sub_item[2]]['hidden_for']) ? $this->jltwp_adminify_menu_roles($sub_menu_setting[$sub_item[2]]['hidden_for']) : array();
 				}
+
 
 				// hide pricing menu when user is using pro version
 				if (($sub_menu_link === 'wp-adminify-settings-pricing') && jltwp_adminify()->can_use_premium_code__premium_only()) {

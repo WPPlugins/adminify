@@ -40,11 +40,11 @@ if (!class_exists('Latest_Updates')) {
 				 */
 
 				'<h3 class="adminify-update-head">' . WP_ADMINIFY . ' <span><small><em>v' . esc_html(WP_ADMINIFY_VER) . '</em></small>' . __(' has some updates..', 'adminify') . '</span></h3><br>', // %3$s
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Horizontal Menu code bug fixed </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor - User Roles functionality updated </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor - User Roles for Sub Menu not working issue fixed </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Menu Editor - Top Level Custom Menu not showing issue fixed </span><br>', 'adminify'),
-				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Screen Options style issue fixed </span><br>', 'adminify')
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> AI based Dark Mode functionality added, improved huge performance </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Added Switcher Icon for "Dark/Light/System" option </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> User Roles not working issue fixed on Menu Editor </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> Navigation Tabs applied, all tabs are on now under Account Menu </span><br>', 'adminify'),
+				__('<span class="dashicons dashicons-yes"></span> <span class="adminify-changes-list"> "Logo Options" renamed with "Dark/Light Mode" on WP Adminify settings </span><br>', 'adminify')
 			);
 
 			printf(wp_kses_post($jltwp_adminify_changelog_message));

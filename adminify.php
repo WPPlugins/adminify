@@ -5,7 +5,7 @@
  * Description: Supercharge your WordPress Adminify with <a href="https://wpadminify.com">WP Adminify</a> plugin. It has Completely WordPress White Label, Professional & Clean UI, Analytics, Charts, Menu UI, Light & Dark Mode, Menu Editor, Google Pagespeed Insights, Multisite Support and many more to get amazed.
  * Plugin URI: https://wpadminify.com
  * Author: Jewel Theme
- * Version: 3.2.3
+ * Version: 3.2.4
  * Author URI: https://wpadminify.com
  * License:     GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
@@ -84,24 +84,29 @@ if ( function_exists( 'jltwp_adminify' ) ) {
             // Include Freemius SDK.
             require_once __DIR__ . '/Libs/freemius/start.php';
             $jltwp_adminify = fs_dynamic_init( array(
-                'id'              => '7829',
-                'slug'            => 'adminify',
-                'premium_slug'    => 'adminify-pro',
-                'type'            => 'plugin',
-                'public_key'      => 'pk_a0ea61beae7126eb845f7e58a03e5',
-                'premium_suffix'  => 'Pro',
-                'has_affiliation' => 'all',
-                'has_addons'      => false,
-                'has_paid_plans'  => true,
-                'menu'            => array(
-                'slug'       => 'wp-adminify-settings',
-                'first-path' => 'admin.php?page=wp-adminify-settings',
-                'account'    => true,
-                'support'    => true,
-                'network'    => true,
+                'id'               => '7829',
+                'slug'             => 'adminify',
+                'premium_slug'     => 'adminify-pro',
+                'type'             => 'plugin',
+                'public_key'       => 'pk_a0ea61beae7126eb845f7e58a03e5',
+                'premium_suffix'   => 'Pro',
+                'navigation'       => 'tabs',
+                'has_affiliation'  => 'selected',
+                'has_addons'       => false,
+                'has_paid_plans'   => true,
+                'is_org_compliant' => false,
+                'menu'             => array(
+                'slug'        => 'wp-adminify-settings',
+                'first-path'  => 'admin.php?page=wp-adminify-settings',
+                'account'     => true,
+                'network'     => true,
+                'support'     => false,
+                'contact'     => false,
+                'affiliation' => false,
+                'pricing'     => false,
             ),
-                'is_live'         => true,
-                'is_premium'      => false,
+                'is_live'          => true,
+                'is_premium'       => false,
             ) );
         }
         
@@ -127,10 +132,4 @@ if ( !class_exists( '\\WPAdminify\\WP_Adminify' ) ) {
 if ( class_exists( '\\WPAdminify\\WP_Adminify' ) ) {
     register_activation_hook( WP_ADMINIFY_FILE, array( '\\WPAdminify\\WP_Adminify', 'jltwp_adminify_activation_hook' ) );
     register_deactivation_hook( WP_ADMINIFY_FILE, array( '\\WPAdminify\\WP_Adminify', 'jltwp_adminify_deactivation_hook' ) );
-}
-
-
-if ( class_exists( '\\WPAdminify\\Inc\\Modules\\ActivityLogs\\Inc\\DB_Table' ) ) {
-    register_activation_hook( WP_ADMINIFY_FILE, array( '\\WPAdminify\\Inc\\Modules\\ActivityLogs\\Inc\\DB_Table', 'activation_hook' ) );
-    register_uninstall_hook( WP_ADMINIFY_FILE, array( '\\WPAdminify\\Inc\\Modules\\ActivityLogs\\Inc\\DB_Table', 'deactivation_hook' ) );
 }

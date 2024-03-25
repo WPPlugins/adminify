@@ -556,7 +556,6 @@ if ( !class_exists( 'MenuEditor' ) ) {
                     } else {
                         // Build Top Level
                         $newitem = $this->apply_top_level_settings( $menu_item, $key );
-                        // pretty_log('$newitem', $newitem);
                         
                         if ( $newitem ) {
                             array_push( $tempmenu, $newitem );
@@ -580,7 +579,6 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             $submenu = $tempsub;
             $menu = $this->sort_array( $tempmenu );
-            // pretty_log("Menu: ", $menu);
             return $parent_file;
         }
         
@@ -588,7 +586,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
          * Applies sub level menu item settings
          *
          * @return $tempsub | false
-         * 
+         *
          * @since 1.4
          */
         public function apply_sub_level_settings( $subitems, $parentname )
@@ -742,9 +740,6 @@ if ( !class_exists( 'MenuEditor' ) ) {
             }
             
             $current_menu_item['order'] = $order;
-            // if(9 == $key){
-            // 	pretty_log('$menu', $current_menu_item);
-            // }
             
             if ( isset( $current_menu_item['hidden'] ) ) {
                 
@@ -1209,7 +1204,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 										</label>
 
 										<div class="select is-small">
-											
+
 											<?php 
             echo  $this->generate_user_rules_select_field( $menu_id, $disabled_for ) ;
             ?>
@@ -1404,7 +1399,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
             ?></label>
 
 									<div class="select is-small">
-									<?php 
+										<?php 
             echo  $this->generate_user_rules_select_field( $menu_id, $disabled_for ) ;
             ?>
 
@@ -1537,7 +1532,7 @@ if ( !class_exists( 'MenuEditor' ) ) {
 
 										<div class="select is-small">
 
-										<?php 
+											<?php 
             echo  $this->generate_user_rules_select_field( $menu_id, $disabled_for, 'sub_menu' ) ;
             ?>
 

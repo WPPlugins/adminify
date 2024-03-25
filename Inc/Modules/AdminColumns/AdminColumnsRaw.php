@@ -8,7 +8,7 @@ use WPAdminify\Inc\Utils;
 use WPAdminify\Inc\Admin\Options\PostTypesOrder;
 
 // no direct access allowed
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 
@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @author Jewel Theme <support@jeweltheme.com>
  */
 
-class AdminColumnsRaw {
+class AdminColumnsRaw
+{
 
 	public $url;
 
@@ -30,13 +31,14 @@ class AdminColumnsRaw {
 
 	public $prefix;
 
-	public function __construct() {
+	public function __construct()
+	{
 		$this->url    = WP_ADMINIFY_URL . 'Inc/Modules/AdminColumns';
 		$this->prefix = '_wpadminify_admin_columns_settings';
 
-		if ( is_admin() ) {
-			add_action( 'admin_menu', [ $this, 'jltwp_adminify_admin_columns_menu' ], 51 );
-			add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_admin_columns_enqueue_scripts' ] );
+		if (is_admin()) {
+			add_action('admin_menu', [$this, 'jltwp_adminify_admin_columns_menu'], 51);
+			add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_admin_columns_enqueue_scripts'], 99999999);
 		}
 		// $this->jltwp_adminify_admin_columns_settings();
 		// echo gettype(self::adminify_post_types());
@@ -44,23 +46,25 @@ class AdminColumnsRaw {
 	}
 
 
-	public function jltwp_adminify_admin_columns_menu() {
+	public function jltwp_adminify_admin_columns_menu()
+	{
 		add_submenu_page(
 			'wp-adminify-settings',
-			esc_html__( 'Admin Columns by WP Adminify', 'adminify' ),
-			esc_html__( 'Admin Columns', 'adminify' ),
-			apply_filters( 'jltwp_adminify_capability', 'manage_options' ),
+			esc_html__('Admin Columns by WP Adminify', 'adminify'),
+			esc_html__('Admin Columns', 'adminify'),
+			apply_filters('jltwp_adminify_capability', 'manage_options'),
 			'adminify-admin-columns', // Page slug, will be displayed in URL
-			[ $this, 'jltwp_adminify_admin_columns_contents' ]
+			[$this, 'jltwp_adminify_admin_columns_contents']
 		);
 	}
 
 
-	public function jltwp_adminify_admin_columns_enqueue_scripts() {
+	public function jltwp_adminify_admin_columns_enqueue_scripts()
+	{
 		$screen = get_current_screen();
-		if ( $screen->id === 'wp-adminify_page_adminify-admin-columns' ) {
-			wp_enqueue_style( 'wp-adminify-admin-columns', $this->url . '/assets/css/wp-adminify-admin-columns.css', [], WP_ADMINIFY_VER );
-			wp_register_script( 'wp-adminify-admin-columns', $this->url . '/assets/js/wp-adminify-admin-columns.js', [ 'jquery', 'jquery-ui-droppable', 'jquery-ui-draggable' ], WP_ADMINIFY_VER, true );
+		if ($screen->id === 'wp-adminify_page_adminify-admin-columns') {
+			wp_enqueue_style('wp-adminify-admin-columns', $this->url . '/assets/css/wp-adminify-admin-columns.css', [], WP_ADMINIFY_VER);
+			wp_register_script('wp-adminify-admin-columns', $this->url . '/assets/js/wp-adminify-admin-columns.js', ['jquery', 'jquery-ui-droppable', 'jquery-ui-draggable'], WP_ADMINIFY_VER, true);
 		}
 
 		// $admin_columns_data = [
@@ -69,19 +73,20 @@ class AdminColumnsRaw {
 		// 'nonce' => wp_create_nonce('adminify-admin-columns-secirity')
 		// ];
 		// wp_localize_script('wp-adminify-admin-columns', 'wp_adminify__admin-columns_data', $admin_columns_data);
-		wp_enqueue_script( 'wp-adminify-admin-columns' );
+		wp_enqueue_script('wp-adminify-admin-columns');
 	}
 
 
-	public function jltwp_adminify_admin_columns_contents() {    ?>
+	public function jltwp_adminify_admin_columns_contents()
+	{    ?>
 		<div class="wrap">
 			<div class="wp-adminify--admin-columns--editor--container">
 				<h1 class="wp-heading-inline">
-					<?php esc_html_e( 'Admin Columns Editor', 'adminify' ); ?>
+					<?php esc_html_e('Admin Columns Editor', 'adminify'); ?>
 				</h1>
 				<div class="wp-adminify--page--title--actions mt-4 is-pulled-right">
 					<button class="page-title-action mr-3">
-						<?php esc_html_e( 'Save Settings', 'adminify' ); ?>
+						<?php esc_html_e('Save Settings', 'adminify'); ?>
 					</button>
 				</div>
 
@@ -96,7 +101,7 @@ class AdminColumnsRaw {
 										<span class="icon is-small">
 											<i class="dashicons dashicons-edit-page"></i>
 										</span>
-										<span> <?php esc_html_e( 'Post Types', 'adminify' ); ?> </span>
+										<span> <?php esc_html_e('Post Types', 'adminify'); ?> </span>
 									</a>
 								</li>
 								<li>
@@ -104,7 +109,7 @@ class AdminColumnsRaw {
 										<span class="icon is-small">
 											<i class="dashicons dashicons-category"></i>
 										</span>
-										<span> <?php esc_html_e( 'Taxonomies', 'adminify' ); ?> </span>
+										<span> <?php esc_html_e('Taxonomies', 'adminify'); ?> </span>
 									</a>
 								</li>
 							</ul>
@@ -120,20 +125,20 @@ class AdminColumnsRaw {
 										// print_r($this->get_post_types());
 										?>
 										<li>
-											<a href="#posts"> <span> <?php esc_html_e( 'Posts', 'adminify' ); ?> </span> </a>
+											<a href="#posts"> <span> <?php esc_html_e('Posts', 'adminify'); ?> </span> </a>
 										</li>
 										<li>
-											<a href="#pages"> <span> <?php esc_html_e( 'Pages', 'adminify' ); ?> </span> </a>
+											<a href="#pages"> <span> <?php esc_html_e('Pages', 'adminify'); ?> </span> </a>
 										</li>
 									</ul>
 								</div>
 
 								<div class="tab-content">
 									<div class="tab-pane" id="posts">
-										<?php esc_html_e( 'Posts Content', 'adminify' ); ?>
+										<?php esc_html_e('Posts Content', 'adminify'); ?>
 									</div>
 									<div class="tab-pane" id="pages">
-										<?php esc_html_e( 'Pages content', 'adminify' ); ?>
+										<?php esc_html_e('Pages content', 'adminify'); ?>
 									</div>
 								</div>
 
@@ -146,12 +151,12 @@ class AdminColumnsRaw {
 									<ul>
 										<li>
 											<a href="#post-category">
-												<span> <?php esc_html_e( 'Post Category', 'adminify' ); ?> </span>
+												<span> <?php esc_html_e('Post Category', 'adminify'); ?> </span>
 											</a>
 										</li>
 										<li>
 											<a href="#team-category">
-												<span> <?php esc_html_e( 'Team Category', 'adminify' ); ?> </span>
+												<span> <?php esc_html_e('Team Category', 'adminify'); ?> </span>
 											</a>
 										</li>
 									</ul>
@@ -159,11 +164,11 @@ class AdminColumnsRaw {
 
 								<div class="tab-content">
 									<div class="tab-pane" id="post-category">
-										<?php esc_html_e( 'Post Category Content', 'adminify' ); ?>
+										<?php esc_html_e('Post Category Content', 'adminify'); ?>
 
 									</div>
 									<div class="tab-pane" id="team-category">
-										<?php esc_html_e( 'Team Category content', 'adminify' ); ?>
+										<?php esc_html_e('Team Category content', 'adminify'); ?>
 									</div>
 								</div>
 
@@ -179,6 +184,6 @@ class AdminColumnsRaw {
 		</div>
 
 
-		<?php
+<?php
 	}
 }

@@ -23,7 +23,7 @@ class ThirdPartyCompatibility
         $this->menu_settings = ( new MenuEditorOptions() )->get();
         add_action( 'init', [ $this, 'register_actions_on_init' ], 0 );
         add_action( 'admin_init', [ $this, 'register_actions_on_admin_init' ], 0 );
-        $this->enqueue_scripts();
+        // 24-3-24
         add_action( 'admin_enqueue_scripts', [ $this, 'jltwp_adminify_reset_theme_conflicts' ], 999999 );
     }
     
@@ -226,7 +226,13 @@ class ThirdPartyCompatibility
     
     public function register_actions_on_admin_init()
     {
-        add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], 999 );
+        $adminify_ui = AdminSettings::get_instance()->get( 'admin_ui' );
+        
+        if ( !empty($adminify_ui) ) {
+            add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ], 999 );
+            // 24-3-24
+        }
+        
         add_filter( 'adminify_third_party_styles', [ $this, 'register_compatability_styles' ] );
         // Fluent CRM
         add_action( 'fluentcrm_skip_no_conflict', '__return_true' );

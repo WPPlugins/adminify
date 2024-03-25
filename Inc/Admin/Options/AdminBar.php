@@ -27,7 +27,7 @@ class AdminBar extends AdminSettingsModel
             'admin_bar_hide_frontend'            => 'show',
             'admin_bar_position'                 => 'top',
             'admin_bar_hide_frontend_user_roles' => [],
-            'admin_bar_search'                   => true,
+            'admin_bar_search'                   => false,
             'admin_bar_comments'                 => true,
             'admin_bar_howdy_text'               => __( 'Howdy', 'adminify' ),
             'admin_bar_view_website'             => true,

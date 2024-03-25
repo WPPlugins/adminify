@@ -49,14 +49,22 @@ class Utils
      *
      * @return bool
      */
-    public static function restricted_for( $restrict_for )
+    public static function restricted_for( $disabled_for )
     {
+        if ( empty($disabled_for) ) {
+            return false;
+        }
         if ( !function_exists( 'wp_get_current_user' ) ) {
             include ABSPATH . 'wp-includes/pluggable.php';
         }
-        if ( !is_array( $restrict_for ) ) {
-            $restrict_for = [ 'administrator' ];
+        $restrict_for = array();
+        
+        if ( !is_array( $disabled_for ) ) {
+            $restrict_for[] = $disabled_for;
+        } else {
+            $restrict_for = $disabled_for;
         }
+        
         $current_user = wp_get_current_user();
         $current_name = $current_user->display_name;
         $current_roles = $current_user->roles;
@@ -74,17 +82,15 @@ class Utils
             }
         
         }
-        // Normal Super Admin
-        // if ($current_user->ID === 1) {
-        // if (in_array('Super Admin', $restrict_for)) {
-        // return true;
-        // } else {
-        // return false;
-        // }
-        // }
+        $formattedroles = [];
+        foreach ( $restrict_for as $item ) {
+            $item = ( is_string( $item ) ? strtolower( $item ) : $item );
+            $item = ( is_string( $item ) ? str_replace( ' ', '_', $item ) : $item );
+            array_push( $formattedroles, $item );
+        }
         foreach ( $current_roles as $role ) {
             // $role_name = $all_roles[$role];
-            if ( in_array( strtolower( $role ), $restrict_for ) ) {
+            if ( in_array( $role, $restrict_for ) ) {
                 return true;
             }
         }
@@ -210,7 +216,6 @@ class Utils
     public static function admin_page_subtitle( $text )
     {
         ?>
-
 		<span style="color:#8b959e;" <?php 
         if ( is_rtl() ) {
             echo  ' dir="rtl"' ;

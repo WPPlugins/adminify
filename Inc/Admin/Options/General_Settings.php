@@ -31,7 +31,7 @@ class General_Settings extends AdminSettingsModel
             '--adminify-btn-bg'               => '#0347FF',
         ],
             'admin_general_google_font'          => [
-            'font-family' => 'Nunito Sans',
+            'font-family' => '',
             'font-weight' => '400',
             'type'        => 'google',
             'font-size'   => '',
