@@ -19,12 +19,12 @@ class Module_Post_Color extends AdminSettingsModel
     {
         return [
             'post_status_bg_colors'        => [
-            'publish' => '#DBE2F5',
-            'pending' => '#FCE4EE',
-            'future'  => '#E0F1ED',
-            'private' => '#FCF3D2',
-            'draft'   => '#EBE0F5',
-            'trash'   => '#EFF4E1',
+            'publish' => 'transparent',
+            'pending' => 'transparent',
+            'future'  => 'transparent',
+            'private' => 'transparent',
+            'draft'   => 'transparent',
+            'trash'   => 'transparent',
         ],
             'post_thumb_column'            => '',
             'post_page_column_thumb_image' => '',
@@ -34,6 +34,12 @@ class Module_Post_Color extends AdminSettingsModel
         ];
     }
     
+    // 'publish' => '#DBE2F5',
+    // 'pending' => '#FCE4EE',
+    // 'future'  => '#E0F1ED',
+    // 'private' => '#FCF3D2',
+    // 'draft'   => '#EBE0F5',
+    // 'trash'   => '#EFF4E1',
     /**
      * Post Status colors
      */

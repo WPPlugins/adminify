@@ -4,7 +4,7 @@ Tags: Custom Dashboard, White Label WordPress, Admin Columns, Media Folders, Das
 Requires at least: 4.0
 Tested up to: 6.4.3
 Requires PHP: 5.3
-Stable tag: 3.2.4.1
+Stable tag: 3.2.4.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

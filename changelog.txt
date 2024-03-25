@@ -1,4 +1,10 @@
 == Changelog ==
+= 3.2.4.2 (25-03-2024) =
+* Update: Dark Mode switcher issue fixed
+
+= 3.2.4.1 (25-03-2024) =
+* Update: Blank screen issue fixed
+
 = 3.2.4 (25-03-2024) =
 * Added: AI based Dark Mode functionality added, improved huge performance
 * Added: Added Switcher Icon for "Dark/Light/System" option

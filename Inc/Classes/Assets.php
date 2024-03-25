@@ -13,9 +13,11 @@ class Assets extends AdminSettingsModel
 {
     public  $classic_editor = true ;
     public  $block_editor = true ;
+    public  $dark_mode = true ;
     public function __construct()
     {
         $this->options = (array) AdminSettings::get_instance()->get();
+        $this->dark_mode = $this->options['admin_bar_mode'];
         add_action( 'admin_enqueue_scripts', array( $this, 'jltwp_adminify_admin_scripts' ), 100 );
         add_action( 'wp_enqueue_scripts', array( $this, 'jltwp_adminify_enqueue_scripts' ), 100 );
         if ( $this->is_dark_mode() || $this->classic_editor || $this->block_editor ) {
@@ -31,7 +33,7 @@ class Assets extends AdminSettingsModel
     public function is_dark_mode()
     {
         
-        if ( !empty($this->options['admin_bar_mode']) && $this->options['admin_bar_mode'] == 'dark' ) {
+        if ( !empty($this->dark_mode) && $this->dark_mode == 'dark' ) {
             $adminify_dark_mode = true;
         } else {
             $adminify_dark_mode = false;
