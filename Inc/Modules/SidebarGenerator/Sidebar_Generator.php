@@ -19,7 +19,7 @@ class Sidebar_Generator extends Sidebar_Generator_Model
     private $options;
     public function __construct()
     {
-        $this->url = WP_ADMINIFY_URL . 'inc/Modules/SidebarGenerator';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/SidebarGenerator';
         $this->options = (new Sidebar_Generator_Settings())->get();
 
         if (is_admin()) {

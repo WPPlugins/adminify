@@ -23,7 +23,7 @@ if (!class_exists('NotificationBar')) {
 
         public function __construct()
         {
-            $this->url = WP_ADMINIFY_URL . 'inc/Modules/NotificationBar';
+            $this->url = WP_ADMINIFY_URL . 'Inc/Modules/NotificationBar';
             $this->prefix = '_adminify_notification_bar';
 
             add_action('admin_menu', [$this, 'notification_bar_submenu'], 45);

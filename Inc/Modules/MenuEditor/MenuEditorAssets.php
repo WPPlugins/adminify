@@ -27,7 +27,7 @@ class MenuEditorAssets extends AdminSettingsModel
     public function menu_editor_enqueue_scripts()
     {
         global $pagenow;
-        if (('admin.php' === $pagenow) && ('adminify-menu-editor' === $_GET['page'])) {
+        if ( ('admin.php' === $pagenow) && ('adminify-menu-editor' === $_GET['page']) ) {
             $this->import_css();
 
             // Enqueue Styles
@@ -48,18 +48,18 @@ class MenuEditorAssets extends AdminSettingsModel
         wp_enqueue_style('wp-adminify-icomoon');
         wp_enqueue_style('wp-adminify-themify-icons');
 
-        if (Utils::is_plugin_active('elementor/elementor.php')) {
+        if ( Utils::is_plugin_active('elementor/elementor.php') ) {
             wp_enqueue_style('elementor-icons');
         }
 
         // Plugins Packaged Icons Library
         $plugins_icons = [];
-        if (Utils::is_plugin_active('elementor/elementor.php')) {
+        if ( Utils::is_plugin_active('elementor/elementor.php') ) {
             $plugins_icons[] = 'elementor-icons';
         }
 
         // De-register and Dequeue Scripts/Styles
-        if (!empty($this->options['adminify_assets'])) {
+        if ( !empty($this->options['adminify_assets']) ) {
             foreach ($this->options['adminify_assets'] as $value) {
                 wp_dequeue_style($value);
                 wp_deregister_style($value);

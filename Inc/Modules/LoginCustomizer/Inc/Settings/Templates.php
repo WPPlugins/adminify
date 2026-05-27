@@ -26,7 +26,7 @@ class Templates extends Customize_Model
     public static function get_default_templates()
     {
 
-        $url = WP_ADMINIFY_URL . 'inc/Modules/LoginCustomizer/assets/images/templates/';
+        $url = WP_ADMINIFY_URL . 'Inc/Modules/LoginCustomizer/assets/images/templates/';
 
         return [
             'template-01' => esc_url(apply_filters('adminify_logincustomizer_bg', $url . 'template-01.png', WP_ADMINIFY_BASE)),

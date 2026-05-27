@@ -37,15 +37,9 @@ class AdminColumns
             add_action('admin_enqueue_scripts', [$this, 'jltwp_adminify_admin_columns_enqueue_scripts'], 99);
             add_action('current_screen', [$this, 'manage_admin_columns']);
             add_filter('admin_body_class', [$this, 'jltwp_adminify_admin_columns_body_class']);
-            // add_action('admin_init', [$this, 'manage_admin_columns']);
-            // $this->manage_admin_columns();
         }
 
         add_action('wp_ajax_adminify_admin_columns', [$this, 'handle_adminify_admin_columns']);
-
-        // $this->jltwp_adminify_admin_columns_settings();
-        // echo gettype(self::adminify_post_types());
-        // print_r(Utils::get_post_types());
     }
 
 
@@ -99,9 +93,9 @@ class AdminColumns
     public function manage_post_type_admin_columns($post_type)
     {
 
-        $columns                = adminify__get_post_type_all_columns($post_type);
+        $columns                = adminify__get_post_type_all_columns( $post_type );
         $columns_keys           = array_keys($columns);
-        $display_columns        = adminify_prepare_post_type_column_meta($post_type);
+        $display_columns        = adminify_prepare_post_type_column_meta( $post_type );
         $display_column_keys    = wp_list_pluck($display_columns, 'name');
         $columns_manager        = Carbon_Admin_Columns_Manager::modify_columns('post', $post_type);
 
@@ -127,7 +121,7 @@ class AdminColumns
 
     public function manage_taxonomy_admin_columns($taxonomy)
     {
-        $columns                = adminify__get_taxonomy_all_columns('edit-' . $taxonomy);
+        $columns                = adminify__get_taxonomy_all_columns($taxonomy);
         $columns_keys           = array_keys($columns);
         $display_columns        = adminify_prepare_taxonomy_column_meta($taxonomy);
         $display_column_keys    = wp_list_pluck($display_columns, 'name');
@@ -168,7 +162,7 @@ class AdminColumns
         $data = adminify__get_taxonomies_columns();
         wp_send_json_success($data);
     }
-    
+
     public function handle_get_post_type_data($data)
     {
         $data = adminify__get_post_types_columns();
@@ -211,7 +205,6 @@ class AdminColumns
             apply_filters('jltwp_adminify_capability', 'manage_options'),
             'adminify-admin-columns', // Page slug, will be displayed in URL
             [$this, 'jltwp_adminify_admin_columns_contents']
-            // [$this, 'jltwp_adminify_admin_columns_contents__old']
         );
     }
 
@@ -220,9 +213,9 @@ class AdminColumns
     {
         global $pagenow;
 
-        if ( 'admin.php' === $pagenow && 'adminify-admin-columns' === $_GET['page'] ) {
+        if ('admin.php' === $pagenow && 'adminify-admin-columns' === $_GET['page']) {
 
-            wp_enqueue_style( 'wp-adminify-admin-columns' );
+            wp_enqueue_style('wp-adminify-admin-columns');
 
             // wp_enqueue_script('jquery');
             // wp_enqueue_script('jquery-ui-core');
@@ -234,7 +227,7 @@ class AdminColumns
                 "ajaxurl"       => admin_url('admin-ajax.php'),
                 "adminurl"      => admin_url(),
                 "siteurl"       => home_url(),
-                "is_pro"        => wp_validate_boolean( jltwp_adminify()->can_use_premium_code__premium_only() ),
+                "is_pro"        => wp_validate_boolean(jltwp_adminify()->can_use_premium_code__premium_only()),
                 'pro_notice'    => Utils::adminify_upgrade_pro()
             ];
 
@@ -247,7 +240,7 @@ class AdminColumns
     public function jltwp_adminify_admin_columns_contents()
     {
 
-        ?>
+?>
 
         <div class="wrap">
             <div class="wp-adminify--admin-columns--editor--container">
@@ -257,6 +250,6 @@ class AdminColumns
             </div>
         </div>
 
-        <?php
+<?php
     }
 }

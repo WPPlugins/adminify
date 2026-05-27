@@ -337,7 +337,24 @@ Paste on your Local Computer
 
 
 == Changelog ==
-= 1.0.4 (23-10-2021)=
+= 1.0.7 (07-11-2021)=
+* Fixed: Thanks to @laficomedia. Found some bugs and we've fixed those. Support URL: https://wordpress.org/support/topic/problem-with-drag-and-drop-admin-columns/
+* Updated: Menu Editor not sorting problem fixed
+* Updated: Admin Columns Items not sorting issue fixed
+* Updated: Updated several issues on WooCommerce Dark Mode
+* Fixed: WooCommerce plugin activation error fixed
+* Fixed: WooCommerce Product menu link error issue fixed
+* Fixed: WooCommerce Order items duplicate issue fixed
+* Fixed: WooCommerce Order page text color on WooCommerce Dark Mode not visible issue fixed
+* Fixed: WooCommerce Product Category Admin page text color on WooCommerce Dark Mode not visible issue fixed
+* Fixed: WooCommerce Product Tag Admin page text color on WooCommerce Dark Mode not visible issue fixed
+* Added: Post Type names added on small font size on Admin Columns Taxonomy Names for better understanding about Post Type dependency category Labels
+* Updated: While sorting Admin Columns items was flickering and has animation issues. We've fixed that also
+
+= 1.0.6 (23-10-2021)=
+* Fixed: Logincustomizer Background Images not found issue fixed
+
+= 1.0.5 (23-10-2021)=
 * Fixed: Option Settings Color picker color not changing issue fixed
 * Fixed: Horizontal Menu not working issue fixed on Adminify Pro
 * Fixed: Dashboard Widgets not removing issue fixed
@@ -360,4 +377,4 @@ Paste on your Local Computer
 = 1.0.0 (18-02-2021)=
 * Initial Release
 
- == Upgrade Notice ==
+== Upgrade Notice ==

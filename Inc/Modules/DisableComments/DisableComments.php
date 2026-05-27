@@ -25,7 +25,7 @@ class DisableComments extends AdminSettingsModel
     public $url;
     public function __construct()
     {
-        $this->url     = WP_ADMINIFY_URL . 'inc/Modules/DisableComments';
+        $this->url     = WP_ADMINIFY_URL . 'Inc/Modules/DisableComments';
 
         $this->options = (array) AdminSettings::get_instance()->get();
 

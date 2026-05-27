@@ -24,7 +24,7 @@ if (!class_exists('MenuEditor')) {
 
         public function __construct()
         {
-            $this->url = WP_ADMINIFY_URL . 'inc/Modules/MenuEditor';
+            $this->url = WP_ADMINIFY_URL . 'Inc/Modules/MenuEditor';
             $this->menu_settings = (new MenuEditorOptions())->get();
 
             add_action('admin_menu', [$this, 'jltwp_adminify_menu_editor_submenu'], 51);
@@ -866,7 +866,7 @@ if (!class_exists('MenuEditor')) {
                                 </div>
                             </div>
                         </div>
-                        <div id="tab-<?php echo esc_attr($menu_id); ?>-2" class="tab-pane">
+                        <div id="tab-<?php echo esc_attr($menu_id); ?>-2" class="tab-pane tab-pane--submenu">
                             <?php
 
                             // Sub Menu Items Check

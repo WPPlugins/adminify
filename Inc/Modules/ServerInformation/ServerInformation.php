@@ -26,7 +26,7 @@ class ServerInformation
 
     public function __construct()
     {
-        $this->url = WP_ADMINIFY_URL . 'inc/Modules/ServerInformation';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/ServerInformation';
         add_action('adminify_loaded', [$this, 'jltwp_adminify_server_info_menu']);
 
         if (is_admin()) {

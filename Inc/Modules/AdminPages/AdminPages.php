@@ -23,7 +23,7 @@ class AdminPages extends AdminPages_MetaBoxes
 
     public function __construct()
     {
-        $this->module_url = WP_ADMINIFY_URL . 'inc/Modules/AdminPages';
+        $this->module_url = WP_ADMINIFY_URL . 'Inc/Modules/AdminPages';
         $this->options = (new AdminPages_MetaBoxes())->get();
 
         if (is_admin()) {

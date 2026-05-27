@@ -30,7 +30,7 @@ class AdminColumnsRaw
 
     public function __construct()
     {
-        $this->url = WP_ADMINIFY_URL . 'inc/Modules/AdminColumns';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/AdminColumns';
         $this->prefix = '_wpadminify_admin_columns_settings';
 
         if (is_admin()) {

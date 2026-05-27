@@ -52,40 +52,37 @@ function jltwp_adminify_admin_columns_create_network_user_table($screen_id)
 // get the columns list of any post or users, comments etc.
 function jltwp_adminify_admin_columns_data($type)
 {
-	// $data_type_for_fetching_column can be post, page, product, user, shop_order, shop_coupon, 'edit-comments', 'users', 'upload'
+	// $type can be post, page, product, user, shop_order, shop_coupon, 'edit-comments', 'users', 'upload'
 
-	$data_type_for_fetching_column = $type;
-
-	$builtin_non_posttype_data = ['users', 'edit-comments', 'upload', 'edit-category', 'edit-post_tag'];
+	$builtin_non_posttype_data = ['users', 'edit-comments', 'upload'];
 	$table = '';
-
-
-	if (in_array($data_type_for_fetching_column, $builtin_non_posttype_data)) {
-		switch ($data_type_for_fetching_column) {
+	
+	if ( in_array( $type, $builtin_non_posttype_data ) ) {
+		switch ( $type ) {
 			case 'users':
-				$table = jltwp_adminify_admin_columns_create_user_table($data_type_for_fetching_column);
+				$table = jltwp_adminify_admin_columns_create_user_table( $type );
 				break;
 			case 'edit-comments':
-				$table = jltwp_adminify_admin_columns_create_comment_table($data_type_for_fetching_column);
+				$table = jltwp_adminify_admin_columns_create_comment_table( $type );
 				break;
 			case 'upload':
-				$table = jltwp_adminify_admin_columns_create_media_table($data_type_for_fetching_column);
-				break;
-			case 'edit-category':
-			case 'edit-post_tag':
-				$table = jltwp_adminify_admin_columns_create_taxonomy_table($data_type_for_fetching_column);
+				$table = jltwp_adminify_admin_columns_create_media_table( $type );
 				break;
 		}
 	} else {
-		if (!empty($data_type_for_fetching_column)) {
-			$table = jltwp_adminify_admin_columns_create_post_table($data_type_for_fetching_column);
-		}
+
+		$type_post = post_type_exists( $type );
+		$type_tax = taxonomy_exists( str_replace( 'edit-', '', $type ) );
+
+		if ( $type_post ) $table = jltwp_adminify_admin_columns_create_post_table( $type ); // for all kind of post_type
+		if ( $type_tax ) $table = jltwp_adminify_admin_columns_create_taxonomy_table( $type ); // for all kind of taxonomy
+
 	}
 
 	// handle woocommerce
 	if ( function_exists('WC') ) {
 
-		switch ($data_type_for_fetching_column) {
+		switch ( $type ) {
 			case 'product':
 				include_once dirname(WC_PLUGIN_FILE) . '/includes/admin/list-tables/class-wc-admin-list-table-products.php';
 				new WC_Admin_List_Table_Products();
@@ -105,11 +102,9 @@ function jltwp_adminify_admin_columns_data($type)
 
 	if ( $table instanceof WP_List_Table ) {
 		$col_names =  $table->get_columns();
-
 		if ( array_key_exists('cb', $col_names) ) {
 			unset($col_names['cb']);
 		}
-		
 	}
 
 	return (array) $col_names;
@@ -233,21 +228,35 @@ function adminify__get_taxonomies() {
 }
 
 /*
- * Get both visible & non visible columns of a specific post_type
+ * Get saved version of both visible & non visible columns of a specific post_type
  */
 function adminify__get_post_type_all_columns( $post_type ) {
+	return (array) get_option( '_adminify_admin_columns_' . $post_type, [] );
+}
 
-	return jltwp_adminify_admin_columns_data( $post_type ); // @todo implement the function
+/*
+ * Get both visible & non visible columns of a specific post_type
+ */
+function _adminify__get_post_type_all_columns( $post_type ) {
+	$columns = (array) jltwp_adminify_admin_columns_data( $post_type );
+	update_option( '_adminify_admin_columns_' . $post_type, $columns );
+	return $columns;
+}
 
+/*
+ * Get saved version of both visible & non visible columns of a specific taxonomy
+ */
+function adminify__get_taxonomy_all_columns( $taxonomy ) {
+	return (array) get_option( '_adminify_admin_taxonomy_columns_' . $taxonomy, [] );
 }
 
 /*
  * Get both visible & non visible columns of a specific taxonomy
  */
-function adminify__get_taxonomy_all_columns( $taxonomy ) {
-
-	return jltwp_adminify_admin_columns_data( $taxonomy ); // @todo implement the function
-
+function _adminify__get_taxonomy_all_columns( $taxonomy ) {
+	$columns = (array) jltwp_adminify_admin_columns_data( 'edit-' . $taxonomy );
+	update_option( '_adminify_admin_taxonomy_columns_' . $taxonomy, $columns );
+	return $columns;
 }
 
 /*
@@ -264,7 +273,7 @@ function adminify__get_post_types_columns() {
 		$column_data = [
 			'name' => $post_type,
 			'title' => $post_type_title,
-			'columns' => adminify__get_post_type_all_columns( $post_type ),
+			'columns' => _adminify__get_post_type_all_columns( $post_type ),
 			'display_columns' 	=> adminify_prepare_post_type_column_meta( $post_type ),
 			'fields'    => adminify_get_post_type_fields( $post_type ),
 		];
@@ -281,6 +290,18 @@ function adminify__get_post_types_columns() {
 
 }
 
+function _adminify__get_taxonomy_post_type( $taxonomy ) {
+	
+	$tax = get_taxonomy( $taxonomy );
+	
+	if ( $tax && !empty($tax->object_type) ) {
+		return $tax->object_type[0];
+	}
+
+	return '';
+
+}
+
 /*
  * Get visible columns of all taxonomies
  */
@@ -289,17 +310,18 @@ function adminify__get_taxonomies_columns() {
 	$taxonomies = adminify__get_taxonomies();
 
 	$taxonomies_columns = [];
-
+	
 	foreach ( $taxonomies as $taxonomy => $taxonomy_title ) {
-
+		
 		$column_data = [
 			'name' => $taxonomy,
 			'title' => $taxonomy_title,
-			'columns' => adminify__get_taxonomy_all_columns( 'edit-' . $taxonomy ),
+			'object_type' => _adminify__get_taxonomy_post_type( $taxonomy ),
+			'columns' => _adminify__get_taxonomy_all_columns( $taxonomy ),
 			'display_columns' 	=> adminify_prepare_taxonomy_column_meta( $taxonomy ),
 			'fields'    => adminify_get_taxonomy_fields( $taxonomy )
 		];
-
+		
 		if ( ! in_array($taxonomy, ['category', 'post_tag']) ) {
 			$column_data['is_pro'] = true;
 		}
@@ -377,7 +399,7 @@ function adminify_prepare_taxonomy_column_meta( $taxonomy ) {
 
 	if ( ! is_null($columns_meta) ) return (array) $columns_meta;
 
-	$columns = adminify__get_taxonomy_all_columns( 'edit-' . $taxonomy );
+	$columns = adminify__get_taxonomy_all_columns( $taxonomy );
 
 	$_columns = [];
 
@@ -394,7 +416,7 @@ function adminify_prepare_taxonomy_column_meta( $taxonomy ) {
  */
 function adminify_get_post_type_fields( $post_type ) {
 
-	$columns = array_map( 'sanitize_text_field', adminify__get_post_type_all_columns($post_type) );
+	$columns = array_map( 'sanitize_text_field', _adminify__get_post_type_all_columns($post_type) );
 
 	return [
 		[
@@ -435,7 +457,7 @@ function adminify_get_post_type_fields( $post_type ) {
  */
 function adminify_get_taxonomy_fields( $taxonomy ) {
 
-	$columns = array_map( 'sanitize_text_field', adminify__get_taxonomy_all_columns( 'edit-' . $taxonomy ) );
+	$columns = array_map( 'sanitize_text_field', _adminify__get_taxonomy_all_columns( $taxonomy ) );
 
 	return [
 		[

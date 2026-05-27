@@ -24,7 +24,7 @@ class PostTypesOrder extends AdminSettingsModel
     public function __construct()
     {
         global $pagenow, $typenow;
-        $this->url = WP_ADMINIFY_URL . 'inc/Modules/PostTypesOrder';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/PostTypesOrder';
         $this->options = (array) AdminSettings::get_instance()->get();
 
         // Check Access for User roles

@@ -34,7 +34,7 @@ if (!class_exists('GooglePageSpeed')) {
 
             $this->options = (array) array_intersect_key(AdminSettings::get_instance()->get(), array_flip($needed_keys));
 
-            // $this->url = WP_ADMINIFY_URL . 'inc/Modules/GooglePageSpeed';
+            // $this->url = WP_ADMINIFY_URL . 'Inc/Modules/GooglePageSpeed';
 
             add_action('admin_menu', [$this, 'GooglePageSpeed'], 47);
 

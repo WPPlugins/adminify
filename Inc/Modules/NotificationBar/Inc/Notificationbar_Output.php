@@ -21,7 +21,7 @@ class Notificationbar_Output
 
     public function __construct()
     {
-        $this->url = WP_ADMINIFY_URL . 'inc/modules/NotificationBar';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/NotificationBar';
         $this->options = (new Notification_Customize())->get();
 
         add_filter('body_class', [$this, 'add_body_class']);

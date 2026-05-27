@@ -32,7 +32,7 @@ class Adminify_Activity_Log_List_Table extends WP_List_Table
     public function __construct($args = array())
     {
         global $wp_roles;
-        $this->url = WP_ADMINIFY_URL . 'inc/Modules/ActivityLogs';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/ActivityLogs';
 
         parent::__construct(
             array(

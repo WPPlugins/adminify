@@ -28,7 +28,7 @@ class ActivityLogs
     public function __construct()
     {
         global $wpdb;
-        $this->url = WP_ADMINIFY_URL . 'inc/Modules/ActivityLogs';
+        $this->url = WP_ADMINIFY_URL . 'Inc/Modules/ActivityLogs';
         if (is_admin()) {
             add_action('admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);
             add_action('network_admin_menu', [$this, 'jltwp_adminify_activity_logs_submenu'], 52);

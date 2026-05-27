@@ -25,12 +25,12 @@ if (!class_exists('LoginCustomizer')) {
 
         public $options;
 
-        public $url = WP_ADMINIFY_URL . 'inc/Modules/LoginCustomizer';
+        public $url = WP_ADMINIFY_URL . 'Inc/Modules/LoginCustomizer';
 
         public function __construct()
         {
 
-            $this->url = WP_ADMINIFY_URL . 'inc/Modules/LoginCustomizer';
+            $this->url = WP_ADMINIFY_URL . 'Inc/Modules/LoginCustomizer';
 
             $this->script_suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
 

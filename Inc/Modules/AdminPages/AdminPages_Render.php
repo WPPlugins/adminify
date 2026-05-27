@@ -3,32 +3,32 @@
 namespace WPAdminify\Inc\Modules\AdminPages;
 
 // no direct access allowed
-if ( !defined( 'ABSPATH' ) ) {
-    exit;
-}
+if (!defined('ABSPATH'))  exit;
+
 /**
  * WPAdminify
  * @package Admin Pages
  *
  * @author Jewel Theme <support@jeweltheme.com>
  */
+
+
 class AdminPages_Render extends AdminPagesModel
 {
-    public function __construct( $post, $from_multisite = false )
+    public function __construct($post, $from_multisite = false)
     {
-        $this->init_admin_page_content( $post, $from_multisite = false );
+        $this->init_admin_page_content($post, $from_multisite = false);
     }
-    
-    public function init_admin_page_content( $post, $from_multisite = false )
+
+    public function init_admin_page_content($post, $from_multisite = false)
     {
-        $remove_page_title = $post->remove_page_title;
+        $remove_page_title  = $post->remove_page_title;
         $remove_page_margin = $post->remove_page_margin;
+
         $custom_css = $post->custom_css;
-        ?>
+?>
         <style>
-            <?php 
-        if ( $remove_page_margin ) {
-            ?>#wpcontent {
+            <?php if ($remove_page_margin) { ?>#wpcontent {
                 padding-left: 0;
             }
 
@@ -36,36 +36,31 @@ class AdminPages_Render extends AdminPagesModel
                 margin: 0;
             }
 
-            <?php 
-        }
-        if ( $custom_css ) {
-            echo  wp_strip_all_tags( $custom_css ) ;
-        }
-        ?>
+            <?php }
+
+            if ($custom_css) {
+                echo wp_strip_all_tags($custom_css);
+            }
+            ?>
         </style>
 
         <div class="wrap">
-            <?php 
-        
-        if ( !$remove_page_title ) {
-            ?>
-                <h1><?php 
-            echo  esc_html( $post->post_title ) ;
-            ?></h1>
-            <?php 
-        } else {
-            ?>
+            <?php if (!$remove_page_title) : ?>
+                <h1><?php echo esc_html($post->post_title); ?></h1>
+            <?php else : ?>
                 <h1 style="display: none;"></h1>
-            <?php 
-        }
-        
-        ?>
+            <?php endif; ?>
 
-            <?php 
-        ?>
+            <?php
+            if (jltwp_adminify()->can_use_premium_code__premium_only()) {
+                if ('html' === $post->content_type) {
+                    echo $post->html_content;
+                } else {
+                    echo apply_filters('the_content', $post->post_content);
+                }
+            }
+            ?>
         </div>
 
-<?php 
-    }
-
+<?php }
 }
