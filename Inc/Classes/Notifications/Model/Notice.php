@@ -1,7 +1,12 @@
 <?php
-namespace WPAdminify\Inc\Classes\Notifications\Model;
+/**
+ * Base for admin notices.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications\Model
+ * @since 3.2.0
+ */
 
-use WPAdminify\Inc\Classes\Helper;
+namespace PXLBSAdminify\Inc\Classes\Notifications\Model;
 
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,16 +27,16 @@ abstract class Notice extends Notification {
 	/**
 	 * Get Key
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	final public function get_key() {
-		return 'jltwp_adminify_notice_' . $this->get_id();
+		return 'pxlbsadminify_notice_' . $this->get_id();
 	}
 
 	/**
 	 * Footer content
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function footer_content() {
 		return '';
@@ -40,11 +45,12 @@ abstract class Notice extends Notification {
 	/**
 	 * Notice Header
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
-	public function notice_header() { ?>
-		<div class="notice notice-wp-adminify is-dismissible notice-<?php echo esc_attr( $this->color ); ?> wp-adminify-notice-<?php echo esc_attr( $this->get_id() ); ?>">
-			<button type="button" class="notice-dismiss wp-adminify-notice-dismiss"></button>
+	public function notice_header() {
+		?>
+		<div class="notice notice-pxlbsadminify is-dismissible notice-<?php echo esc_attr( $this->color ); ?> pxlbsadminify-notice-<?php echo esc_attr( $this->get_id() ); ?>">
+			<button type="button" class="notice-dismiss pxlbsadminify-notice-dismiss"></button>
 			<div class="notice-content-box">
 		<?php
 	}
@@ -52,7 +58,7 @@ abstract class Notice extends Notification {
 	/**
 	 * Notice Content
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function notice_content() {
 	}
@@ -61,12 +67,16 @@ abstract class Notice extends Notification {
 	 * Notice Footer
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function notice_footer() {
 		?>
 			</div>
-			<?php echo  $this->footer_content(); ?>
+			<?php
+			// Notices print their own escaped buttons; passing their null to wp_kses_post() was a
+			// PHP 8.1 deprecation.
+			$this->footer_content();
+			?>
 		</div>
 		<?php
 	}
@@ -77,20 +87,20 @@ abstract class Notice extends Notification {
 	 * @param [type] $trigger_time .
 	 *
 	 * @return void
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function core_script( $trigger_time ) {
 		?>
 		<script>
-			function jltwp_adminify_notice_action(evt, $this, action_type) {
+			function pxlbsadminify_notice_action(evt, $this, action_type) {
 
 				if (evt) evt.preventDefault();
 
-				$this.closest('.notice-wp-adminify').slideUp(200);
+				$this.closest('.notice-pxlbsadminify').slideUp(200);
 
 				jQuery.post('<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>', {
-					action: 'jltwp_adminify_notification_action',
-					_wpnonce: '<?php echo esc_js( wp_create_nonce( 'jltwp_adminify_notification_nonce' ) ); ?>',
+					action: 'pxlbsadminify_notification_action',
+					_wpnonce: '<?php echo esc_js( wp_create_nonce( 'pxlbsadminify_notification_nonce' ) ); ?>',
 					action_type: action_type,
 					notification_type: 'notice',
 					trigger_time: '<?php echo esc_attr( $trigger_time ); ?>'
@@ -99,13 +109,13 @@ abstract class Notice extends Notification {
 			}
 
 			// Notice Dismiss
-			jQuery('body').on('click', '.notice-wp-adminify .wp-adminify-notice-dismiss', function(evt) {
-				jltwp_adminify_notice_action(evt, jQuery(this), 'dismiss');
+			jQuery('body').on('click', '.notice-pxlbsadminify .pxlbsadminify-notice-dismiss', function(evt) {
+				pxlbsadminify_notice_action(evt, jQuery(this), 'dismiss');
 			});
 
 			// Notice Disable
-			jQuery('body').on('click', '.notice-wp-adminify .wp-adminify-notice-disable', function(evt) {
-				jltwp_adminify_notice_action(evt, jQuery(this), 'disable');
+			jQuery('body').on('click', '.notice-pxlbsadminify .pxlbsadminify-notice-disable', function(evt) {
+				pxlbsadminify_notice_action(evt, jQuery(this), 'disable');
 			});
 		</script>
 		<?php

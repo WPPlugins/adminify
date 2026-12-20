@@ -1,9 +1,21 @@
 <?php
-namespace WPAdminify\Inc\Classes\Notifications;
+/**
+ * Upgrade to Pro popup.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications
+ * @since 3.2.0
+ */
 
-use WPAdminify\Inc\Classes\Notifications\Model\Popup;
-use WPAdminify\Inc\Classes\Pro_Upgrade;
-use WPAdminify\Inc\Classes\Helper;
+namespace PXLBSAdminify\Inc\Classes\Notifications;
+
+use PXLBSAdminify\Inc\Classes\Notifications\Model\Popup;
+use PXLBSAdminify\Inc\Classes\Pro_Upgrade;
+use PXLBSAdminify\Inc\Helpers\Utils;
+
+// No, Direct access Sir !!!
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'Upgrade_Notice' ) ) {
 	/**
@@ -24,7 +36,7 @@ if ( ! class_exists( 'Upgrade_Notice' ) ) {
 
 			// On sheet data update, remove the popup data, to auto rebuid the data.
 			add_action(
-				'jltwp_adminify_sheet_promo_data_reset',
+				'pxlbsadminify_sheet_promo_data_reset',
 				function () {
 					$this->delete();
 				}
@@ -40,7 +52,7 @@ if ( ! class_exists( 'Upgrade_Notice' ) ) {
 		 *
 		 * @param [type] $key .
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function get_content( $key ) {
 			return $this->data[ $key ];
@@ -49,7 +61,7 @@ if ( ! class_exists( 'Upgrade_Notice' ) ) {
 		/**
 		 * Set Intervals
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function intervals() {
 			$end_date   = $this->get_content( 'end_date' );
@@ -93,7 +105,7 @@ if ( ! class_exists( 'Upgrade_Notice' ) ) {
 		/**
 		 * Init Data
 		 *
-		 * @author Jewel Theme <support@jeweltheme.com>
+		 * @author Pixar Labs <support@pixarlabs.com>
 		 */
 		public function init_data() {
 			$sheet_data = Pro_Upgrade::get_data();
@@ -104,9 +116,9 @@ if ( ! class_exists( 'Upgrade_Notice' ) ) {
 
 			$today = $this->current_time();
 
-			$this->data = Helper::get_merged_data( $sheet_data, $today, $this->date_increment( $today, 10 ) );
+			$this->data = Utils::get_merged_data( $sheet_data, $today, $this->date_increment( $today, 10 ) );
 
-			$this->is_active = wp_validate_boolean( $this->data['is_campaign'] );
+			$this->is_active = wp_validate_boolean( $this->data['is_live'] );
 		}
 	}
 }

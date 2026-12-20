@@ -1,4 +1,625 @@
 == Changelog ==
+= Adminify - 5.0.0 (20-12-2026) =
+* Release notes: every change in Adminify v5 is listed in the [Adminify v5 release notes](https://wpadminify.com/adminify-v5-release-notes?utm_source=wordpressorg&utm_medium=readme&utm_campaign=adminify).
+* Major Release: Complete architectural rebuild into 90+ lightweight, on-demand modules.
+* Performance Optimization: Up to 80% faster admin page loads, 40% smaller build footprint, and reduced database queries.
+* Admin UI Builder: Create personalized, role-based admin dashboard layouts and custom drag-and-drop widgets.
+* MCP Server Integration: Built-in Model Context Protocol (MCP) server enabling AI tools (Claude, Cursor, ChatGPT) to interact securely via 27 core tools with OAuth 2.1 & API key auth.
+* AI Assistant: Native in-dashboard AI panel supporting Anthropic Claude, OpenAI, Google Gemini, DeepSeek, xAI Grok, and OpenRouter using your own API keys.
+* Desktop & 3D Room Modes: Transform wp-admin into windowed desktop interfaces (Glass Dock, Studio Dock, Taskbar, Activities) or an interactive 3D Room workspace.
+* Command Palette (Cmd/Ctrl + K): Quick access search for all admin screens, modules, settings, and navigation.
+* Redesigned Settings Panel: Clean module grid with drawer settings, category filtering, instant search, pre-built/custom collections, and action toasts with undo.
+* Add-ons Absorbed into Core: Integrated Admin Columns Editor, Header & Footer Scripts, Quick Menu, and Custom Sidebar Generator directly into core modules.
+* Technical & AI SEO Tools: Added LLMs.txt, LLMs-full.txt, IndexNow integration, Google Analytics 4 integration, and Redirects management.
+* Automatic Migration: Smooth transition mapping Adminify v4 settings to matching v5 modules with legacy rollback safety.
+
+= Adminify - 4.3.5 (11-11-2026) =
+* Fixed: Gravity Forms "New Form" and "Create Form" crashed the browser tab ("Aw, Snap!") in the Adminify UI.
+
+= Adminify - 4.3.4 (07-11-2026) =
+* Fixed: Download Monitor screens rendered blank with Hide Admin Notices on — DLM's notice-clearing left Adminify's wrapper unclosed, swallowing the page.
+
+= Adminify - 4.3.3 (12-10-2026) =
+* Fixed: Elementor screens such as System Info and Form Submissions no longer render partially with page scrolling locked while Hide Admin Notices is on.
+
+= Adminify - 4.3.2 (17-09-2026) =
+* Security: Security Update.
+
+= Adminify - 4.3.1 (20-08-2026) =
+* Improved: WordPress 7.1 compatibility.
+* Improved: The Gutenberg Editor Logo option is now hidden on WordPress 7.1 and newer, where WordPress no longer provides the editor button it replaced. It keeps working on older versions.
+* Improved: The Infinite Scroll for Media Library option is now hidden on WordPress 7.1 and newer, where the Media Library already scrolls infinitely and each user can opt out from their own profile. It keeps working on older versions.
+* Improved: Dark mode in the block editor.
+* Improved: Disabled buttons now look disabled instead of appearing fully active.
+* Improved: Heartbeat intervals longer than 2 minutes are now marked as not recommended, and the post editor is capped at 2 minutes so post locks and autosave keep working.
+* Fixed: Custom Gravatar images now show up on Settings > Discussion and for users who do not have a Gravatar.
+* Fixed: The Light/Dark switcher in the admin bar now looks and works correctly on the Site Editor and Customizer screens.
+* Fixed: With Adminify UI on, publishing a post now updates the browser address bar, and the editor's back button returns to the post list.
+* Fixed: The block editor pre-publish panel no longer leaves a duplicate Publish button showing above it.
+* Fixed: The Control Heartbeat API interval settings now take effect. Picking 15 or 30 seconds previously changed nothing at all.
+* Fixed: Disabling the Heartbeat API no longer stops autosave and the session expiry check from loading, and the post editor setting now applies on WordPress installed in a subdirectory.
+
+= Adminify - 4.3.0 (18-08-2026) =
+* Improved: Performance improved.
+* Improved: Dashboard Widget & Admin Pages Icons Picker improved.
+* Improved: Adminify UI with Admin Bar Editor Secondary menu hidden for logo-out icon show.
+* Fixed: The tabs inside the Admin Page setting boxes now look like proper tabs instead of plain links.
+* Fixed: The code editor box for Custom CSS/JS now has a visible border again.
+* Fixed: Free version after update auto deactivate issue fixed.
+* Fixed: Adminify UI Admin Menu reload with auto collapse issue fixed.
+* Fixed: Footer text overlap content issue fixed.
+
+= Adminify - 4.2.27 (16-08-2026) =
+* Fixed: Free after update auto deactivate issue fixed.
+
+= Adminify - 4.2.26 (12-08-2026) =
+* Fixed: On phones and tablets, the menu items at the bottom of the sidebar were hidden behind the browser bar and could not be reached on sites with a lot of plugins. The menu now scrolls all the way to the last item.
+* Fixed: With the Two Step menu, opening a menu or a sub-item after scrolling down the sidebar hid the panel heading, so there was no way back to the main menu. The heading now always stays at the top of the panel.
+* Improved: On phones and tablets, the sidebar now slides closed by itself after you tap a menu or submenu link, so you land straight on the page you picked.
+
+= Adminify - 4.2.25 (11-08-2026) =
+* Fixed: The "Set featured image" button in the media library popup is now visible on mobile devices when the Adminify UI is enabled.
+* Fixed: Plugin details page not scroll, link, button click issue fixed.
+* Fixed: Search box extra margin top issue fixed.
+* Fixed: Duplicate Publish button in the block editor pre-publish panel on mobile devices.
+
+= Adminify - 4.2.24 (09-08-2026) =
+* Fixed: Playground duplicate sidebar & topbar issue fixed.
+* Improved: Dark mode color improve in gutenberg block editor.
+
+= Adminify - 4.2.23 (04-08-2026) =
+* Fixed: Ctrl+Click (Windows) and Cmd+Click (Mac) on admin links now open them in a new tab as expected - post and product lists, the sidebar menu, the top bar, and search results.
+* Fixed: The ID column for categories and tags now shows up on their list screens when the option is turned on.
+* Fixed: Shield Security plugin submenu active color issue fixed.
+
+= Adminify - 4.2.22 (25-07-2026) =
+* Fixed: The "Last Login" column on the Users page now shows the time in your site's own time zone and date format, instead of a different time.
+* Fixed: The profile picture in the top bar no longer shows a broken image when a user has no picture; a default one is shown instead.
+
+= Adminify - 4.2.21 (15-07-2026) =
+* Fixed: Drag-and-drop ordering for categories and tags now saves and stays in place after you reload the page.
+* Fixed: Reordering media files on the Media list view now saves; your new order is remembered.
+
+= Adminify - 4.2.20 (14-07-2026) =
+* Improved: "Disable Site Health checks" now hides Site Health completely - the Tools > Site Health page, the dashboard widget, and the weekly background check are all turned off, so your clients never see it.
+
+= Adminify - 4.2.19 (11-07-2026) =
+* Fixed: Uploading files from Media > Add New failed; uploads now finish normally.
+* Fixed: "Preview" and "View" on the posts list opened the site inside the admin area; they now open the site itself, like the default WordPress admin.
+* Fixed: The Elementor page in the admin had an extra gap above its header; the header now sits at the top where it belongs.
+* Updated: Freemius SDK to 2.13.4.
+
+= Adminify - 4.2.18 (09-07-2026) =
+* Fixed: Clicking "Edit with Elementor" in the block editor did nothing and kept you on the same page; it now takes you to the Elementor editor.
+* Fixed: The Setup Wizard now opens when you click it in the menu, and no longer shows a warning message on the page.
+* Fixed: The option that hides the "PHP update required" notice now actually hides it.
+
+= Adminify - 4.2.17 (02-07-2026) =
+* Fixed: Changes you make to the account menu (the "Howdy" menu) now show up correctly in the Adminify admin - hiding items, renaming them, limiting them to certain user roles, and adding your own menu items all work as expected.
+* Fixed: Your own account menu items without an icon no longer show a random letter next to them.
+* Fixed: The account menu now closes properly when you click somewhere else on the page after moving to another page.
+* Fixed: The search box now works reliably.
+* Fixed: The logo now shows correctly in the block editor.
+
+= Adminify - 4.2.16 (24-06-2026) =
+* Security: Made logo uploads in the setup wizard safer and more reliable; your logo is now saved straight into the Media Library.
+* Security: Made dismissing notices more secure.
+* Security: Strengthened the Admin Pages role settings against misuse.
+* Fixed: Fixed an error that could show up when using the Admin Bar Editor add-on.
+
+= Adminify - 4.2.15 (22-06-2026) =
+* Fixed: Fluent Support (and other hash-router SPA plugins) Tickets/top-bar menu got stuck on infinite loading inside the Adminify admin UI iframe.
+
+= Adminify - 4.2.14 (19-06-2026) =
+* Fixed: Resolved an update issue that could cause an error in some setups.
+
+= Adminify - 4.2.13 (18-06-2026) =
+* Fixed: Body font typography (font-family) was not applying because the inline style output was HTML-escaped.
+* Fixed: Repeater "Add" button showed raw HTML instead of the circle-plus icon.
+* Fixed: Gutenberg post title alignment issue (title shifted to the left side).
+* Improved: Added Pro badge to the Username Changer options.
+* Improved: Default value field is now unchecked by default.
+* Added: WPML (Multilingual CMS) compatibility - switching the admin language from the topbar now reloads the window so the whole admin updates.
+
+= Adminify - 4.2.12 (13-06-2026) =
+Added: Username Changer Feature Added.
+
+= Adminify - 4.2.11 (11-06-2026) =
+* Improved: Block editor dark mode now applies only to the editor controls (sidebar/panels); the content preview keeps its real frontend styles instead of being darkened.
+* Improved: Removed dark mode support from the Customizer preview; the previewed site now keeps its real frontend styles.
+* Fixed: Several block editor controls (Typography/Heading toggles, inspector inputs, block description, tab icons, and dropdown menus) had visibility and contrast issues in dark mode.
+* Fixed: Admin Bar Editor plugin's top bar menus were hidden by the Adminify UI; they now display correctly.
+
+= Adminify - 4.2.10 (10-06-2026) =
+* Fixed: Dark mode now applies in the classic editor and Customizer when using System (OS preference) mode.
+* Fixed: Settings header showed two logos in System mode; now displays a single logo matching the OS preference.
+* Security: Enforced per-user read-capability checks in the global admin search so lower roles can no longer access other authors unpublished posts, unapproved comments, user list, or plugin inventory.
+
+= Adminify - 4.2.9 (09-06-2026) =
+* Added: Dark mode support for the Customizer controls panel, theme preview, and classic editor.
+
+= Adminify - 4.2.8 (06-06-2026) =
+Fixed: Resolved the custom URL redirect issue.
+Updated: Improved Adminify UI by adding HTTPS URL validation check.
+
+= Adminify - 4.2.7 (03-06-2026) =
+* Fixed: Iframe issue fixed.
+
+= Adminify - 4.2.5 (01-06-2026) =
+* Fixed: Resolved an admin UI layout display issue.
+* Improved: Compatibility with WordPress 7.0 and the updated block editor.
+* Fixed: Dark mode now saves correctly and applies consistently across the admin area and the block editor.
+* Added: Adminify admin bar shortcut now opens the WordPress command palette.
+* Improved: Editor spacing and frame edges in the Adminify admin interface.
+* Improved: FluentCRM toolbar alignment inside the Adminify admin interface.
+* Fixed: Plugin dependency activation notice now displays correctly.
+
+= Adminify - 4.2.4 (28-05-2026) =
+* Security: Hardened the release build for the WordPress.org directory.
+
+= Adminify - 4.2.3 (27-05-2026) =
+* Security: Security Bugs fixed
+
+= Adminify - 4.2.2 (21-05-2026) =
+* Fixed: Admin Bar Editor with Adminify UI white screen issue fixed.
+
+= Adminify - 4.2.0 (20-05-2026) =
+* Security: Used $wpdb->prepare() for all dynamic post-type and taxonomy database queries.
+* Security: Validated the activate_plugin() target against the list of installed plugins.
+* Security: Added nonce and capability checks to the media-folder and options-save AJAX handlers.
+* Security: Sanitized raw $_POST and $_SERVER inputs across multiple modules.
+* Security: Escaped echoed variables and options throughout the framework field templates.
+* Compliance: Bundled FontAwesome, CodeMirror, Leaflet, and Web Font Loader locally instead of loading them from a remote CDN.
+* Compliance: Served the setup-wizard video thumbnail and custom avatar from local assets instead of remote services.
+* Compliance: Documented the GitHub add-ons list as an external service in the readme.
+
+= Adminify - 4.1.17 (13-05-2026) =
+* Compliance: Renamed the plugin display name to "Adminify – White Label, Admin Menu Editor, Login Customizer" per WordPress.org plugin naming guidelines.
+* Compliance: Rendered Pro-only settings as visually-locked, non-functional controls in the free build (no DB writes for locked keys, lock overlay + Upgrade CTA).
+* Compliance: Documented external services (Google Fonts, Jewel Theme, GitHub) in the readme.
+* Compliance: Hid the Freemius Add-Ons tab from the Account screen.
+
+= Adminify - 4.1.16 (04-05-2026) =
+* Fixed: Fluent Plugins with Adminify UI white screen issue fixed.
+* Fixed: Multisite Setup Wizard wrong url issue fixed.
+* Fixed: Setup Wizard not hiding after completed issue fixed.
+
+= Adminify - 4.1.15 (29-04-2026) =
+* Added: Media Replace feature added.
+* Fixed: Adminify UI with Fluent Support header style issue fixed.
+* Fixed: Adminify UI with Fluent Cart header style issue fixed.
+* Fixed: Adminify UI with Fluent Affiliate header style issue fixed.
+
+= Adminify - 4.1.14 (28-04-2026) =
+* Fixed: Gravity Form plugin Add New Form compatibility.
+
+= Adminify - 4.1.13 (28-04-2026) =
+* Fixed: Gravity Form compatibility.
+
+= Adminify - 4.1.12 (25-04-2026) =
+* Fixed: Gutenberg Editor page system dark mode color issue fixed.
+* Fixed: Dashboard Dark/Light toggle default logo color issue fixed.
+* Fixed: Header Modify warning issue fixed.
+
+= Adminify - 4.1.11 (23-04-2026) =
+* Fixed: Folder Module with conflict customizer page not loading issue fixed.
+* Fixed: Admin Pages Meta Boxes issue fixed.
+
+= Adminify - 4.1.10 (11-04-2026) =
+* Fixed: Gutenberg block editor some Dark Mode style issue fixed.
+
+= Adminify - 4.1.9 (31-03-2026) =
+* Fixed: WP Dashboard Notes plugin not create "+ add notes" issue fixed.
+* Fixed: Folder Module style broken issue fixed.
+* Fixed: Folder Module second time not loading on the elementor issue fixed.
+
+= Adminify - 4.1.8 (30-03-2026) =
+* Fixed: Some menu items are not hidden issue Fixed (ex: Yoast SEO).
+
+= Adminify - 4.1.7 (13-03-2026) =
+* Added: Admin Menu Search feature added.
+* Fixed: Resolved the white screen issue that occurred when installing and activating Admin Bar Editor Pro addons.
+* Fixed: Divi Theme with Adminify UI Topbar Menu show unnecessary Divi Theme menu showing issue fixed.
+
+= Adminify - 4.1.6 (11-03-2026) =
+* Fixed: Divi Theme page builder not reloading issue fixed in Adminify UI.
+
+= Adminify - 4.1.5 (10-03-2026) =
+* Fixed: WP Rocket plugin CSS issue with Gutenberg Editor checkbox in Adminify UI.
+
+= Adminify - 4.1.4 (09-03-2026) =
+* Added: Media Folder organization now works inside the Elementor editor's media picker — find and organize your images without leaving the page customization screen.
+* Added: Classic Editor users can now browse and use media folders directly from the media insert popup in the WordPress admin panel.
+* Added: The WordPress Customizer page now supports media folder organization, making it easier to pick the right file while customizing your site.
+* Fixed: Resolved an issue where the Media Folder module was not appearing correctly for custom post types created by Adminify Pro.
+
+= Adminify - 4.1.3 (15-02-2026) =
+* Fixed: Media Library folder module in the popup now displays correctly for right-to-left (RTL) language WordPress admin panel users.
+* Fixed: Certain sidebar submenu items were not displaying correctly when using the Adminify custom admin panel UI — now fully resolved.
+
+= Adminify - 4.1.2 (08-02-2026) =
+* Feature: The WordPress Media Library page now supports infinite scroll, letting you browse all your uploaded files without clicking through pages.
+* Improved: The folder panel in the WordPress Media Library is now sticky, staying visible as you scroll through your media files in the admin panel.
+* Fixed: Compatibility issue resolved — third-party media folder plugins (such as FileBird, Folders, and Real Media Library) no longer auto-hide when Adminify's folder module is active in the admin panel.
+* Fixed: Clicking items in the Admin Bar secondary menu now correctly navigates to the intended page within the WordPress admin panel.
+
+= Adminify - 4.1.1 (07-02-2026) =
+* Fixed: The custom WordPress login registration URL now correctly loads the full registration form without any issues.
+* Fixed: Query strings in the custom registration URL no longer get an unwanted trailing slash added, ensuring clean and accurate admin login URLs.
+* Fixed: A URL generation issue where the protocol was being incorrectly inserted before query parameters in the WordPress admin panel has been resolved.
+* Fixed: Multisite WordPress registration pages now load correctly when a custom register URL is configured in the admin panel settings.
+* Fixed: Login and logout redirect fields no longer trigger PHP warnings for new installations using default values in the WordPress admin customization panel.
+* Fixed: Login and logout redirect fields now correctly show the expected pre-selected values for new entries in the admin panel.
+* Improved: The new Register URL field placeholder now auto-updates based on the custom Login URL you enter, making WordPress admin panel setup more intuitive.
+* Improved: The upgrade notification now includes "Notify Me" and "Don't Show Again" options for a cleaner, less intrusive WordPress admin dashboard experience.
+
+= Adminify - 4.1.0 (03-02-2026) =
+* Fixed: Addon plugin installation from the Adminify panel now works correctly without errors.
+* Fixed: The Adminify update notice was not dismissing properly — now resolved for a cleaner WordPress admin dashboard experience.
+* Fixed: Using Ctrl/Cmd + Click to open WordPress admin panel links in a new browser window now works as expected.
+* Fixed: Links within subdomains sharing the same origin now correctly open in a new tab from the WordPress admin bar.
+* Fixed: Clearing cache via the Redis Object Cache plugin no longer incorrectly redirects to its settings page in the WordPress admin panel.
+
+= Adminify - 4.0.9.3 (02-02-2026) =
+* Fixed: The admin bar profile image was displaying at an unusually large size in the WordPress admin panel — now correctly sized.
+* Fixed: ShortPixel Image Optimizer plugin links no longer incorrectly open in a new tab from the WordPress admin bar.
+
+= Adminify - 4.0.9.2 (29-01-2026) =
+* Fixed: Pricing button styling in the Adminify submenu is now displayed correctly in the WordPress admin panel.
+* Fixed: Custom JavaScript code entered through the WordPress admin customization panel no longer causes parse errors.
+
+= Adminify - 4.0.9.1 (28-01-2026) =
+* Fixed: Resolved a conflict with the latest Elementor update that was affecting the WordPress admin panel layout.
+
+= Adminify - 4.0.8 (26-01-2026) =
+* Added: The media folder module now works inside the WordPress Media Library popup, letting you stay organized without leaving your current admin panel screen.
+* Updated: The folder module interface in the WordPress admin panel has been refreshed with an improved, more modern visual design.
+* Fixed: Third-level sidebar menu items in Elementor now display correctly when using the Adminify custom admin panel UI.
+
+= Adminify - 4.0.7.8 (20-01-2026) =
+* Security: General security improvements applied to the WordPress admin panel customization plugin.
+
+= Adminify - 4.0.7.7 (14-01-2026) =
+* Fixed: The "+ Add Note" button in the WP Dashboard Notes plugin now works correctly alongside the Adminify WordPress admin panel.
+* Fixed: Some admin bar menu items were showing an incorrect mouse cursor style — now corrected in the WordPress admin panel.
+
+= Adminify - 4.0.7.5 (13-01-2026) =
+* Fixed: Vertical and horizontal WordPress admin menu styles that were displaying incorrectly have been fully restored.
+* Fixed: User avatar square border styling in the WordPress admin panel has been corrected.
+* Fixed: The Adminify support menu link in the admin panel now redirects to the correct support page.
+* Fixed: The Setup Wizard's "Install Addons" step was stuck in an infinite loading loop — now resolved for a smooth WordPress admin onboarding experience.
+
+= Adminify - 4.0.7.4 (12-01-2026) =
+* Fixed: The user profile dropdown menu in the top-right corner of the WordPress admin panel had a display layering issue — now fixed.
+* Improved: CSS styling for the Select2 dropdown field inside the Admin Menu Editor has been refined for a cleaner admin panel experience.
+
+= Adminify - 4.0.7.3 (11-01-2026) =
+* Fixed: Clicking submenus inside the Masteriyo LMS plugin no longer triggers an infinite loading bar in the WordPress admin panel.
+* Added: A loading spinner now appears inside the admin panel frame for a smoother, more polished page transition experience.
+* Improved: The Admin Menu Editor now displays Roles and Users in separate sections, with an optimized search tool for easier user management in the WordPress admin panel.
+
+= Adminify - 4.0.7.2 (08-01-2026) =
+* Fixed: Admin panel notices were being incorrectly hidden on certain WordPress admin pages — they now display as expected.
+
+= Adminify - 4.0.7 (07-01-2026) =
+* Fixed: Admin menu icon size and the custom icon selection list were not displaying properly in the WordPress admin panel — now fully resolved.
+* Fixed: The Hestia Theme's WordPress Customizer screen was not functioning correctly alongside Adminify — now fixed.
+
+= Adminify - 4.0.6.1 (13-12-2025) =
+* Fixed: The Post Duplicator feature in the WordPress admin panel now works reliably across all post types.
+* Fixed: Overwriting plugins via the WordPress admin panel no longer causes a blank white screen error.
+* Improved: System fonts are now used as a fallback in the admin panel font styling for better cross-environment compatibility.
+
+= Adminify - 4.0.6 (11-12-2025) =
+* Fixed: A WordPress text domain loading issue that was triggering a PHP warning in the admin panel has been resolved.
+* Fixed: Text logo font-family styling now displays correctly in the WordPress admin customization panel.
+* Fixed: An admin bar URL formatting issue in the WordPress admin panel has been corrected.
+* Fixed: The Breeze – WordPress Cache Plugin purge cache buttons now function correctly alongside Adminify.
+* Fixed: Google Fonts usage in Adminify has been reviewed and confirmed to be fully GDPR compliant.
+
+= Adminify - 4.0.5.6 (27-11-2025) =
+* Fixed: The Pro upgrade notice was incorrectly appearing across the entire WordPress admin dashboard — now only shown in the appropriate settings area.
+* Fixed: The promotional upgrade notice was still appearing in the admin panel after the campaign had already ended — now properly hidden.
+* Updated: Freemius SDK updated for improved usability and better compatibility with the WordPress admin panel.
+
+= Adminify - 4.0.5.5 (12-10-2025) =
+* Fixed: Admin bar submenu links in the WordPress admin panel were not navigating correctly — now resolved.
+* Fixed: The support page URL in the Adminify admin dashboard panel has been corrected.
+
+= Adminify - 4.0.5.4 (09-10-2025) =
+* Fixed: Admin bar links in the WordPress admin panel were unresponsive — clicking now works as expected.
+* Fixed: Admin menu items with no assigned title were causing the entire WordPress admin panel menu to become unresponsive — now fixed.
+
+= Adminify - 4.0.5.3 (06-10-2025) =
+* Improved: The Adminify admin notice design has been refreshed with a cleaner, more modern look throughout the WordPress admin panel.
+* Security: General security improvements applied to the WordPress admin customization plugin.
+
+= Adminify - 4.0.5.2 (21-09-2025) =
+* Improved: The overall UI design of the Adminify settings panel has been polished for a smoother and more visually consistent WordPress admin experience.
+
+= Adminify - 4.0.5.1 (21-09-2025) =
+* Compatibility: Added full admin panel compatibility support for the WPBakery Visual Page Builder premium WordPress plugin.
+* Improved: The light/dark mode switcher design in the WordPress admin panel has been updated with a cleaner, more intuitive appearance.
+* Fixed: A browser console warning related to the light/dark mode switcher in the admin panel has been resolved.
+
+= Adminify - 4.0.5.0 (18-09-2025) =
+* Compatibility: Added WordPress admin panel compatibility for the BrightHub premium WordPress theme.
+* Compatibility: Added WordPress admin panel compatibility for the Activity Log plugin.
+* Compatibility: Added WordPress admin panel compatibility for the WooCommerce Orders Tracking plugin.
+
+= Adminify - 4.0.4.9 (26-08-2025) =
+* Improved: The admin panel upgrade process now runs more smoothly, with better handling during plugin updates.
+* Compatibility: Added WordPress admin panel compatibility for the Email Template Customizer for WooCommerce plugin.
+
+= Adminify - 4.0.4.8 (24-08-2025) =
+* Improved: General user interface enhancements applied across the WordPress admin customization panel.
+
+= Adminify - 4.0.4.7 (24-08-2025) =
+* Fixed: Compatibility issues with the ShopEngine and MetaBox plugins in the WordPress admin panel have been resolved.
+
+= Adminify - 4.0.4.6 (04-08-2025) =
+* Added: The Adminify Setup Wizard now includes a dedicated step to install recommended addon plugins directly from the WordPress admin panel.
+* Improved: Overall user experience of the Adminify admin panel interface has been enhanced for a more guided and intuitive setup.
+
+= Adminify - 4.0.4.5 (19-07-2025) =
+* Fixed: Admin Footer Text customization was conflicting with Elementor, Fluent Forms, Fluent Support, Fluent CRM, and Fluent SMTP plugins — now fully resolved in the WordPress admin panel.
+* Fixed: RTL layout issue on the Addons page within the WordPress admin panel has been corrected.
+
+= Adminify - 4.0.4.4 (13-07-2025) =
+* Improved: General UI refinements applied across the WordPress admin customization panel for a more polished experience.
+* Fixed: RTL styling issue on the user account menu in the WordPress admin top bar has been corrected.
+
+= Adminify - 4.0.4.3 (09-07-2025) =
+* Fixed: Admin menu item show/hide rules for selected users were not being applied correctly — now working as expected in the WordPress admin panel.
+* Fixed: Newly created custom menu items were being hidden for regular users by default — this has been corrected in the admin panel Menu Editor.
+* Fixed: Admin menu visibility rules were not consistently applying for certain users — now fully resolved across all roles.
+
+= Adminify - 4.0.4.2 (30-06-2025) =
+* Fixed: An unwanted notification that was appearing incorrectly in the WordPress admin panel has been removed.
+
+= Adminify - 4.0.4.1 (30-06-2025) =
+* Fixed: The WordPress admin bar now correctly supports subdomain-based multisite WordPress networks.
+* Updated: Sites in the multisite network now open in a new tab when clicked from the WordPress admin bar for a better management workflow.
+
+= Adminify - 4.0.4.0 (22-06-2025) =
+* Added: WordPress admin dashboard widgets now support iFrame embedding, allowing you to display any video or web content directly on your custom admin dashboard.
+* Added: Folder update support implemented — you can now rename and update existing folders in the WordPress admin panel for better media organization.
+* Updated: Folder support now works inside the WordPress media uploader, making file selection and organization easier from any admin panel screen.
+
+= Adminify - 4.0.3.9 (27-05-2025) =
+* Updated: Freemius SDK updated and relocated in compliance with WordPress.org plugin submission guidelines.
+* Removed: Freemius pricing package references removed from the Adminify admin panel for a cleaner user experience.
+* Fixed: Plugin name conflict between Adminify Free and Adminify Pro in the WordPress admin panel has been resolved.
+* Fixed: The White Label feature for agencies now works correctly and displays consistently throughout the WordPress admin panel.
+* Fixed: A blank white screen issue occurring in the WordPress admin panel after activation has been resolved.
+* Fixed: The White Label for Agencies feature has been improved with an added Force Disable option for full control over branding in the admin panel.
+
+= Adminify - 4.0.3.8 (04-05-2025) =
+* Fixed: Admin menu item visibility restrictions by user role now apply correctly in the WordPress admin panel.
+* Fixed: Links in the JetFormBuilder – Dynamic Blocks Form Builder plugin were not working correctly alongside Adminify — now resolved.
+* Fixed: Admin panel sidebar menu dividers were not hiding properly — now functioning correctly in the WordPress admin menu.
+* Updated: The user account dropdown menu in the WordPress admin top bar has improved accessibility and click interaction.
+
+= Adminify - 4.0.3.7 (18-03-2025) =
+* Fixed: Menu items set to be hidden for custom user roles now correctly disappear from the WordPress admin panel navigation.
+* Fixed: The Administrator role has been removed from the admin menu editor's "hidden for" role selector to avoid confusion when setting up menu visibility rules in the admin panel.
+
+= Adminify - 4.0.3.6 (12-03-2025) =
+* Updated: Added admin panel design compatibility for the WPCode – Insert Headers and Footers + Custom Code Snippets plugin.
+* Feature: Admin menu items in the WordPress admin panel can now be individually set to open in a new tab — giving you full control over navigation behavior.
+* Fixed: Submenu hiding rules for custom user roles now work correctly and consistently in the WordPress admin panel.
+* Feature: Added a new developer hook to programmatically control the admin menu editor rendering, giving developers greater flexibility over WordPress admin panel customization.
+* Fixed: Menu visibility settings now correctly apply to all custom user roles in the WordPress admin panel.
+* Fixed: Dashboard welcome widget design and functionality issues have been resolved.
+
+= Adminify - 4.0.3.5 (03-03-2025) =
+* Fixed: WooCommerce reports and analytics page layout issues within the WordPress admin panel have been resolved.
+* Updated: Freemius SDK updated to the latest version for improved compatibility.
+* Updated: General security improvements applied to the WordPress admin customization plugin.
+* Fixed: The plugin conflict notice in the WordPress admin panel can now be properly dismissed.
+* Fixed: The media folder panel is now sticky in the WordPress admin panel, staying in view as you browse through your files.
+
+= Adminify - 4.0.3.4 (23-02-2025) =
+* Fixed: A fatal error in the discount notice area of the WordPress admin panel has been resolved.
+
+= Adminify - 4.0.3.3 (18-02-2025) =
+* Fixed: Admin bar secondary menu item show/hide logic in the WordPress admin panel was not applying correctly — now working as expected.
+* Fixed: WordPress admin dashboard widget display rules for YouTube and Vimeo videos are now functioning correctly.
+* Fixed: The admin bar dropdown menu was not closing when clicking elsewhere — it now dismisses properly in the WordPress admin panel.
+* Fixed: Dashboard widget background icon design issue has been corrected in the WordPress admin customization panel.
+* Fixed: Line icons, FontAwesome icons, and custom image icons in the WordPress admin menu now display correctly regardless of whether the Adminify custom UI is enabled.
+* Fixed: Post Duplicator now works correctly for custom post types and custom user roles in the WordPress admin panel.
+* Fixed: WordPress admin menu items now update properly when a plugin or function is removed from the site.
+* Updated: Adminify settings panel forms have been redesigned for a cleaner, more modern admin panel experience.
+* Feature: Added full WordPress admin panel compatibility for the Thrive Page Builder.
+* Feature: Added full WordPress admin panel compatibility for the LatePoint, SureCart, SureMembers, and SureTrigger plugins.
+
+= Adminify - 4.0.3.2 (02-02-2025) =
+* Fixed: Admin panel notices ("What We Collect" and "Ask for Rating") were not dismissing correctly — now they close as expected in the WordPress admin dashboard.
+* Feature: The WordPress admin panel color mode (light/dark) is now saved per user, allowing each team member to set their own display preference independently.
+* Fixed: Frontend CSS was breaking for sites that hadn't enabled Gutenberg block editor styles from the admin panel settings — now loading correctly.
+* Feature: Added basic admin panel support for the Advanced Access Manager plugin's backend menu access restrictions.
+* Fixed: The WordPress home URL now resolves correctly in the admin panel when it differs from the site URL.
+
+= Adminify - 4.0.3.1 (26-01-2025) =
+* Fixed: An issue where the WordPress admin panel was automatically appending extra characters to admin bar URLs has been resolved.
+* Fixed: Missing plugin icons in the WordPress admin bar have been restored.
+* Feature: An animated preloader has been added to the WordPress admin panel for a more polished and professional loading experience.
+* Feature: Adminify's custom admin panel UI is now available for the Gutenberg block editor, bringing a consistent, branded look to the WordPress editor screen.
+* Fixed: Custom URL and standard admin page URL were switching unexpectedly inside the admin menu — now stable.
+* Fixed: Custom admin menu icon support for Simple Line Icons and FontAwesome now works correctly in the WordPress admin panel.
+
+= Adminify - 4.0.3.0 (16-01-2025) =
+* Fixed: The admin menu editor's "hidden for" option was not applying correctly across all roles and users in the WordPress admin panel — now fully functional.
+* Updated: Body font customization now works independently of the Adminify UI setting, applying even on the default WordPress admin panel layout.
+* Fixed: The Adminify admin menu no longer unintentionally opens in a new tab.
+* Fixed: The Admin Menu Editor now works correctly even when the Adminify custom UI is not enabled, supporting the standard WordPress admin panel layout.
+* Fixed: The right-side icon button style in the Admin Pages editor was displaying incorrectly — now fixed in the admin panel.
+* Feature: The "Add Separator" option in the Admin Menu Editor now works correctly and consistently across all panel configurations.
+* Improved: Permission check process has been optimized for faster WordPress admin panel loading and a more responsive experience.
+
+= Adminify - 4.0.2.9 (08-01-2025) =
+* Updated: Admin Menu Editor user-based visibility rules now apply correctly by username in the WordPress admin panel.
+
+= Adminify - 4.0.2.8 (04-01-2025) =
+* Released: WordPress Heartbeat API Control module is now available, letting you manage and optimize background admin panel activity to improve server performance.
+* Updated: Admin Menu Editor role-based visibility rules now work correctly across all custom roles in the WordPress admin panel.
+* Updated: A blank plugin conflict notice appearing in the WordPress admin panel has been resolved.
+* Updated: Freemius SDK updated for improved compatibility and performance.
+
+= Adminify - 4.0.2.7 (26-11-2024) =
+* Fixed: A broken internal link in the WordPress admin panel has been corrected.
+
+= Adminify - 4.0.2.4 (26-11-2024) =
+* Fixed: The module conflict notice in the WordPress admin panel can now be properly dismissed.
+* Fixed: The plugin update information notice in the admin panel can now be dismissed correctly.
+* Fixed: The WordPress admin menu was not expanding properly on mobile devices — now fully responsive.
+
+= Adminify - 4.0.2.3 (25-11-2024) =
+* Updated: "Upgrade Now" link removed from the plugin row in the WordPress admin panel for a cleaner, less intrusive interface.
+* Updated: Added WordPress admin panel redirect and authorization flow support for the Smash Balloon Social Photo Feed plugin setup page.
+* Updated: Added WordPress admin panel redirect and authorization flow support for the Rank Math SEO plugin setup page.
+* Updated: Added WordPress admin panel redirect and authorization flow support for the Site Kit by Google plugin setup page.
+
+= Adminify - 4.0.2.2 (19-11-2024) =
+* Added: Admin panel compatibility for the Squirrly SEO plugin's post metabox active link color conflict.
+* Added: Admin panel compatibility for the Hotel Booking Lite plugin's calendar table height display issue.
+* Added: Admin panel compatibility for the EventOn plugin's event type color picker.
+* Fixed: Hiding admin notices was incorrectly breaking the WordPress admin dashboard layout for non-administrator users — now resolved.
+* Fixed: Installing and activating addon plugins from the Adminify settings panel now works without errors.
+* Fixed: The Adminify support link in the admin panel now redirects to the correct support destination.
+
+= Adminify - 4.0.2.1 (17-11-2024) =
+* Updated: Admin Bar Editor compatibility improved — visibility rules now apply correctly for non-administrator user roles in the WordPress admin panel.
+* Updated: Freemius library updated to the latest version.
+* Fixed: Admin bar items and the "New" button now correctly hide based on role-based visibility rules configured in the WordPress admin panel.
+* Fixed: The White Label plugin feature now works correctly for both Adminify Free and Adminify Pro.
+* Fixed: Multisite network admin settings page styling in the WordPress admin panel has been corrected.
+* Fixed: Post Duplicator now correctly creates only one duplicate copy per action in the admin panel.
+* Updated: Post type order and taxonomy order interfaces in the WordPress admin panel have been visually refreshed.
+* Fixed: Certain WordPress admin pages that were not displaying correctly are now fully restored.
+* Fixed: A fatal error that occurred when activating Adminify Pro for the first time has been resolved.
+
+= Adminify - 4.0.2.0 (23-10-2024) =
+* Fixed: The plugin information popup in the WordPress admin panel was displaying incorrectly — now resolved.
+
+= Adminify - 4.0.1.9 (20-10-2024) =
+* Fixed: The option to remove Dashicons for logged-in users now works correctly in the WordPress admin panel.
+* Fixed: A PHP warning related to the White Label WordPress Pro settings in the admin panel has been resolved.
+
+= Adminify - 4.0.1.8 (10-10-2024) =
+* Updated: The Admin Bar Editor's "hidden for user roles" visibility feature has been updated to apply more reliably across all role configurations in the WordPress admin panel.
+
+= Adminify - 4.0.1.7 (09-10-2024) =
+* Added: Taxonomy Duplicator — you can now clone categories, tags, and custom taxonomies directly from the WordPress admin panel in one click.
+* Added: A "URL Path" column option has been added to Custom Admin Columns for all post types under Productivity settings in the admin panel.
+* Fixed: Various text typos corrected throughout the Security and Productivity sections of the WordPress admin customization panel.
+* Fixed: "Comment ID" and "Taxonomy ID" custom admin columns were not displaying data — now working correctly in the admin panel.
+* Updated: Freemius library updated to the latest version.
+* Fixed: WooCommerce "Add Product" and "Edit Product" page frame display issue in the WordPress admin panel has been resolved.
+* Updated: Admin area favicon feature has been updated and now displays correctly across all admin panel screens.
+* Added: Taxonomy Clone option added — duplicate entire category or taxonomy trees with a single action from the WordPress admin panel.
+* Fixed: Performance options in the Adminify admin panel settings were not saving correctly — now resolved.
+* Fixed: Gutenberg block editor script loading issue on the frontend has been fixed.
+* Updated: The editing experience for posts, pages, and products in Gutenberg and other page builders has been improved within the WordPress admin panel.
+* Updated: Admin Footer "WP Memory Limit" display has been updated for better accuracy in the admin panel footer.
+
+= Adminify - 4.0.1.6.1 (16-09-2024) =
+* Updated: Minor improvements and stability fixes applied to the WordPress admin panel.
+
+= Adminify - 4.0.1.6 (15-09-2024) =
+* Fixed: Admin Menu Editor separator item was triggering a PHP warning — now resolved.
+* Fixed: "Hidden for Roles" visibility rules in the WordPress admin menu editor now apply correctly across all configured roles.
+* Fixed: Custom icon support for submenu items adjusted to comply with WordPress admin panel standards.
+* Fixed: The icon picker on the Admin Pages section was not working — now fully functional in the admin panel.
+* Fixed: Rounded menu item line-height styling issue in the WordPress admin panel has been corrected.
+* Updated: User info color customization in the admin panel now applies and saves correctly.
+* Updated: Text logo and mini mode logo no longer overlap in the WordPress admin panel header area.
+* Updated: Admin Pages now fully supports Elementor, Beaver Builder, Divi, and Brizy page builders for custom admin panel page creation.
+* Fixed: "Add Separator" option in the admin menu editor now works correctly for both Free and Pro versions.
+* Updated: Admin footer text display warning in the WordPress admin panel has been resolved.
+
+= Adminify - 4.0.1.5 (11-09-2024) =
+* Fixed: Scheduled dark mode setting in the WordPress admin panel was triggering a PHP warning — now fixed.
+* Fixed: The account URL link from the Plugins page in the WordPress admin panel now navigates to the correct destination.
+* Updated: Several text label typos corrected across multiple areas of the WordPress admin customization panel.
+* Updated: The "Add Separator" feature in the admin menu editor now works correctly for both Free and Pro users.
+
+= Adminify - 4.0.1.4 (02-09-2024) =
+* Added: Dashboard Welcome Widget added — personalize the WordPress admin dashboard with a custom greeting message for your users or clients.
+* Added: "Reset Section" option added to individual settings areas in the Adminify admin panel, making it easy to restore defaults for any section.
+* Fixed: A duplicate Adminify menu item that was appearing in the WordPress admin panel has been removed.
+* Fixed: Pre-defined template scripts for Custom CSS and JS in the admin panel frontend are now loading correctly.
+* Fixed: Blank entries in the Admin Menu Editor no longer appear in the WordPress admin panel navigation.
+* Fixed: Horizontal menu display issue in the WordPress admin panel has been corrected.
+
+= Adminify - 4.0.1.3 (01-09-2024) =
+* Updated: Addon activation button text in the Adminify admin panel has been updated for better clarity.
+* Updated: The Setup Wizard in the WordPress admin panel has been improved for a smoother and more guided onboarding experience.
+* Fixed: Disable Comments feature was not correctly applying to selected post types in the admin panel — now working as expected.
+* Fixed: Admin bar menu items were not hiding correctly from the admin panel settings — now properly controlled.
+* Fixed: Extra unwanted spacing on WooCommerce pages in the WordPress admin panel has been removed.
+* Fixed: Full-screen mode for the Edit Post, Edit Page, and WordPress Customizer screens now works correctly with Adminify active.
+* Fixed: An unnecessary preloader appearing on certain admin panel pages has been removed.
+* Fixed: Full-screen mode is now correctly supported for Brizy, Elementor, Beaver Builder, SiteOrigin, Visual Composer, Bricks, and Oxygen page builders when using the WordPress admin panel.
+
+= Adminify - 4.0.1.2 (26-08-2024) =
+* Fixed: Coupon code redemption in the Adminify admin panel was not working — now fully resolved.
+
+= Adminify - 4.0.1.1 (25-08-2024) =
+* Updated: Admin Pages menu display issue in the WordPress admin panel has been corrected.
+
+= Adminify - 4.0.1 (24-08-2024) =
+* Updated: Plugin upgrade migration process resolved for a seamless transition when updating Adminify in the WordPress admin panel.
+* Updated: Image display issue in the WordPress admin panel has been corrected.
+
+= Adminify - 4.0 (24-08-2024) =
+* Added: Screen Tab and Help Tab removal options added — clean up the WordPress admin panel by hiding unwanted tabs from the top of admin screens.
+* Added: Bricks Builder support for Admin Pages — create fully custom WordPress admin panel pages using the Bricks page builder.
+* Added: Option to show or hide the "Howdy" greeting message in the WordPress admin bar — a quick win for a cleaner, white-labeled admin panel.
+* Added: "Menu Width" customization option added to the WordPress Admin Menu Settings for precise layout control.
+* Added: Custom Favicon support for the WordPress admin area — set your own branded icon for the browser tab when inside the admin panel.
+* Removed: Duplicate "Comments Form URL" field removed from the admin panel settings for a cleaner configuration experience.
+* Added: Option to disable the Gutenberg block editor and remove its frontend scripts, giving you a lighter and faster WordPress admin panel.
+* Added: Option to remove the jQuery Migrate script from the WordPress admin back-end for improved panel performance.
+* Added: Username Changer feature added under Security settings for quick WordPress user management from the admin panel.
+* Added: Login Attempt Limiter added under Security settings to help protect your WordPress admin login panel from unauthorized access.
+* Updated: "Remove All Feeds" and "Redirect All Feeds" options have been merged into a single, cleaner toggle in the admin panel settings.
+* Added: "Disable Embeds" option added under the Performance settings section of the WordPress admin panel.
+* Added: Media Library Infinite Scroll option added for a smoother, pagination-free file browsing experience in the WordPress admin panel.
+* Removed: Unused third-party icon libraries removed (Icon Moon, Themify Icons, Elementor Icons, Pe Icon 7 Stroke) for a leaner, faster WordPress admin panel experience.
+* Updated: Admin Menu Editor has been moved to Adminify > Menu for better organization and easier access within the WordPress admin panel.
+
+
+= 3.2.4.4 (18-05-2024) =
+* Updated: Horizontal Menu hide on Gutenberg Editor, Style issues fixed
+* Updated: RTL Accordion & Toggle Menu style issue fixed
+* Updated: Admin Pages - User roles display issue fixed
+* Updated: Google Fonts - Body Font not working issue fixed
+* Added: Mini Mode Icon option added
+* Fixed: Admin Columns not hide on WordPress Default UI issue fixed
+* Fixed: Login Customizer - RTL Login Form not working issue fixed
+* Fixed: Amelia Booking - Admin Menu not working issue fixed
+* Fixed: Media - Default UI Media Tabs focus issue fixed
+* Fixed: Media - Default UI Media Select Checkbox style issue fixed
+
+= 3.2.4.3 (17-04-2024) =
+* Updated: Dark Mode Icon on frontend display issue fixed
+* Fixed: Admin Bar Frontend padding issue fixed
+* Updated: Optimized script loading on Customizer, Login, Register page
+* Fixed: 404 page on Setup Wizard fixed
+* Fixed: Footer Credit url bug fixed
+* Fixed: Account Tab showing on footer fixed
+* Fixed: "New” button in admin bar style is not working
+* Fixed: Gutenberg Block Editor style issues update - side panel paragraph style, dismiss notice icon color
+* Fixed: Gutenberg Block Editor FullScreen Mode Admin bar and Main menu issue fixed, Editor Tools Insert Icon issue fixed.
+* Fixed: Dashboard Welcome Widgets not showing issue fixed
+* Fixed: Admin Pages not showing on Menu issue fixed
+* Fixed: Squirrly SEO plugin Meta fields not showing issue fixed
+* Fixed: Advanced Database Cleaner Pro style issue fixed
+* Fixed: Login Customizer - Video, Slideshow not working issue fixed
+* Fixed: Login Customizer - Preview Section click style issue fixed
+
 = 3.2.4.2 (25-03-2024) =
 * Update: Dark Mode switcher issue fixed
 
@@ -17,7 +638,7 @@
 * Removed: Better optimized font styles for default WP Style
 * Removed: Removed default font "Nunito Sans" and extra conditons for fonts apply
 * Removed: Body fonts not working for Default WordPress UI issue fixed
-* Updated: "Logo Options" renamed with "Dark/Light Mode" on WP Adminify settings
+* Updated: "Logo Options" renamed with "Dark/Light Mode" on Adminify settings
 * Updated: Bottom Admin Bar Menu dropdown style not working issue fixed
 * Updated: Search Option on Admin Bar hidden by default
 * Updated: Search Option not showing on Admin bar issue fixed
@@ -90,7 +711,7 @@
 = 3.1.5 (18-07-2023) =
 * Fixed: Menu Editor - Export/Import menu editor settings updated.
 * Updated: For Network Admin - unnecessary Admin menu showing issue fixed
-* Fixed: WP Adminify Options Export and Import issue fixed
+* Fixed: Adminify Options Export and Import issue fixed
 * Fixed: Conflicting with "Sassy Social Share" plugin issue fixed
 * Support: "Dokan – Best WooCommerce Multivendor Marketplace Solution – Build Your Own Amazon, eBay, Etsy" plugin support given for Admin columns
 * Fixed; Contact Form 7 Dark Mode color issue fixed. Key Switch Editor, Text Backgrounds, Checkbox color issues fixed
@@ -153,7 +774,7 @@
 * Fixed: Adminbar & Menu Settings default options value saving to DB issue is fixed.
 * Fixed: welcome header link color issue fixed for v6.1.
 * Fixed: Dashboard menu hover color issue fixed in Dark mode.
-* Fixed: Woocommerce menu hide after scroll issue fixed
+* Fixed: WooCommerce menu hide after scroll issue fixed
 * Fixed: Adminbar items alignment issue fixed
 * New: Sticky option added to AdminBar settings.
 
@@ -233,7 +854,7 @@
 * New: UpdraftPlus Backup/Restore plugin dark mode supported
 * New: "Menu Editor" - Drag & Drop Custom Icon uploader added.
 * Fixed: Newtork Admin Sites Text visibility issue
-* Fixed: Woocommerce admin bar style issue fixed
+* Fixed: WooCommerce admin bar style issue fixed
 * Fixed: Dashboard parent menu active style (rounded) style issue
 * Fixed: Screen options radio checkbox checked color issue fixed on dark mode
 * Fixed: Media library single item button padding isue
@@ -262,7 +883,7 @@
 
 = 2.0.9 (08-06-2022)=
 * Fixed: "New" Button and it's Dropdown style not working
-* Fixed: Free/Pro "WP Adminify" Menu lebel issue fixed via white lebel
+* Fixed: Free/Pro "Adminify" Menu lebel issue fixed via white lebel
 * Fixed: "Betterlinks" plugin's Menu and Submenu not changing from MenuEditor
 * Fixed: Menu Label & Remove Action Links not working in White label
 * Fixed: SEOPress Plugin ugly Icon issue fixed
@@ -276,7 +897,7 @@
 * Fixed: Horizontal Menu Folders overlaps issue fixed
 * Fixed: No option to select a Page for welcome widget
 * Fixed: Adminify dashboard quick links (docs, video, facebook & support ) responsive issue fixed
-* Fixed: "WP Adminify Pro" text not renaming on White Label & Admin Bar Text
+* Fixed: "Adminify Pro" text not renaming on White Label & Admin Bar Text
 * Fixed: Enabling Adminify dashboard welcome widget, occurs a blank welcome widget area
 * Fixed: Custom Dashboard Widget Roles not working issue fixed
 * Fixed: Custom Font(Google Font) not working on Admin Bar issue fixed. Body Font will apply full Admin Panel
@@ -294,11 +915,11 @@
 * Fixed: "Welcome widget" displaying by user roles issue fixed
 * Fixed: "Welcome widget" right side extra space issue fixed
 * Fixed: "Menu Settings" Active Menu Style > classic/rounded both style issue fixed
-* Fixed: "Woocommerce" admin page top bar style conflict issue fixed
+* Fixed: "WooCommerce" admin page top bar style conflict issue fixed
 * Fixed: Admin Page editor button 'view admin page/ add admin page' style issue fixed
 * Update: Tweaks: Check If Plugins is active for Options
-* Update: WP Adminify Options 'Light/Dark Mode' renamed to 'Logo Options'
-* Update: Hide WP Adminify pricing page for pro users
+* Update: Adminify Options 'Light/Dark Mode' renamed to 'Logo Options'
+* Update: Hide Adminify pricing page for pro users
 * Update: Changed Freemius License method
 * Update: "New" Button removal option by user roles
 * Update: Added Typography settings for admin bar and load google font dynamically from options
@@ -325,14 +946,14 @@
 * Support: Quill Forms support given
 * Fixed: Rounded Menu style issue fixed on Dark Mode
 * Updated: Welcome Widget text color issue fixed
-* Updated: Hide WP Adminify pricing page for pro users
+* Updated: Hide Adminify pricing page for pro users
 
 = 2.0.7 (27-03-2022)=
 * Fixed: Background color changed issue fixed
 
 = 2.0.6 (27-03-2022)=
 * Fixed: Adminify Clone updated to protect SQL Query
-* Fixed: After Installing WP Adminify, frontend content blank issue fixed
+* Fixed: After Installing Adminify, frontend content blank issue fixed
 * Fixed: WooCommerce Order Number Input, Delete Button, Input Toggle button style issue fixed
 * Fixed: Ronded Menu Style background issue fixed
 * Fixed: User Info text color changed to var scss.
@@ -341,7 +962,7 @@
 * Updated: Dashboard Welcome widget style issue fixed
 * Updated: Folders search Input and Create Folder Input Placeholder color issue fixed
 * Updated: Wordfence style updated
-* Fixed: Logo Height issue on "New Post" Gutenberg editor. Thanks to @jim.roberts, Support URL: https://wpadminify.com/forums/topic/added-light-logo/
+* Fixed: Logo Height issue on "New Post" Gutenberg editor. Thanks to @jim.roberts, Support URL: https://wpadminify.com/docs/adminify/customize/light-dark-mode-customization
 
 
 = 2.0.5 (04-03-2022)=
@@ -354,7 +975,7 @@
 * Fixed: Admin Pages Notice Issue
 * Fixed: Admin Pages Hieght Issue
 * Fixed: Every String can be translatable now, generated latest .pot file
-* Updated: WP Adminify Options Icons alignment issue fixed
+* Updated: Adminify Options Icons alignment issue fixed
 * Updated: Menu Editor Content overlap and Save Button Alignment issue fixed
 * Updated: Better visibility on Dark Mode Texts
 * Fixed: Admin Pages - Submenu page access denied issue fixed
@@ -385,7 +1006,7 @@
 * Updated:  Change or Remove ‘Howdy Admin’ in WordPress not working issue fixed
 * Updated: Dismiss Notice Updated - not translating to other language and broken UTF-8 codes encode and decoding issue fixed
 * Fixed: warning '_remove_visual_composer_generator' issue fixed
-* Fixed: WP Adminify>Widget Settings Icon alignment issue fixed
+* Fixed: Adminify>Widget Settings Icon alignment issue fixed
 * Fixed: Metabox color picker style issue fixed
 * Updated: Dismiss Admin Notices conflicts with WooCommerce issue fixed
 
@@ -408,11 +1029,11 @@
 * Updated: Plugin Compatability for Network or Multisite and Individual Sites configuration updated
 * Updated: Elementor Notice toolbar partially hidden issue fixed. Thanks a lot @brian.dragutsky for informing about this.
 * Updated: Dismiss Admin Notices Description updated
-* Fixed: Fatal Error while Activation WP Adminify. Thanks to @gerold1968, Support URL: https://wordpress.org/support/topic/cannot-install-fatal-error/
+* Fixed: Fatal Error while Activation Adminify. Thanks to @gerold1968, Support URL: https://wordpress.org/support/topic/cannot-install-fatal-error/
 * Fixed: Folder Modules conflicting with Blocksy Theme issue fixed.
 * Fixed: PHP Deprecated:  Non-static method Freemius_Api_WordPress::Test() should not be called statically in '../plugins/adminify/lib/freemius/includes/class-fs-api.php' on line 404 issue fixed
 * Fixed: If Adminify Activated then WooCommerce needs to click twice on "Active" Plugin and not activation issue fixed.
-* Fixed: If any other Plugin or Theme has Freemius then conflicting with Freemius Library and "WP Adminify" not activating with fatal error issue fixed
+* Fixed: If any other Plugin or Theme has Freemius then conflicting with Freemius Library and "Adminify" not activating with fatal error issue fixed
 * Updated: Admin Bar SVG Icon visibility issue fixed
 * Fixed: Dashboard widget "Real-time Server Info" shows accurate data from Linux Server
 * Fixed: "Real-time Server Info" counting original Server Time
@@ -422,9 +1043,9 @@
 * Fixed: Conflicting with Elementor Pro - "An error appears on every page of the site: Warning: array_merge(): Expected parameter 1 to be an array, null given" issue fixed
 * Updated: If "Admin Notice" enabled then WooCommerce product "wp-admin/edit.php?post_type=product", Product Import not working issue fixed
 * Fixed: If Admin Notice enabled then WooCommerce Products/Orders not showing issue fixed
-* Updated: WP Adminify White Labeling can be done for "Agency or Higher" plans
+* Updated: Adminify White Labeling can be done for "Agency or Higher" plans
 * Updated: Admin Bar Bottom position dropdown not working vertically issue fixed
-* Updated: "WP Adminify" White Label was only for "Agency". Now it'll work for Agency and Higher plans
+* Updated: "Adminify" White Label was only for "Agency". Now it'll work for Agency and Higher plans
 * Fixed: "Admin Bar Scroll" on Gutenberg Post Editor issue fixed.
 * Fixed: Publish Button Overlap on Gutenberg Post Editor issue fixed
 * Fixed: Settings, Yoast SEO, Brizy icons on Gutenberg Post Editor alignment and style issue fixed
@@ -451,8 +1072,8 @@
 * Fixed: Admin Footer Text not showing issue fixed
 * Updated: Dark Mode - Text Color not visible issue fixed
 * Fixed: "Admin Pages" Admin Bar Menu showing for Free Version issue fixed
-* Added: Default Blue Button color customization options with Background Color, Text Color, Border color options on "WP Adminify>Customize" Section
-* Fixed: WP Adminify Options Dark Mode Color Picker all time set in Blue color issue fixed
+* Added: Default Blue Button color customization options with Background Color, Text Color, Border color options on "Adminify>Customize" Section
+* Fixed: Adminify Options Dark Mode Color Picker all time set in Blue color issue fixed
 * Fixed: Activity Logs - Heading and Table Row Background color in Dark Mode issue fixed
 * Fixed: Admin Columns - Range Slider background color issue fixed
 * Added: Change "Howdy" text on default Admin Bar
@@ -466,21 +1087,21 @@
 * Fixed: Admin Bar "Comments Icon" options not working issue fixed
 * Fixed: Admin Bar "View Website Icon" options not working issue fixed
 * Fixed: Admin Bar "Light/Dark Switcher" options not working issue fixed
-* Fixed: Renamed text "Light/Dark Button" to "Light/Dark Switcher" on "WP Adminify>Admin Bar" options settings
+* Fixed: Renamed text "Light/Dark Button" to "Light/Dark Switcher" on "Adminify>Admin Bar" options settings
 * Updated: Custom CSS and JS for Admin Area enqueued properly
 * Support: New Plugin support - ali2woo, Oxygen Builder, WPBackery Visual Composer, wpDataTables, GDPR Cookie Compliance (CCPA ready), Swift Performance Lite Plugins supports given
 * Fixed: If no Post Types selected then Folders Module showing error issue fixed
 * Fixed: Dashboard Widget "WP Memory Usage" warning on CENTOS - "SPIFileInfo::getSize() open_basedir restriction in effect" issue fixed
 * Updated: Folders - Dashicons not working issue fixed
-* Fixed: Dark Mode input field not visible on "WP Adminify>Customize" issue fixed
+* Fixed: Dark Mode input field not visible on "Adminify>Customize" issue fixed
 * Updated: Admin Notice Text Color on Dark Mode not showing good issue fixed
 * Uupdated: Multisite Plugins menu text "Network Only" and "Network Active" visibility issue fixed
-* Added: (Requested by Philip Levine) "WP Adminify" dropdown menu options hide from Admin Bar settings added "WP Adminify>Admin Bar>Hide 'WP Adminify' Menu"
+* Added: (Requested by Philip Levine) "Adminify" dropdown menu options hide from Admin Bar settings added "Adminify>Admin Bar>Hide 'Adminify' Menu"
 * Added: (Requested by Philip Levine) admin.php?page=wp-adminify-settings#tab=admin-bar -> Styles - The text color does not seem to be applying issue fixed
 * Fixed: (Requested by Philip Levine) - "jQuery(document).ready(function(){ he Google Console says  "Unexpected token '('" From the debugging I did, I believe there is an extra } on line 146 plus in issue with the jQuery call on 151" issue has been fixed
 * Fixed: (Solution by Philip Levine) - "The URL is adding an extra wp-admin/ and is referencing index.php instead of admin.php for Admin Notices. Thanks a lot @Philip Levine for the solution.
 * Updated: Icons not showing on Admin Pages issue fixed
-* Fixed: WP Admin Bar "WP Adminify" broken menu url's updated for - Notification Bar, Admin Page and Login Customizer
+* Fixed: Admin Bar "Adminify" broken menu url's updated for - Notification Bar, Admin Page and Login Customizer
 * Removed: Temporarily removed "Rollback" feature
 * Added: (Requested by Drijen Shah) Oxygen Builder support given
 * Added: (Requested by Drijen Shah) Oxygen Builder supports Support given for Admin Pages
@@ -497,7 +1118,7 @@
 * Fixed: Menu editor User Role Select not working issue fixed
 * Compatibility: New Plugins Compatability given for - 1) Brizy Page Builder, 2) WordPress Page Builder – Beaver Builder, 3) Hide My WP Ghost – Security Plugin, 4) FileBird – WordPress Media Library Folders & File Manager, 5) Folders – Unlimited Folders to Organize Media Library Folder, Pages, Posts, File Manager, 5) WordPress Media Library Folders 6) WP Media folders 7) Wicked Folders 8) WordPress Real Media Library: Media Library Folder & File Manager 9) WordPress Real Category Management: Content Management in Category Folders 10) WooFunnels Aero Checkout
 * Fixed: Broken Folder Module issue fixed
-* Updated: Folder Module Updated - If any existing Folder plugins installed then it will be automatically disabled. If you want to use WP Adminify Folders Module then you've to Deactivate or Uninstall
+* Updated: Folder Module Updated - If any existing Folder plugins installed then it will be automatically disabled. If you want to use Adminify Folders Module then you've to Deactivate or Uninstall
 existing Activated Folder Plugin
 * Fixed: Fixed Gutenberg Editor stretched and Typography issue fixed
 * Updated: Horizontal Menu settings option name updated from "Menu Type" to "Menu Item Style"
@@ -515,12 +1136,12 @@ existing Activated Folder Plugin
 * Fixed: Dark Mode "New" Button Text color issue fixed
 * Added: "Delete" Activity Logs button added
 * Fixed: "Author Name" not not showing on Activity Logs issue fixed
-* Added: Added message and links on "Activity Logs Page" like How long to store data for "Activity Logs". Also Options Settings added on "WP Adminify>Module Settings>Activity Logs"
+* Added: Added message and links on "Activity Logs Page" like How long to store data for "Activity Logs". Also Options Settings added on "Adminify>Module Settings>Activity Logs"
 * Fixed: Welcome Widgets Specific Pages not showing, it was only showing if Elementor Page Builder is Activated. This issue has been resolved
 * Fixed: Only "Schedule Dark Mode" Heading was showing, not showing "Enable Schedule Dark Mode" by default. It's needed to switch on "Dark Mode" to see the options. Fixed this bug also
 * Fixed: WooCommerce "Order, Customer, Products" items with columns not showing issue fixed.
 * Updated: By Default some Menu Icons which consists with svg icons or images aren't showing properly, this issue has been fixed
-* Fixed: Menu Editor 'Hidden for Rules' dropdown selection not working properly.
+* Fixed: Menu Editor 'Hidden for Roles' dropdown selection not working properly.
 * Fixed: Dashboard Widget "Real-time Server Details" uptime counter and progressbar not working issue fixed
 
 
@@ -563,5 +1184,3 @@ existing Activated Folder Plugin
 
 = 1.0.0 (18-02-2021)=
 * Initial Release
-
-== Upgrade Notice ==

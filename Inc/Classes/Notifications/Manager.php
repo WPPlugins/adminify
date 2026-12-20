@@ -1,7 +1,14 @@
 <?php
-namespace WPAdminify\Inc\Classes\Notifications;
+/**
+ * Registers every admin notice and popup.
+ *
+ * @package PXLBSAdminify\Inc\Classes\Notifications
+ * @since 3.2.0
+ */
 
-use WPAdminify\Inc\Classes\Notifications\Base\Data;
+namespace PXLBSAdminify\Inc\Classes\Notifications;
+
+use PXLBSAdminify\Inc\Classes\Notifications\Base\Data;
 
 // No, Direct access Sir !!!
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +25,7 @@ class Manager extends Data {
 	/**
 	 * Constructor method
 	 *
-	 * @author Jewel Theme <support@jeweltheme.com>
+	 * @author Pixar Labs <support@pixarlabs.com>
 	 */
 	public function __construct() {
 
@@ -30,6 +37,9 @@ class Manager extends Data {
 
 		// Register Subscribe Notice .
 		$this->register( new Subscribe() );
+
+		// Discount Coupon
+		// $this->register( new Discount() );
 
 		// Register What we Collect Notice .
 		$this->register( new What_We_Collect() );

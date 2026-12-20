@@ -1,191 +1,123 @@
 <?php
-
-namespace WPAdminify\Inc\Admin;
-
-use WPAdminify\Inc\Utils;
-use \WPAdminify\Inc\Classes\Tweaks;
-use \WPAdminify\Inc\Classes\MenuStyle;
-use \WPAdminify\Inc\Classes\CustomAdminColumns;
-use \WPAdminify\Inc\Classes\AdminBar;
-use \WPAdminify\Inc\Classes\DashboardWidgets;
-use \WPAdminify\Inc\Classes\Sidebar_Widgets;
-use \WPAdminify\Inc\Classes\OutputCSS;
-use \WPAdminify\Inc\Classes\ThirdPartyCompatibility;
-use \WPAdminify\Inc\Classes\AdminFooterText;
-use \WPAdminify\Inc\Admin\Modules;
-use WPAdminify\Inc\Classes\Adminify_Rollback;
-use WPAdminify\Inc\Admin\AdminSettings;
-
-// no direct access allowed
-if (!defined('ABSPATH')) {
-	exit;
-}
 /**
- * WP Adminify
- * Admin Class
+ * Boots the admin side: modules, settings panel, menu and REST routes.
  *
- * @author Jewel Theme <support@jeweltheme.com>
+ * @package PXLBSAdminify\Inc\Admin
+ * @since 1.0.0
  */
 
-if (!class_exists('Admin')) {
-	class Admin
-	{
-		public $options;
+namespace PXLBSAdminify\Inc\Admin;
 
-		public function __construct()
-		{
-			$this->jltwp_adminify_modules_manager();
+use PXLBSAdminify\Inc\Classes\Upgrades\RetiredAddons\AddonAbsorber;
+use PXLBSAdminify\Inc\Classes\Upgrades\UploadsMove;
+use PXLBSAdminify\Inc\Admin\API\Routes;
+use PXLBSAdminify\Inc\Admin\Modules\ModulesManager;
+use PXLBSAdminify\Inc\Admin\Settings\SettingsStore;
+use PXLBSAdminify\Inc\Classes\AdminFooterText;
+use PXLBSAdminify\Inc\Admin\Modules\ModuleLoader;
+use PXLBSAdminify\Libs\Featured;
+use PXLBSAdminify\Inc\Classes\Feedback;
+use PXLBSAdminify\Inc\Classes\Notifications\Notifications;
+use PXLBSAdminify\Inc\Classes\Pro_Upgrade;
 
-			// Remove Page Header like - Dashboard, Plugins, Users etc
-			add_action('admin_head', [$this, 'remove_page_headline'], 99);
-			add_action('admin_head', [$this, 'change_gutenberg_editor_logo'], 99);
+// no direct access allowed
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+if ( ! class_exists( 'Admin' ) ) {
+	/**
+	 * Boots the admin side once: modules, settings panel, menu and REST routes.
+	 *
+	 * @author Pixar Labs <support@pixarlabs.com>
+	 */
+	class Admin {
 
-			// Freemius Hooks
-			jltwp_adminify()->add_filter('freemius_pricing_js_path', array($this, 'jltwp_new_freemius_pricing_js'));
-			jltwp_adminify()->add_filter('plugin_icon', array($this, 'jltwp_adminify_logo_icon'));
 
-			jltwp_adminify()->add_filter('support_forum_url', [$this, 'jltwp_adminify_support_forum_url']);
-
-			// Disable deactivation feedback form
-			jltwp_adminify()->add_filter('show_deactivation_feedback_form', '__return_false');
-
-			// Disable after deactivation subscription cancellation window
-			jltwp_adminify()->add_filter('show_deactivation_subscription_cancellation', '__return_false');
-		}
-
+		private static $instance = null;
 
 		/**
-		 * Adminify Logo
+		 * The one Admin instance; single because the constructor registers hooks.
 		 *
-		 * @param [type] $logo
+		 * @return Admin
+		 */
+		public static function instance() {
+			if ( null === self::$instance ) {
+				self::$instance = new self();
+			}
+			return self::$instance;
+		}
+
+		private function __construct() {
+			$this->init();
+
+			// REST requests are not admin requests, so the panel's adminify/v2
+			// routes register here, not behind init()'s is_admin() check.
+			add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		}
+
+		/**
+		 * Boot modules, the settings panel and the admin menu; MenuManager last, to collect their entries.
 		 *
 		 * @return void
 		 */
-		public function jltwp_adminify_logo_icon($logo)
-		{
-			$logo = WP_ADMINIFY_PATH . '/assets/images/adminify.svg';
-			return $logo;
-		}
+		public function init() {
+			ModuleLoader::instance();
 
-		public function jltwp_new_freemius_pricing_js($default_pricing_js_path)
-		{
-			return WP_ADMINIFY_PATH . '/Libs/freemius-pricing/freemius-pricing.js';
-		}
+			// Always-on Site Health test that reports capability checks rewritten by another plugin.
+			Shared\CapabilityIntegrity::register();
 
+			// The MCP server + AI Firewall serve front-end and REST requests,
+			// so they are not behind the is_admin() check below either.
+			Features\MCP\MCP::instance();
 
-		// Gutenberg Editor WordPress Logo Change
-		public function change_gutenberg_editor_logo()
-		{
+			// Its tools reach the MCP connector over REST, so not behind is_admin() either.
+			Features\AiAssistant\AiAssistant::instance();
 
-			// it is not a necessary thing but it prevents this CSS to be added on every WordPress admin page
-			$screen = get_current_screen();
-			if (!$screen->is_block_editor) {
-				return;
+			// The admin bar shows on the front end too, so this is not behind
+			// the is_admin() check below. It hooks nothing when the page is off.
+			Features\WhiteLabel\WhiteLabel::instance();
+
+			// Moves what older versions kept under uploads into uploads/adminify,
+			// in the background: cron runs on any request, not only admin ones.
+			UploadsMove::init();
+
+			// The weekly usage ping runs on cron, so not behind is_admin(); off until opted in.
+			Settings\Privacy::instance();
+
+			// The media modal also opens on the front end (page builders), so not behind is_admin().
+			Shared\UploadTypeHint::init();
+
+			// Its daily campaign sync runs on cron, which is not an admin request.
+			if ( is_admin() || wp_doing_cron() ) {
+				new Pro_Upgrade();
 			}
 
-			$gutenberg_editor_logo = (array) AdminSettings::get_instance()->get('gutenberg_editor_logo');
+			// These three only add admin hooks, and init() also runs on the front end.
+			if ( is_admin() ) {
+				// Every hook it adds is admin-only: admin_menu, admin_head, …
+				MenuManager::instance();
+				Settings\Init::instance();
 
-			echo '<style>
-				/* hides the logo */
-				body.is-fullscreen-mode .edit-post-header a.components-button svg{
-					display: none;
-				}
-				/* adds a custom image */
-				body.is-fullscreen-mode .edit-post-header a.components-button:before{
-					background-image: url( ' . esc_url($gutenberg_editor_logo['url']) . ' );
-					background-size: cover;
-					/* you can the image paddings with the parameters below*/
-					top: 10px;
-					right: 10px;
-					bottom: 10px;
-					left: 10px;
-				}
-			</style>';
+				// A page whose <body> lost its classes to another plugin's early output.
+				BodyClass::init();
+
+				// Add-ons that became modules: move their data, switch them off.
+				AddonAbsorber::instance();
+
+				new Notifications();
+				new Featured();
+				new Feedback();
+				new AdminFooterText();
+			}
 		}
 
-
 		/**
-		 * WP Adminify: Modules
-		 */
-		public function jltwp_adminify_modules_manager()
-		{
-			$this->options = (array) AdminSettings::get_instance()->get();
-			new Modules();
-			new CustomAdminColumns();
-			new MenuStyle($this->options);
-			new AdminBar();
-			new Tweaks();
-			new Sidebar_Widgets();
-			new OutputCSS();
-			new ThirdPartyCompatibility();
-			new AdminFooterText();
-
-			// Register Default Dashboard Widgets
-			new DashboardWidgets();
-
-			// Version Rollback
-			Adminify_Rollback::get_instance();
-		}
-
-
-		/**
-		 * Remove Page Headlines: Dashboard, Plugins, Users
+		 * The adminify/v2 routes. Built when REST starts, not on every request.
 		 *
 		 * @return void
 		 */
-		public function remove_page_headline()
-		{
-			$screen = get_current_screen();
-			if (empty($screen->id)) {
-				return;
-			}
-
-			if (in_array(
-				$screen->id,
-				[
-					'dashboard',
-					'nav-menus',
-					'edit-tags',
-					'themes',
-					'widgets',
-					'plugins',
-					'plugin-install',
-					'users',
-					'user',
-					'profile',
-					'tools',
-					'import',
-					'export',
-					'export-personal-data',
-					'erase-personal-data',
-					'options-general',
-					'options-writing',
-					'options-reading',
-					'options-discussion',
-					'options-media',
-					'options-permalink',
-				]
-			)) {
-				echo '<style>#wpbody-content .wrap > h1,#wpbody-content .wrap > h1.wp-heading-inline{display:none;}</style>';
-			}
-		}
-
-
-		/**
-		 * Support Contact URL
-		 *
-		 * @param [type] $support_url and Pro Support
-		 *
-		 * @return void
-		 */
-		public function jltwp_adminify_support_forum_url($support_url)
-		{
-			if (jltwp_adminify()->is_premium()) {
-				$support_url = 'https://wpadminify.com/contact';
-			} else {
-				$support_url = 'https://wordpress.org/support/plugin/adminify/';
-			}
-			return $support_url;
+		public function register_routes() {
+			( new Routes( ModulesManager::instance(), SettingsStore::instance() ) )->register_routes();
 		}
 	}
 }
